@@ -298,6 +298,104 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 193,
   },
   //#endregion
+  //#region DB - 194
+  {
+    id: "DB194-01",
+    question: "> Boa tarde a todos! Se possível, poderiam falar quais seriam os limites de utilizar conteúdo de Ghanor em T20, e vice versa?",
+    answer: "> Saudações, adaptável conselheiro Marcelo! Não existe um limite geral; cabe ao mestre e aos jogadores determinar o que é adequado a cada um de seus jogos. Por exemplo, os poderes de fabricação normalmente não seriam adequados para mesas de *Tormenta20* devido à existência da classe Inventor. Porém, caso não exista nenhum Inventor na mesa e um jogador tenha muito interesse no conceito de, por exemplo, um Guerreiro armeiro, eles podem ser adequados para essa mesa em específico. Qualquer uma dessas decisões é pontual. Os jogos são compatíveis, mas são diferentes por um motivo!",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-02",
+    question: "> Salve, queridos da revista *Dragão Brasil*!\n\nMeu questionamento é simples na forma da pergunta, porém complicado em sua aplicação. *Magia Ampliada* é escalável? Por que a pergunta? O texto de *Magia Ampliada* diz que você \"aumenta o alcance da magia em um passo ou dobra a área de efeito da magia\" No caso do alcance, pra mim é inegável que, sim, é escalável, então você poderia gastar 4 PM para transformar uma magia de alcance curto para longo. Porém, caso esteja implicado que a área também pode ser dobrada mais de uma vez, teríamos algo interessante.\n\nUsando a magia *Bola de Fogo* como exemplo, poderíamos ter uma área de efeito enorme! A primeira seria uma dobra normal, de 12m. Porém a segunda triplicaria (segundo a regra de multiplicações sobre multiplicações, página 226). Com 10 PM, pelos meus cálculos, teríamos uma área de efeito com 72m de raio. Uma baita bola de fogo.\n\nElucidem-me, colegas, pois esta dúvida impregna a mente.",
+    answer: "> Saudações, flamejante conselheiro Gustavo! Por mais que sejamos fiéis devotos da Santa *Bola de Fogo*, precisamos trazer as más notícias diante da mais pura luz de Khalmyr. Não, o efeito de ampliação da área de efeito em *Ampliar Magia* não pode ser aplicado várias vezes.\n\nPense da seguinte forma: é como se, ao adquirir o poder, todas as suas magias aplicáveis recebessem dois novos aprimoramentos. Um deles tem o texto “+2 PM: aumenta o alcance da magia em um passo” e, como muitíssimo bem colocado, escala pela regra geral de aprimoramentos. O outro tem o texto “+2 PM: dobra a área de efeito da magia” e, por não começar com a palavra aumentar, não escala. Tenha certeza, porém, de que a Santa *Bola de Fogo* reconhecerá sua devoção e garantirá que os alvos da sua próxima magia sacra falhem em seus testes de resistência.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-03",
+    question: "> Um personagem agarrado fica na condição imóvel, tendo seu deslocamento reduzido a 0. Porém, existem outras formas de usar uma ação de movimento. Levantar-se (se também foi derrubado), sacar ou guardar um item, manipular um item. Acredito que uma pessoa agarrada têm (ou deveria ter) dificuldade exatamente nesse tipo de ação por estar sendo agarrado. Sendo assim, a pergunta é: um personagem agarrado perde completamente a ação de movimento, ou só perde o deslocamento?!",
+    answer: "> Saudações, emaranhado conselheiro Gabriel! Seu raciocínio realmente é pertinente: é difícil fazer qualquer coisa quando os tentáculos ameaçadores de um otyugh o estão apertando.\n\nPorém, lembremos que RPG exige uma camada considerável de abstração. Isso acontece tanto para facilitar a resolução das questões em termos de tempo quanto para tornar o jogo mais divertido. Por exemplo, existe uma chance de que qualquer pessoa tropece ao caminhar. Caso existisse uma regra para isso, com uma chance de queda pequena mas que aumentasse quanto mais o personagem se desloca, será que isso tornaria o jogo mais interessante? O quanto essa simulação mais direta da realidade custaria em termos de jogabilidade ou de emulação do gênero?\n\nDessa forma, as únicas penalidades devido à condição agarrado são as que já constam em sua descrição (mas veja também concentração, na página 171). Não é mais difícil se levantar do que atacar com uma adaga, mesmo que um urso-coruja o esteja abraçando de forma efusiva.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-04",
+    question: "> Magnânimos juízes do STR, os poderes concedidos de *Devoto Fiel* (*Aura de Paz*, por exemplo) são considerados habilidades de clérigo para se encaixar no poder *Liturgia Mágica*?",
+    answer: "> Saudações, devotíssimo conselheiro Matheus! Pela fria letra da regra, esses poderes não são habilidades de clérigo. Porém, especialmente em casos cujos poderes sejam extremamente centrais ao conceito de personagem (como no supracitado exemplo da clériga de Marah), não seria impensável ao mestre permitir a aplicação desses bônus. Jogar com um devoto da paz não é fácil!",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-05",
+    question: "> Caríssimos juízes aqui presentes nesse tribunal, é possível fabricar uma poção da magia *Desejo*? Visto que, pela regra de poções, o alvo deve ser uma criatura, objeto ou área, e o *Desejo*, pela forma que é descrita no livro, não tem como alvo nenhuma dessas opções.",
+    answer: "> Saudações, desejoso conselheiro Leonardo! De fato, *Desejo* não se enquadra nas regras de poções e portanto não é possível fazer poções dessa magia. Nada impede, porém, que um escriba arcano devotado o suficiente faça pergaminhos de *Desejo*…",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-06",
+    question: "> Excelentíssimos senhores doutores Juízes do STR, venho humildemente perguntar sobre os rubis da virtude. Como sabemos, existem vinte e um, vinte ligados aos deuses e um pura esperteza de Sszzass. Com as mudanças no panteão, incluindo morte, derrota e ascensão das divindades, o que aconteceu com os rubis? No caso do rubi de Tauron, que morreu, ele perdeu a força? E os demais? Poderia Aharadak, um dia, criar seu próprio rubi? Alguém sabe o paradeiro deles?",
+    answer: "> Saudações, virtuoso conselheiro Leonardo! Se os rubis ainda estivessem relacionados às essências divinas dos deuses, a dança das cadeiras no Panteão realmente os tornaria ainda mais imprevisíveis e perigosos. Porém, em sua vasta sabedoria, Khalmyr decretou no final de *Holy Avenger* que essas relações divinas fossem interrompidas. Dessa forma, as mudanças do panteão não influenciaram os rubis. O rubi de Tauron já contém o poder do deus e continua contendo mesmo depois de sua morte. Talvez Aharadak possa criar um novo rubi, mas esse juiz acredita que sua incompreensão da realidade tornaria essa diferença possível, mesmo que fosse desejável. Quanto ao seu paradeiro, é desconhecido — mas nada que um grupo de aventureiros não possa resolver!",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-07",
+    question: "> Saudações aos digníssimos membros do STR, venho por meio deste requisitar o parecer do tribunal para as seguintes indagações acerca dos domínios arcanos.\n\n1) Ao atingir finalmente o tão sonhado 5º círculo como arcanista, adquiri duas magias que me pareceram ter uma interação bastante peculiar. As magias *Roubar a Alma* e *Possessão* possuem, ambas, formas de gerar efeitos permanentes e essa é minha primeira pergunta. Uma criatura que tenha tido sua alma roubada por *Roubar a Alma* pode fazer o teste para resistir ao efeito de *Possessão*? Mesmo com o aprimoramento de tornar possessão permanente?",
+    answer: "> Saudações possuídas, conselheiro Lucas! Vamos às suas respostas:\n\n1) Sim, a criatura tem direito ao teste de resistência.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-08",
+    question: "2) O que acontece se uma pessoa que utilizou a magia *Possessão* com o aprimoramento para torná-la permanente for alvo de *Dissipar Magia*? Tendo em vista que o corpo original foi destruído, a criatura apenas morre?",
+    answer: "2) *Dissipar Magia* não tem efeito em magias permanentes. Da mesma forma que não diminui atributos aumentados por *Desejo*, não afeta *Possessão*.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-09",
+    question: "3) É possível utilizar todos os aprimoramentos da magia *Possessão* ao mesmo tempo? Considerando que um dos aprimoramentos diz “enquanto estiver no alcance do corpo principal” mas outro diz “o corpo principal é destruído”? Como funciona essa interação? Uma criatura que tenha utilizado o aprimoramento permanente se torna incapaz de usar algum dos aprimoramentos? De forma geral, ao usar o aprimoramento permanente, o corpo possuído é considerado seu \"original\"?",
+    answer: "3) Não, alguns dos aprimoramentos são mutuamente excludentes. Você não pode combiná-los.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-10",
+    question: "4) Em relação ao aprimoramento de *Possessão* que diz que \"você ganha acesso às habilidades de raça e classe da criatura\", possuindo uma ameaça você ganha acesso a alguma coisa?",
+    answer: "4) Sim, tudo!",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-11",
+    question: "5) Se você usar a magia *Possessão* em um corpo que já esteja sendo possuído, o que acontece? Quem faz o teste para resistir a magia é apenas o dono do corpo ou a pessoa que o possuiu? Caso ambos os conjuradores tenham usado a magia *Possessão* com seu aprimoramento permanente, quem tem que fazer o teste diário para resistir ao efeito? Por fim, caso ambos os personagens que estejam possuindo desejarem, eles podem ceder um para o outro o controle temporário do corpo?",
+    answer: "5) Só quem faz os testes para resistir é o dono do corpo. No caso de possessão permanente, porém, o conjurador efetivamente se torna o dono do corpo. Caso duas possessões permanentes se sobreponham, não há testes para manter — o primeiro a falhar deve possuir outro corpo ou ser destruído, de acordo com a descrição do aprimoramento. No caso de duas possessões não-permanentes simultâneas, a vítima deve fazer testes para cada uma, na ordem que forem lançadas. Caso falhe em ambos, o controle é determinado pelo conjurador com o maior atributo de conjuração, de forma análoga aos empates de iniciativa.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-12",
+    question: "> Meritíssimos juízes desta corte suprema, trago-lhes dúvidas duvidosas:\n\n1) Além da condição Petrificado e, possivelmente, habilidades que receberam o descritor \"Metamorfose\" (como o *Olhar Petrificante* do Basilisco), quais outros efeitos são considerados efeitos de metamorfose? Ou devemos considerar apenas os efeitos onde o descritor aparecer?",
+    answer: "> Saudações igualmente duvidosas, conselheiro Gustavo! Vamos às suas respostas:\n\n1) De forma geral, apenas efeitos designados como metamorfose. Especialmente nesse caso, os efeitos de metamorfose são frequentemente aqueles que acontecem contra a vontade.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-13",
+    question: "2) Na fabricação e uso de poções, como devemos lidar com custos especiais (componentes materiais e penalidade/sacrifício de PM)? Tais custos devem ser \"pagos\" no momento da confecção da poção, no momento da utilização (com o usuário da poção sendo considerado o conjurador da mesma) ou devemos analisar as magias caso a caso?\n\nÉ fácil imaginar alguns componentes sendo consumidos e 'entrando' na poção, porém, algumas magias dão um uso especifico para o componente. Por exemplo, seria possível fabricar um óleo da magia *Servo Morto-Vivo*, na qual um ônix negro deve ser inserido na boca ou olho do cadáver?",
+    answer: "2) Os custos devem ser pagos no momento da confecção. No exemplo citado, o óleo deve ser aplicado na boca ou olho do cadáver.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-14",
+    question: "> Excelentíssimos senhores juízes, que o urro de Megalokk volte a afastar seus inimigos!\n\n1) Criaturas como o gorlogg, que atacam mordendo, ficam incapacitadas de fazer novos ataques após agarrarem um alvo?",
+    answer: "> Saudações, igualmente emaranhado conselheiro César! Vamos às suas respostas:\n\n1) Uma mão ou arma natural usada para agarrar fica ocupada e não pode ser usada para outras funções.",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-15",
+    question: "2) Sabemos que o agarrante pode arrastar um alvo agarrado consigo. Mas mover o alvo sem que o agarrante se mova custa alguma ação, por exemplo, para tirá-lo da frente de uma porta? E se o agarrante quiser se deslocar e ainda mudar o agarrado de posição?",
+    answer: "2) Seria uma ação de movimento. Caso o atacante queira arrastar e ainda mudar a posição depois, precisa de duas ações movimentos… ou boa lábia para convencer o mestre do contrário!",
+    magazineNumber: 194,
+  },
+  {
+    id: "DB194-16",
+    question: "> Excelentíssimos regreiros. Considerando o recente rebuliço, no tocante aos druidas de Megalokk entre os conselheiros, como definir a CD para identificar um desses em *Forma Selvagem*, se eles não podem fazer testes de perícias baseadas em Carisma?",
+    answer: "> Saudações bestiais, conselheiro Marcus! Nesse caso não há rebuliço. Um druida de Megalokk pode ser identificado automaticamente, sempre falhando no teste.",
+    magazineNumber: 194,
+  },
+  //#endregion
   //#region DB - 196
   {
     id: "DB196-01",
@@ -1178,6 +1276,116 @@ export const regreiroQAs: RegreiroQA[] = [
     question: "> Olá digníssimos membros do STR. Em *3DeT Victory*, a vantagem *Vigoroso* soma +2 para se defender de ataques, mesmo não sendo mencionado na vantagem?",
     answer: "> Saudações defensivas, conselheiro! A resposta é sim e não. Lembre-se que conflitos em *3DeT* acontecem das formas mais diversas possíveis. Pode se tratar de uma competição de culinária, um debate ou uma troca franca de sopapos. Caso *Vigoroso* se aplique para o conflito em questão (e certamente se aplicaria para um combate tradicional) então sim, o bônus é aplicado.",
     magazineNumber: 220,
+  },
+  //#endregion
+  //#region DB - 221
+  {
+    id: "DB221-01",
+    question: "> Senhores do STR, venho com uma dúvida sobre contramágica. Para executá-la, usamos a mesma magia, *Dissipar Magia* ou a magia inversa, como *Luz* para *Escuridão*. Essas magias inversas funcionam do mesmo jeito que as outras? *Luz* anula *Escuridão* ou serve como contramágica dela? No caso de *Profanar* e *Consagrar* a anulação de efeitos permitiria uma área profanada e consagrada ao mesmo tempo?",
+    answer: "> Saudações azuladas, conselheiro! Contramágica é o ato de anular magias. Não existe diferença entre fazer uma contramágica e anular. Dessa forma, *Luz* anula *Escuridão*: servindo, assim, de contramágica. Quanto a *Consagrar* e *Profanar*, a anulação impediria qualquer um dos efeitos. É possível, porém, lançar *Consagrar* e *Profanar* separadamente na mesma área.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-02",
+    question: "> Caríssimos juízes, boa tarde. Os itens vestidos para montarias, apresentados em *Heróis de Arton*, são fabricados com qual Ofício? Eles se encontram na categoria \"animais\", porém essa categoria nunca teve seu ofício ou CD descritos. Existe um Ofício específico para essa categoria ou seus itens seriam feitos de acordo com a lógica? Por exemplo, uma armadura de montaria seria feita com Ofício (armeiro)?",
+    answer: "> Saudações manufaturadas, conselheiro! Realmente não há um Ofício relacionado a essa categoria. Use os Ofícios mais próximos dos itens, como armeiro para a armadura de montaria. Ofício (artesão) poderia fazer todos os itens da categoria! A resposta final será sempre do mestre.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-03",
+    question: "> Bom dia e começo de mês aos honoráveis conselheiros! Uma manobra de combate é considerada um ataque para os efeitos de magias como *Arma Espiritual*, *Armadura Elemental* e *Santuário*? Quebram as obrigações e restrições de Marah?",
+    answer: "> Saudações marciais, conselheiro! Testes de manobra são testes de ataque. Então, se você usa uma manobra contra um alvo sob efeito de *Arma Espiritual*, ele pode usar uma reação para que a arma ataque. *Armadura Elemental*, por outro lado, funciona apenas com ataques que acertam: ou seja, manobras bem-sucedidas. Tentar agarrar não o faz sofrer dano por *Armadura Elemental*, mas conseguir agarrar causa! Você só seria afetado caso sua manobra tivesse sucesso. Testes de ataque são ações hostis, portanto manobras também são ações hostis. Isso significa que é preciso fazer um teste de Vontade para usar manobras contra um alvo afetado por *Santuário*. Quanto às obrigações e restrições de Marah, é mais complicado. A Deusa da Paz proíbe seus devotos de causarem dano, perda de PV e condições (com exceção de algumas não relacionadas a manobras de combate) ou de conceder bônus de dano. Mas não há proibição contra fazer testes de ataque! Então, devotos de Marah não podem usar as manobras agarrar e derrubar (que causam condições) nem quebrar (que causa dano), mas podem usar desarmar e empurrar.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-04",
+    question: "> Prezados juízes, tirem minhas dúvidas a respeito dos espíritos que servem de familiares para os conjuradores.\n\n1) É possível adquirir familiares através de outros meios além de poderes e habilidades, como descrito na p. 260 de *Tormenta20* sobre os parceiros? Por exemplo, um mago negociar com um diabrete para que lhe servisse como um familiar?",
+    answer: "> Saudações bruxísticas, conselheiro! Vamos às suas respostas.\n\n1) Não. É necessário ter um poder que dê acesso ao monstrinho, como *Familiar* ou o poder concedido *Familiar Elemental*.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-05",
+    question: "2) Um arcanista com o poder *Familiar* está limitado a invocar as opções do quadro na p. 38 de *Tormenta20* ou pode invocar quaisquer criaturas com a habilidade *Familiar* (*Ameaças de Arton*, p. 16)?",
+    answer: "2) Com a autorização do mestre, qualquer criatura com a habilidade *Familiar*.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-06",
+    question: "3) Quais as regras, opções e limitações para invocar ou conseguir esses familiares exóticos?",
+    answer: "3) Depende da criatura. Um familiar dragão, por exemplo, exige obter um ovo.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-07",
+    question: "Se um ventanista de 10° nível usa *Disfarce Elaborado* para escolher *Raio Arcano*, ele causa dano de 1d8 ou 3d8 (afinal, *Truques do Ofício* dá acesso a magias de 3º círculo)?",
+    answer: "> Saudações vivazes, conselheiro! Como magias simuladas não são realmente magias, o dano é 1d8.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-08",
+    question: "> Caros conselheiros e paladinos da justiça, que os ventos soprem sempre a nosso favor! Tenho duas dúvidas:\n\n1) Gostaria de elucidar o efeito de uma atualização de texto. A habilidade *Égide Sagrada* recebeu a adição \"...somam seu Carisma na Defesa (cumulativo com outros efeitos).\" Isso quer dizer que um nobre sob efeito da *Égide* poderia somar Carisma duas vezes na Defesa?",
+    answer: "> Saudações impenetráveis, conselheiro!\n\n1) A resposta é sim e não. A *Égide Sagrada* soma o Carisma do paladino na Defesa. Um nobre, portanto, somaria o seu próprio Carisma e o Carisma do paladino. Um paladino/nobre multiclasse, ao utilizar *Égide*, somaria o próprio Carisma duas vezes na Defesa.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-09",
+    question: "2) Quando uma criatura está impossibilitada de realizar ações, por exemplo, estando atordoada ou pasma, ela ainda pode fazer reações como ataque de oportunidade e *Ataque Reflexo*? *Ataque Reflexo* pode ser usado no mesmo gatilho de um ataque de oportunidade?",
+    answer: "2) Sim, mesmo impossibilitada de fazer ações, uma criatura pode fazer reações. *Ataque Reflexo* pode ser usado em conjunto com ataque de oportunidade. E que oportunidade vai ser…",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-10",
+    question: "> Salve, meus manos juízes! Espero que estejam suaves.\n\n1) Atualmente, há algumas maneiras de se lançar magias de 2º círculo sem ter, necessariamente, o 2º círculo de magias; por exemplo, *Glamour Maior*. Dito isso, o pré-requisito para *Magia Acelerada* é \"poder lançar magias de 2º círculo\". Se um personagem souber e puder lançar uma magia de 2º círculo, mas não tiver necessariamente o segundo círculo de magias, ele cumpre os requisitos?",
+    answer: "> Saudações suavíssimas, conselheiro!\n\n1) Não cumpre o requisito.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-11",
+    question: "2) O aprimoramento de *Primor Atlético* que transforma o efeito para \"saltar em um ponto em alcance curto e soma um dado extra de dano a arma\" é um dos poucos, se não o único, efeito que especifica aumentar os dados de dano da arma. Isso significa que é multiplicado em caso de crítico ou conta como dados adicionais?",
+    answer: "2) É um dado adicional, não sendo multiplicado no caso de acerto crítico. Perceba que o efeito explicitamente concede um dado extra, não aumenta o dano base!",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-12",
+    question: "3) O avatar de Khalmyr recebe, na habilidade *Pilar da Criação*, +6 de Defesa e redução de dano 30. A RD dele se torna 30 ou aumenta em 30 (para um total de 50)?",
+    answer: "3) A RD aumenta em 30.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-13",
+    question: "> Excelentíssimos juízes de vários mundos, me ajudem nessa dúvida para possivelmente nerfar combadores! A vantagem *Estender*, em *3DeT Victory*, pode ser usada junto com a vantagem *Vigoroso*?",
+    answer: "> Saudações combásticas, conselheiro! Sim, *Estender* pode ser usada em conjunto com *Vigoroso*.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-14",
+    question: "> Excelentíssimos(as) ministros(as) do egrégio Supremo Tribunal Regreiro, venho, com o mais elevado respeito e acatamento, submeter à douta apreciação deste augusto colegiado a seguinte questão de ordem hermenêutica:\n\nCom a distinção Dracomante Real, vários poderes usam o termo \"Magias que causem dano do mesmo tipo da essência do seu mestre\". Magias como *Conjurar Monstro*, *Névoa* e outras que podem ter seus Efeitos alterados para causar dano de elementos específicos, contam para a utilização desses poderes?”\n\nPede deferimento, respeitosamente,",
+    answer: "> Saudações arcanas, conselheiro! Magias cujo efeito seja alterado para causar dano do tipo da essência dracônica contam para Dracomante Real. Perceba, porém, que *Conjurar Monstro* não é um desses efeitos. O efeito não é o dano, mas sim o monstro, que por sua vez causa dano!",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-15",
+    question: "> Meritíssimos juízes do Supremo Tribunal Regreiro, venho por meio desta questionar a interação do poder *Zelador dos Vinhedos*, do Frade (*Deuses de Arton*, p. 41) com as regras de bebidas (*Heróis de Arton*, Capítulo 3).\n\n1) Poções tomam forma de bebidas e passam a seguir as regras de bebidas. Mas depois de serem fabricadas ou já no momento de fabricação? Afinal, a CD de fabricação de bebidas é fixa e a de poções é variável.",
+    answer: "> Saudações etílicas, conselheiro! Vamos às suas respostas:\n\n1) A fabricação segue as regras de poções.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-16",
+    question: "2) Qual seria a CD do teste para evitar o efeito de embriaguez de uma poção que seja uma bebida comum? E de uma especial?",
+    answer: "2) A mesma CD da poção.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-17",
+    question: "3) Qual a duração do efeito da poção?",
+    answer: "3) A duração normal da magia contida na poção.",
+    magazineNumber: 221,
+  },
+  {
+    id: "DB221-18",
+    question: "4) Efeitos que interagem com poções funcionam com bebidas especiais fabricadas com esse poder?",
+    answer: "4) Sim.",
+    magazineNumber: 221,
   },
   //#endregion
   //#region DB - 222

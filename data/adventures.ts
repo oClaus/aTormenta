@@ -5662,8 +5662,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "41",
+  { id: "Mapa da Masmorra",
   name: "Mapa da Masmorra",
   theme: "Fantasia",
   image: "/aventuras/mapa-da-masmorra.png",
@@ -5754,8 +5753,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "42",
+  { id: "Trabalho Sujo",
   name: "Trabalho Sujo",
   theme: "Fantasia",
   image: "/aventuras/trabalho-sujo.png",
@@ -5855,8 +5853,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "43",
+  { id: "Não é o Fim do Mundo",
   name: "Não é o Fim do Mundo",
   theme: "Pós-Apocalíptico",
   image: "/aventuras/nao-e-o-fim-do-mundo.png",
@@ -5934,8 +5931,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "44",
+  { id: "O Bom Necromante",
   name: "O Bom Necromante",
   theme: "Fantasia",
   image: "/aventuras/bom-necromante.png",
@@ -6021,8 +6017,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "45",
+  { id: "Hora do Devaneio",
   name: "Hora do Devaneio",
   theme: "Horror Psicológico",
   image: "/aventuras/hora-do-devaneio.png",
@@ -6108,8 +6103,314 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "46",
+  { id: "Perseguição Teatral",
+  name: "Perseguição Teatral",
+  theme: "Escolta, Ermos e Conspiração Purista",
+  image: "/aventuras/perseguicao-teatral.png",
+  summary: "Após resgatar uma companhia teatral itinerante de bandidos na Greenaria, os heróis são contratados para escoltá-la até a capital de Sambúrdia. Durante a travessia pelos ermos, enfrentam anomalias da Tormenta, uma alcateia protegida por um druida e uma emboscada de soldados puristas enviados por um nobre vingativo.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou comecem uma nova campanha. Se precisar de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Perseguição Teatral."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Vagando pelo mundo, diversos grupos de artistas são atrações comuns, especialmente durante festivais. Entre eles, companhias teatrais itinerantes impressionam o público encenando grandes eventos históricos, lendas e, se bem pagos, feitos de nobres generosos. Infelizmente, algumas dessas trupes, apegadas a seus códigos de ética, podem incomodar aqueles em posição de poder."
+    },
+    {
+      type: "text",
+      content: "Mesmo após o fim da Guerra Artoniana, muitos dos segredos daquela época perduram apenas como mistérios sussurrados. Pessoas influentes apoiaram os terríveis Puristas, fosse com dinheiro ou guarida, em sua campanha odienta para erradicar os outros povos de Arton. Seja por alinhamento de seus ideais, ou para obter alguma vantagem do sofrimento alheio, alguns desses apoiadores mantêm intacto seu renome."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Perseguição Teatral é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 3º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Os aventureiros veem uma pequena caravana sendo atacada por bandidos. Após lidarem com os criminosos, as pessoas na carroça enterram um dos seus e explicam ser uma trupe teatral, que precisa de ajuda para chegar à capital de Sambúrdia, pois um nobre de Trebuck mandou seus capangas silenciá-los, após o acusarem em uma de suas peças."
+    },
+    {
+      type: "text",
+      content: "Assim, eles terão que realizar uma jornada pelos ermos florestais das Repúblicas Livres, onde enfrentarão perigos diversos, como uma criatura afetada pela Tormenta e um bando de lobos, assim como um druida, que pode servir de aliado ou ameaça. Pouco antes de chegarem à segurança na cidade, serão emboscados pelos asseclas do nobre bucker: nada mais nada menos que soldados puristas!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – Arton é um palco"
+    },
+    {
+      type: "text",
+      content: "Enquanto viajam pela floresta da Greenaria, o dia é tranquilo e ameno. O sol atravessa as copas das árvores, criando um prisma de matizes verdes. Os galhos formam um telhado sempre lotado de frutas suculentas, tão grandes a ponto de facilmente alimentar uma família inteira. Mas essa paz é interrompida por gritos desesperados ao longe."
+    },
+    {
+      type: "text",
+      content: "Os aventureiros poderiam estar rumando para o norte em direção à Trebuck, se embrenhando nas matas em busca de alguma criatura ou até mesmo procurando as pessoas que estão pedindo ajuda, uma missão dada pela dama mercante Merlwyn. Quando chega à origem do chamado, o grupo vê duas carroças enormes sendo puxadas por cavalos, pessoas encolhidas entre elas, cercados por um tipos mal-encarados. Na frente do comboio, perto dos cavalos, há um homem caído com um ferimento sério na cabeça."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Chefe bandido e Bandidos x4 (Tormenta20, capítulo 7: Ameaças)."
+    },
+    {
+      type: "text",
+      content: "A líder dos bandoleiros tem toda sua atenção concentrada em seus alvos, permitindo uma aproximação sorrateira àqueles que a vencerem em um teste de Furtividade oposto à Percepção (+2), pegando todos os bandoleiros surpreendidos. Entretanto, os criminosos não desejam perder a vida a toa, afinal, as Repúblicas Livres de Sambúrdia sempre terão outros mercadores com bolsas fartas. Eles fugirão covardemente assim que outros três membros da gangue forem derrotados."
+    },
+    {
+      type: "text",
+      content: "Após lidar com os bandidos, as pessoas acuadas se aproximam cuidadosamente. Uma mulher um pouco mais velha, de cabelos negros revoltos, se dirige aos aventureiros, enquanto os outros vão checar o estado do homem caído."
+    },
+    {
+      type: "text",
+      content: "“Muito obrigada por nos salvarem desses pilantras”, então um grito e choro a interrompe por um momento. “Malditos, o pobre do Petre tentou nos proteger. Aquele idiota corajoso interpretou heróis demais. Por favor, nos deem um momento para nos despedirmos dele, quero agradecê-los corretamente e fazer uma proposta”."
+    },
+    {
+      type: "text",
+      content: "Caso ameacem ir embora, ela faz a proposta abaixo, porém muito decepcionada por não poder lidar com a morte de um dos seus. Se aguardarem, entretanto, o grupo observa como os NPCs transformam uma das carroças em um palco, revelando ser uma companhia de teatro. Eles embalam o corpo de Petre em cortinas e se revezam nas homenagens ao companheiro e na tarefa de cavar seu túmulo."
+    },
+    {
+      type: "text",
+      content: "Se houver um clérigo entre os aventureiros, eles pedem que abençoe o amigo falecido, mesmo que seja com uma prece rápida. Um sacerdote de Thyatis pode trazer Petre de volta com o dom da ressureição e, se o fizer, todos ficarão agradecidos e emocionados, especialmente o retornado, que prometerá lealdade eterna a seu salvador."
+    },
+    {
+      type: "text",
+      content: "De qualquer maneira, quando a questão for resolvida, a mulher retorna."
+    },
+    {
+      type: "text",
+      content: "“Me chamo Yulia, essas pessoas maravilhosas e eu formamos o 'Dom de Marah', companhia teatral itinerante. Ao seu dispor”."
+    },
+    {
+      type: "text",
+      content: "Ela aponta e apresenta os outros membros de sua trupe: Glorindel, elfo de olhos enormes, sempre parecendo pronto a chorar; Dastroc, anão atarracado e muito gentil, responsável pelos cenários; Tallis, rapaz humano, auxiliar de coxia que sonha ser ator; Celest, kliren e inventora dos mecanismos que transformam a carroça em palco; Zarrid, qareen andrógina, incubida por usar feitiços no espetáculo; e Wilhelmina, outra humana, autora das peças. Mesmo tendo suas tarefas, todos se revezam durante as apresentações."
+    },
+    {
+      type: "text",
+      content: "Yulia então continua. “Nós estávamos em Trebuck até alguém” e lança um olhar à Wilhelmina “achar ser uma boa ideia escrever uma peça sobre um nobre local, acusando-o de conspirar com os puristas”."
+    },
+    {
+      type: "text",
+      content: "“Você mesma disse que era um texto bom”, resmunga a dramaturga."
+    },
+    {
+      type: "text",
+      content: "“E era mesmo, assim como ele merecia ser exposto. Aquele desgraçado mandou os ‘amigos’ dele atrás da gente. Evitamos as estradas principais até agora, mas, como podem perceber, não somos bem ensaiados nessa parte de combates. Temos um patrono na capital Sambúrdia, lá estaremos protegidos. Com certeza podemos conseguir uma recompensa justa por sua proteção. Enquanto estiverem conosco, terão alojamento e comida, obviamente”."
+    },
+    {
+      type: "text",
+      content: "Se quiserem saber exatamente o valor da remuneração, Yulia fica pensativa e diz que, em uma circunstância similar, seu mecenas presenteou uma escolta com uma armadura completa. Sendo assim, o grupo pode esperar algo em torno desse valor (T$ 3000). Além disso, talvez um dos artistas tenha uma informação sobre algo que os personagens buscam, mas só falará quando estiver em segurança."
+    },
+    {
+      type: "text",
+      content: "Aceitando a missão, o “Dom de Marah” arma acampamento até a manhã seguinte, e então sua jornada começa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – Entradas e saídas"
+    },
+    {
+      type: "text",
+      content: "Viajar pela mata fechada não é fácil, ainda mais com as enormes carroças, logo é necessário definir rotas e dar voltas para seguir na direção desejada, evitando as estradas principais. Manter o caminho requer saber se deslocar pela floresta, levantar peso em certas passagens ou conhecimento da construção de carroças para consertar rodas. Qualquer falha pode ser fatal."
+    },
+    {
+      type: "text",
+      content: "Essa viagem é representada pelo perigo complexo Jornada pelos Ermos (Tormenta20, capítulo 7: Ameaças). Serão necessários três testes de Avançar com CD 20. O número de sucessos não importa, porque o teste serve mais para representar o estado em que chegarão à cidade de Sambúrdia. Um personagem deve realizar o primeiro teste agora, o segundo após a cena 3 e o final depois da cena 4. Sobrevivência pode ser usada para todos os testes, porém, é possível usar outras perícias que façam sentido para o mestre apenas uma vez cada."
+    },
+    {
+      type: "text",
+      content: "É possível também introduzir outros encontros, como a vingança dos bandidos sobreviventes, ou perigos naturais. Isso, o cansaço e outras dificuldades podem ser representados pelo dano causado pelo perigo complexo."
+    },
+    {
+      type: "text",
+      content: "Nesse tempo, permita também que o grupo interaja com os membros do “Dom de Marah”. Talvez alguém se encante por um dos artistas, ou uma rivalidade surja (especialmente se alguém falar do palco de Celest ou das peças de Wilhelmina)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Algo podre em Sambúrdia"
+    },
+    {
+      type: "text",
+      content: "Conforme os dias passam, os arredores vão mudando. Onde a luz solar penetrava as copas das árvores, agora encontra-se uma penumbra sinistra... que logo piora, sendo manchada por um vermelho ameaçador. De repente, um guincho atormentado, repleto de agonia vem do alto."
+    },
+    {
+      type: "text",
+      content: "Antes de poderem investigar ou se preparar, uma criatura alada bizarra mergulha, atacando. É difícil distinguir suas características pois seu corpo parece vibrar, exceto seus olhos rubros e cheios de ódio. Em alguns momentos, é como se houvesse mais de uma ave monstruosa ocupando o mesmo lugar..."
+    },
+    {
+      type: "text",
+      content: "Criatura. Falcão Fatídico (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Ensandecido, o falcão fatídico tem raiva de qualquer ser vivo, agredindo-o sem misericórdia alguma. A fera é um reflexo da passagem de Crânio Negro e seu exército da Tormenta há quase duas décadas nesta região. Mesmo que tentem fugir, o monstro perseguirá a caravana."
+    },
+    {
+      type: "text",
+      content: "Se derrotarem a aberração, verão um amontoado de cadáveres por perto, tanto de animais quanto de humanoides. Passando em um teste de Investigação ou Percepção (CD 15) encontrarão uma espada curta precisa e uma essência de mana intacta dentro de uma bandoleira de poções completamente arruinada."
+    },
+    {
+      type: "text",
+      content: "Todos na trupe parecem abalados pelo encontro, exceto Wilhelmina, que escreve quase compulsivamente em um pergaminho."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – A mansidão de um lobo"
+    },
+    {
+      type: "text",
+      content: "A tensão após enfrentar uma cria da Tormenta leva dias para se dissipar. Muitos têm pesadelos permeados por céus vermelhos e nuvens de sangue noite após noite. Cada quilômetro é apavorante, até a floresta se tornar menos densa, e animais voltarem a ser vistos vagando pela mata."
+    },
+    {
+      type: "text",
+      content: "O ritmo melhora e o sol volta a brilhar por entre as folhas. Ao longe, cabanas começam a surgir, outrora pertencentes a caçadores e abandonadas no presente. Se alguém quiser bisbilhotar uma delas, peça um teste de Investigação contra uma armadilha de ND 1 ou menor, uma falha representa uma ativação acidental e um sucesso permite desarmá-la. No interior o personagem encontra um item da Tabela 8-1: Tesouro por Nível de Desafio (Tormenta20, capítulo 8: Recompensas), na linha do ND 2 e na coluna de itens."
+    },
+    {
+      type: "text",
+      content: "Mais adiante no caminho, peça a todos um teste de Percepção oposto à Furtividade de um bando de lobos (+2) que os observa, escondidos na mata. Aqueles que falharem no teste ficam surpreendidos na primeira rodada do combate."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Alcateia (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Os lobos, selvagens, possuem suas próprias táticas, derrubando os oponentes mais próximos e tentando posicionar-se entre eles e o resto do grupo. Os animais podem ser afetados por testes de Adestramento e habilidades como empatia selvagem ou espírito da natureza, permitindo outras soluções para o confronto além de uma luta direta."
+    },
+    {
+      type: "text",
+      content: "Caso a alcateia chegue a metade de seus pontos de vida, uma voz se faz ouvir de longe, com as palavras hesitantes:"
+    },
+    {
+      type: "text",
+      content: "“Parados, vilões! Abaixem suas armas e deixem meus irmãos partir!”"
+    },
+    {
+      type: "text",
+      content: "Os lobos se voltam à direção da voz, e da mata surge um elfo de cabelos verdes volumosos, cheios de folhas e gravetos, apontando uma flecha armada em um arco comprido na direção dos aventureiros. Um teste de Intuição (CD 10) deixa claro que o elfo está assustado, porém sua dedicação é inabalável."
+    },
+    {
+      type: "text",
+      content: "Se o grupo abaixar suas armas, ele faz o mesmo, chamando os lobos para si."
+    },
+    {
+      type: "text",
+      content: "“Me desculpem! Eles agem como a Grande Loba os fez! Me chamo Prado Verdejante, e sou irmão deles. Me permitam guiar vocês até a estrada mais próxima! Isso vai evitar outros mal-entendidos como esse”."
+    },
+    {
+      type: "text",
+      content: "Se aceitarem a ajuda de Prado Verdejante, considere o ato um sucesso no último teste da Jornada pelos Ermos, pois o druida conhece a floresta como a palma de sua mão."
+    },
+    {
+      type: "text",
+      content: "Entretanto, se continuarem atacando os lobos, Prado Verdejante entra no combate, usando suas magias divinas para auxiliar a alcateia."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – Com barba de leopardo"
+    },
+    {
+      type: "text",
+      content: "A visão da primeira fazenda, ainda na orla da floresta, traz paz aos corações de todos. Chegando às estradas, placas indicam a direção da capital e os campos de plantio se estendem por toda vista. Crianças se aproximam às vezes, mas logo perdem interesse ao saber que não se trata de um circo."
+    },
+    {
+      type: "text",
+      content: "A viagem está perto de acabar, e os membros do “Dom de Marah” começam a falar de seus planos para um novo espetáculo; exceto Wilhelmina, ainda distante em seus pergaminhos e resmungando coisas sem muito sentido."
+    },
+    {
+      type: "text",
+      content: "Quando os muros da cidade se tornam visíveis, a caravana é cercada por homens trajados com os inconfundíveis uniformes puristas. Um deles, vestindo uma armadura de melhor qualidade, com barba rala e cheia de falhas, saca uma besta pesada e diz:"
+    },
+    {
+      type: "text",
+      content: "“Lorde Thacmeb manda um recado: morram para ninguém lembrar das porcarias das suas peças!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Sargento-mor e Recruta purista x6 (Tormenta20, capítulo 7: Ameaças)."
+    },
+    {
+      type: "text",
+      content: "Os recrutas estão posicionados três na frente e três na retaguarda da companhia, travando seu caminho. O sargento fica a 15m, atirando com sua besta pesada, apenas engaja em combate corpo a corpo quando a metade de seus comandados tiver sido derrotada."
+    },
+    {
+      type: "text",
+      content: "Se estiverem acompanhados por Prado Verdejante, ele serve como um parceiro curandeiro iniciante e a alcateia como um parceiro fortão veterano ocupando espaço de uma criatura grande (veja Parceiros, em Tormenta20, capítulo 6: O Mestre)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Cheio de som e fúria"
+    },
+    {
+      type: "text",
+      content: "Vencendo os puristas, o caminho até a cidade de Sambúrdia está livre. Entrando pelos portões da Cidade Velha, um servo de roupas elegantes acena para a companhia teatral. Ele faz uma mesura e diz que sua mestra, os aguarda em seu palacete na Cidade Nova. O lugar tem um pátio imenso, suficiente para estacionar ambas as carroças."
+    },
+    {
+      type: "text",
+      content: "A mestra e patrona dos atores é uma mulher alta e de ombros largos. Seu nome é Merlwyn, e ela se descreve como “apenas uma dama mercadora que deu sorte”. Então, agradece efusivamente aos heróis por terem salvo seus atores favoritos, e parece especialmente feliz em ver Yulia. A comerciante paga T$ 2000 ao grupo, e diz ter mais trabalho para aventureiros em quem possa confiar."
+    },
+    {
+      type: "text",
+      content: "Se perguntados sobre qual será a próxima peça apresentada, Wilhelmina quebra seu silêncio e diz “Se chamará A Perseguição Teatral”. Os personagens avançam para o 4º nível."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "FALCÃO FATÍDICO (ND 3)\nPara mais informações, veja na Dragão Brasil 193.\nMonstro Médio\nIniciativa +8, Percepção +7, visão no escuro\nDefesa 20, Fort +6, Ref +13, Von +8\nPontos de Vida 72\nDeslocamento 3m (2q), voo 18m (12q)\nCorpo a Corpo Mordida +12 (1d8+6) e garras +12 (1d6+6).\nCópia Temporal (Padrão) Uma vez por dia, o falcão fatídico pode tentar invocar outro falcão fatídico (na verdade uma cópia de si mesmo, vinda de outro momento no tempo), com 50% de chance de sucesso. Cada cópia, por sua vez, pode tentar invocar outra cópia, e assim por diante. Todas as cópias desaparecem ao fim da cena. Se um falcão fatídico for morto, todas as cópias que surgiram a partir dele caem mortas também. Observe que as cópias não contam para propósitos de determinar os pontos de experiência e o tesouro do encontro.\nVibração Temporal Qualquer ataque ou ação hostil realizada contra o falcão fatídico tem 50% de chance de não afetá-lo.\nFor 1, Des 3, Con 1, Int –5, Sab 2, Car 0\nPerícias Furtividade +11.\nTesouro Metade."
+    },
+    {
+      type: "text",
+      content: "ALCATEIA (ND 3)\nAnimal Grande (bando)\nIniciativa +6, Percepção +7, faro, visão na penumbra\nDefesa 21, Fort +15, Ref +9, Von +5, forma coletiva\nPontos de Vida 40\nDeslocamento 15m (10q)\nCorpo a Corpo (bando) Duas mordidas +14 (1d6+10).\nDerrubar (Livre) Se a alcateia acertar um ataque de mordida, pode fazer a manobra derrubar (teste +16).\nTodos contra Um A matilha recebe +5 nas rolagens de dano contra criaturas caídas.\nFor 3, Des 3, Con 3, Int –4, Sab 2, Car –2\nPerícias Sobrevivência +7.\nTesouro Nenhum."
+    },
+    {
+      type: "text",
+      content: "PRADO VERDEJANTE (ND 1)\nHumanoide (elfo) Médio\nIniciativa +6, Percepção +7, visão na penumbra\nDefesa 17, Fort +0, Ref +5, Von +11\nPontos de Vida 20\nDeslocamento 12m (8q)\nPontos de Mana 12\nÀ distância Arco longo +5 (1d8+6, x3).\nVoz da Grande Loba Prado Verdejante pode falar com animais (como o efeito da magia Voz Divina).\nMagias Prado lança magias como um druida de Allihanna de 2º nível (CD 16).\n- Controlar Plantas (Padrão, 2 PM) Cria uma área quadrada de 9m de lado, até o final da cena, criaturas em seu interior ficam enredadas e imóveis (Reflexos anula). É possível se soltar com uma ação padrão e um teste de Acrobacia ou Atletismo.\n- Cura Ferimentos (Padrão, 2 PM) Recupera 3d8+3 pontos de vida de uma criatura tocada.\n- Santuário (Padrão, 1 PM) Prado Verdejante toca uma criatura. Qualquer outra criatura que tente fazer uma ação hostil contra o alvo da magia, perde a ação e não pode tentar novamente até o fim da cena (Vontade anula). Se o alvo realizar ações hostis, a magia é dissipada.\nFor 0, Des 4, Con 0, Int 1, Sab 3, Car 2\nPerícias Adestramento +5, Cura +5, Sobrevivência +7.\nEquipamento Arco longo, flechas x20, gibão de peles, símbolo sagrado de Allihanna. Tesouro Metade."
+    }
+  ]
+  },
+  { id: "A Ilha da Fênix",
   name: "A Ilha da Fênix",
   theme: "Fantasia Medieval",
   image: "/aventuras/ilha-da-fenix.png",
@@ -6214,8 +6515,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "47",
+  { id: "Coisas Velhas",
   name: "Coisas Velhas",
   theme: "Fantasia",
   image: "/aventuras/coisas-velhas.png",
@@ -6354,8 +6654,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "48",
+  { id: "Assalto às Nuvens",
   name: "Assalto às Nuvens",
   theme: "Fantasia",
   image: "/aventuras/assalto-as-nuvens.png",
@@ -6463,8 +6762,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "49",
+  { id: "O Chão é Lava",
   name: "O Chão é Lava",
   theme: "Fantasia",
   image: "/aventuras/o-chao-e-lava.png",
@@ -6553,8 +6851,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "50",
+  { id: "A Masmorra",
   name: "A Masmorra",
   theme: "Fantasia",
   image: "/aventuras/a-masmorra.png",
@@ -6669,6 +6966,285 @@ export const adventures: Adventure[] = [
     {
       type: "text",
       content: "A letra pode versar sobre qualquer feito ou tema... mas se os personagens vão usar a música para confrontar ou expor a rainha já é outra história!"
+    }
+  ]
+  },
+  { id: "Prova das Ondas",
+  name: "Prova das Ondas",
+  theme: "Festival, Competição Marítima e Piratas",
+  image: "/aventuras/prova-das-ondas.png",
+  summary: "Durante um animado festival na ilha khubariana de Benth-Hakk, os heróis participam de provas tradicionais e ajudam uma escudeira da Ordem da Luz a impressionar seu amado. Para isso, precisam caçar um selako, encarar a Prova da Placidez e resgatar o rapaz das mãos de piratas encrenqueiros.",
+  sections: [
+    {
+      type: "text",
+      content: "Muito tempo atrás, a sanha conquistadora de Thomas Lendilkar fez Benthos, o Dragão-Rei dos Mares, demonstrar toda sua fúria. As ondas varreram a costa do reino de Bielefeld, e seu rei sanguinário foi repousar para sempre no fundo do mar. As relações entre o arquipélago e o Reino dos Cavaleiros seriam restauradas graças à diplomacia deheoni, mas os acontecimentos seguiriam gravados nas histórias contadas pelo povo khubariano."
+    },
+    {
+      type: "text",
+      content: "Arton possui diversas datas comemorativas. Do Dia do Reencontro à Noite das Sombras, sem falar em uma miríade de pequenas celebrações locais. Por mais que o trabalho de camponeses não tenha pausa, festivais atraem a atenção até das pessoas mais simples. São momentos de dança, desafio e distração, onde há chance de ganhar prêmios, impressionar seus conhecidos e conquistar corações."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "RESUMO DA AVENTURA"
+    },
+    {
+      type: "text",
+      content: "Prova das Ondas é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Em uma das diversas cidadezinhas da ilha de Benth-Hakk, a população tira um dia para comemorar. Os personagens participam de diversas provas em um festival, quando um grupo de marujos beberrões resolve arrumar encrenca. Neste momento, a escudeira Rosalind resolve ajudar, tentando conquistar aliados para uma missão muito preciosa para seu coração: impressionar seu amado na prova de natação que acontecerá mais tarde!"
+    },
+    {
+      type: "text",
+      content: "O grupo irá ajudá-la enfrentando um selako para obter um traje especial. Na hora da competição, os heróis podem auxiliar com sua torcida, ou mesmo participando da prova! Entretanto, enquanto todos observam as ondas, Olioli, o alvo da afeição de Rosalind, é capturado pelos piratas encrenqueiros. Neste momento, eles devem enfrentar os malfeitores para que a escudeira tenha a chance de confessar seus sentimentos."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1: O FESTIVAL"
+    },
+    {
+      type: "text",
+      content: "Desde o raiar do sol, as pessoas passam de um lado para outro, preparando barracas ou cercados. Ao meio-dia todas as estruturas estão prontas, as comidas são servidas, e há música e dança por toda parte! Os khubarianos sabem muito bem como fazer uma festa animada! Gente de todo arquipélago, e até do continente, vem para esta celebração. Os locais dizem que, se é sua primeira vez em Benth-Hakk, você precisa participar de ao menos uma das competições. “Para dar sorte!” todos completam."
+    },
+    {
+      type: "text",
+      content: "Os personagens se veem no meio de uma enorme comemoração local. Por mais carrancudos que possam ser, a cidade inteira está em festa. É possível manter-se isolado, porém o povo insistirá que se divirtam de alguma maneira."
+    },
+    {
+      type: "text",
+      content: "Há todo tipo de pessoa aqui. Minotauros fugidos do Império. Hynnes refugiados do que um dia foi Hongari. Sereias das profundezas. Todos parecem esquecer de seus problemas, divertindo-se lado a lado. Tipos escusos causam pequenas confusões em tentativas de provar sua bravura."
+    },
+    {
+      type: "text",
+      content: "As competições do festival são baseadas nas cinco virtudes divinas encontradas no Shahirik-Lokhût, o livro sagrado khubariano. Nesse momento é possível participar da Prova da Ferocidade (dedicada a Megalokk), da Harmonia (Allihanna), da Piedade (Lena), ou da Adaptabilidade (Nimb). A Prova da Placidez é a última do dia, acontecendo mais tarde."
+    },
+    {
+      type: "text",
+      content: "Não há taxa para participar das competições, sendo apenas necessário demonstrar interesse. Para calcular o bônus de adversários em testes opostos, role 1d6+1, em que o \"+1\" depende da rodada da prova que estiverem (1d6+1 na primeira, 1d6+2 na segunda, e assim por diante)."
+    },
+    {
+      type: "text",
+      content: "PROVA DA ADAPTABILIDADE\nEsta é uma disputa de ofensas e elogios usando rimas. A competição conta com cinco rodadas, e a cada uma os personagens participantes devem fazer um teste de Atuação, Diplomacia, Enganação ou Intimidação oposto a um adversário. Entretanto, se na rodada seguinte fizer o teste da mesma perícia que na anterior, sofre uma penalidade de –2, por estar se repetindo. O prêmio é uma poção misteriosa. Role na Tabela 8-12: Poções, Tormenta20, p. 341, ignorando os resultados com preço acima de T$ 30."
+    },
+    {
+      type: "text",
+      content: "PROVA DA FEROCIDADE\nApesar da violência do deus patrono desta virtude, o objetivo aqui é imobilizar o oponente. Para isso, um personagem deve passar em um teste de manobra agarrar ou derrubar oposto ao seu adversário, e então vencê-lo em mais um teste oposto de agarrar. Para se tornar o campeão, é necessário derrotar três adversários. O prêmio para esta competição é uma bolsa com T$ 50."
+    },
+    {
+      type: "text",
+      content: "PROVA DA HARMONIA\nA prova relacionada a Allihanna envolve escalar os imensos coqueiros presentes na praia. Vence quem chegar ao topo primeiro. A subida exige testes de Atletismo (CD 15). Anote o resultado de cada teste bem-sucedido e some-os para definir a pontuação de cada participante. O primeiro a somar 60 pontos vence a disputa. Falhas não são somadas, pois o personagem não conseguiu escalar, e falhar por 5 ou mais (ou seja, um resultado de 10 ou menos) indica que o participante caiu e está fora da competição. Como nas outras provas, o mestre pode fazer testes para os adversários (todos 1d6+1) ou considerar que um personagem tem quatro rodadas para somar os 60 pontos. O prêmio são três bálsamos restauradores."
+    },
+    {
+      type: "text",
+      content: "PROVA DA PIEDADE\nO alimento traz felicidade e vida, e nesta prova os participantes terão de preparar três pratos. Os participantes devem, em cada uma das três rodadas, fazer um teste de Ofício (cozinheiro) CD 10+5 para cada teste anterior. Anote o resultado de cada teste bem-sucedido e some-os para definir a pontuação. Se um outro personagem quiser ajudar nessa competição, pode fazer testes para melhorar o resultado do participante principal. Uma falha significa que o personagem arruinou a comida, e está desclassificado. Existem outros quatro adversários que também podem realizar o teste (o bônus de todos é 1d6+1), ou considere que o personagem precisa acumular 45 pontos para vencer. Instrumentos de cozinheiro aprimorados e três essências de mana são dados como prêmio."
+    },
+    {
+      type: "text",
+      content: "Um personagem que vença as quatro provas é informado que, se for vitorioso também na Prova da Placidez, poderá se tornar o grande campeão do festival, e receberá uma tatuagem mística (veja em Atlas de Arton, p. 479, ou considere que ocupa o espaço de um item vestido e fornece a habilidade de lançar uma magia de 1º círculo, com atributo-chave Sabedoria)."
+    },
+    {
+      type: "text",
+      content: "Após participar das competições desejadas, é possível passear, aproveitando as comidas e bebidas locais. Entretanto, essa paz não dura muito tempo."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2: VOCÊ ESTÁ FALANDO COMIGO?"
+    },
+    {
+      type: "text",
+      content: "As pessoas se divertem durante o festival, algumas exageradamente. Um grupo de quatro marujos, que obviamente se esbaldaram das deliciosas bebidas oferecidas nas barracas, andam trocando as pernas, e perturbando quem passa perto demais."
+    },
+    {
+      type: "text",
+      content: "Talvez eles tenham sido derrotados por um dos personagens durante as provas na cena anterior. Ou simplesmente não foram com a cara dos aventureiros. De uma forma ou de outra, os piratas cambaleiam na direção do grupo, e, ao esbarrar em um deles, começam a soltar impropérios e xingamentos. Acalmá-los é um teste estendido de Diplomacia (cinco sucessos, CD 20). Se conseguirem, os encrenqueiros vão embora, ainda irritados e jurando vingança. Uma falha total resulta no começo de uma briga."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Pirata bebum x4 (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Antes do primeiro personagem na iniciativa agir, uma mulher forte, de ombros largos e portando um enorme escudo de madeira se interpõe, ajudando como um parceiro guardião iniciante (Tormenta20, p. 261). Quando os piratas são derrotados, outros de seu bando surgem, carregando-os para longe."
+    },
+    {
+      type: "text",
+      content: "No momento que as coisas se acalmam, ela se apresenta “Meu nome é Rosalind. Sou uma escudeira da Ordem da Luz. Meu mestre? É aquele distinto cavaleiro flertando com o vendedor de bebidas. Eu estava reparando em vocês durante as provas. Estão em excelente forma! Mas eu estava justamente querendo pedir a sua ajuda em algo... particular.”"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3: AMOR DE VERÃO"
+    },
+    {
+      type: "text",
+      content: "A aprendiz de cavaleira convida todos para sentarem-se em uma das diversas barracas com bancos rústicos de madeira. A posição escolhida, entretanto, não foi decidida apenas pela qualidade da comida."
+    },
+    {
+      type: "text",
+      content: "“Então, estão vendo aquele rapaz ali?” pergunta Rosalind, apontando com a cabeça. Quando olham, os heróis veem um rapaz khubariano de longos cabelos cacheados caindo pelos ombros, tatuagens pelo corpo. Ele não fala muito com as pessoas ao redor, empenhado em trabalhar em uma sagna, um escudo especial, feito para nadar melhor."
+    },
+    {
+      type: "text",
+      content: "“Ele é filho de um Tamalu, o equivalente local da nobreza. Seu nome é Olioli. Ele é gentil, tímido e um artista incrível. Está fazendo aquela sagna, que será o prêmio da Prova da Placidez. Meu objetivo é impressioná-lo, puxar assunto sobre a obra dele...” Rosalind parece envergonhada demais para continuar."
+    },
+    {
+      type: "text",
+      content: "“De qualquer forma, queria o auxílio de vocês para conseguir uma vantagem na Prova da Placidez. Os caçadores daqui me disseram que enfrentaram um selako em uma baía próxima. Se eliminarmos o animal, posso trocá-lo por um traje feito do couro desta criatura. Dizem que ajuda bastante na hora de nadar.”"
+    },
+    {
+      type: "text",
+      content: "Rosalind diz que dará tanto a sagna quanto o traje aos personagens, assim como T$ 100. Um teste de Intuição, independente do resultado, revela a honestidade das palavras dela. Se aceitarem, a escudeira agradece muito, e sugere que partam imediatamente."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4: VAMOS PRECISAR DE UM ESCUDO MAIOR"
+    },
+    {
+      type: "text",
+      content: "Deixando os sons da festança para trás, vocês seguem por alguns minutos até uma baía. Há uma placa de madeira escrito “Perigo”. O boato da presença de um predador naquelas águas é o único motivo que explicaria o fato de um lugar paradisíaco assim estar tão vazio."
+    },
+    {
+      type: "text",
+      content: "Alguns minutos observando e logo o grupo vê uma enorme barbatana rasgando as águas. Temidos por pescadores e piratas, talvez o predador ainda esteja ferido após seu encontro com os caçadores. Apesar da óbvia majestade e medo, um teste de Sobrevivência (CD 17) revela que a criatura está debilitada, desprevenida e com apenas metade de seus PV. Rosalind faz uma prece e entra na água."
+    },
+    {
+      type: "text",
+      content: "Criatura. Selako (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Apesar de enfraquecido, o selako se mostra um oponente formidável em seu ambiente natural. Não é necessário nadar para enfrentar o animal. Toda outra forma de deslocamento é reduzida pela metade, mas um personagem pode fazer um teste de Atletismo (CD 15) para natação, para mover-se seu deslocamento completo. É possível falar, mas conjuradores estão em condição ruim para lançar feitiços, e efeitos de eletricidade causam dano contra todas as criaturas na água. Apesar dos detalhes acima, o combate acontece em um ambiente aquático (veja Personagens Submersos, Tormenta20, p. 269)."
+    },
+    {
+      type: "text",
+      content: "Quando tiverem derrotado o selako, eles devem mover seu corpo até as proximidades do festival, onde estará o caçador, um homem alto e largo, usando uma perna de madeira. Ele entrega a Rosalind o traje selako, bem a tempo da trombeta de início da Prova de Placidez."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5: PROVA DE PLACIDEZ"
+    },
+    {
+      type: "text",
+      content: "Este é o momento mais aguardado da competição. A maioria das pessoas já se empanturrou e bebeu demais para participar. Ainda assim, há bastante gente aqui. Humanos, sereias, hynnes, entre exemplares de outros povos, preparam-se para a prova. Aqui o importante não é apenas voltar à praia, mas no caminho de volta aproveitar para mostrar suas manobras."
+    },
+    {
+      type: "text",
+      content: "Uma mulher bem alta, coberta de tatuagens místicas, explica a prova a todos. Ela avisa que sagnas são aceitos, mas nenhum tipo de veículo é. Para iniciar a prova, devem nadar até aproximadamente 30 metros da areia e aguardar lá (águas agitadas para o teste de natação, Tormenta20, p. 116), mantendo-se na superfície. Ela também aponta que, caso alguém esteja se afogando, será resgatado pelos pescadores e outros voluntários."
+    },
+    {
+      type: "text",
+      content: "Quando ouvirem o tocar da concha-trombeta, os competidores devem nadar de volta, a cada rodada fazendo o teste de Atletismo (ou percorrendo seu deslocamento de natação). Entretanto, também é importante impressionar o público. É possível gastar uma segunda ação de movimento no mesmo turno para fazer um teste de Atuação (CD 10 +2 por teste anterior). Cada sucesso fornece um bônus de +2 em todos os testes até o fim da cena. Vence quem chegar mais rápido à praia (em turnos, a diferença de poucos segundos não é relevante) e tiver passado em mais testes de Atuação."
+    },
+    {
+      type: "text",
+      content: "Se algum dos aventureiros estiver muito interessado em participar, Rosalind não se opõe, dizendo inclusive “Se for para eu perder, que seja para o melhor!”. Um personagem tem três turnos para percorrer 30 metros. Se levar mais que isso, e não conquistar pelo menos dois sucessos no teste de atuação, será ofuscado pela escudeira. Caso chegue em menos tempo (especialmente aqueles com deslocamento de natação), não terão impressionado os juízes ou a plateia, sendo desqualificados."
+    },
+    {
+      type: "text",
+      content: "Personagens que não estiverem participando podem torcer para um colega que esteja na competição. Se fizerem isso, fornecem um bônus cumulativo de +1 nos testes para cada aventureiro que estiver torcendo."
+    },
+    {
+      type: "text",
+      content: "A única pessoa capaz de desafiar a vitória de Rosalind é um personagem. Se ninguém participar, a escudeira será vitoriosa automaticamente."
+    },
+    {
+      type: "text",
+      content: "Mas nem tudo é felicidade! Quem estiver na areia vê algo no meio da prova: os marujos que causaram confusão mais cedo capturaram Olioli e estão em um pequeno bote levando-o para um barco!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6: ANDOU NA PRANCHA"
+    },
+    {
+      type: "text",
+      content: "A expressão do jovem Olioli é de desespero. Amordaçado, amarrado, e sendo arrastado, ele implora com os olhos por ajuda. Os piratas riem sem o menor pudor, e fazem gestos desafiadores a vocês, intimando-os a vir até a embarcação."
+    },
+    {
+      type: "text",
+      content: "Os personagens agora devem decidir se esperarão o fim da prova, para que a escudeira, e possivelmente outro dos aventureiros, participem do combate, ou se partem imediatamente em direção ao barco. O navio está ancorado à aproximadamente 20 metros da orla, então terão que nadar ou convencer alguém a levá-los (se estiverem com Rosalind, as pessoas oferecem ajuda prontamente). Depois será necessário escalar a lateral da embarcação (um teste de Atletismo CD 20) para chegar no convés principal."
+    },
+    {
+      type: "text",
+      content: "Se tiverem aguardado por Rosalind, os baderneiros de mais cedo, assim como outros quatro piratas que ainda não estão bêbados, estarão juntos para enfrentá-los. Entretanto, se tiverem ido atrás dos marujos assim que os viram, sem esperar a escudeira, enfrentarão apenas os quatro de antes, assim como um pirata adicional que resolve se juntar à confusão para cada turno."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Pirata bebum x4 e pirata x4 (NPCs e Criaturas) ou pirata bebum x4 e pirata (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Por causa do balanço das ondas, todo personagem, mas não os piratas, deve fazer um teste de Acrobacia (CD 15) para equilíbrio (Tormenta20, p. 115) no início de seus turnos. Além disso, Rosalind, movida por suas emoções, fornece aqui o benefício de um parceiro guardião veterano. Os piratas tentarão também empurrar os personagens para a água, especialmente aqueles vestindo as armaduras mais pesadas."
+    },
+    {
+      type: "text",
+      content: "Um teste de Guerra ou Investigação (CD 20) faz os personagens notarem uma corda em um sino, provavelmente usado para chamar a atenção das pessoas. Tocá-la poderia ser uma maneira de chamar as autoridades no festival, mas na primeira vez que o fizerem não será suficiente. Entretanto, se tocarem duas vezes, ou derrotarem todos os piratas, ouvirão os resmungos de uma voz feminina rouca “Oh, bandos de desgraçados! Eu falei que não era para ninguém me acordar!”"
+    },
+    {
+      type: "text",
+      content: "A mulher que sai dos aposentos do capitão está usando uma casaca elegante, apesar de gasta. Ela é obviamente mais velha, sua pele queimada de sol, e após alguns minutos vocês notam as orelhas pontudas e compridas de uma elfa. Os piratas encrenqueiros largam suas armas, olham para a mulher, apontam para vocês e dizem “Eles que começaram!”"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo: PAROLA"
+    },
+    {
+      type: "text",
+      content: "A capitã do barco não parece nem um pouco interessada na confusão, soltando Olioli e ordenando que seus homens levem os aventureiros para a praia. O festival não parou em momento nenhum, mas, quando contada, a história da confusão em que os personagens se meteram dá ainda mais motivos para que a celebração continue, com ainda mais comida, música e bebida."
+    },
+    {
+      type: "text",
+      content: "Rosalind agradece ao grupo e entrega a eles os T$ 100 prometidos, um escudo leve reforçado e um traje de viajante que fornecem, cada, um bônus de +2 em testes de Atletismo para natação. Se tiver acesso aos acessórios Heróis de Arton e Ameaças de Arton, troque para, respectivamente, um sagna (Heróis de Arton, p. 226) e traje selako (Ameaças de Arton, p. 396)."
+    },
+    {
+      type: "text",
+      content: "Ela respira fundo mais uma vez e parte na direção de Olioli para puxar assunto. Os aventureiros percebem, no sorriso do rapaz khubariano, que os dois estão bem encaminhados."
+    },
+    {
+      type: "text",
+      content: "Com a sensação de trabalho cumprido e romance no ar, os personagens avançam para o 2º nível."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "PIRATA (ND ½)\nHumanoide (humano) Médio\nIniciativa +6, Percepção +2\nDefesa 14, Fort +2, Ref +5, Von +1\nPontos de Vida 8\nDeslocamento 9m (6q)\nCorpo a Corpo Cimitarra +9 (1d6+6, 18).\nFor 0, Des 0, Con 1, Int 0, Sab 1, Car –1\nPerícias Acrobacia +6, Atletismo +4.\nEquipamento Cimitarra. Tesouro Metade."
+    },
+    {
+      type: "text",
+      content: "PIRATA BEBUM\nEstes piratas usam a mesma ficha que acima, só que estão sob a condição bebum (Heróis de Arton, p. 237), ficando desprevenidos e sofrendo uma penalidade de –2 em testes de Destreza e Carisma (que afeta o acerto com suas cimitarras)."
+    },
+    {
+      type: "text",
+      content: "SELAKO\nAnimal Grande\nIniciativa +7, Percepção +4, faro, percepção às cegas\nDefesa 18, Fort +12, Ref +7, Von +2\nPontos de Vida 90\nDeslocamento natação 18m (12q)\nCorpo a Corpo Mordida +12 (2d8+7, 19/x3).\nBote de Mandíbula (Completa) O selako faz uma investida contra uma criatura. Se acertar esse ataque, ele causa +2d6 pontos de dano e a vítima fica sangrando.\nFaro do Caçador O selako não fica desprevenido contra inimigos que estejam sangrando.\nFor 4, Des 3, Con 3, Int –4, Sab 2, Car –2\nPerícias Furtividade +6.\nEssa é a ficha normal de um selako, mas, na aventura, o que enfrentam está debilitado (–5 em testes de Força, Destreza e Constituição e de perícias baseadas nesses atributos), desprevenido (–5 na Defesa e em Reflexos) e com apenas 45 PV."
     }
   ]
   },
