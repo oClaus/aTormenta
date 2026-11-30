@@ -7248,8 +7248,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "51",
+  { id: "Galáxia Distante",
   name: "Galáxia Distante",
   theme: "Horror Cósmico",
   image: "/aventuras/galaxia-distante.png",
@@ -7323,8 +7322,7 @@ export const adventures: Adventure[] = [
     }
   ]
   },
-  {
-  id: "52",
+  { id: "A Permuta",
   name: "A Permuta",
   theme: "Fantasia",
   image: "/aventuras/a-permuta.png",
@@ -13845,6 +13843,639 @@ export const adventures: Adventure[] = [
     {
       type: "text",
       content: "FEO-WILA (ND 3)\nParte da corte da própria rainha Thanthalla-Dhaedelin, esta fada tem um apreço grande por histórias. Inspirada pelo que ouvia sobre visitas à nobres, decidiu viajar com o objetivo de protagonizar essas narrativas.\nSílfide Minúscula\nIniciativa +6, Percepção +11, visão na penumbra\nDefesa 14, Fort +4, Ref +5, Von +15\nPontos de Vida 35\nDeslocamento 9m (6q), voo 12m (8q)\nPontos de Mana 41\nCorpo a corpo Adaga +5 (1d3+2, 19)\nAnimar Decoração (Completa, 3 PM) Feo-Wila anima dois objetos que funcionam como aliados iniciantes, cada um de um tipo diferente a escolha dela, entre fortão, guardião ou montaria (cavalo). A combinação mais comum é um guardião (+2 em Defesa) e um fortão (+1d8 em rolagens de dano corpo a corpo). Os objetos animados permanecem até o fim da cena ou até serem sacrificados.\nSacrificar Servo (Reação) Quando sofre dano, a fada pode sacrificar um de seus objetos animados pela habilidade Animar Decoração para reduzir esse dano a 0.\nMagias Feo-Wila lança magias como um conjurador arcano de 5º nível (CD 17, 19 para encantamento e ilusão*).\nAdaga Mental* (Padrão, 5 PM). Uma criatura em alcance curto sofre 4d6 pontos de dano mental e fica pasma por uma rodada (Von CD 19 reduz o dano à metade e evita a condição pasmo e a criatura não pode mais ficar pasma por esta magia até o fim da cena).\nImagem Espelhada (Livre, 5 PM). Feo-Wila cria três cópias ilusórias e recebe +6 na Defesa, mas cada vez que um ataque contra ela erra, uma das imagens desaparece e o bônus na Defesa diminui em 2.\nSono* (Padrão, 5 PM). Criaturas de 5º nível ou menos em um quadrado com 3m de lado à distância curta ficam inconscientes e caídas (Von CD 19 muda para fatigadas por uma rodada).\nOutras Magias 1º — Conjurar Monstro, Criar Ilusão*, Disfarce Ilusório*, Hipnotismo*; 2º — Marca da Obediência*.\nFor 8, Des 14, Con 12, Int 10, Sab 10, Car 20\nPerícias Conhecimento +3, Enganação +11, Misticismo +11.\nEquipamento Adaga banhada a ouro e cravejada de gemas, essência de mana.\nTesouro Dobro."
+    }
+  ]
+  },
+  { id: "Kobolds Não Me Mordam!",
+  name: "Kobolds Não Me Mordam!",
+  theme: "Resgate, Masmorra e Kobolds",
+  image: "/aventuras/kobolds-nao-me-mordam.png",
+  summary: "Após resgatarem uma xamã centaura perto de Nova Malpetrim, os heróis invadem um covil de kobolds repleto de armadilhas para salvar o irmão dela de um sacrifício a Kallyadranoch.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou comecem uma nova campanha. Se precisar de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Kobolds não me mordam!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Chamados por alguns de “pulgas de Kallyadranoch”, kobolds são vistos por muitos como pestes que habitam ermos e masmorras. Com a ascensão do Deus dos Dragões, estes pequeninos reptilianos se tornaram ainda mais ativos, às vezes surgindo espontaneamente em locais inesperados."
+    },
+    {
+      type: "text",
+      content: "Centauros, por outro lado, são seres de Allihanna, a deusa da natureza. Apesar de seu comportamento isolacionista, alguns exemplares heroicos se envolveram em grandes eventos, como a caça aos Rubis da Virtude, ou mesmo se tornando aventureiros. Entretanto, em tribos ermas, mantêm-se entre os seus, rechaçando intrusos."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Kobolds não me mordam! é uma breve jornada, uma aventura pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Após socorrerem uma xamã centaura do ataque de um pequeno grupo de kobolds, eles serão convocados a resgatar um jovem caçador da tribo dela, sequestrado pelos mesmos monstrinhos. A toca das criaturas fica em uma caverna num paredão rochoso, seus túneis lotados de armadilhas."
+    },
+    {
+      type: "text",
+      content: "No interior do covil, os aventureiros encontrarão uma das criaturas sendo maltratada, que poderá servir de guia pelas cavernas se for salva. Os heróis passarão por uma sala com diversos kobolds adormecidos, e outra sala com uma fera dracônica guardando tesouros. Na sala final, enfrentarão o líder dos kobolds, que intenciona sacrificar o centauro cativo para seu deus, Kallyadranoch."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – Uma xamã em apuros"
+    },
+    {
+      type: "text",
+      content: "O dia é ensolarado, e uma brisa do mar refresca e anima o espírito aventureiro de todos. Ao longe é possível ver Nova Malpetrim se erguendo, em desafio. Uma cidade de heróis, berço de diversas jornadas. Vocês estão se aproximando da cidade, talvez em busca da oportunidade de conquistar fama e glória. Repentinamente, um grito feminino ao longe pede por ajuda!"
+    },
+    {
+      type: "text",
+      content: "O grito vem de uma visão familiar a aventureiros: uma pessoa sendo atazanada por pequenas pestes reptilianas, os kobolds. A vítima, entretanto, é uma visão bem mais incomum, especialmente tão perto da cidade: uma centaura, torso humano e metade inferior de um cavalo. Ao avistar o grupo, ela grita e gesticula:"
+    },
+    {
+      type: "text",
+      content: "“Não fiquem parados aí só olhando! Me ajudem!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Kobold Patrulheiro x4 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "A centaura se juntará ao combate, auxiliando um dos personagens como uma parceira que fornece os benefícios de um fortão iniciante (uma vez por rodada, adiciona +1d8 em uma rolagem de dano corpo a corpo) ou médico iniciante (uma vez por rodada, o personagem pode gastar 1 PM para curar 1d8+1 PV de uma criatura adjacente)."
+    },
+    {
+      type: "text",
+      content: "Apesar de lutarem de forma raivosa, os kobolds representam pouco perigo contra um grupo. Com sua derrota, a centaura “agradece”, tão gentil quanto um coice, e se apresenta como Penélope, xamã em treinamento da Mãe Natureza, pertencente a uma tribo da região. Enquanto cura todo mundo (recuperando todos os PVs), conta que está procurando ajuda pois seu irmão, Pátroclo, um jovem caçador, foi capturado pelos kobolds, e o esconderijo deles é em um local de “difícil acesso” para pessoas como ela."
+    },
+    {
+      type: "text",
+      content: "Se os personagens aceitarem a proposta, Penélope entregará a cada um uma fruta abençoada (se consumida, oferece os mesmos benefícios da magia Abençoar alimentos, 5 PV e 1 PM temporários) que duram até o dia seguinte. Caso seja perguntada sobre alguma forma de pagamento, explica não entender esse conceito, mas presenteia o grupo com alguns preparados feitos por ela mesma (4 bálsamos restauradores e 4 essências de mana)."
+    },
+    {
+      type: "text",
+      content: "A xamã então os acompanha até a colina."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – A subida"
+    },
+    {
+      type: "text",
+      content: "O esconderijo dos kobolds fica em uma caverna na face da rocha, a vários metros do chão. A encosta é bastante esburacada, fornecendo diversos apoios. Tensa diante da escalada, a centaura se mantém a uma distância segura e diz:"
+    },
+    {
+      type: "text",
+      content: "“Bem, é lá em cima, por favor tragam meu irmão de volta. Caso se machuquem, podem voltar aqui, estarei aguardando. Com ajuda da Deusa da Natureza consigo remendar vocês”"
+    },
+    {
+      type: "text",
+      content: "A subida tem aproximadamente 10m, e a escalada exige testes de Atletismo (CD 15), seguindo as regras normais para tal (veja Tormenta20, capítulo 2: Perícias & Poderes). Infelizmente, assim que alguém começa a subir, dois kobolds no topo começam a arremessar pedras."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Kobold Patrulheiro x2 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Os kobolds atacam com suas fundas aqueles mais perto de alcançar o topo. Armas de ataque à distância e habilidades com alcance médio podem afetá-los. Uma vez que eles sejam derrotados, é possível escalar com mais cuidado e sem pressa, escolhendo 10. Chegando ao patamar onde os inimigos estavam, os personagens encontram cordas amarradas em pedras, úteis para auxiliar a subida de quem ainda estiver lá embaixo."
+    },
+    {
+      type: "text",
+      content: "A caverna é escura, sem qualquer iluminação, porém, aqui, ainda é possível ver rastros e identificá-los com um teste de Sobrevivência (CD 20). Existem diversos pares de pegadas pequeninas dos kobolds, além dos sinais de que um corpo grande foi arrastado, possivelmente o centauro, mas há também uma criatura quadrúpede de tamanho médio no local, possivelmente um lobo."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Cuidado, armadilhas à frente"
+    },
+    {
+      type: "text",
+      content: "Os túneis são estranhamente quentes e um cheiro de enxofre vem da frente. Mesmo com uma fonte de luz, é possível se perder, e apenas um passo em falso é suficiente para ativar uma das diversas armadilhas perversas dos kobols."
+    },
+    {
+      type: "text",
+      content: "Os corredores que ligam as câmaras da caverna podem possuir armadilhas. Nesta cena (e entre cada uma das próximas cenas), role 1d6 para definir o que acontece (ou escolha uma das opções):"
+    },
+    {
+      type: "text",
+      content: "1-2 Nenhuma armadilha\n3 Arame farpado\n4 Virote\n5 Fosso camuflado\n6 Rede"
+    },
+    {
+      type: "text",
+      content: "Todas as armadilhas podem ser encontradas no capítulo 7 de Tormenta20, na sessão Perigos."
+    },
+    {
+      type: "text",
+      content: "Todos podem fazer um teste de Investigação para encontrar a armadilha, e se ela for ativada afeta o grupo inteiro. Caso a armadilha ativada seja a rede, em quatro rodadas 1d4 kobolds patrulheiros passam pela sala e atacam."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – Gupo"
+    },
+    {
+      type: "text",
+      content: "Antes de chegar a essa câmara todos os personagens ouvem choros e súplicas esganiçadas à frente, e quando chegam mais perto para investigar, veem um kobold no chão, sendo chutado por outros três, distraídos demais para perceber os intrusos. Em meio aos gritos, a criatura no chão diz “Gupo não fazer por mal! Gupo não fazer por mal!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Kobolds Patrulheiros x3."
+    },
+    {
+      type: "text",
+      content: "Se dois dos agressores forem derrotados, o terceiro parte em disparada pelo corredor seguinte, porém logo um berro agoniado vem de sua direção, provavelmente por ter ativado uma das armadilhas. O kobold no chão se encolhe, apavorado com a aproximação do grupo, mas não foge, preferindo fingir (muito mal) que está morto. É possível acalmá-lo com um teste de Diplomacia (CD 15), a magia Tranquilidade, ou outra forma criativa."
+    },
+    {
+      type: "text",
+      content: "Assim que seu medo passa, ele começa a falar muito rapidamente:"
+    },
+    {
+      type: "text",
+      content: "“Oi, eu ser Gupo. Gupo kobold, mas Gupo não gostar do que os outros fazer. Eu andar na mata, quatro patas me ver e não matar. Então quatro patas e Gupo amigos! Gupo acenar para quatro patas, quatro patas não bater em Gupo. Melhores amigos! Um dia, outros kobold pular em quatro patas. Kalshar manda. Kalshar é um mandão! Kalshar sacrificar quatro patas se não impedir!”"
+    },
+    {
+      type: "text",
+      content: "Outras perguntas são pouco frutíferas, porém Gupo pode falar quais são as salas adiante, conta sobre Kalshar, o kobold com magias, sobre “cão”, que parece ser uma fera na caverna, e do “ninho” onde os outros dormem. Gupo não é nem o mais forte, nem o mais inteligente, mas pode ajudar com as armadilhas a frente, fornecendo um bônus de +5 em testes de Investigação para encontrá-las. Uma vez encontradas, Gupo as desarma."
+    },
+    {
+      type: "text",
+      content: "É possível que alguns aventureiros não confiem em Gupo, logo, se o expulsarem, ele fugirá para o outro lado dizendo:"
+    },
+    {
+      type: "text",
+      content: "“Salvar quatro patas! Kalshar mau, ter bruxaria! Bença de Kally! Bença de Kally!”"
+    },
+    {
+      type: "text",
+      content: "Após esse encontro, todos se sentem mais preparados para enfrentar o que há à frente, passando para o 2º nível."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – Estranhos no ninho"
+    },
+    {
+      type: "text",
+      content: "Esta câmara é circular, um pouco menor do que aquela onde encontraram Gupo. A escuridão completa esconde algo: dezenas de kobolds dormindo pesadamente, uns sobre os outros de forma desleixada. Acender uma luz, porém, não causa nenhuma reação das criaturas. Existem duas saídas da sala, uma mais à esquerda e uma diretamente oposta a por onde entram."
+    },
+    {
+      type: "text",
+      content: "Se estiverem com Gupo, ele sussurra: “Xiu, quieto, quieto. Mansinho. Aqui. Suave.” e vai guiando todos através da multidão de kobolds adormecidos. Entretanto, se Gupo não estiver presente, cada personagem tem que fazer três testes de Furtividade opostos a Percepção do enxame kobold (que sofrem uma penalidade de –10 por estar dormindo). Uma falha total (três falhas) de um personagem faz todos os kobolds acordarem irritados, prontos para atacar os aventureiros."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Enxame Kobold (Tormenta20, capítulo 7: Ameaças)."
+    },
+    {
+      type: "text",
+      content: "O túnel da esquerda leva à cena 6, enquanto o outro leva diretamente a cena 7. Gupo informa: “Esquerda ser tesouro, cão guardar. Frente ser Kalshar e quatro patas. Por aqui!”"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6 – Tesouro perigoso"
+    },
+    {
+      type: "text",
+      content: "No fim do caminho há uma nova câmara, e qualquer fonte de iluminação é refletida em um brilho metálico. O lugar está coberto de tibares, diversos objetos metálicos brilhantes, e até lixo, como crânios de pequenos animais. Repousado sobre o tesouro há uma criatura coberta de escamas, no formato de um grande cão ou lobo."
+    },
+    {
+      type: "text",
+      content: "Gupo, estando aqui, diz: “Esse cão. Sempre com fome. Ir embora, ir embora.”"
+    },
+    {
+      type: "text",
+      content: "Criatura. Cão de Kally (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "A fera dorme sobre as moedas, fazendo-as de cama, e por esse motivo é impossível mexer no tesouro sem despertá-la. Se ainda assim alguém quiser tentar pegar algo, deve fazer um teste de Ladinagem para punga oposto a Percepção do cão de Kally (com a mesma penalidade de –10 por estar adormecido). Com um sucesso, agarra 2d10 T$, porém, uma falha desperta a criatura."
+    },
+    {
+      type: "text",
+      content: "Se derrotarem o cão podem vasculhar o tesouro, encontrando T$ 800 (menos os tibares surrupiados enquanto a fera dormia). Também encontram uma espada longa certeira (ou outra arma adequada ao grupo) em estilo antigo e um símbolo sagrado velho: de um lado o símbolo de uma balança sobreposta a uma espada, do outro o de uma raposa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 7 – Covil do dragão"
+    },
+    {
+      type: "text",
+      content: "O calor intenso aqui se transforma em veios iluminados na parede, tornando o ambiente uma penumbra avermelhada. A câmara final é larga, de teto alto, e lá em cima, um centauro está dependurado em uma rede surpreendentemente resistente, não cedendo apesar da agitação da parte equina."
+    },
+    {
+      type: "text",
+      content: "“Me deixe sair! Por favor! Pelo amor de Alihanna, ao menos me coloca no chão, isso aqui está me deixando enjoado!”"
+    },
+    {
+      type: "text",
+      content: "No chão há mais um kobold, diferente dos outros em sua postura, vestindo o que um dia pode ter sido uma tapeçaria ou cortina intrincada como manto, e desenhando no chão da sala com um pedaço de carvão. Com sua voz esganiçada, responde:"
+    },
+    {
+      type: "text",
+      content: "“Kally quer sacrifício, deixar Kalshar forte e tomar floresta. Calado, Kalshar preparar ritual.”"
+    },
+    {
+      type: "text",
+      content: "As patas do centauro tentam acertar algo, como se galopasse no ar. Caso queiram entrar sorrateiramente, devem realizar um teste de Furtividade contra a Percepção do centauro (+3), que emocionado ao ver o grupo, grita: “Ei! Vocês aí de duas patas! Me ajudem, por favor!”"
+    },
+    {
+      type: "text",
+      content: "Kalshar se surpreende primeiro, com uma expressão de raiva. Se Gupo estiver com os personagens, suas feições se transformam num sorriso malévolo."
+    },
+    {
+      type: "text",
+      content: "“Gupo bom! Trazer mais sacrifício! Gupo ser abençoado! Venham todos! Venham todos!”"
+    },
+    {
+      type: "text",
+      content: "Gupo se volta para os aventureiros, balançando os braços e diz: “Ele errar. Eu ajudar vocês! Soltar quatro patas, sim!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Kalshar, sangue de Kally (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Leva três rodadas para Gupo libertar Pátroclo, e este serve como um parceiro fortão iniciante (fornecendo +1d8 em uma rolagem de dano, uma vez por rodada). Na terceira rodada, o enxame kobold da cena 5 entra no combate, caso ainda não tenham sido derrotado, e na quinta rodada o cão de Kally também chega à essa câmara."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Cascos e escamas"
+    },
+    {
+      type: "text",
+      content: "Quando Kalshar é derrotado, todos os outros kobolds param por um momento, e Gupo assume a liderança de seus irmãos. Ele deixa os personagens e Pátroclo passarem, e pede perdão ao centauro, que responde dizendo ser desnecessário, afinal, ele o salvou no final, ainda que a descida pudesse ser mais suave."
+    },
+    {
+      type: "text",
+      content: "Ao saírem, e lidarem com a tarefa de conduzir o centauro assustado morro abaixo, os heróis encontram Penélope que os aguarda, feliz e aliviada de ver seu irmão são e salvo, mas braba o suficiente para dar uma bronca nele por ter se descuidado. Penélope convida os personagens a passarem a noite com a tribo deles, para comemorarem o resgate de Pátroclo."
+    },
+    {
+      type: "text",
+      content: "Quando os personagens chegam na vila dos centauros, o líder dos caçadores comenta que talvez devessem exterminar os kobolds em retaliação. Pátroclo protesta, dizendo que não há motivo para isso, mas o desejo de vingança os motiva. O que farão os heróis nessa situação?"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "CÃO DE KALLY (ND 2)\nMonstro Médio\nIniciativa +5, Percepção +6, faro, visão no escuro\nDefesa 18, Fort +13, Ref +7, Von +2\nPontos de Vida 21\nDeslocamento 15m (10q)\nCorpo a corpo Mordida +14 (1d6+8) e garra +14 (1d4+8).\nDerrubar (Livre) Quando acerta um ataque de mordida, o cão de Kally pode usar a manobra derrubar (teste +14).\nSopro (Padrão) O cão cospe fogo em um cone de 9m. Criaturas na área sofrem 2d8+4 pontos de dano de fogo e ficam em chamas (Reflexos CD 15 reduz à metade e evita a condição). Recarga (movimento).\nFor 4, Des 2, Con 5, Int –3, Sab 1, Car –1\nTesouro Nenhum."
+    },
+    {
+      type: "text",
+      content: "KALSHAR, FILHO DE KALLY (ND 2)\nHumanoide (kobold) Pequeno\nIniciativa +5, Percepção +5, visão no escuro\nDefesa 14, Fort +2, Ref +7, Von +13\nPontos de Vida 45\nPontos de Mana 16\nDeslocamento 9m (6q)\nCorpo a Corpo Lança +10 (1d6+5 mais 1d6 de fogo).\nAura de Medo (Movimento) Até o fim da cena, criaturas que comecem o turno em alcance curto de Kalshar ficam abaladas (Vontade CD 18 evita). Criaturas que passem no teste ficam imunes a esta habilidade por um dia.\nPeste Oportunista Os ataques de Kalshar causam +1d4 pontos de dano contra inimigos que já sofreram dano na rodada.\nMagias Kalshar lança magias como um conjurador de 2º nível (CD 18).\n- Explosão de Chamas (Padrão, 2 PM) Cria um cone de 6m, e as criaturas na área sofrem 2d6 pontos de dano de fogo e ficam em chamas (Reflexos reduz o dano à metade e evita a condição).\n- Imagem Espelhada (Padrão, 1 PM) Kalshar cria três cópias ilusórias até o fim da cena, que fornecem +6 na Defesa dele. Cada vez que um ataque contra o kobold erra, uma cópia desaparece, reduzindo o bônus em 2.\n- Vitalidade Fantasma (Padrão, 1 PM) Kalshar recebe 2d10 pontos de vida temporários.\nSensibilidade a Luz Quando exposto à luz do sol ou similar, Kalshar fica ofuscado.\nFor 1, Des 2, Con 1, Int 0, Sab 2, Car 3\nPerícias Intimidação +6, Misticismo +3, Religião +5.\nEquipamento Lança cruel, símbolo sagrado de Kallyadranoch. Tesouro Dobro."
+    },
+    {
+      type: "text",
+      content: "KOBOLD PATRULHEIRO (ND 1/2)\nHumanoide (kobold) Pequeno\nIniciativa +4, Percepção +0, visão no escuro\nDefesa 14, Fort +3, Ref +5, Von +0\nPontos de Vida 6\nDeslocamento 9m (6q)\nCorpo a Corpo Lança +9 (1d6+1).\nÀ Distância Funda +9 (1d2+6).\nPeste Oportunista Os ataques do kobold patrulheiro causam +1d4 pontos de dano contra inimigos que já sofreram dano na rodada.\nSensibilidade a Luz Quando exposto à luz do sol ou similar, o kobold fica ofuscado.\nFor 1, Des 2, Con 0, Int –1, Sab 0, Car –1\nEquipamento Armadura de couro, balas x10, funda, lança. Tesouro Metade."
+    }
+  ]
+  },
+  { id: "A Biblioteca nas Areias",
+  name: "A Biblioteca nas Areias",
+  theme: "Exploração no Deserto, Ruínas Antigas e Traição",
+  image: "/aventuras/a-biblioteca-nas-areias.png",
+  summary: "Contratados por uma jovem professora da Academia Arcana, os heróis partem em uma expedição pelo Deserto da Perdição guiados por um geômetra nagah. Após enfrentarem trogs ferani, ladrões sar-allan e uma tempestade planar, descobrem ruínas ancestrais infestadas de mortos-vivos — e uma revelação traiçoeira.",
+  sections: [
+    {
+      type: "text",
+      content: "“A curiosidade matou o gato” é um ditado normalmente ignorado por aventureiros. Em geral, é justamente a ambição ou desejo de sempre mais — conhecimento, tesouro, fama — o que leva uma pessoa comum a enfrentar desafios mortais. Entretanto, mesmo quando a missão é nobre e seus resultados podem trazer luz a descobertas incríveis, certas coisas deveriam permanecer esquecidas nas dunas das areias do tempo."
+    },
+    {
+      type: "text",
+      content: "Em Halak-Tûr, o Deserto da Perdição, as areias estão sempre prontas a devorar viajantes incautos. Num passado distante, uma grande civilização se ergueu aqui, precedendo os sar-allan e os trogs ferani. Alguns pesquisadores acreditam que os portais do deserto se relacionam a estes antigos. Outros, porém, têm mais interesse em descobrir a causa de seu desaparecimento."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "RESUMO DA AVENTURA"
+    },
+    {
+      type: "text",
+      content: "A Biblioteca nas Areias é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Depois de contatados por uma pesquisadora da Academia Arcana, os personagens a acompanham em uma expedição ao Deserto da Perdição com um curioso guia: um nagah que através de cálculos decifrou um caminho para as ruínas. Durante o percurso, o grupo é atacado pelos trogs da região, assim como sofrem uma tentativa de saque noturno por um grupo de jovens sar-allan."
+    },
+    {
+      type: "text",
+      content: "Finalmente eles chegam ao ponto do transporte e são engolfados por uma estranha tempestade de areia. Quando ela cessa, encontram-se nas ruínas zarkhassianas. As paredes da construção guardam segredos sobre o povo que ali viveu. Porém, ao pôr do sol, mortos-vivos começam a atacar. Os aventureiros então devem decidir se combaterão os inimigos, dando tempo à pesquisadora para decifrar mais escritos, ou fugirão para a segurança."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1: NA ACADEMIA ARCANA"
+    },
+    {
+      type: "text",
+      content: "Vocês estão na famosa Academia Arcana! Desde sua reforma, o ambiente da maior comunidade estudantil de Arton se tornou ainda mais impressionante. Edificações curvam-se em ângulos improváveis. Alunos cruzam o espaço voando ou caminhando pelas paredes, seguindo para alguma aula ou sala de pesquisa. À primeira vista, tudo parece extremamente confuso, desnorteando especialmente aqueles sem dom para magia arcana."
+    },
+    {
+      type: "text",
+      content: "Os personagens podem ter sido contatados para esta missão ou ser alunos da Academia Arcana, caso suas habilidades combinem com o currículo da instituição. Aqueles que não fazem parte do corpo estudantil da organização chegam através de um dos diversos portais espalhados por Arton, ou além, sendo recepcionados por uma das cópias do gênio da terra Rashid. Ele explica estar a par da reunião e os levará até seu contratante."
+    },
+    {
+      type: "text",
+      content: "Em uma das poucas salas de aula tradicionais ainda existentes, uma professora elfa, de aparência bastante jovem, explica no quadro a história da Rainha Barda Sirrannamena. As imagens no quadro, feitas com giz, se animam para mostrar uma versão visual dos acontecimentos das lendas."
+    },
+    {
+      type: "text",
+      content: "“Mesmo com todos os nossos recursos arcanos, existem ainda diversas perguntas sobre como era a magia dos povos que lá viviam. É por isso que o trabalho de campo é tão importante. Desvendar esses segredos é parte do que nos motiva a nos aventurar! Até a próxima aula!”"
+    },
+    {
+      type: "text",
+      content: "Sheestella, ou professora Stella, se formou há pouco tempo na Academia Arcana. Atualmente, ela leciona, como parte de sua introdução à docência, História da Magia Antiga (não confundir com a matéria Antiga História da Magia). Ela está arrumando seus pergaminhos de anotações quando vê os personagens, e abre um largo sorriso."
+    },
+    {
+      type: "text",
+      content: "“Ah! Vocês chegaram! Por Wynna e Tanna-Toh, estou tão animada!”"
+    },
+    {
+      type: "text",
+      content: "A professora se dirige ao grupo enquanto outra classe vai entrando na sala. Stella sugere que ela e seus novos amigos se sentem em um dos cafés do campus para conversar melhor. Assim que estão confortáveis, ela conta sobre o foco de sua pesquisa, uma nação ancestral do Deserto da Perdição, chamada Zarkhass. Suas ruínas estão escondidas sob as dunas com os segredos místicos deste povo. Stella recentemente conseguiu um guia que a levará até uma delas, porém precisa de escolta contra os perigos do deserto."
+    },
+    {
+      type: "text",
+      content: "A primeira proposta de pagamento é crédito nas publicações futuramente escritas baseadas nos achados. Aos personagens que não se sentirem convencidos por esta recompensa acadêmica, ela também oferece T$ 250 — para cada um. Alunos da Academia Arcana sabem que uma experiência de campo como essa deve ajudar muito com sua própria graduação."
+    },
+    {
+      type: "text",
+      content: "A professora Stella é uma parceira adepta e ajudante (Conhecimento, Investigação e Misticismo) mestra."
+    },
+    {
+      type: "text",
+      content: "Se desejarem passear um pouco pela Academia, Stella os aguardará, mas quer partir o quanto antes. Assim que estiverem prontos, a professora abrirá um portal no interior do campus, diretamente para Halak-Tûr."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2: NÃO CONFIE EM NINGUÉM"
+    },
+    {
+      type: "text",
+      content: "O calor e a claridade são as primeiras coisas a atingir vocês. Caso não tenham adquirido roupas adequadas, ao passarem pelo portal, suas vestes se transformam para se adequar ao clima. Ao redor há uma vila simples, casas cujos tons de sépia confundem-se com as areias ao longe. No centro da comunidade, há um poço de água fresca, barracas de mercadores e um sacerdote que, com o rosto coberto, prega sobre o Deus-Sol, Azgher."
+    },
+    {
+      type: "text",
+      content: "Stella está muito animada por estar em campo novamente. A elfa conta que, quando estudava, saía em missões como essa frequentemente. Entretanto, com o fim da graduação e o começo de suas aulas, fazia tempo que não via o mundo exterior. A professora olha ao redor procurando alguém e então começa a acenar e andar na direção de uma figura sentada na beira do poço."
+    },
+    {
+      type: "text",
+      content: "A parte superior lembra um humano trajado com roupas apropriadas para a região, além de uma armadura de couro. Há uma bolsa em suas costas, diversos pergaminhos e instrumentos, como um astrolábio e um ábaco, pendurados à vista. Logo algo se desenrola abaixo do homem, serpenteando. Ele é um nagah, povo de torso humanoide e parte inferior de cobra. Contrastando com a animação de Stella, ele parece taciturno, soltando um longo suspiro antes de acenar de volta para ela, sob olhares apreensivos das pessoas ao redor."
+    },
+    {
+      type: "text",
+      content: "“É muita sorte termos tempo de sobra, pois vocês estão bastante atrasados.” Ele se apresenta como Tell Vaziri, um geômetra de Tanna-Toh. Apesar da repreensão, Stella parece feliz em vê-lo. Mesmo assim, a expressão dele não fica menos azeda."
+    },
+    {
+      type: "text",
+      content: "O nagah explica o caminho que farão: “Encontramos registros sobre essa rota, assim como a tempestade planar que parece levar ao local descrito nos textos da professora Sheestella.” Ele aponta para um pedaço indistinto do mapa. “Assim que estivermos no local, a professora estudará os textos e eu tentarei triangular nossa posição pelas estrelas. A viagem até a tempestade é de três dias, por isso é bom partirmos agora mesmo.”"
+    },
+    {
+      type: "text",
+      content: "Se algum personagem suspeitar de Tell, ele logo percebe. “Sei que sou um nagah e compreendo que não confiem em mim. Dito isso, quero deixar claro que devoto minha vida a Tanna-Toh e sempre tento ser sincero. Façam o que quiserem com essa informação.”"
+    },
+    {
+      type: "text",
+      content: "Qualquer teste adequado confirma a honestidade nas palavras dele. Além disso, Tell conta como um parceiro combatente e perseguidor iniciante. Uma vez explicado o plano, Tell e Stella iniciam a jornada, protegidos pelos personagens."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3: TREMORES"
+    },
+    {
+      type: "text",
+      content: "A jornada pelo deserto é tão confortável quanto possível. Tell evita os perigos principais do caminho, enquanto Stella possui um estoque quase inesgotável de rações de viagem e água em sua bolsa mágica. Entretanto, o calor absurdo do deserto, acompanhado de seu frio extremo à noite, é o principal desafio no primeiro dia."
+    },
+    {
+      type: "text",
+      content: "Apesar das precauções da elfa e do nagah, os personagens ainda precisam realizar um teste para calor no início de cada dia (Tormenta20, p. 267). Durante a noite, Tell faz uma fogueira e ajuda a montar um acampamento simples (evita o teste de Fortitude para frio e garante condição de descanso normal)."
+    },
+    {
+      type: "text",
+      content: "Em um ponto do segundo dia, os personagens estão no topo de uma duna (Tormenta20, p. 268). Peça a todos um teste de Percepção oposto a Furtividade dos ferani saqueadores (+10)."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Ferani saqueador x4 (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Se forem percebidos, os trogs, que estavam se deslocando por dentro das areias, partem para o combate de uma distância de 9 metros. Se não forem detectados, vão flanquear dois personagens, combatendo em constante movimento. Para manter sua habilidade dança da areia ativa, os saqueadores devem deslocar-se uma vez por turno, “rodando” ao redor de um inimigo flanqueado."
+    },
+    {
+      type: "text",
+      content: "Negociar com os trogs é quase impossível, especialmente se houver um sar-allan no grupo (–5 de penalidade em teste de Diplomacia). Caso consigam tornar a atitude dos ferani indiferente (Tormenta20, p. 118), eles partem, mas, se de alguma forma a atitude dos saqueadores se tornar amistosa, eles levam os aventureiros para sua pequena aldeia. Lá, o grupo poderá descansar de forma confortável por uma noite."
+    },
+    {
+      type: "text",
+      content: "Se forem derrotados em combate, entretanto, os trogs cambaleiam de volta para as areias, fugindo do local. Então a segunda noite começa a cair."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4: NOITES SHAMIRI"
+    },
+    {
+      type: "text",
+      content: "O manto de Tenebra se estende pelo mundo, o calor escaldante é substituído por um frio cortante. Após um dia de ação, o descanso bem-vindo é um desejo de todos. Entretanto, o deserto esconde perigos em todos os momentos."
+    },
+    {
+      type: "text",
+      content: "Pergunte especificamente aos jogadores como seus personagens se organizarão para dormir, se farão guarda ou não. Se todos forem descansar, deixando os NPCs como vigia, os dois em algum momento cairão no sono."
+    },
+    {
+      type: "text",
+      content: "Durante o segundo turno da guarda, ou quando todos estiverem dormindo, um grupo de jovens assaltantes sar-allan se infiltra sorrateiramente no acampamento. Eles não desejam roubar por ganância, mas pela adrenalina do perigo."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Bandido x4 (Tormenta20, p. 289)."
+    },
+    {
+      type: "text",
+      content: "Cada um dos bandidos faz um teste oposto de Furtividade (+5) contra a Percepção dos personagens (que, se estiverem dormindo, sofrem –10 no teste). O aventureiro que estiver de vigia, se houver um e não notar a aproximação dos criminosos, é agarrado no primeiro turno, para evitar que acorde os outros (considere que, com o cansaço da jornada, será necessário balançar um personagem inconsciente com uma ação padrão para despertá-lo). Para receber os benefícios de parceiro de Stella e Tell, será necessário usar uma ação padrão para acordá-los também."
+    },
+    {
+      type: "text",
+      content: "Os bandidos usam ataques não-letais (sofrendo a penalidade de –5 no teste de ataque). Se os personagens usarem dano letal, ou derrotarem um deles, o resto do grupo se entrega. Eles explicam a tradição dos “roubos sem sangue”, mak-zabet, e que estavam apenas se “divertindo”. Por terem sido pegos, oferecem uma recompensa: role duas vezes na tabela de tesouro para ND 1 (dois itens e dois na categoria dinheiro, Tormenta20, p. 328)."
+    },
+    {
+      type: "text",
+      content: "Entretanto, caso nenhum personagem acorde ou fique de guarda, os jovens criminosos roubam dois itens de cada um. Os bandidos, porém, não se interessam por dinheiro ou itens dourados, pela crença local de que todo ouro pertence a Azgher."
+    },
+    {
+      type: "text",
+      content: "Ao acordarem no dia seguinte, os personagens notam a falta dos objetos. Rastrear os ladrões é um teste de Sobrevivência CD 10. Se falharem duas vezes, Tell perde a paciência “Se tivéssemos nos preparado melhor, isso não teria acontecido. É o preço do deserto. Se não formos para o ponto certo agora, só daqui a dez anos.”"
+    },
+    {
+      type: "text",
+      content: "Na hipótese de terem convencido os trogs a levá-los até sua aldeia, ignore esse encontro."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5: NA BIBLIOTECA"
+    },
+    {
+      type: "text",
+      content: "Após os três dias de viagem, vocês chegam ao local, mas parece apenas um ponto comum no meio do deserto infinito. Tell usa seus instrumentos complexos para medir o ponto exato. Repentinamente, bússolas começam a rodar desenfreadas, deixando de apontar o norte. Um vento poderoso levanta as areias e torna-se ainda mais assustador quando a tempestade eleva todos vocês, deixando-os suspensos por algum tempo. Quando voltam ao chão e seus sentidos se estabilizam, vocês veem à frente as ruínas ancestrais."
+    },
+    {
+      type: "text",
+      content: "Apesar da comoção, a tempestade que experimentaram foi apenas um transporte para outra região do deserto, sem causar qualquer dano. Os olhos de Stella brilham ao ver as ruínas e ela corre animada rumo ao seu interior, sendo impedida apenas pelo nagah. “Eu entendo o quanto está contente com a descoberta, mas tente ir com calma. Vamos primeiro olhar ao redor, montar acampamento, e então investigar. Eu mesmo só poderei descobrir onde estamos assim que as estrelas saírem.”"
+    },
+    {
+      type: "text",
+      content: "Stella respira fundo e concorda com o plano. Os personagens e Tell investigam a construção, mas não encontram nenhum perigo lá dentro. Então é o momento da professora elfa estudar, especialmente os murais nas paredes do local. “Isso serve como algum tipo de biblioteca, o conhecimento foi deixado aqui para as gerações seguintes!”"
+    },
+    {
+      type: "text",
+      content: "Tell, possivelmente com ajuda dos personagens, prepara o acampamento, enquanto Stella esquadrinha as paredes. Um personagem pode fazer um teste de Intuição (CD 20) para notar o jeito carinhoso como o nagah olha para a professora. Se questionado, ele fica enrubescido e alega que, até onde sabe, o que sente é apenas uma grande admiração por ela."
+    },
+    {
+      type: "text",
+      content: "A noite cai, e em momento nenhum a elfa para de estudar e catalogar o que encontra. Um silêncio sepulcral se instala e, em um determinado momento, quatro cadáveres surgem, como se da própria areia!"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Zumbi x4 (Tormenta20, p. 297)."
+    },
+    {
+      type: "text",
+      content: "Os mortos não fazem qualquer barulho, mesmo não sendo especialmente discretos. Assim que são derrotados, um novo zumbi, sozinho, se aproxima. À primeira vista, parece idêntico aos outros, mas, quando está próximo o suficiente, uma comprida serpente se projeta da boca dele."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Zumbi Peçonha (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Quando esse novo monstro surge, Tell parece preocupado com Stella e diz que todos devem sair dali o quanto antes, pois mais inimigos podem estar chegando. A pesquisadora, entretanto, não está disposta a abandonar sua descoberta. No momento que este inimigo é derrubado, outros dois surgem, tornando a situação ainda mais extrema."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Zumbi Peçonha x2 (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Agora os personagens devem fazer uma escolha: tentar derrotar os monstros, para garantir mais tempo para Stella, ou seguir o conselho de Tell, fugindo para um lugar seguro. Se agirem de acordo com o guia nagah, ele carrega a elfa enquanto todos correm pelo deserto. Repentinamente, uma nova tempestade mágica arrebata Tell, Stella e os personagens."
+    },
+    {
+      type: "text",
+      content: "Entretanto, se fizerem o que a professora pede e conseguirem derrotar os mortos-vivos, tudo parece tranquilo por duas rodadas. Contudo, uma luz verde sinistra vem do interior da ruína. Flutuando no meio do ar, uma pequena massa do que lembra gemas negras, unidas por um muco verde que goteja. Esta é a última chance de fugirem, a partir daqui, terão de enfrentar um inimigo ainda mais perigoso."
+    },
+    {
+      type: "text",
+      content: "Criatura. Elemental do Veneno Pequeno (NPCs e Criaturas)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo: ONDE O DESTINO ESTÁ ESCRITO"
+    },
+    {
+      type: "text",
+      content: "Se fugirem, em qualquer ponto, leia o trecho abaixo:"
+    },
+    {
+      type: "text",
+      content: "As areias mágicas se manifestam novamente e o mundo desaparece ao redor de vocês. Quando elas cessam, vocês estão em outro lugar. Talvez nem seja mais Arton! Stella está muito triste por ter deixado o local de sua pesquisa para trás e recusa-se a falar com Tell. Ele, por sua vez, também está cabisbaixo de a ter afetado dessa forma. No raiar do dia seguinte, a professora some, deixando o pagamento prometido. Agora o grupo deve, com ajuda de seu guia, descobrir onde se encontra, enquanto sobrevive às agruras do deserto."
+    },
+    {
+      type: "text",
+      content: "Porém, se conseguirem, contra todas as chances, vencer o elemental do veneno, leia:"
+    },
+    {
+      type: "text",
+      content: "Vocês finalmente derrotam a estranha criatura elemental, apesar de parecer impossível. Entretanto, enquanto recuperam seu fôlego, ouvem o som de Tell se engasgando. Ao olhar para o nagah, veem seu sangue escorrer pela boca e uma lâmina cruzando seu peito vinda pelas costas. O golpe foi desferido por Stella!"
+    },
+    {
+      type: "text",
+      content: "“Mas vocês são insistentes demais! Se soubesse que sobreviveriam a tudo isso, não os teria contratado.” Ela então puxa a pele do próprio rosto. As feições élficas adquirem escamas de cobra e os olhos tornam-se fendidos. Ela é, na verdade, uma cultista de Sszzaas! “Bem, é meu momento de partir. Boa sorte encontrando o caminho de volta!” E, com um movimento, Stella some, como uma miragem no deserto."
+    },
+    {
+      type: "text",
+      content: "Qualquer que seja o destino final dos personagens, eles avançam para o 2º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "FERANI SAQUEADOR (ND ½)\nHumanoide (trog) Médio\nINICIATIVA +5, PERCEPÇÃO +4, visão no escuro\nDEFESA 14, FORT +4, REF +4, VON +0\nPONTOS DE VIDA 6\nDESLOCAMENTO 9m (6q), escavação 6m (4q)\nCORPO A CORPO Lança +9 (1d6+2) e mordida +9(1d6+2).\nDANÇA DA AREIA Se o ferani tiver se deslocado pelo menos 6m sem passar pelo mesmo espaço duas vezes, ele recebe +1d4 em suas rolagens de dano contra alvos em alcance curto até o fim do seu turno.\nMAU CHEIRO (PADRÃO) O ferani expele um gás fétido. Todas as criaturas (exceto trogs) em alcance curto ficam enjoadas por 1d6 rodadas (Fort CD 13 evita). Uma criatura que passe no teste de resistência fica imune a esta habilidade por um dia. Veneno.\nSANGUE FRIO O ferani sofre 1 ponto de dano adicional por dado de dano de frio.\nFor 1, Des 3, Con 3, Int –1, Sab 2, Car –1\nPERÍCIAS Furtividade +10, Sobrevivência +4.\nEQUIPAMENTO Lança. TESOURO Nenhum."
+    },
+    {
+      type: "text",
+      content: "ZUMBI PEÇONHA (ND 1)\nMorto-vivo Médio\nINICIATIVA –1, PERCEPÇÃO –1, visão no escuro\nDEFESA 15, FORT +9, REF +1, VON +6\nPONTOS DE VIDA 21\nDESLOCAMENTO 6m (4q)\nCORPO A CORPO Mordida +11 (1d6+9 mais veneno, alcance 3m).\nBOTE OCULTO O alvo do primeiro ataque do zumbi em uma cena é considerado desprevenido.\nFRAQUEZA ZUMBI O zumbi sofre o dobro de dano de acertos críticos ou de ataques feitos contra seu cérebro (Defesa 25).\nVENENO Atordoado por 1 rodada e fraco (Fort CD 14 reduz para fraco por 1 rodada).\nFor 3, Des –1, Con 2, Int —, Sab –1, Car –5\nTESOURO Nenhum."
+    },
+    {
+      type: "text",
+      content: "ELEMENTAL DO VENENO PEQUENO\nEspírito (elemental) Pequeno\nINICIATIVA +3, PERCEPÇÃO +5, percepção às cegas\nDEFESA 17, FORT +13, REF +2, VON +7, imunidade a acertos críticos, atordoado, caído, efeitos de metabolismo, paralisia e veneno\nPONTOS DE VIDA 49\nDESLOCAMENTO voo 6m (4q)\nÀ DISTÂNCIA Pústula asquerosa +12 (enjoado por 1d4 rodadas, alcance médio).\nCORPO NOCIVO Quando o elemental do veneno pequeno sofre dano por um ataque corpo a corpo, o atacante perde 1d6 pontos de vida por veneno, a menos que esteja usando uma arma alongada.\nEXISTÊNCIA INSALUBRE O elemental ignora imunidade a veneno.\nFUMOS TÓXICOS (LIVRE) Uma vez por rodada, o elemental emite uma nuvem de veneno corrosivo. Criaturas em um raio de 9m ao redor dele perdem 1d12 pontos de vida por veneno e ficam vulneráveis (Fort CD 18 reduz a perda de vida à metade e evita a condição).\nFor –3, Des 0, Con 2, Int –3, Sab 2, Car –4\nTESOURO 1d4 doses de peçonha irritante (Sobrevivência ou Ofício relacionado CD 17 para extrair)."
     }
   ]
   },

@@ -33,10 +33,6 @@ export const materialPrices: MaterialPriceRow[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Tormenta20 - Jogo do Ano
   { material: "Aço-Rubi",
     Arma: "+ T$ 6.000",
@@ -123,10 +119,6 @@ export const materialPrices: MaterialPriceRow[] = [
     origin: "Tormenta20 - Jogo do Ano",
   },
   //#endregion
-
-
-
-
 
   //#region Ameaças de Arton
   { material: "Casco de Monstro",
@@ -233,10 +225,6 @@ export const materialPrices: MaterialPriceRow[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Dragão Brasil
   // Dragão Brasil - 183
   { material: "Chifre de Monstro",
@@ -273,10 +261,6 @@ export const materialPrices: MaterialPriceRow[] = [
   origin: "Dragão Brasil - 198"
   },
   //#endregion
-
-
-
-
 
   //#region A Lenda de Ghanor
   { material: "Arcanium",
@@ -429,10 +413,6 @@ export const improvements: Improvement[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Uma visita a Vectora
   { id: "Bolsos Internos", 
     name: "Bolsos Internos", 
@@ -471,10 +451,6 @@ export const improvements: Improvement[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Duelo de Dragões
   { id: "Tesoura", 
     name: "Tesoura", 
@@ -484,10 +460,6 @@ export const improvements: Improvement[] = [
     origin: "Duelo de Dragões"
    },
   //#endregion
-
-
-
-
 
   //#region Tormenta20 - Jogo do Ano
   { id: "certeira", 
@@ -736,13 +708,48 @@ export const improvements: Improvement[] = [
     origin: "Dragão Brasil - 183"
   },
 
-  // Dragão Brasil
+  // Dragão Brasil - 192
   { id: "Agulha", 
     name: "Agulha", 
     effect: "Ignora 5 pontos de redução de dano", 
     category: ["Munição"], 
     description: "Uma munição de ponta muito afiada, pensada para penetrar entre as frestas de placas ou através de malhas resistentes. Ignora 5 pontos de redução de dano.",
-    origin: "Dragão Brasil"
+    origin: "Dragão Brasil - 192"
+   },
+   { id: "Assobiadora", 
+    name: "Assobiadora", 
+    effect: "Simulam o pio de um pássaro específico quando disparadas", 
+    category: ["Munição"], 
+    description: "Estas munições simulam o pio de um pássaro específico quando disparadas. Alguns povos, como os elfos, usam esses pios para trocar mensagens simples a longas distâncias. Um teste de Sobrevivência (CD 20) permite distinguir o som da munição do pio do animal.",
+    origin: "Dragão Brasil - 192"
+   },
+   { id: "Cauda-de-Andorinha", 
+    name: "Cauda-de-Andorinha", 
+    effect: "Causa sangramento", 
+    category: ["Munição"], 
+    description: "Essas munições possuem de duas a quatro rebarbas a partir da ponta, extremamente afiadas; sua função é causar um grande ferimento, que deixa o alvo sangrando até a morte. Se causar dano em uma criatura em alcance curto (ou médio, se tiver o poder Olho do Falcão), você deixa a vítima sangrando.",
+    origin: "Dragão Brasil - 192"
+   },
+   { id: "Crescente de Lena", 
+    name: "Crescente de Lena", 
+    effect: "Derruba criaturas pequenas ou voadoras", 
+    category: ["Munição"], 
+    description: "Essa ponta em formato de lua crescente não tem uma boa aerodinâmica, mas é ideal para derrubar criaturas diminutas ou que estejam voando. Permite executar a manobra derrubar contra alvos Pequenos ou menores, ou que estejam voando, mas reduz o alcance para curto.",
+    origin: "Dragão Brasil - 192"
+   },
+   { id: "Punhal", 
+    name: "Punhal", 
+    effect: "+2 de ataque em alvos com armadura", 
+    category: ["Munição"], 
+    description: "Essa munição possui uma ponta curta e resistente, projetada para perfurar armaduras. Concede +2 em testes de ataque contra alvos vestindo armaduras.",
+    origin: "Dragão Brasil - 192"
+   },
+   { id: "Rombuda", 
+    name: "Rombuda", 
+    effect: "Causa dano não letal", 
+    category: ["Munição"], 
+    description: "Essa flecha tem uma ponta rombuda e acolchoada. Pode ser feita na própria haste, com a ponta grossa, com uma pedra arredondada amarrada por tiras de couro, ou apenas bolotas de argila secas ao sol. Você pode causar dano não letal com essa munição sem penalidades no ataque, mas seu alcance é reduzido para curto.",
+    origin: "Dragão Brasil - 192"
    },
   //#endregion
   

@@ -7,12 +7,143 @@ export const powersCacador: Power[] = [
     prerequisite: "Armadilheiro, dois poderes de armadilha.",
     origin: "A Lenda de Ghanor"
   },
-  
   //#endregion
 
-
-
-
+  //#region Dragão Brasil
+  // Dragão Brasil - 192
+  { id: "ARMADILHA OPORTUNISTA",
+    name: "Armadilha Oportunista",
+    description: "Uma vez por rodada, quando acerta mais de um ataque corpo a corpo contra a mesma criatura, você pode gastar 3 PM e uma ação de movimento para preparar uma armadilha oportunista. Ela afeta o espaço ocupado pela criatura ou a área normal da armadilha, o que for menor. No início de seu próximo turno, a criatura ativa a armadilha (Reflexos CD Sab evita).",
+    prerequisite: "Armadilheiro.",
+    origin: "Dragão Brasil - 192"
+  },
+  { id: "CARNIFICINA",
+    name: "Carnificina",
+    description: "Quando você reduz uma criatura a 0 PV, todos os inimigos em alcance curto ficam abalados até o final da cena (Vontade CD Sab evita). Criaturas do tipo escolhido para sua habilidade Inimigo sofrem -5 no teste de Vontade.",
+    prerequisite: "Inimigo.",
+    origin: "Dragão Brasil - 192"
+  },
+  { id: "Corte Arterial",
+    name: "Corte Arterial",
+    description: "Quando você acerta um alvo com mais de um ataque corpo a corpo de corte no mesmo turno, no mesmo turno, pode gastar 1 PM para deixá-lo sangrando.",
+    prerequisite: "Ambidestria.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Defesa Hostil",
+    name: "Defesa Hostil",
+    description: "Enquanto empunha uma lança com as duas mãos, você soma sua Sabedoria na Defesa (limitada pelo seu nível) contra qualquer oponente que esteja a mais de 1,5m de você.",
+    prerequisite: "Lanceiro.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Disparo Retentor",
+    name: "Disparo Retentor",
+    description: "Quando faz um ataque à distância contra um inimigo em alcance curto (ou médio, se você tiver Olho do Falcão) que esteja adjacente a uma superfície vertical (como uma parede), você pode gastar 1 PM. Se acertar o ataque, em vez de causar dano, você deixa o alvo agarrado e imóvel. A criatura pode se soltar (o que encerra as condições) fazendo testes de manobra contra o resultado do seu teste de ataque.",
+    prerequisite: "Arqueiro.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Encurralar Presa",
+    name: "Encurralar Presa",
+    description: "Se você acertar mais de um ataque corpo a corpo no mesmo turno contra um inimigo flanqueado e marcado por sua Marca da Presa, ele fica imóvel por 1 turno (Vontade CD Sab evita).",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Explorador Marcial",
+    name: "Explorador Marcial",
+    description: "Você pode usar Sobrevivência no lugar de Guerra para analisar terreno. Se estiver em um terreno escolhido para seu poder Explorador, você pode lançar Primor Atlético (esta não é uma habilidade mágica, e provém de sua capacidade de encontrar vantagens em certos terrenos).",
+    prerequisite: "treinado em Percepção, 3° nível de caçador.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Improvisar Munição",
+    name: "Improvisar Munição",
+    description: "Quando está em terreno que permita criar armadilhas, você pode gastar 1 PM e uma ação de movimento para fabricar cinco virotes ou flechas com uma melhoria (exceto material especial). As munições duram até o final da cena e qualquer outra pessoa sofre uma penalidade de -5 em testes de ataque com elas.",
+    prerequisite: "Flecheiro.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Matador de Gigantes",
+    name: "Matador de Gigantes",
+    description: "Você recebe +1d10 nas rolagens de dano contra criaturas de tamanho Grande ou maior, e estas criaturas não recebem bônus por tamanho em manobras de combate contra você.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Olhar Vigilante",
+    name: "Olhar Vigilante",
+    description: "Se estiver empunhando uma arma de ataque à distância, você pode gastar uma ação de movimento para entrar em estado vigilante. Até o começo do seu próximo turno, você pode gastar 2 PM e uma reação para fazer um ataque à distância com essa arma contra qualquer inimigo que se mova dentro do seu alcance curto (ou médio, caso você tenha o poder Olho do Falcão).",
+    prerequisite: "treinado em Percepção, Arqueiro.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Predador Solidário",
+    name: "Predador Solidário",
+    description: "Seu bônus para flanquear aumenta de +2 para +5 contra inimigos marcados por sua Marca da Presa.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Mãos de Curandeiro",
+    name: "Mãos de Curandeiro",
+    description: "Você recebe +2 em Cura e pode usar Ervas Curativas como uma ação de movimento.",
+    prerequisite: "treinado em Cura, Ervas Curativas.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Sede de Sangue",
+    name: "Sede de Sangue",
+    description: "Você recebe +5 em testes de ataque e em testes para rastrear contra alvos que estejam sangrando.",
+    prerequisite: "11° nível de caçador.",
+    origin: "Dragão Brasil - 192"
+  },
+  {
+    id: "Sempre Alerta",
+    name: "Sempre Alerta",
+    description: "Você soma sua Sabedoria em testes de Iniciativa e não sofre penalidade em Defesa e Reflexos por estar desprevenido.",
+    prerequisite: "treinado em Iniciativa.",
+    origin: "Dragão Brasil - 192"
+  },
+  // Dragão Brasil - 212
+  { id: "Emboscada Oportuna",
+    name: "Emboscada Oportuna",
+    description: "Um gnoll que não sabe aproveitar uma brecha não é um gnoll de verdade. Quando ataca uma criatura analisada com Marca da Presa, o bônus em rolagens de dano concedido por sua habilidade Oportunista aumenta para +5.",
+    prerequisite: "gnoll.",
+    origin: "Dragão Brasil - 212"
+  },
+  { id: "Faro de Caçador",
+    name: "Faro de Caçador",
+    description: "Seu olfato é ainda mais aguçado, treinado para caça. Você recebe +5 em testes de Sobrevivência para rastrear e identificar criatura usando seu Faro. Se usar Marca da Presa contra o alvo dessas ações, seu custo diminui em –1 PM.",
+    prerequisite: "qualquer raça (ou herança moreau) que conceda a habilidade Faro.",
+    origin: "Dragão Brasil - 212"
+  },
+  // Dragão Brasil - 231
+  { id: "Arsenal do Deserto",
+    name: "Arsenal do Deserto",
+    description: "Você recebe +2 nas rolagens de dano com azagaias, cimitarras e lanças e considera essas armas como leves.",
+    origin: "Dragão Brasil - 231"
+  },
+  { id: "Escaramuça Distante",
+    name: "Escaramuça Distante",
+    description: "Você pode usar Escaramuça e Dança da Areia contra alvos em alcance médio.",
+    origin: "Dragão Brasil - 231"
+  },
+  { id: "Passo Duplo",
+    name: "Passo Duplo",
+    description: "Uma vez por rodada, se estiver usando Escaramuça ou Dança da Areia e usar a ação agredir para fazer um ataque corpo a corpo com uma arma leve, você pode gastar 2 PM para fazer um ataque adicional.",
+    prerequisite: "Dança da Areia ou Escaramuça, 5º nível de caçador.",
+    origin: "Dragão Brasil - 231"
+  },
+  { id: "Passos Precisos",
+    name: "Passos Precisos",
+    description: "Enquanto estiver usando Escaramuça ou Dança da Areia, você recebe +2 na margem de ameaça de seus ataques.",
+    origin: "Dragão Brasil - 231"
+  },
+  { id: "Tesouros da Natureza",
+    name: "Tesouros da Natureza",
+    description: "Sempre que for bem-sucedido em montar um acampamento em terreno natural, você encontra frutos, insetos ou outros recursos naturais que ajudam a recuperar as energias. Cada personagem acampado recupera 1 PM por patamar em que você está.",
+    origin: "Dragão Brasil - 231"
+  },
+  //#endregion
 
   //#region Tormenta20 - Jogo do Ano
   { id: "Ambidestria",
@@ -143,48 +274,7 @@ export const powersCacador: Power[] = [
   },
   //#endregion
 
-  //#region Dragão Brasil
-  // Dragão Brasil - 212
-  { id: "Emboscada Oportuna",
-    name: "Emboscada Oportuna",
-    description: "Um gnoll que não sabe aproveitar uma brecha não é um gnoll de verdade. Quando ataca uma criatura analisada com Marca da Presa, o bônus em rolagens de dano concedido por sua habilidade Oportunista aumenta para +5.",
-    prerequisite: "gnoll.",
-    origin: "Dragão Brasil - 212"
-  },
-  { id: "Faro de Caçador",
-    name: "Faro de Caçador",
-    description: "Seu olfato é ainda mais aguçado, treinado para caça. Você recebe +5 em testes de Sobrevivência para rastrear e identificar criatura usando seu Faro. Se usar Marca da Presa contra o alvo dessas ações, seu custo diminui em –1 PM.",
-    prerequisite: "qualquer raça (ou herança moreau) que conceda a habilidade Faro.",
-    origin: "Dragão Brasil - 212"
-  },
-  // Dragão Brasil - 231
-  { id: "Arsenal do Deserto",
-    name: "Arsenal do Deserto",
-    description: "Você recebe +2 nas rolagens de dano com azagaias, cimitarras e lanças e considera essas armas como leves.",
-    origin: "Dragão Brasil - 231"
-  },
-  { id: "Escaramuça Distante",
-    name: "Escaramuça Distante",
-    description: "Você pode usar Escaramuça e Dança da Areia contra alvos em alcance médio.",
-    origin: "Dragão Brasil - 231"
-  },
-  { id: "Passo Duplo",
-    name: "Passo Duplo",
-    description: "Uma vez por rodada, se estiver usando Escaramuça ou Dança da Areia e usar a ação agredir para fazer um ataque corpo a corpo com uma arma leve, você pode gastar 2 PM para fazer um ataque adicional.",
-    prerequisite: "Dança da Areia ou Escaramuça, 5º nível de caçador.",
-    origin: "Dragão Brasil - 231"
-  },
-  { id: "Passos Precisos",
-    name: "Passos Precisos",
-    description: "Enquanto estiver usando Escaramuça ou Dança da Areia, você recebe +2 na margem de ameaça de seus ataques.",
-    origin: "Dragão Brasil - 231"
-  },
-  { id: "Tesouros da Natureza",
-    name: "Tesouros da Natureza",
-    description: "Sempre que for bem-sucedido em montar um acampamento em terreno natural, você encontra frutos, insetos ou outros recursos naturais que ajudam a recuperar as energias. Cada personagem acampado recupera 1 PM por patamar em que você está.",
-    origin: "Dragão Brasil - 231"
-  },
-  //#endregion
+  
 
   
   { id: "Armadilha Alquímica",
