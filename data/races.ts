@@ -178,7 +178,7 @@ export const races: Race[] = [
       { attribute: "for", modifier: 2 },
       { attribute: "con", modifier: 1 },
       { attribute: "int", modifier: -1 },
-      { attribute: "sab", modifier: -2 }
+      { attribute: "sab", modifier: -1 }
     ],
     longevidade: "Normal",
     devotos: "Allihanna, Deus do Medo, Hippion, Keenn, Lamashtu, Megalokk, Sszzaas, Tauron",
@@ -254,6 +254,64 @@ export const races: Race[] = [
       { attribute: "con", modifier: -1 },
       { description: "Escolha +1 em dois atributos diferentes (exceto Constituição)" },
     ],
+  },
+  { id: "Drigg",
+    name: "Drigg",
+    origin: "Bestiário de Arton",
+    image: "/ameacas/drigg.png",
+    description: "Os pequenos seres que se esgueiram entre os juncos têm o porte de crianças humanas de corpo esguio e castanho, quase da cor da argila. Suas cabeças são grandes, com cabelo volumoso e espetado, bocas largas com dentes brancos e pontiagudos e sobrancelhas grossas. Vestem roupas simples, em uma combinação de materiais vegetais e trapos que parecem ter pertencido a outras pessoas.\nDriggs são seres ribeirinhos, descendentes distantes de fadas. Vivem em pequenas aldeias formadas por habitações de junco e palha, camufladas em meio à vegetação ou por vezes dentro da própria água, de forma semelhante a castores. Agressivos e territorialistas, alimentam-se de carne e tutano, demonstrando uma cruel preferência por presas inteligentes. São capazes de dialogar e negociar, mas costumam fazê-lo apenas quando estão em clara desvantagem.\nDriggs possuem uma predileção por ossos e usam esse material para fabricar utensílios, armas e outros apetrechos. Apesar de serem criaturas primitivas, o artesanato drigg é bastante valorizado por conjuradores, sobretudo necromantes.",
+    abilities: [
+      {
+        name: "Arsenal Primitivo",
+        description: "A CD para resistir aos venenos usados por você aumenta em +2 e você trata todas as armas primitivas (sem custo em T$, como bordão) ou de osso entalhado como ágeis."
+      },
+      {
+        name: "Faro",
+        description: "Você tem olfato apurado. Contra inimigos em alcance curto que não possa perceber, você não fica desprevenido e camuflagem total lhe causa apenas 20% de chance de falha."
+      },
+      {
+        name: "Ribeirinho Diminuto",
+        description: "Seu tamanho é Pequeno e seu deslocamento é 6m. Você recebe deslocamento de natação igual ao seu deslocamento terrestre e não sofre redução em deslocamento por terreno difícil natural."
+      }
+    ],
+    attributeModifiers: [
+      { attribute: "des", modifier: 2 },
+      { attribute: "sab", modifier: 1 },
+      { attribute: "for", modifier: -1 }
+    ],
+    longevidade: "Normal",
+    devotos: "Allihanna, Canastra, Hyninn, Megalokk, Nerelim, Oceano",
+  },
+  { id: "Khelkkar",
+    name: "Khelk'kar",
+    origin: "Bestiário de Arton",
+    image: "/ameacas/khelkkar.png",
+    description: "O monstro macabro tem um torso humano ligado ao corpo de um escorpião gigante. Em vez de mãos, ostenta duas pinças enormes. A pele quitinosa lembra uma armadura de partes amarelas e negras. A imensa cauda balouça ameaçadora com seu ferrão venenoso. Os olhos brilham fúria vermelha.\nA fronteira entre humanoide e monstro nem sempre é clara. Talvez os seres inteligentes mais próximos da selvageria completa de Megalokk sejam os apavorantes khelk’kar, mais conhecidos como homens-escorpiões. Não sem motivo, este é também o povo mais devotado a cultuá-lo; não muito tempo atrás, o próximo sumo-sacerdote do Deus dos Monstros era um membro desta raça horrenda.\nNações khelk’kar dominam vastos territórios nas Sanguinárias; no passado havia uma interdição divina imposta por Khalmyr, restringindo-os às montanhas, mas a destituição do Deus da Justiça como líder parece ter enfraquecido essa barreira. Hoje, grupos nômades podem ser encontrados por toda Arton.\nKhelk’kar não praticam qualquer forma de agricultura ou pecuária, vivendo apenas da caça — mas, diferentemente de outros povos caçadores, matam tudo aquilo que encontram na região, mesmo sem necessidade, por puro prazer violento. Quando todas as criaturas da área fogem ou se esgotam, eles apenas mudam-se para outro lugar. Esse modo de vida coloca os homens-escorpiões em constante conflito com outros povos, desde escaramuças localizadas a grandes batalhas campais.\nExistem casos raros de khelk’kar que rejeitam os modos violentos de Megalokk e abandonam (ou são banidos de) suas tribos, buscando caminhos menos inclementes. Entre estes, quase todos acabam se tornando aventureiros.",
+    abilities: [
+      {
+        name: "Fera das Sanguinárias",
+        description: "Você é uma criatura do tipo monstro e recebe imunidade a veneno e visão no escuro."
+      },
+      {
+        name: "Ferrão",
+        description: "Você possui uma arma natural de ferrão (dano 1d6, crítico x2, perfuração, mais veneno). Uma vez por rodada, quando usa a ação agredir para atacar com outra arma, pode gastar 1 PM para fazer um ataque corpo a corpo extra com esse ferrão. O veneno do ferrão causa perda de 1d6 PV."
+      },
+      {
+        name: "Pinças",
+        description: "Você possui duas pinças no lugar das mãos. Elas não permitem empunhar itens, mas você ainda pode manipulá-los de outras formas. Se a ação requerer um teste, porém, você sofre –2 nele. Além disso, se ambas as pinças estiverem livres, você pode usá-las como uma única arma natural (dano 1d10, crítico x2, corte). Uma vez por rodada, quando usa a ação agredir para atacar com outra arma, pode gastar 1 PM para fazer um ataque corpo a corpo extra com as pinças."
+      },
+      {
+        name: "Anatomia Incomum",
+        description: "Seu tamanho é Grande, seu deslocamento é 12m e você recebe deslocamento de escalada igual ao deslocamento terrestre. Entretanto, não pode vestir itens, a menos que sejam mágicos ou adaptados para você (o que demora um dia e custa 50% do preço do item, sem contar melhorias)."
+      }
+    ],
+    attributeModifiers: [
+      { attribute: "for", modifier: 2 },
+      { attribute: "con", modifier: 1 },
+      { attribute: "car", modifier: -2 }
+    ],
+    longevidade: "x2",
+    devotos: "Altair, Kallyadranoch, Lamashtu, Megalokk, O Deus do Medo",
   },
 
   //#endregion
@@ -983,7 +1041,7 @@ export const races: Race[] = [
   },
   //#endregion
 
-  //#region Dragáo Brasil
+  //#region Dragão Brasil
   // Dragão Brasil - 196
   { id: "Danim",
     name: "Danim",
@@ -1259,7 +1317,7 @@ export const races: Race[] = [
   },
   //#endregion
   
-  // Duelo de Dragões
+  //#region Duelo de Dragões
   { id: "Naidora",
     name: "Naidora",
     origin: "Duelo de Dragões",
@@ -1287,6 +1345,7 @@ export const races: Race[] = [
     longevidade: "x5.",
     devotos: "Hyninn, Kallyadranoch, Nimb.",
   },
+  //#endregion
 
   // Ameaças de Arton
   { id: "Meio-Orc",
@@ -1560,6 +1619,14 @@ export const races: Race[] = [
         {
           name: "Chassi Dourado",
           description: " Carisma +2, Força +1. Você pode gastar 1 PM para marcar uma criatura em alcance curto como culpada. Até o fim da cena, ou até você usar esta habilidade em outra criatura, você sempre sabe onde a criatura culpada está e, uma vez por rodada, um de seus ataques contra essa criatura causa +1d6 pontos de dano de luz.\nEmbora inevitáveis sejam criados com um único propósito e não tenham o livre arbítrio necessário para se tornarem aventureiros plenos, é possível encontrar golens feitos a partir de partes e peças de um desses seres. Se você tiver o suplemento Ameaças de Arton, esses inevitáveis podem ser usados como um tipo de chassi para golens despertos."
+        },
+        {
+          name: "Palha",
+          description: "Força +1 e Destreza +1. Você recebe redução de dano 5/corte ou fogo e +2 em Furtividade em florestas, e pode lançar Controlar Plantas (CD For); caso aprenda novamente essa magia, seu custo diminui em –1 PM. Entretanto, você não pode escolher um tamanho inicial maior que Médio."
+        },
+        {
+          name: "Topiaria",
+          description: "Destreza +2, Sabedoria +1 e Inteligência –1. Você recebe Natureza Vegetal e +2 em testes para agarrar e desarmar. Além disso, pode gastar uma ação de movimento para se posicionar como uma planta. Enquanto você permanecer nessa posição e completamente imóvel, outras criaturas precisam passar em um teste de Percepção (oposto por sua Enganação ou Furtividade com um bônus de +10) para perceber que você é uma criatura. Por fim, você não pode escolher elemental (fogo) ou vapor como sua fonte de energia."
         },
       ]
     },

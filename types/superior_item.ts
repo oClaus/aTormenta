@@ -33,6 +33,7 @@ export type MaterialType =
   | "Necrotaurite"
   | "Cera de Abelha-Grifo"
   | "Carapaça de Ankthyr"
+  | "Osso Entalhado"
   | "Quitina Razza";
 
 export type MaterialItemCategory = 

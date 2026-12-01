@@ -15,10 +15,6 @@ export const mounts: Mount[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Bestiário de Arton
   { id: "Abelha-Grifo",
     name: "Abelha-Grifo",
@@ -113,10 +109,6 @@ export const mounts: Mount[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Duelo de Dragões
   { id: "Corcel de Comando ",
     name: "Corcel de Comando ",
@@ -130,10 +122,6 @@ export const mounts: Mount[] = [
     },
   },
   //#endregion
-
-
-
-
 
   //#region Dragão Brasil
   // Dragão Brasil - 193
@@ -186,10 +174,6 @@ export const mounts: Mount[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Tormenta20 - Jogo do Ano
   { id: "Cavalo ",
     name: "Cavalo ",
@@ -238,10 +222,6 @@ export const mounts: Mount[] = [
     },
   },
   //#endregion
-
-
-
-
 
   //#region Ameaças de Arton
   { id: "Sapo Atroz ",
@@ -699,8 +679,6 @@ export const mounts: Mount[] = [
 
   
 
-
-  
   
   { id: "Pegaso",
   name: "Pégaso",

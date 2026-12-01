@@ -31,6 +31,19 @@ export const materialPrices: MaterialPriceRow[] = [
     description_escudo: "Exige uma peça e concede RD 1.",
     origin: "Bestiário de Arton"
   },
+  {
+    material: "Osso Entalhado",
+    Arma: "+T$ 300",
+    "Armadura Leve": "+T$ 300",
+    "Armadura Pesada": "+T$ 300",
+    Escudo: "+T$ 300",
+    Esotéricos: "+T$ 300",
+    description: "Ossos especialmente tratados pelos driggs. (Somente pode ser fábricado por Driggs com poder Artesão de Ossos e raramente são vendidos fora de sua aldeia.)",
+    description_arma: "Um veneno aplicado na arma não desaparece ao fim da cena (ele ainda acaba ao acertar um ataque).",
+    description_armadura: "Você pode aplicar uma dose de veneno de contato no item como se fosse uma arma. Quando uma criatura faz um ataque corpo a corpo contra você, você pode gastar esse veneno para aplicá-lo nesse atacante.",
+    description_esoterico: "Você pode aplicar uma dose de veneno de contato no item como se fosse uma arma. Quando usa uma magia de necromancia em uma única criatura, você pode gastar esse veneno para aplicá-lo nesse alvo.",
+    origin: "Bestiário de Arton"
+  },
   //#endregion
 
   //#region Tormenta20 - Jogo do Ano

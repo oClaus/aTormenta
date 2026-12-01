@@ -5,7 +5,7 @@ export const spells: Spell[] = [
   { id: "Megalon",
     name: "Megalon",
     type: "Universal",
-    school: "Encantamento",
+    school: "Transmutação",
     circle: 3,
     execution: "Padrão",
     range: "Toque",

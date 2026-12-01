@@ -8,7 +8,57 @@ export const powersGeraisRaca: Power[] = [
     prerequisite: "Salamandra, 7º nível de personagem.",
     origin: "Bestiário de Arton"
   },
+  { id: "Artesão de Ossos",
+    name: "Artesão de Ossos",
+    description: "Você sabe como empregar as técnicas de artesanato de ossos dos driggs em qualquer item que consiga fabricar.",
+    prerequisite: "Drigg.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Braços Mutantes",
+    name: "Braços Mutantes",
+    description: "Você desenvolveu dois braços extras com mãos funcionais. Eles podem empunhar itens normalmente, mas não fornecem ações ou ataques extras.",
+    prerequisite: "Khelk'kar.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Cauda Preênsil",
+    name: "Cauda Preênsil",
+    description: "Sua cauda funciona como um braço adicional. Isso permite empunhar um objeto, mas não concede ações extras. Se usá-la para empunhar uma arma leve, quando faz um ataque com a cauda, você pode substituir esse ataque por um ataque com a arma empunhada.",
+    prerequisite: "Nagah ou Salamandra.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Chifrada Revidante",
+    name: "Chifrada Revidante",
+    description: "Uma vez por rodada, quando sofre dano de um ataque corpo a corpo enquanto está em fúria, você pode gastar 1 PM para fazer um ataque de chifres contra o atacante.",
+    prerequisite: "Fúria ou Fúria Divina, arma natural de chifres fornecida por uma habilidade de raça.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Galope Atropelador",
+    name: "Galope Atropelador",
+    description: "Você pode gastar 2 PM e uma ação completa para percorrer até o dobro do seu deslocamento; isso permite passar pelo espaço ocupado por inimigos menores que você, mas não permite passar duas vezes pelo mesmo espaço. Criaturas nos espaços percorridos sofrem dano igual ao dano de seu ataque com cascos e ficam caídas (Reflexos CD For reduz à metade e evita a condição).",
+    prerequisite: "arma natural de cascos fornecida por uma habilidade de raça.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Magia Sedutora",
+    name: "Magia Sedutora",
+    description: "Criaturas que possam se sentir fisicamente atraídas por você sofrem –2 em testes de resistência contra suas magias.",
+    prerequisite: "Lâmia ou Nagah, Car 1.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Marca de Beluhga",
+    name: "Marca de Beluhga",
+    description: "Você pode gastar 1 PM para criar uma camada de gelo sobre um de seus itens. Esta camada dura até o fim da cena e concede os benefícios da melhoria gelo eterno (Tormenta20, p.166), cumulativo com outros materiais especiais.",
+    prerequisite: "Elfo-do-Gelo.",
+    origin: "Bestiário de Arton"
+  },
+  { id: "Pressionar",
+    name: "Pressionar",
+    description: "Se estiver agarrando uma criatura com suas pinças, no início de cada um de seus turnos você causa o dano das pinças automaticamente nessa criatura. Sempre que rolar o resultado máximo em um desses dados de dano, você rola um dado extra, repetindo o processo a cada resultado máximo até um total de vezes igual ao valor máximo do dado.",
+    prerequisite: "Khelk'kar.",
+    origin: "Bestiário de Arton"
+  },
   //#endregion
+
+
   { id: "Ajudante Nato",
     name: "Ajudante Nato",
     description: "Quando você passa em um teste para ajudar, o bônus fornecido aumenta em +1. Além disso, se você estiver flanqueando um inimigo, o bônus que seus aliados recebem em testes de ataque contra esse inimigo por flanquear aumenta em +1 (para um total de +3). ",

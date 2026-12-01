@@ -11,10 +11,6 @@ export const alchemy: Alchemy[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Bestiário de Arton
   { id: "Veneno Ósseo",
     name: "Veneno Ósseo",
@@ -30,6 +26,14 @@ export const alchemy: Alchemy[] = [
     description: "Estas línguas esbranquiçadas só podem ser obtidas do cadáver de uma fera-da-desgraça e não podem ser fabricadas normalmente. Uma língua amaldiçoada fornece +2 na CD de magias de necromancia e, se usada para lançar Rogar Maldição, também diminui seu custo em –2 PM.",
     origin: "Bestiário de Arton",
     price: "T$ 150",
+    spaces: "0,5"
+  },
+  {  id: "Bomba Óssea",
+    name: "Bomba Óssea",
+    type: "Venenos",
+    description: "Um frasco com uma mistura de veneno e farelo de osso. Para usá-lo, você gasta uma ação padrão e o arremessa em um ponto em alcance curto. Criaturas a até 3m desse ponto perdem 4d4 pontos de vida por veneno e ficam sangrando (Fortitude CD Des reduz à metade e evita a condição). (Somente pode ser fábricado por Driggs com poder Artesão de Ossos e raramente são vendidos fora de sua aldeia.)",
+    origin: "Bestiário de Arton",
+    price: "T$ 30",
     spaces: "0,5"
   },
   //#endregion
