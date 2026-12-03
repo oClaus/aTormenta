@@ -401,6 +401,45 @@ label{color:rgba(var(--ink-rgb),.7)}
 @media(max-width:700px){.calh{display:none}.calrow{grid-template-columns:1fr auto auto;grid-template-areas:"n b t" "c r a"}.calrow>span:nth-child(1){grid-area:n}.calrow>span:nth-child(2){grid-area:b}.calrow>span:nth-child(3){grid-area:c;justify-self:start}.calrow>span:nth-child(4){grid-area:r}.calrow>span:nth-child(5){grid-area:a}.calrow>span:nth-child(6){grid-area:t}.rolls{grid-template-columns:repeat(3,1fr)}}
 .gal.noimg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.gal.noimg .gc{border-radius:40px 40px 3px 3px}.gal.noimg .gcp{aspect-ratio:auto;height:70px}.gal.noimg .ini{font-size:1.4rem}
 .gdi.noimg{aspect-ratio:1;max-width:160px}
+
+/* ===== Poderes: um quadro só ===== */
+.pwact{margin:4px 0 12px}
+.pwdraft{margin-bottom:14px}.pwdraft>label{margin-bottom:8px}
+.pwf{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:4px;border-bottom:1px solid rgba(var(--gilt-rgb),.25);scrollbar-width:thin}
+.pwf button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font:600 .88rem "Crimson Pro",Georgia,serif;letter-spacing:0;background:transparent;border:1px solid rgba(var(--gilt-rgb),.35);color:inherit}
+.pwf button small{font-size:.75rem;padding:0 6px;border-radius:999px;background:rgba(var(--gilt-rgb),.15)}
+.pwf button.on{background:rgba(var(--gilt-rgb),.22);border-color:var(--gilt);color:var(--heading)}
+.pwg{display:flex;align-items:center;gap:10px;margin:16px 0 2px;font:700 .78rem Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gilt)}
+.pwg::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--gilt-rgb),.4),transparent)}
+.pwg small{order:2;font:600 .75rem "Crimson Pro",serif;letter-spacing:0;color:var(--mute)}
+.pwl .spl:last-child{border-bottom:0}
+.pwe{margin:10px 0 2px;color:var(--mute);font-style:italic}
+/* Divindade: poderes concedidos */
+.dpw{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.dpc{position:relative;display:flex;flex-direction:column;gap:4px;margin:0;padding:10px 12px 10px 38px;border:1px solid rgba(var(--gilt-rgb),.3);border-radius:3px;background:rgb(var(--card-rgb));cursor:pointer;font-weight:400}
+.dpc input{position:absolute;left:12px;top:13px}
+.dpc.on{border-color:var(--gilt);box-shadow:inset 3px 0 0 var(--gilt);background:rgba(var(--gilt-rgb),.08)}
+.dpc.ja{opacity:.6;cursor:default}
+.dph{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.dph b{font:700 .98rem Cinzel,serif;color:var(--heading)}.dph em{font-size:.8rem;color:var(--gilt)}
+.dpd{font-size:.95rem;line-height:1.45}
+.dpc .pkpre,.dpc .pkmeta{margin:0;font-size:.85rem}
+/* Classe: perícias */
+.skb{display:grid;gap:8px;padding:10px 12px;border:1px solid rgba(var(--gilt-rgb),.3);border-radius:3px;background:rgb(var(--card-rgb))}
+.skb h4.sub{margin:0!important}
+.skr{display:grid;gap:4px}.skr>small{color:var(--mute);font-size:.82rem}.skr>small b{margin-left:6px;color:var(--heading)}.skr>small b.ok{color:var(--gilt)}
+.skc{padding:4px 10px;border-radius:999px;font:600 .88rem "Crimson Pro",Georgia,serif!important;letter-spacing:0;border:1px solid rgba(var(--gilt-rgb),.4);background:transparent;color:inherit}
+.skc.fix,.skc.on{background:rgba(var(--gilt-rgb),.25);border-color:var(--gilt)}
+.skc.fix{cursor:default}.skc:disabled{opacity:.35;cursor:not-allowed}
+.sko{align-self:center;font-size:.85rem;color:var(--mute)}
+
+/* Origem: benefícios */
+.dpc>input[type=checkbox]{position:absolute;left:12px;top:13px}
+.dpc.off{opacity:.45}
+.dpc select{margin:4px 0;max-width:100%}
+.gdt .skr{margin-bottom:6px}
+label.skc{display:inline-flex;align-items:center;cursor:pointer;margin:0}
+label.skc.off{opacity:.35;cursor:not-allowed}
+h4.sub small b{color:var(--heading)}h4.sub small b.ok{color:var(--gilt)}
 </style>
 </head>
 <body>
@@ -660,7 +699,16 @@ pericias:c=>`<section class="card"><h2>Perícias</h2><div class="sks">${SK.map((
 };
 const amr=m=>[m.atq?'ataque '+sg(+m.atq):'',m.dano?'dano '+sg(+m.dano):'',m.dados?'+'+m.dados:''].filter(Boolean).join(', ');
 const pickAM=(c,a,i,l)=>{const op=[...c.poderes,...c.itens].filter(p=>p.macro&&(fe(p,'ataque')||fe(p,'dano'))&&!(a.macros||[]).some(m=>m.src===p.id));return op.length?`<div class="bar" style="margin-top:6px"><select data-pull="${i}" aria-label="Macro de habilidade, poder ou item">${op.map(p=>`<option value="${p.id}">${esc(p.nome||'Sem nome')}: ${esc(amr({atq:fe(p,'ataque'),dano:fe(p,'dano')}))}</option>`).join('')}</select><button data-a="pullm" data-l="${l}" data-pi="${i}">Puxar macro</button></div>`:'<p class="hint">Para puxar um macro aqui, crie um poder, habilidade ou item com macro e efeito de Ataque ou Dano.</p>'};
-const pwPane=(c,cats,t,h)=>`<section class="card"><h2>${t}</h2><p class="hint">${h} Escreva no quadro “Adicionar”, marque se quer na ficha inicial e toque em Adicionar à lista. Depois, toque no nome para ler ou em Editar para mudar.</p>${cats.map(k=>{const di=CATS.indexOf(k),list=c.poderes.map((p,i)=>[p,i]).filter(([p])=>p.cat===k);return `${cats.length>1?`<h3 class="sub">${k}</h3>`:''}${k==='Divindade'?`<label>Obrigações &amp; Restrições<textarea data-p="obrig" rows="3" placeholder="Obrigações e restrições da sua divindade">${esc(c.obrig)}</textarea></label>`:''}${S.dro[di]?card('dr',S.dr[di],di):`<div class="bar"><button class="pri" data-a="dro" data-pi="${di}">${cats.length>1?'Adicionar em '+k:'Adicionar habilidade'}</button>${String(S.dr[di].nome).trim()||String(S.dr[di].efeito).trim()?'<span class="hint" style="align-self:center;margin:0">Rascunho guardado</span>':''}</div>`}<h3 class="sub">Adicionados${list.length?` (${list.length})`:''}</h3>${list.map(([p,i])=>p.id===S.ed?card('poderes',p,i):row(p,0,i)).join('')||'<p class="hint">Nada adicionado ainda.</p>'}`}).join('')}</section>`;
+const pwPane=(c,cats,t,h,top)=>{const multi=cats.length>1,all=c.poderes.map((p,i)=>[p,i]).filter(([p])=>cats.includes(p.cat)),f=multi&&cats.includes(S.pf)?S.pf:'',list=f?all.filter(([p])=>p.cat===f):all,
+  od=cats.map(k=>CATS.indexOf(k)).find(di=>S.dro[di]),defd=CATS.indexOf(f||(multi?'Gerais':cats[0])),cnt=k=>all.filter(([p])=>p.cat===k).length;
+  const groups=f||!multi?[[f||cats[0],list]]:cats.map(k=>[k,list.filter(([p])=>p.cat===k)]).filter(([,l])=>l.length);
+  return `<section class="card pwbox"><h2>${t}</h2>${h?`<p class="hint">${h}</p>`:''}
+  <div class="bar pwact">${top||''}${od==null?`<button data-a="dro" data-pi="${defd}">Escrever à mão</button>`:''}</div>
+  ${od!=null?`<div class="pwdraft">${multi?`<label>Categoria<select data-pdc="${od}">${cats.map(k=>`<option${CATS[od]===k?' selected':''}>${k}</option>`).join('')}</select></label>`:''}${card('dr',S.dr[od],od)}</div>`:''}
+  ${multi&&all.length?`<div class="pwf" role="tablist">${[['','Todos',all.length],...cats.filter(k=>cnt(k)||k===f).map(k=>[k,k,cnt(k)])].map(([v,l,n])=>`<button class="${f===v?'on':''}" data-a="pf" data-v="${v}" role="tab" aria-selected="${f===v}">${l}<small>${n}</small></button>`).join('')}</div>`:''}
+  ${all.length?groups.map(([k,l])=>`${multi&&!f?`<h3 class="pwg"><span>${k}</span><small>${l.length}</small></h3>`:''}<div class="pwl">${l.map(([p,i])=>p.id===S.ed?card('poderes',p,i):row(p,0,i)).join('')}</div>`).join(''):`<p class="pwe">${multi?'Nenhum poder ainda. Escolha no A-Tormenta ou escreva à mão.':'Nenhuma habilidade ainda.'}</p>`}
+  </section>`};
+const obrigBox=c=>`<section class="card"><h2>${c.divindade?'Devoto de '+esc(c.divindade):'Divindade'}</h2><label>Obrigações &amp; Restrições<textarea data-p="obrig" rows="3" placeholder="Obrigações e restrições da sua divindade">${esc(c.obrig)}</textarea></label></section>`;
 const ITOP=c=>`<section class="card"><div class="bar" style="margin-bottom:12px"><button class="${S.itab==='tib'?'':'pri'}" data-a="itab" data-v="itens">Itens</button><button class="${S.itab==='tib'?'pri':''}" data-a="itab" data-v="tib">Tibares</button></div><div class="row s"><div><label>Espaço usado</label><b class="out" data-o="esp"></b></div><div><label>Tibares</label><b class="out" data-o="tib"></b></div></div></section>`;
 const TIB=c=>{const f=S.tf||(S.tf={desc:'',v:''}),L=c.tib.map((e,i)=>[e,i]).reverse(),ver=S.tibAll?L:L.slice(0,8);return `<section class="card"><h2>Tibares (T$)</h2><div class="row s"><div><label>Saldo</label><b class="out" data-o="tib"></b></div></div><p class="hint">Se o valor veio em cobre (TC), coloque em centavos; se veio em ouro (TO), coloque vezes 10.</p>
   <h3 class="sub">Adicionar ou tirar</h3><div class="tbf"><label>Descrição<input data-tf="desc" value="${esc(f.desc)}" placeholder="Opcional: loot, compra, pagamento"></label><label>Valor (T$)<input type="number" step="any" min="0" data-tf="v" value="${esc(f.v)}"></label><button class="pri" data-a="tibadd">Adicionar</button><button data-a="tibsub">Tirar</button></div>
@@ -697,7 +745,7 @@ const acEd=(c,a,l,i)=>{const d=`data-l="${l}" data-pi="${i}"`,lv=a.tipo==='Mági
 const rowA=(a,i)=>`<details class="spl" data-sid="${a.id}"${OP[a.id]?' open':''}><summary><span class="spn">${esc(a.nome||'Sem nome')}</span><small>${esc(a.tipo)}</small></summary><div class="spb"><dl class="spm"><div><dt>Ataque</dt><dd data-o="ac:${i}:atq"></dd></div><div><dt>Dano</dt><dd data-o="ac:${i}:dano"></dd></div>${a.crit?`<div><dt>Crítico</dt><dd>${esc(a.crit)}</dd></div>`:''}${a.tdano?`<div><dt>Tipo</dt><dd>${esc(a.tdano)}</dd></div>`:''}${a.alc?`<div><dt>Alcance</dt><dd>${esc(a.alc)}</dd></div>`:''}</dl>${a.obs?`<p class="spd">${esc(a.obs)}</p>`:''}${(a.macros||[]).length?`<p class="hint">Macros: ${esc(a.macros.map(m=>rm(C(),m).nome||'Bônus').join(', '))}</p>`:''}<div class="bar"><button data-a="edp" data-id="${a.id}">Editar</button></div></div></details>`;
 const PANES={
 ficha:c=>`${IDN(c)}${ED?`<section class="card"><h2>Montar a ficha</h2><p class="hint">Use ▲ e ▼ para mudar a ordem e “Ocultar” para tirar o que você não usa. Ou comece por um modelo:</p><div class="bar"><button data-a="lpre" data-v="padrao">Padrão</button><button data-a="lpre" data-v="marcial">Marcial: ações primeiro</button><button data-a="lpre" data-v="conjurador">Conjurador: magias primeiro</button><button class="pri" data-a="led">Concluir</button></div></section>`:''}${c.layout.map((l,i)=>{if(!l.on&&!ED)return '';const h=FB[l.id](c);return ED?`<div class="lw${l.on?'':' off'}"><div class="lbar"><b>${LAYT[l.id]}</b><span><button class="ghost" data-a="lup" data-id="${l.id}"${i===0?' disabled':''} aria-label="Subir">▲</button><button class="ghost" data-a="ldn" data-id="${l.id}"${i===c.layout.length-1?' disabled':''} aria-label="Descer">▼</button><button class="${l.on?'ghost':'pri'}" data-a="lvis" data-id="${l.id}">${l.on?'Ocultar':'Mostrar'}</button></span></div>${h}</div>`:h}).join('')}`,
-habilidades:c=>habTop(c)+pwPane(c,['Habilidades de classe'],'Habilidades de classe','Habilidades que sua classe dá a cada nível. Marque “Tem macro” nas que alteram a ficha: elas aparecem na aba Ficha com o nome da habilidade.'),
+habilidades:c=>pwPane(c,['Habilidades de classe'],'Habilidades de classe','As habilidades que suas classes liberam entram sozinhas quando você escolhe a classe ou sobe de nível pelos botões + e −. Toque no nome para ler, ativar o macro ou editar.',`<button class="pri" data-a="synch">Receber habilidades do nível</button>`),
 basico:c=>`
   <section class="card top"><div class="ph big" data-a="foto" title="Trocar foto" role="button" tabindex="0">${foto(c)}</div>
     <div class="f2">${inp(c,'nome','Nome')}<div><label>Nível total</label><div class="out" data-o="nivel"></div></div>${c.foto?'<div><label>Foto</label><button class="ghost" data-a="rmfoto">Remover foto</button></div>':''}</div></section>
@@ -718,7 +766,7 @@ basico:c=>`
 pericias:c=>`<section class="card"><h2>Perícias</h2><p class="hint">Metade do nível: <b data-o="meio"></b>. Bônus de treino: <b data-o="trein"></b>. Perícias que só treinados usam aparecem com traço até você marcar o treino. Se algum poder permitir usar outro atributo em uma perícia, troque na lista ao lado do nome.</p>
   <div class="sks">${SK.map(([nm,a,f])=>`<div class="sk"><input type="checkbox" data-p="pericias.${nm}.t" ${get(c,'pericias.'+nm+'.t')?'checked':''} aria-label="Treinada: ${nm}"><span>${nm}${f.includes('T')?' *':''}${f.includes('A')?' -':''}</span><select data-p="pericias.${nm}.a" aria-label="Atributo de ${nm}">${opts(ATTRS,get(c,'pericias.'+nm+'.a')||a)}</select><b data-o="s:${nm}"></b><input type="number" data-n="1" data-p="pericias.${nm}.o" value="${get(c,'pericias.'+nm+'.o')||0}" aria-label="Outros bônus: ${nm}"></div>`).join('')}</div>
   <p class="hint">* só treinada. - sofre a penalidade de armadura. A última coluna são outros bônus fixos.</p></section>`,
-poderes:c=>podTop(c)+pwPane(c,CATS.filter(k=>k!=='Habilidades de classe'),'Poderes','Poderes de classe, raça, origem, gerais e mais. Marque “Tem macro” para ativar o efeito na aba Ficha.'),
+poderes:c=>pwPane(c,CATS.filter(k=>k!=='Habilidades de classe'),'Poderes',podHint(c),`<button class="pri" data-a="pkp">Escolher no A-Tormenta</button>`)+obrigBox(c),
 combate:c=>`<section class="card"><h2>Ações de combate</h2><p class="hint">O teste de ataque é automático: 1d20 + Luta (corpo a corpo) ou Pontaria (à distância e arremesso). No corpo a corpo e no arremesso o dano soma a Força; disparo não soma. Você só informa os dados e os bônus. Para poderes que trocam o atributo, use “trocar”; para somar mais de um atributo, marque “Somar ao ataque” ou “Somar ao dano”. Toque em Adicionar ação, preencha e toque em Adicionar à lista. Depois, toque no nome para ler ou em Editar para mudar.</p>${S.dao?acEd(c,S.da,'da',0):`<div class="bar"><button class="pri" data-a="dao">Adicionar ação</button>${String(S.da.nome).trim()?'<span class="hint" style="align-self:center;margin:0">Rascunho guardado</span>':''}</div>`}${c.acoes.length?`<h3 class="sub">Adicionadas (${c.acoes.length})</h3>`:''}${c.acoes.map((a,i)=>a.id===S.ed?acEd(c,a,'acoes',i):rowA(a,i)).join('')}</section>`,
 magias:c=>`<section class="card"><h2>CD das magias</h2><div class="row s"><label>Atributo<select data-p="cd.atrib">${opts(ATTRS,c.cd.atrib)}</select></label>${inp(c,'cd.outros','Outras fontes','number')}<div><label>CD</label><div class="out" data-o="cd"></div></div></div><p class="hint">CD = 10 + metade do nível + modificador do atributo + outras fontes.</p></section>
   <section class="card"><h2>Magias</h2><p class="hint">Toque em Escolher magia no A-Tormenta para ver as que sua classe pode lançar (ou todas) e adicionar com um toque, já com os aprimoramentos. Se preferir, escreva à mão. Depois, toque no nome para ler ou em Editar para mudar.</p>
@@ -752,6 +800,7 @@ function sheet(){
 document.addEventListener('input',e=>{
   const t=e.target,c=C();if(!c)return;
   if(pkInput(t))return;
+  if(t.dataset.pdc!==undefined){const o=+t.dataset.pdc,n=CATS.indexOf(t.value);if(n<0||n===o)return;S.dr[n]={...S.dr[o],cat:t.value};S.dr[o]=fixM({cat:CATS[o]});S.dro[o]=false;S.dro[n]=true;sheet();return}
   if(t.dataset.calra!==undefined){const k=c.calc,r=k.rolA={...k.rolA};if(t.value==='')delete r[t.dataset.calra];else{Object.keys(r).forEach(x=>{if(r[x]===+t.value)delete r[x]});r[t.dataset.calra]=+t.value}calcApply(c);save();sheet();return}
   if(t.tagName==='TEXTAREA'&&t.offsetParent)grow(t);
   if(t.dataset.p){set(c,t.dataset.p,t.type==='checkbox'?t.checked:t.dataset.n?(t.value===''?0:+t.value):t.value);after()}
@@ -805,6 +854,8 @@ document.addEventListener('click',e=>{
   else if(a==='itab'){S.itab=t.dataset.v;sheet()}
   else if(a==='tfix'){p.fixo=t.checked;save();sheet()}
   else if(a==='addd'){const k=+t.dataset.pi,d=S.dr[k];if(!String(d.nome).trim()&&!String(d.efeito).trim()){toast('Escreva o nome ou a descrição antes de adicionar.');return}c.poderes.push({...d,id:uid(),ativo:false,efs:d.efs.map(e=>({...e}))});S.dr[k]=fixM({cat:d.cat});S.dro[k]=false;save();sheet();toast('Adicionado à lista.')}
+  else if(a==='pkskl'){const d=clsOf(c.classes[0]);if(d)pkOpen('classe',{ci:0,open:d.name,sync:false})}
+  else if(a==='pf'){S.pf=t.dataset.v;sheet()}
   else if(a==='dro'){const k=+t.dataset.pi;S.dro[k]=!S.dro[k];sheet();if(S.dro[k]){const n=document.querySelector('[data-l=dr][data-pi="'+k+'"][data-k=nome]');if(n)n.focus()}}
   else if(a==='edp'){S.ed=t.dataset.id;sheet()}
   else if(a==='done'){S.ed=null;save();sheet()}
@@ -989,9 +1040,8 @@ const clsRow=(c,k,i)=>{const d=clsOf(k);return `<div class="crow">${tile('classe
   <details class="adjn"><summary>Ajustar números</summary><div class="ef3">${i===0?`<label>PV inicial<input type="number" data-n="1" data-p="classes.0.pvIni" value="${k.pvIni}"></label>`:''}<label>PV por nível<input type="number" data-n="1" data-p="classes.${i}.pvNivel" value="${k.pvNivel}"></label><label>PM por nível<input type="number" data-n="1" data-p="classes.${i}.pmNivel" value="${k.pmNivel}"></label></div></details>
   ${c.classes.length>1?`<button class="ghost" data-a="delc" data-ci="${i}">Remover classe</button>`:''}</div></div>`};
 const clsInfo=c=>{const k=c.classes[0],d=clsOf(k);if(!d)return '';const man=d.skills.mandatory.map(s=>s.trim()),ou=man.filter(s=>/\sou\s/.test(s)),fixa=man.filter(s=>!/\sou\s/.test(s)).map(s=>skillOf(s)||s);
-  return `<div class="cinfo"><b>Perícias e proficiências de ${esc(d.name)}</b><span>Treinadas: ${esc(fixa.join(', '))}${ou.length?'; escolha '+esc(ou.join('; ')):''}; e mais ${d.skills.optional.count} entre ${esc(d.skills.optional.skills.join(', '))}. Marque na aba Perícias.</span><span>Proficiências: ${esc(d.proficiency)}</span>${c.classes.length>1?'<span>Multiclasse: as classes seguintes não dão perícias nem proficiências.</span>':''}</div>`};
-const habTop=c=>`<section class="card"><h2>Do A-Tormenta</h2><p class="hint">As habilidades que suas classes liberam até o nível atual entram sozinhas quando você escolhe a classe ou sobe de nível pelos botões + e −. Se mudou o nível de outro jeito, toque abaixo. Nada é apagado.</p><div class="bar"><button class="pri" data-a="synch">Receber habilidades do nível</button>${online()?'':'<span class="hint" style="align-self:center;margin:0">Abra a ficha pelo A-Tormenta para usar.</span>'}</div></section>`;
-const podTop=c=>{const n=slots(c),pc=c.poderes.filter(p=>p.cat==='Poderes de classe').length;return `<section class="card"><h2>Escolher no A-Tormenta</h2><p class="hint">Veja os poderes da sua classe, os gerais, os concedidos da sua divindade e os de outras classes, com o que fazem e os pré-requisitos. ${n?`Até o seu nível, suas classes dão <b>${n}</b> escolha(s) de poder (cada uma pode ser trocada por um poder geral). Na ficha: ${pc} de classe.`:''}</p><div class="bar"><button class="pri" data-a="pkp">Escolher poder</button></div></section>`};
+  return `<div class="cinfo"><b>Perícias e proficiências de ${esc(d.name)}</b><span>Treinadas: ${esc(fixa.join(', '))}${ou.length?'; escolha '+esc(ou.join('; ')):''}; e mais ${d.skills.optional.count} entre ${esc(d.skills.optional.skills.join(', '))}. </span><span>Proficiências: ${esc(d.proficiency)}</span>${c.classes.length>1?'<span>Multiclasse: as classes seguintes não dão perícias nem proficiências.</span>':''}<div class="bar"><button data-a="pkskl">Escolher perícias da classe</button></div></div>`};
+const podHint=c=>{const n=slots(c),pc=c.poderes.filter(p=>p.cat==='Poderes de classe').length;return 'Toque no nome para ler, ativar o macro ou editar.'+(n?` Até o seu nível, suas classes dão <b>${n}</b> escolha(s) de poder (cada uma pode virar um poder geral). Você tem ${pc} de classe.`:'')};
 
 // ==== Seletor (janela por cima da ficha) ====
 const NEED={classe:['classes'],raca:['racas'],origem:['origens','poderes'],deus:['deuses','poderes'],poder:['classes','poderes','deuses'],magia:['classes','magias'],item:['itens']};
@@ -1001,10 +1051,10 @@ function pkOpen(kind,extra){S.pk={kind,q:'',loading:true,full:{},...extra};pkRen
   Promise.all(NEED[kind].map(dados)).then(()=>{if(!S.pk)return;S.pk.loading=false;pkInit();pkRender()}).catch(()=>{if(!S.pk)return;S.pk.loading=false;S.pk.erro=online()?'Não foi possível carregar os dados do A-Tormenta. Tente de novo em instantes.':'Para escolher na galeria, abra a ficha pelo A-Tormenta (a-tormenta.vercel.app/fichas-t20.html). Aberta direto do computador, ela não consegue ler os dados.';pkRender()});
 }
 function pkInit(){const c=C(),k=S.pk;
-  if(k.kind==='poder'){const mine=[...new Set(c.classes.map(clsOf).filter(Boolean).map(d=>d.powersSlug).filter(Boolean))],d=deusOf(c);k.mine=mine;k.deus=d&&d.grantedPowers.length?d:null;k.g=k.g||mine[0]||(k.deus?'deus':'g:gerais')}
+  if(k.kind==='poder'){const mine=[...new Set(c.classes.map(clsOf).filter(Boolean).map(d=>d.powersSlug).filter(Boolean))],d=deusOf(c);k.mine=mine;k.deus=d&&deusPow(d).length?d:null;k.g=k.g||mine[0]||(k.deus?'deus':'g:gerais')}
   if(k.kind==='magia'){const cap=spellCaps(c);k.m=cap.tipos.size?'classe':'todas';k.c='';k.t=''}
   if(k.kind==='item'){k.acao=true;k.vestir=true;k.cat=k.cat||''}
-  if(k.kind==='classe'){k.sync=true}
+  if(k.kind==='classe'){k.sync=true;if(k.open){const d=CLS().find(x=>x.name===k.open);if(d)skInit(k,d,c)}}
   if(k.kind==='raca'){k.habs=true}
 }
 function pkClose(){S.pk=null;$('#pk').hidden=true;$('#pk').innerHTML='';document.body.style.overflow=''}
@@ -1023,9 +1073,9 @@ function pkControls(){const k=S.pk,c=C(),q=`<input data-pkq type="search" placeh
 function pkGroups(){const k=S.pk,P=API.__P||{},cls=P.classes||[],ger=P.gerais||[];
   const chip=(v,t,n)=>`<button class="${k.g===v?'pri':'ghost'}" data-a="pkgr" data-v="${esc(v)}">${esc(t)} <small>${n}</small></button>`;
   const others=cls.filter(g=>!k.mine.includes(g.id));
-  return `<div class="gch">${k.mine.map(s=>{const g=cls.find(x=>x.id===s);return g?chip(s,g.nome,g.poderes.length):''}).join('')}${k.deus?chip('deus','Concedidos de '+k.deus.name,k.deus.grantedPowers.length):''}${ger.map(g=>chip('g:'+g.id,g.nome,g.poderes.length)).join('')}</div><label class="pkoth">Outras classes<select data-pkf="g"><option value="">Escolha uma classe…</option>${others.map(g=>`<option value="${g.id}"${k.g===g.id?' selected':''}>${esc(g.nome)} (${g.poderes.length})</option>`).join('')}</select></label>`}
+  return `<div class="gch">${k.mine.map(s=>{const g=cls.find(x=>x.id===s);return g?chip(s,g.nome,g.poderes.length):''}).join('')}${k.deus?chip('deus','Concedidos de '+k.deus.name,deusPow(k.deus).filter(x=>x.p).length):''}${ger.map(g=>chip('g:'+g.id,g.nome,g.poderes.length)).join('')}</div><label class="pkoth">Outras classes<select data-pkf="g"><option value="">Escolha uma classe…</option>${others.map(g=>`<option value="${g.id}"${k.g===g.id?' selected':''}>${esc(g.nome)} (${g.poderes.length})</option>`).join('')}</select></label>`}
 function pkGroup(){const k=S.pk,P=API.__P;if(!P)return null;
-  if(k.g==='deus'&&k.deus){const con=P.gerais.find(x=>x.id==='concedidos'),names=k.deus.grantedPowers.map(nrm);return {id:'deus',nome:'Concedidos de '+k.deus.name,cat:'Divindade',url:con.url,poderes:con.poderes.filter(p=>names.includes(nrm(p.name)))}}
+  if(k.g==='deus'&&k.deus){const con=P.gerais.find(x=>x.id==='concedidos');return {id:'deus',nome:'Concedidos de '+k.deus.name,cat:'Divindade',url:con.url,poderes:deusPow(k.deus).filter(x=>x.p).map(x=>({...x.p,name:x.nome,full:x.p.name}))}}
   return k.g.startsWith('g:')?P.gerais.find(x=>x.id===k.g.slice(2)):P.classes.find(x=>x.id===k.g)}
 const has=(arr,nome)=>arr.some(x=>nrm(x.nome)===nrm(nome));
 const more=(id,txt,lim)=>{const full=S.pk.full[id],long=String(txt).length>(lim||420);return `<p class="pkd${full||!long?' full':''}">${esc(txt)}</p>${long?`<button class="ghost pkm" data-a="pkmore" data-id="${esc(id)}">${full?'Mostrar menos':'Ler tudo'}</button>`:''}`};
@@ -1053,6 +1103,12 @@ function pkList(){const k=S.pk,c=C(),el=$('#pkl');if(!el)return;const q=nrm(k.q)
   el.innerHTML=h||'<p class="hint">Nada encontrado.</p>';
 }
 // ---- Detalhe da galeria (classe, raça, origem, divindade) ----
+const skBlock=(k,x)=>{const K=clsSk(x),ou=k.skou||[],op=k.skopt||[],taken=new Set([...K.fixa,...ou]);
+  return `<div class="skb"><h4 class="sub">Perícias treinadas</h4>
+  <div class="skr"><small>Sempre</small><div class="chips">${K.fixa.map(s=>`<span class="skc fix">${esc(s)}</span>`).join('')}</div></div>
+  ${K.ous.map((o,j)=>`<div class="skr"><small>Escolha uma</small><div class="chips">${o.map(s=>`<button class="skc${ou[j]===s?' on':''}" data-a="pksou" data-j="${j}" data-v="${esc(s)}">${esc(s)}</button>`).join('<i class="sko">ou</i>')}</div></div>`).join('')}
+  <div class="skr"><small>Escolha ${K.n} <b class="${op.length===K.n?'ok':''}">${op.length} de ${K.n}</b></small><div class="chips">${K.opts.map(s=>{const t=taken.has(s),on=op.includes(s);return `<button class="skc${on?' on':''}" data-a="pksopt" data-v="${esc(s)}"${t||(!on&&op.length>=K.n)?' disabled':''}${t?' title="Já treinada pela classe"':''}>${esc(s)}</button>`}).join('')}</div></div>
+  <p class="hint">Inteligência positiva dá mais perícias, de qualquer lista: marque na aba Perícias.</p></div>`};
 function galDetail(){const k=S.pk,c=C(),back=`<button class="ghost" data-a="pkback">‹ Voltar à galeria</button>`;
   if(k.open==='__custom'){const lab={classe:'classe',raca:'raça',origem:'origem',deus:'divindade'}[k.kind];return `<div class="gdet"><div class="gdi"><span class="ini">✎</span></div><div class="gdt">${back}<h3 class="pkdt">${lab[0].toUpperCase()+lab.slice(1)} personalizada</h3><p class="hint">Para material próprio ou de outro livro. Os números e textos você preenche na ficha.</p><label>Nome<input data-pkf="cus" value="${esc(k.cus||'')}" placeholder="Nome da ${lab}"></label><div class="bar gok"><button class="pri" data-a="pkcus">Usar este nome</button></div></div></div>`}
   const L={classe:CLS(),raca:RAC(),origem:ORI(),deus:DEU()}[k.kind],x=L.find(y=>y.name===k.open);if(!x)return back;
@@ -1061,7 +1117,7 @@ function galDetail(){const k=S.pk,c=C(),back=`<button class="ghost" data-a="pkba
     return `<div class="gdet">${img}<div class="gdt">${back}<h3 class="pkdt">${esc(x.name)}</h3><p class="pkmeta">${esc(x.origin)}</p>
     <div class="gst"><span><b>${x.pvIni}</b><small>PV inicial + Con</small></span><span><b>${x.pvNivel}</b><small>PV por nível + Con</small></span><span><b>${x.pmNivel}</b><small>PM por nível</small></span></div>
     ${x.spellType?`<p>Lança magias ${x.spellType==='Ambas'?'arcanas e divinas':x.spellType==='Arcana'?'arcanas':'divinas'}${x.circles.length?', até o '+Math.max(...x.circles.map(z=>z.circle))+'º círculo':''}.</p>`:''}
-    <p><b class="gl">Perícias</b> ${esc(x.skills.mandatory.join(', '))}; e mais ${x.skills.optional.count} entre ${esc(x.skills.optional.skills.join(', '))}.</p><p><b class="gl">Proficiências</b> ${esc(x.proficiency)}</p>
+    ${+k.ci>0?`<p><b class="gl">Perícias</b> ${esc(x.skills.mandatory.join(', '))}; e mais ${x.skills.optional.count} entre ${esc(x.skills.optional.skills.join(', '))}.</p>`:skBlock(k,x)}<p><b class="gl">Proficiências</b> ${esc(x.proficiency)}</p>
     <h4 class="sub">Habilidades por nível</h4><ul class="glv">${ab.map(a=>`<li class="${a.level<=lv?'ok':''}"><span>${a.level}º</span>${esc(a.name)}</li>`).join('')}</ul>
     <p class="hint">Mais ${x.powerLevels.length} escolhas de poder ao longo dos 20 níveis.${+k.ci>0?' Multiclasse: você não ganha as perícias nem as proficiências desta classe.':''}</p>
     <label class="chk"><input type="checkbox" data-pkf="sync"${k.sync?' checked':''}> Adicionar as habilidades até o ${lv}º nível</label>
@@ -1075,26 +1131,52 @@ function galDetail(){const k=S.pk,c=C(),back=`<button class="ghost" data-a="pkba
     <label class="chk"><input type="checkbox" data-pkf="habs"${k.habs?' checked':''}> Adicionar as habilidades raciais em Poderes</label>
     <p class="hint">Os modificadores de atributo entram na calculadora de atributos, onde você faz as escolhas da raça.</p>
     <div class="bar gok"><button class="pri" data-a="pkrac" data-id="${esc(x.name)}">Escolher ${esc(x.name)}</button></div></div></div>`}
-  if(k.kind==='deus'){const P=API.__P,con=P&&P.gerais.find(g=>g.id==='concedidos'),pw=x.grantedPowers.map(n=>({n,p:con&&con.poderes.find(p=>nrm(p.name)===nrm(n))})),sel=k.dsel||(k.dsel=[]);
+  if(k.kind==='deus'){const pw=deusPow(x),sel=k.dsel||(k.dsel=[]);
     return `<div class="gdet">${img}<div class="gdt">${back}<h3 class="pkdt">${esc(x.name)}</h3><p class="pkmeta">${esc([x.subtitle,x.status].filter(Boolean).join(', '))}</p>
     <div class="gst"><span><b>${esc(x.energy||'—')}</b><small>Energia</small></span><span><b class="sm">${esc(x.weapon||'—')}</b><small>Arma preferida</small></span></div>
     ${x.devotees?`<p><b class="gl">Devotos</b> ${esc(x.devotees)}</p>`:''}
     <h4 class="sub">Obrigações & Restrições</h4>${more('do:'+x.name,x.obligations,420)}
-    <h4 class="sub">Poderes concedidos <small>(marque os que você já tem)</small></h4><div class="gpw">${pw.map(({n,p},i)=>`<label class="pkbx${sel.includes(i)?' on':''}"><input type="checkbox" data-pkdp="${i}"${sel.includes(i)?' checked':''}${has(c.poderes,n)?' disabled':''}> <b>${esc(n)}</b>${has(c.poderes,n)?' <small>na ficha</small>':''}${p?`<span>${esc(p.description)}</span>`:''}</label>`).join('')}</div>
-    <p class="hint">As obrigações vão para a aba Poderes, em Divindade. Depois, novos poderes concedidos aparecem em “Escolher poder”.</p>
-    <div class="bar gok"><button class="pri" data-a="pkdeu" data-id="${esc(x.name)}">Escolher ${esc(x.name)}</button></div></div></div>`}
-  if(k.kind==='origem'){const sel=k.sel||(k.sel=[]),bs=oriBen(x);
+    <h4 class="sub">Poderes concedidos <small>(${pw.length}: toque para marcar os que você vai ter)</small></h4>
+    <div class="dpw">${pw.map(({nome,p},i)=>{const ja=has(c.poderes,nome),on=sel.includes(i);return `<label class="dpc${on?' on':''}${ja?' ja':''}"><input type="checkbox" data-pkdp="${i}"${on?' checked':''}${ja?' disabled':''}><span class="dph"><b>${esc(nome)}</b>${ja?'<em>na ficha</em>':on?'<em>escolhido</em>':''}</span>${p&&p.prerequisite?`<span class="pkpre"><b>Pré-requisito:</b> ${esc(p.prerequisite)}</span>`:''}<span class="dpd">${p?esc(p.description):'Descrição não encontrada no A-Tormenta.'}</span>${p&&p.origin?`<span class="pkmeta">${esc(p.origin)}</span>`:''}</label>`}).join('')}</div>
+    <p class="hint">Os marcados entram em Poderes, na categoria Divindade, com a descrição. As obrigações vão para a aba Poderes.</p>
+    <div class="bar gok"><button class="pri" data-a="pkdeu" data-id="${esc(x.name)}">Escolher ${esc(x.name)}${sel.length?` e ${sel.length} poder(es)`:''}</button></div></div></div>`}
+  if(k.kind==='origem'){const sel=k.sel||(k.sel=[]),bs=oriBen(x),fixo=oriFixo(bs),wild=k.wild||(k.wild={}),pk=bs.map((b,i)=>[b,i]).filter(([b])=>b.tipo==='pericia'),pw=bs.map((b,i)=>[b,i]).filter(([b])=>b.tipo==='poder'),cheio=sel.length>=2;
+    const pcard=(b,i)=>{const on=fixo?b.auto:sel.includes(i),dis=!fixo&&!on&&cheio,ja=!b.wild&&has(c.poderes,b.nome),info=b.wild?(wild[i]?findPower(wild[i]):null):oriPow(x,b.nome),p=info&&info.p;
+      const T=b.wild?'div':'label';return `<${T} class="dpc${on?' on':''}${dis?' off':''}">${fixo?'':`<input type="checkbox" data-pkben="${i}" aria-label="${esc(b.nome)}"${on?' checked':''}${dis?' disabled':''}>`}<span class="dph"><b>${esc(b.wild?'Poder à sua escolha':b.nome)}</b><em>${esc(b.wild?(b.wild.length>3?'poder geral':b.wild.map(g=>WILDN[g]).join(' ou ')):info?info.tag:'poder')}</em>${ja?'<em>na ficha</em>':''}</span>
+      ${b.wild?`<select data-pkwild="${i}" aria-label="Escolha o poder"><option value="">Escolha um poder…</option>${b.wild.map(g=>{const G=API.__P.gerais.find(x=>x.id===g);return G?`<optgroup label="${esc(G.nome)}">${G.poderes.map(q=>`<option${wild[i]===q.name?' selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`:''}
+      ${p&&p.prerequisite?`<span class="pkpre"><b>Pré-requisito:</b> ${esc(p.prerequisite)}</span>`:''}${p?`<span class="dpd">${esc(p.description)}</span>`:b.wild?'':'<span class="dpd pkmeta">Descrição não encontrada no A-Tormenta.</span>'}</${T}>`};
     return `<div class="gdet">${img}<div class="gdt">${back}<h3 class="pkdt">${esc(x.name)}</h3><p class="pkmeta">${esc(x.source)}</p>${more('od:'+x.name,x.description,360)}
     ${x.items&&x.items.length?`<h4 class="sub">Itens</h4><ul class="pkul">${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><label class="chk"><input type="checkbox" data-pkf="itens"${k.itens!==false?' checked':''}> Adicionar estes itens ao inventário</label>`:''}
-    ${bs.every(b=>b.tipo==='texto')?`<h4 class="sub">Benefício</h4>${bs.map(b=>`<p class="pkbx on">${esc(b.nome)}</p>`).join('')}<div hidden>`:`<h4 class="sub">Benefícios <small>(escolha 2: ${sel.length} de 2)</small></h4>`}<div class="pkben">${bs.map((b,i)=>`<label class="chp pkbx${sel.includes(i)?' on':''}"><input type="checkbox" data-pkben="${i}"${sel.includes(i)?' checked':''}${!sel.includes(i)&&sel.length>=2?' disabled':''}> ${esc(b.nome)} <small>${b.tipo==='pericia'?'perícia':b.tipo==='poder'?'poder':''}</small></label>`).join('')}</div>${bs.every(b=>b.tipo==='texto')?'</div>':''}
-    ${x.uniquePower&&x.uniquePower.name?`<p class="hint"><b>${esc(x.uniquePower.name)}</b> (poder único): ${esc(x.uniquePower.description)}</p>`:''}
-    <p class="hint">Perícias escolhidas ficam treinadas. Poderes entram em Poderes, na categoria Origem, com o texto do A-Tormenta.</p>
+    ${fixo?`<h4 class="sub">Benefício</h4>${bs.filter(b=>b.tipo==='texto').map(b=>`<p class="pkbx on">${esc(b.nome)}</p>`).join('')}${pw.length?`<div class="dpw">${pw.map(([b,i])=>pcard(b,i)).join('')}</div>`:''}`:
+    `<h4 class="sub">Benefícios <small>(escolha 2: <b class="${cheio?'ok':''}">${sel.length} de 2</b>)</small></h4>
+    ${pk.length?`<div class="skr"><small>Perícias</small><div class="chips">${pk.map(([b,i])=>{const on=sel.includes(i);return `<label class="skc${on?' on':''}${!on&&cheio?' off':''}"><input type="checkbox" data-pkben="${i}"${on?' checked':''}${!on&&cheio?' disabled':''} hidden>${esc(b.nome)}</label>`}).join('')}</div></div>`:''}
+    ${pw.length?`<div class="skr"><small>Poderes</small><div class="dpw">${pw.map(([b,i])=>pcard(b,i)).join('')}</div></div>`:''}
+    ${bs.filter(b=>b.tipo==='texto').map(b=>`<p class="pkbx">${esc(b.nome)}</p>`).join('')}`}
+    <p class="hint">Perícias escolhidas ficam treinadas. Poderes entram em Poderes, na categoria Origem, com a descrição do A-Tormenta.</p>
     <div class="bar gok"><button class="pri" data-a="pkori">Escolher ${esc(x.name)}</button></div></div></div>`}
   return back;
 }
+// Poderes concedidos de uma divindade: os do livro básico (lista da divindade) e os de suplementos, que trazem os deuses entre parênteses no nome
+const dd=s=>nrm(s).replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');
+function deusPow(d){const P=API.__P,con=P&&P.gerais.find(g=>g.id==='concedidos');if(!d)return [];const me=dd(d.name),out=[],seen=new Set();
+  (con?con.poderes:[]).forEach(p=>{const m=String(p.name).match(/^(.*?)\s*\(([^)]*)\)\s*$/),base=m?m[1].trim():p.name.trim(),gods=m?m[2].split(/,|\s+e\s+/).map(dd):[];
+    if(gods.includes(me)||d.grantedPowers.some(n=>nrm(n)===nrm(base))){if(seen.has(nrm(base)))return;seen.add(nrm(base));out.push({nome:base,p})}});
+  d.grantedPowers.forEach(n=>{if(!seen.has(nrm(n))){seen.add(nrm(n));out.push({nome:n,p:null})}});
+  return out}
+// Perícias da classe inicial: fixas, "X ou Y" e "mais N entre..."
+const skn=s=>skillOf(s)||String(s).replace(/\([^)]*\)/g,'').trim();
+function clsSk(d){const m=d.skills.mandatory.map(s=>s.trim()).filter(Boolean);return {fixa:m.filter(s=>!/\sou\s/.test(s)).map(skn),ous:m.filter(s=>/\sou\s/.test(s)).map(s=>s.split(/\s+ou\s+/).map(skn)),opts:[...new Set(d.skills.optional.skills.map(skn))],n:+d.skills.optional.count||0}}
+function skInit(k,d,c){const K=clsSk(d),tr=x=>!!get(c,'pericias.'+x+'.t');k.skou=K.ous.map(o=>o.find(tr)||'');const taken=new Set([...K.fixa,...k.skou]);k.skopt=K.opts.filter(x=>tr(x)&&!taken.has(x)).slice(0,K.n)}
+// Benefícios da origem. "Um poder de combate à sua escolha" vira uma escolha entre os poderes daquele grupo.
+const WILDN={gerais:'combate',destino:'destino',magia:'magia',tormenta:'Tormenta'};
+function wildOf(t){const m=String(t).match(/poder(?:es)?\s+(?:de |da |do )?(combate|destino|tormenta|geral|magia)(?:\s+ou\s+(?:de |da |do )?(combate|destino|tormenta|geral|magia))?\s+(?:[àa]\s+sua\s+escolha|a\s+escolher)/i);if(!m)return null;
+  const map={combate:['gerais'],destino:['destino'],tormenta:['tormenta'],magia:['magia'],geral:['gerais','destino','magia','tormenta']};return [...new Set([m[1],m[2]].filter(Boolean).flatMap(x=>map[nrm(x)]))]}
 function oriBen(o){const out=[];(o.benefits||[]).forEach(b=>{const m=String(b).match(/^\s*(.*?)\s*\((per[ií]cias|poderes)\)\s*[.;]?\s*$/i);
-  if(m){const tipo=/per/i.test(m[2])?'pericia':'poder';m[1].split(/,\s*|\s+e\s+/).map(s=>s.trim()).filter(Boolean).forEach(n=>out.push({tipo,nome:n}))}else if(String(b).trim())out.push({tipo:'texto',nome:String(b).trim()})});return out}
-function findPower(nome){const P=API.__P;if(!P)return null;for(const g of [...P.gerais,...P.classes]){const p=g.poderes.find(x=>nrm(x.name)===nrm(nome));if(p)return {p,g}}return null}
+  if(m){const tipo=/per/i.test(m[2])?'pericia':'poder';m[1].split(tipo==='pericia'?/,\s*|\s+e\s+/:/,\s*/).map(s=>s.trim()).filter(Boolean).forEach(n=>out.push({tipo,nome:n,wild:tipo==='poder'?wildOf(n):null}))}
+  else if(String(b).trim()){const t=String(b).trim();out.push({tipo:'texto',nome:t});const w=wildOf(t);if(w)out.push({tipo:'poder',nome:'Poder à sua escolha',wild:w,auto:true})}});return out}
+const oriFixo=bs=>bs.every(b=>b.tipo==='texto'||b.auto);
+function oriPow(o,nome){if(o.uniquePower&&nrm(o.uniquePower.name)===nrm(nome))return {p:{description:o.uniquePower.description},tag:'poder único da origem'};const f=findPower(nome);return f?{p:f.p,tag:f.g.nome.replace(/^Gerais de /,'').replace(/^Poderes de /,'')}:null}
+function findPower(nome){const P=API.__P;if(!P)return null;const n=nrm(nome),gs=[...P.gerais,...P.classes];for(const g of gs){const p=g.poderes.find(x=>nrm(x.name)===n);if(p)return {p,g}}for(const g of gs){const p=g.poderes.find(x=>nrm(x.name).replace(/\s*\(.*\)$/,'')===n);if(p)return {p,g}}return null}
 function moneyOf(s){const m=String(s).match(/T\$\s*([\d.]+)/);return m?+m[1].replace(/\./g,''):0}
 
 // ---- Ações do seletor ----
@@ -1102,7 +1184,9 @@ function pkAct(a,t,e){const c=C(),k=S.pk;if(!k||!c)return false;
   if(a==='pkx'){pkClose();return true}
   if(a==='pkbg'){if(e&&e.target===t)pkClose();return true}
   if(a==='pkmore'){k.full[t.dataset.id]=!k.full[t.dataset.id];if(k.open){const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y}else pkList();return true}
-  if(a==='pkd'){k.open=t.dataset.id;k.sel=[];k.dsel=[];k.itens=true;k.cus='';pkRender();return true}
+  if(a==='pkd'){k.open=t.dataset.id;k.sel=[];k.dsel=[];k.wild={};k.itens=true;k.cus='';if(k.kind==='classe'){const d=CLS().find(x=>x.name===k.open);if(d)skInit(k,d,c)}pkRender();return true}
+  if(a==='pksou'){k.skou[+t.dataset.j]=t.dataset.v;const K=clsSk(CLS().find(x=>x.name===k.open));k.skopt=k.skopt.filter(x=>!K.fixa.includes(x)&&!k.skou.includes(x));const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y;return true}
+  if(a==='pksopt'){const v=t.dataset.v,K=clsSk(CLS().find(x=>x.name===k.open));if(k.skopt.includes(v))k.skopt=k.skopt.filter(x=>x!==v);else if(k.skopt.length<K.n)k.skopt.push(v);const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y;return true}
   if(a==='pkback'){k.open=null;pkRender();return true}
   if(a==='pkgr'){k.g=t.dataset.v;pkRender();return true}
   if(a==='pkcat'){k.cat=t.dataset.v;k.q='';pkRender();return true}
@@ -1110,29 +1194,31 @@ function pkAct(a,t,e){const c=C(),k=S.pk;if(!k||!c)return false;
     if(k.kind==='classe'){const cl=c.classes[+k.ci||0];cl.nome=n;cl.ref=''}else if(k.kind==='raca'){c.raca=n}else if(k.kind==='origem'){c.origem=n}else c.divindade=n;
     pkClose();calcApply(c);save();sheet();toast(n+' definido. Preencha os detalhes na ficha.');return true}
   if(a==='pkcls'){const d=CLS().find(x=>x.id===t.dataset.id),ci=+k.ci||0,cl=c.classes[ci];if(!d||!cl)return true;
-    cl.nome=d.name;cl.ref=d.id;cl.pvNivel=d.pvNivel;cl.pmNivel=d.pmNivel;if(ci===0)cl.pvIni=d.pvIni;
+    const same=cl.ref===d.id||nrm(cl.nome)===nrm(d.name);cl.nome=d.name;cl.ref=d.id;if(!same){cl.pvNivel=d.pvNivel;cl.pmNivel=d.pmNivel;if(ci===0)cl.pvIni=d.pvIni}
     let msg='Classe '+d.name+' escolhida.';
-    if(ci===0){const marc=[];d.skills.mandatory.forEach(s=>{if(/\sou\s/.test(s))return;const sk=skillOf(s);if(sk){set(c,'pericias.'+sk+'.t',true);marc.push(sk)}});
+    if(ci===0){const marc=[],K=clsSk(d);[...K.fixa,...(k.skou||[]),...(k.skopt||[])].filter(Boolean).forEach(s=>{const sk=skillOf(s);if(sk){set(c,'pericias.'+sk+'.t',true);marc.push(sk)}});const falta=K.ous.filter((o,j)=>!(k.skou||[])[j]).length+Math.max(0,K.n-(k.skopt||[]).length);
       if(d.proficiency&&!/^nenhuma\.?$/i.test(d.proficiency.trim())&&!nrm(c.prof).includes(nrm(d.proficiency)))c.prof=(c.prof?c.prof.trim()+'\n':'')+d.proficiency;
-      if(marc.length)msg+=' Treinadas: '+marc.join(', ')+'.'}
+      if(marc.length)msg+=' Treinadas: '+marc.join(', ')+'.';if(falta)msg+=' Faltam '+falta+' perícia(s) da classe: escolha depois pelo Básico.'}
     else msg+=' Multiclasse: sem as perícias e proficiências desta classe.';
     const sync=k.sync;pkClose();save();sheet();toast(msg);if(sync)syncHab(c,true).then(n=>{if(n)toast(msg+' '+n+' habilidade(s) adicionada(s).')});return true}
   if(a==='pkrac'){const r=RAC().find(x=>x.name===t.dataset.id);if(!r)return true;const mudou=nrm(c.raca)!==nrm(r.name);c.raca=r.name;if(mudou){c.calc.esc={};c.calc.opt={};c.calc.var=0}
     let n=0;if(k.habs)r.abilities.forEach(ab=>{if(has(c.poderes,ab.name))return;c.poderes.push(fixM({cat:'Raça',nome:ab.name,efeito:ab.text,src:'raca:'+r.name+':'+ab.name,url:'/racas?raca='+slugf(r.name)}));n++});
     pkClose();calcApply(c);save();sheet();toast('Raça '+r.name+' escolhida'+(n?', com '+n+' habilidade(s) racial(is)':'')+'. Faça as escolhas de atributo na calculadora.');return true}
   if(a==='pkdeu'){const d=DEU().find(x=>x.name===t.dataset.id);if(!d)return true;c.divindade=d.name;if(d.obligations&&(!String(c.obrig).trim()||confirm('Trocar as Obrigações & Restrições atuais pelas de '+d.name+'?')))c.obrig=d.obligations;
-    const P=API.__P,con=P&&P.gerais.find(g=>g.id==='concedidos');let n=0;(k.dsel||[]).forEach(i=>{const nome=d.grantedPowers[i],p=con&&con.poderes.find(x=>nrm(x.name)===nrm(nome));if(!nome||has(c.poderes,nome))return;c.poderes.push(fixM({cat:'Divindade',nome,efeito:p?((p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description):'',url:con?con.url+'#'+encodeURIComponent(nome):'',src:'pod:concedidos:'+nome}));n++});
+    const pw=deusPow(d);let n=0;(k.dsel||[]).forEach(i=>{const x=pw[i];if(!x||has(c.poderes,x.nome))return;const p=x.p,con=API.__P.gerais.find(g=>g.id==='concedidos');c.poderes.push(fixM({cat:'Divindade',nome:x.nome,efeito:p?((p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description):'',url:con?con.url+'#'+encodeURIComponent(p?p.name:x.nome):'',src:'pod:concedidos:'+x.nome}));n++});
     pkClose();save();sheet();toast('Divindade '+d.name+' escolhida'+(n?', com '+n+' poder(es) concedido(s).':'.'));return true}
-  if(a==='pkori'){const o=ORI().find(x=>x.name===k.open);if(!o)return true;const bs=oriBen(o),feitos=[];
+  if(a==='pkori'){const o=ORI().find(x=>x.name===k.open);if(!o)return true;const bs=oriBen(o),feitos=[],fixo=oriFixo(bs),wild=k.wild||{};
+    const idx=fixo?bs.map((b,i)=>i):(k.sel||[]);if(idx.some(i=>bs[i]&&bs[i].wild&&!wild[i])){toast('Escolha qual poder você quer no benefício “à sua escolha”.');return true}
     c.origem=o.name;
-    (bs.every(b=>b.tipo==='texto')?bs.map((b,i)=>i):(k.sel||[])).map(i=>bs[i]).forEach(b=>{if(!b)return;
-      if(b.tipo==='pericia'){const sk=skillOf(b.nome);if(sk){set(c,'pericias.'+sk+'.t',true);feitos.push(sk)}}
-      else{const up=o.uniquePower&&nrm(o.uniquePower.name)===nrm(b.nome)?o.uniquePower:null,f=up?null:findPower(b.nome);
-        if(!has(c.poderes,b.nome))c.poderes.push(fixM({cat:'Origem',nome:b.tipo==='texto'?'Benefício de '+o.name:b.nome,efeito:up?up.description:f?((f.p.prerequisite?'Pré-requisito: '+f.p.prerequisite+'\n\n':'')+f.p.description):b.nome,src:'ori:'+o.name+':'+b.nome}));feitos.push(b.tipo==='texto'?'benefício':b.nome)}});
+    idx.forEach(i=>{const b=bs[i];if(!b)return;
+      if(b.tipo==='pericia'){const sk=skillOf(b.nome);if(sk){set(c,'pericias.'+sk+'.t',true);feitos.push(sk)}return}
+      if(b.tipo==='texto'){if(!has(c.poderes,'Benefício de '+o.name))c.poderes.push(fixM({cat:'Origem',nome:'Benefício de '+o.name,efeito:b.nome,src:'ori:'+o.name}));feitos.push('benefício');return}
+      const nome=b.wild?wild[i]:b.nome,info=b.wild?findPower(nome):oriPow(o,nome),p=info&&info.p;if(has(c.poderes,nome))return;
+      c.poderes.push(fixM({cat:'Origem',nome,efeito:p?((p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description):nome,url:info&&info.g?info.g.url+'#'+encodeURIComponent(p.name):'',src:'ori:'+o.name+':'+nome}));feitos.push(nome)});
     if(k.itens!==false)(o.items||[]).forEach(it=>{const v=moneyOf(it);if(v&&/^\s*T\$/.test(it)){c.tib.push({id:uid(),desc:'Origem: '+o.name,ganho:v,gasto:0})}else c.itens.push(fixM({cat:'Equipamento de aventura',nome:String(it).replace(/[.;]\s*$/,''),espaco:1,qnt:1,valor:''}))});
     pkClose();save();sheet();toast('Origem '+o.name+' escolhida'+(feitos.length?': '+feitos.join(', '):'')+'.');return true}
   if(a==='pkpod'){const g=pkGroup(),p=g&&g.poderes[+t.dataset.i];if(!p)return true;
-    c.poderes.push(fixM({cat:g.cat,nome:p.name,efeito:(p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description,url:g.url+'#'+encodeURIComponent(p.name),src:'pod:'+g.id+':'+p.name}));save();sheet();pkList();toast(p.name+' adicionado em '+g.cat+'.');return true}
+    c.poderes.push(fixM({cat:g.cat,nome:p.name,efeito:(p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description,url:g.url+'#'+encodeURIComponent(p.full||p.name),src:'pod:'+g.id+':'+p.name}));save();sheet();pkList();toast(p.name+' adicionado em '+g.cat+'.');return true}
   if(a==='pkmag'){const s=API.__M[+t.dataset.i];if(!s)return true;
     c.magias.push({...novaMagia(),nome:s.name,circ:s.circle,exec:s.execution,alc:s.range,alvo:s.target,dur:s.duration,res:s.resistance,desc:s.description,tipo:s.type,esc:s.school,livro:s.origin,url:'/magias#'+slugf(s.name),aprim:s.enhancements.map(e=>e.cost+': '+e.effect).join('\n')});save();sheet();pkList();toast(s.name+' adicionada.');return true}
   if(a==='pkitem'){const g=(API.__I||[]).find(x=>x.id===t.dataset.c),it=g&&g.itens[+t.dataset.i];if(!it)return true;
@@ -1149,6 +1235,8 @@ function pkInput(t){const k=S.pk;if(!k)return false;
   const keep=()=>{const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y};
   if(t.dataset.pkben!==undefined){const i=+t.dataset.pkben,sel=k.sel||(k.sel=[]);if(t.checked){if(sel.length<2&&!sel.includes(i))sel.push(i)}else k.sel=sel.filter(x=>x!==i);keep();return true}
   if(t.dataset.pkdp!==undefined){const i=+t.dataset.pkdp,sel=k.dsel||(k.dsel=[]);if(t.checked){if(!sel.includes(i))sel.push(i)}else k.dsel=sel.filter(x=>x!==i);keep();return true}
+  if(t.dataset.pksk!==undefined){keep();return true}
+  if(t.dataset.pkwild!==undefined){const i=+t.dataset.pkwild,w=k.wild||(k.wild={}),sel=k.sel||(k.sel=[]);w[i]=t.value;if(t.value&&!sel.includes(i)&&sel.length<2)sel.push(i);keep();return true}
   return false;
 }
 // ---- Ações da calculadora ----
