@@ -1,74 +1,36 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { God, getStatusLabel, GodStatus } from "@/types/god";
+import { God, GodStatus } from "@/types/god";
 import { gods } from "@/data/gods";
+import { powersGeraisConcedido } from "@/data/powers-gerais-concedido";
+import { weapons } from "@/data/weapons";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  READING_TEXT,
+  Corners,
+  OpenBookGlyph,
+  PageTitle,
+  EmptyResults,
+  Paragraphs,
+  RpgCard,
+  ModalShell,
+  ModalTitle,
+  SectionTabs,
+  RulesModal,
+  useRulesModal,
+  useScrollSpy,
+  useCenterInStrip,
+  useItemLink,
+  slugify,
+  SiteHeader,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-// Mapeamento próprio de cores de badge — não usa getStatusColor() porque
-// a escala amber-* está remapeada no globals.css e retornaria preto.
-// Usa cores fixas (violet, emerald, sky) que não são afetadas pelo override.
-function godBadgeClass(status: GodStatus | undefined): string {
-  switch (status) {
-    case "caido":
-      return "bg-red-700";
-    case "crossover":
-      return "bg-yellow-500";
-    case "menor":
-      return "bg-emerald-700";
-    case "normal":
-    default:
-      return "bg-violet-600"; // Panteão
-  }
-}
-
-// Variante "hex-badge" (inspirada no badge de origem de Poderes) usada nos
-// cards da grade: borda + texto colorido sobre fundo neutro, em vez de um
-// bloco sólido cheio.
-function godBadgeAccent(status: GodStatus | undefined): string {
-  switch (status) {
-    case "caido":
-      return "border-red-800/40 text-red-800";
-    case "crossover":
-      return "border-yellow-600/50 text-yellow-700";
-    case "menor":
-      return "border-emerald-700/40 text-emerald-800";
-    case "normal":
-    default:
-      return "border-violet-600/40 text-violet-700"; // Panteão
-  }
-}
-
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
+/* ---------- Glifos ---------- */
 
 function TempleGlyph({ className = "" }: { className?: string }) {
   return (
@@ -81,90 +43,109 @@ function TempleGlyph({ className = "" }: { className?: string }) {
   );
 }
 
-// --- Componente de Galeria ---
-function ImageGallery({ images, alt }: { images: string | string[]; alt: string }) {
-  const imageList = (Array.isArray(images) ? images : [images]).filter(
-    (img) => img && img.trim() !== ""
-  );
-  const [currentIndex, setCurrentIndex] = useState(0);
+/* Energia canalizada: sol (positiva), lua (negativa) ou os dois (qualquer) */
+type Energy = "Positiva" | "Negativa" | "Qualquer" | "";
+const energyOf = (g: God): Energy => {
+  const e = (g.channelEnergy || "").replace(/\.$/, "").trim();
+  return e === "Positiva" || e === "Negativa" || e === "Qualquer" ? e : "";
+};
 
-  useEffect(() => {
-    if (imageList.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % imageList.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [imageList.length]);
-
-  if (imageList.length === 0) {
+function EnergyGlyph({ energy, className = "" }: { energy: Energy; className?: string }) {
+  if (energy === "Positiva")
     return (
-      <div className="w-full h-full flex flex-col items-center justify-center text-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/20">
-        <TempleGlyph className="opacity-30 mb-2" />
-        <span className="font-display text-xs font-bold uppercase tracking-widest opacity-60">
-          Sem Imagem Oficial
-        </span>
-      </div>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
+        <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+      </svg>
     );
-  }
-
-  return (
-    <div className="relative w-full h-full overflow-hidden">
-      {imageList.map((img, index) => (
-        <img
-          key={img}
-          src={img}
-          alt={alt}
-          className={`absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-1000 ease-in-out mix-blend-multiply filter sepia-[0.2] ${
-            index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
-        />
-      ))}
-      {imageList.length > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
-          {imageList.map((_, i) => (
-            <div
-              key={i}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === currentIndex ? "bg-red-800 w-4" : "bg-amber-900/40 w-1.5"
-              }`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
+  if (energy === "Negativa")
+    return (
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className={className}>
+        <path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2z" fill="currentColor" />
+      </svg>
+    );
+  if (energy === "Qualquer")
+    return (
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className={className}>
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+      </svg>
+    );
+  return null;
 }
 
-const RulesSection = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const ENERGY_TONE: Record<string, string> = {
+  Positiva: "text-amber-500 [[data-theme=light]_&]:text-amber-600",
+  Negativa: "text-violet-400 [[data-theme=light]_&]:text-violet-700",
+  Qualquer: "text-[rgb(var(--gilt-rgb))]",
+};
 
-  return (
-    <div className="mb-12 w-full">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-      >
-        <div className="flex items-center gap-3">
-          <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-          <div className="text-left">
-            <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-              Regras de Devoções
-            </h2>
-            <p className="text-sm text-amber-950/70 italic font-bold">
-              Clique para regras de Divindades e Devoções.
-            </p>
-          </div>
-        </div>
-        <span className={`text-red-800 text-2xl transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>
-          ▼
-        </span>
-      </button>
+/* ---------- Dados derivados ---------- */
 
-      <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isOpen ? 'max-h-[100000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-        <div className="p-6 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
+type TabId = "panteao" | "menores" | "caidos" | "crossover";
+const TAB_STATUS: Record<TabId, GodStatus> = { panteao: "normal", menores: "menor", caidos: "caido", crossover: "crossover" };
+const TAB_LABEL: Record<TabId, { label: string; title: string }> = {
+  panteao: { label: "Panteão", title: "Os Vinte" },
+  menores: { label: "Deuses menores", title: "Deuses menores" },
+  caidos: { label: "Caídos", title: "Deuses caídos" },
+  crossover: { label: "Crossover", title: "Os perpétuos" },
+};
 
-          <div>
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-2 tracking-wide border-b-2 border-amber-900/20 pb-2">Escolhendo seu deus</h2>
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const statusOf = (g: God): GodStatus => g.status ?? "normal";
+const imagesOf = (g: God) => (Array.isArray(g.image) ? g.image : [g.image]).filter((i) => i && i.trim() !== "");
+const SORTED = [...gods].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+/* Deuses menores: "Mortal ascendido, status divino 3" */
+const rankInfo = (g: God) => {
+  const r = g.rank || "";
+  const m = r.match(/status divino\s*(\d)/i);
+  const nature = r.split(/[,.\n]/)[0].trim();
+  return { level: m ? +m[1] : 0, nature: m && nature && !/status/i.test(nature) ? nature : "" };
+};
+const NATURES = Array.from(new Set(gods.filter((g) => statusOf(g) === "menor").map((g) => rankInfo(g).nature).filter(Boolean))).sort((a, b) =>
+  a.localeCompare(b, "pt-BR")
+);
+
+/* Poderes concedidos: a lista do livro básico e os de suplementos, que trazem os deuses entre parênteses no nome */
+const squash = (s: string) => norm(s).replace(/[^a-z]/g, "").replace(/(.)\1+/g, "$1");
+function grantedOf(g: God) {
+  const me = squash(g.name.replace(/\s*\(.*\)$/, ""));
+  const seen = new Set<string>();
+  const out: { name: string; description: string; prerequisite?: string; origin?: string }[] = [];
+  powersGeraisConcedido.forEach((p) => {
+    const m = p.name.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    const base = m ? m[1].trim() : p.name.trim();
+    const owners = m ? m[2].split(/,|\s+e\s+/).map(squash) : [];
+    if ((owners.includes(me) || g.grantedPowers.some((n) => norm(n) === norm(base))) && !seen.has(norm(base))) {
+      seen.add(norm(base));
+      out.push({ name: base, description: p.description, prerequisite: p.prerequisite, origin: p.origin });
+    }
+  });
+  g.grantedPowers.forEach((n) => {
+    if (!seen.has(norm(n))) {
+      seen.add(norm(n));
+      out.push({ name: n, description: "" });
+    }
+  });
+  return out;
+}
+
+/* Arma preferida com link para o Arsenal quando ela existe lá */
+const weaponLink = (text: string) => {
+  const w = weapons.find((x) => norm(x.name) === norm(text.replace(/\.$/, "").trim()));
+  return w ? `/equipamentos/armas?arma=${slugify(w.name)}` : null;
+};
+
+/* ---------- Capítulos das regras (texto preservado) ---------- */
+
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "devocao",
+    chip: "Devoção",
+    title: "Escolhendo seu deus",
+    content: () => (
+      <div className="deuses-regras space-y-6">
               <p className="font-medium mb-2">Você pode se tornar devoto na construção de seu personagem ou sempre que subir de nível. Porém, só pode ter uma devoção e não pode mudá-la (exceto sob critério do mestre). Se você for clérigo, druida ou paladino, automaticamente será um devoto.</p>
               <p className="font-medium mb-2">Para ser devoto de um deus, sua raça ou sua classe devem estar listadas na seção "Devotos" do deus em questão. Humanos e clérigos são exceção — podem ser devotos de qualquer divindade.</p>
               <p className="font-medium mb-2">Ao se tornar devoto, você recebe um poder concedido à sua escolha da lista do deus e passa a seguir as Obrigações & Restrições dele. Se violá-las, perde todos os seus PM e só pode recuperá-los a partir do próximo dia. Se violá-las de novo na mesma aventura, perde todos os seus PM e não pode recuperá-los até fazer uma penitência (veja a perícia Religião).</p>
@@ -174,20 +155,30 @@ const RulesSection = () => {
               <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm">Classes </span><span className="font-medium">Clérigos e frades são livres para escolher qualquer divindade como padroeira, não importando sua raça. Druidas e paladinos são restritos a certos deuses, listados em suas habilidades de classe. Membros de outras classes podem se tornar devotos de uma divindade quando a classe aparece em sua lista de devotos, não importando a raça.</span></p>
               <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm">Exceção </span><span className="font-medium">feiticeiros abençoados sempre podem ser devotos do deus de sua herança de linhagem.</span></p>
               <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm">Multiclasse </span><span className="font-medium">No caso de classes com listas de devoções permitidas, a classe com menos opções determina a que deve ser seguida (isso permite que uma devoção anterior seja mudada). Se não houver devoções compatíveis, a multiclasse não pode ser feita.</span></p>
-          </div>
-
-          <div className="border-t-2 border-amber-900/20 pt-8">
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Características dos deuses</h2>
+      </div>
+    ),
+  },
+  {
+    id: "caracteristicas",
+    chip: "Características",
+    title: "Características dos deuses",
+    content: () => (
+      <div className="deuses-regras space-y-6">
               <div className="space-y-4 pl-4 border-l-4 border-amber-900/30">
                   <p><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Crenças e Objetivos:</span><span className="font-medium"> Um resumo da doutrina da divindade, aquilo em que os devotos creem.</span></p>
                   <p><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Símbolo Sagrado:</span><span className="font-medium"> O símbolo do deus, normalmente usado como um medalhão ou na roupa.</span></p>
                   <p><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Canalizar Energia:</span><span className="font-medium"> O tipo de energia que a divindade canaliza. Devotos de alguns deuses podem escolher o tipo de energia (nesse caso, uma vez feita, a escolha não pode ser mudada).</span></p>
                   <p><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Arma Preferida:</span><span className="font-medium"> A arma típica de devotos do deus, importante para certas habilidades e magias.</span></p>
               </div>
-          </div>
-
-          <div className="border-t-2 border-amber-900/20 pt-8">
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Deuses Menores</h2>
+      </div>
+    ),
+  },
+  {
+    id: "deuses-menores",
+    chip: "Deuses menores",
+    title: "Deuses Menores",
+    content: () => (
+      <div className="deuses-regras space-y-6">
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Dizem que o poder do Panteão vem de seus adoradores. Quanto mais amada, prestigiada e respeitada uma divindade, mais poderosa ela é. Embora seja uma teoria bastante aceita nos círculos religiosos, explicando numerosos eventos na história de Arton, ela também traz consigo uma contradição: os deuses já existiam muito antes de seus devotos pisarem sobre Arton. De onde, então, provinha sua força? Como podiam ostentar seus milagres, travar suas batalhas, forjar seus mundos? Talvez isso nunca seja descoberto. Contudo, uma hipótese radical e controversa afirma que os deuses seriam, no início, muito menos poderosos do que são hoje. Capazes de forjar conceitos da realidade, mas não tão distantes dos mortais que viriam a criar. Então, quando começaram a ser venerados, esses deuses teriam alcançado o status atual.</p>
                   <p className="font-medium mb-2">Essa hipótese é parcialmente corroborada pela existência atual de seres acima dos mortais, mas abaixo do Panteão. Seres, talvez, semelhantes ao que os deuses eram no início de tudo. São os deuses menores.</p>
@@ -201,10 +192,7 @@ const RulesSection = () => {
                   <p className="font-medium mb-2">Perceba que nem todos os seres poderosos se tornam deuses menores — ou sequer buscam esse status. Como exemplos mais evidentes temos os arquimagos Talude e Vectorius. Ambos rivalizam o título de mais poderoso arcanista vivente em Arton (isso é, espera-se que Talude ainda esteja entre os vivos...). Com seus nomes amplamente conhecidos e respeitados através dos reinos, qualquer um deles poderia se tornar deus menor com certa facilidade se assim quisesse. Contudo, Talude jamais aceitaria tal coisa por sua própria devoção a Wynna — cogitar ser um deus ele próprio seria enorme desrespeito à amada padroeira. Vectorius, por sua vez, tem a convicção de que cabe a cada conjurador conquistar seus poderes com esforço próprio, em vez de apenas recebê-los como alguma graça concedida. Outros indivíduos poderosos não querem se tornar deuses porque essa posição demanda responsabilidades constantes (veja adiante).</p>
                   <p className="font-medium mb-2">Por outro lado, deuses menores podem ser ativamente criados — não apenas por aqueles que buscam o título para si mesmos, mas também por aqueles que consideram algo importante e merecedor de devoção. Um bardo obcecado por uma canção poderia entoá-la taverna após taverna, arrebanhando devotos para a futura Deusa da Balada de Nova Malpetrim. Da mesma forma, uma serva leal e apaixonada de um vilão caído tentaria iniciar um culto para, talvez, ressuscitá-lo como divindade. Tanto o bardo quanto a serva consideram a canção ou o vilão algo sagrado.</p>
               </div>
-          </div>
-
-          <div className="border-t-2 border-amber-900/20 pt-8">
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Características de Deuses Menores</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Características de Deuses Menores</h3>
               <div className="space-y-4">
               <p className="font-medium mb-4">Todos os deuses menores possuem suas próprias crenças e objetivos, seu símbolo sagrado e todas as demais características dos deuses descritas em Tormenta20. Além dessas, cada deus menor possui uma natureza e um status divino.</p>
 
@@ -235,24 +223,26 @@ const RulesSection = () => {
               <h3 className="font-display text-xl font-bold text-red-800 mb-2 uppercase tracking-wide"> Deuses Menores e Paladinos</h3>
               <p className="font-medium mb-2">Estes campeões divinos são um luxo para deuses menores; abençoá-los com poderes especiais muitas vezes está no limite de suas capacidades. Assim, um deus menor que aceite paladinos entre seus seguidores pode ter apenas um deles por vez. Este guerreiro santo costuma ser responsável pela segurança pessoal do deus, atuando como fiel guarda-costas, mas também pode ser enviado em missões especiais. A ligação entre um deus menor e seu paladino único é sempre muito forte — mais que servo e senhor, muitas vezes são grandes amigos, ou mesmo amantes.</p>
               </div>
-          </div>
-
-          <div className="border-t-2 border-amber-900/20 pt-8">
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Devotos de Deuses Menores</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Devotos de Deuses Menores</h3>
               <div className="space-y-4">
               <p className="font-medium mb-4">Todos os deuses menores podem ter clérigos e frades. Conforme suas naturezas, também podem ter druidas e paladinos, bem como aceitar devotos de outras raças ou classes.</p>
                   <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Círculos de Magias:</span><span className="font-medium"> Devotos de deuses menores em classes conjuradoras divinas (clérigos, druidas, frades...) podem aprender e lançar magias até o círculo máximo que seu deus oferece, mesmo que o nível do devoto permita acesso a círculos superiores. Quando esse limite é atingido, existem três caminhos possíveis para o conjurador: acatar a limitação por lealdade ao deus; abandonar sua devoção e buscar uma divindade mais poderosa, ou ativamente buscar elevar o status de sua divindade, arrebanhando mais devotos e/ou realizando outros feitos que promovam sua causa.</span><span className="font-medium"> Essa limitação é apenas para os seus devotos. Se você for um conjurador divino (clérigo, druida ou frade), ou por qualquer outro efeito puder lançar magias divinas, e se tornar um deus menor, continua mantendo sua capacidade de lançar qualquer círculo de magias que já pudesse lançar, independente de seu status divino. Por exemplo, se você for um clérigo de 13º nível e um deus menor de status 2, continua podendo lançar magias de 4º círculo.</span></p>
                   <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Poder Concedido:</span><span className="font-medium"> Cada deus menor oferece um único poder concedido. Para devotos de classes divinas (que normalmente teriam acesso a dois poderes concedidos), em vez de um segundo poder, o devoto recebe uma quantidade de PM adicionais igual a 1 + o status divino do deus, limitada por seu nível.</span></p>
               </div>
-          </div>
-
-          <div className="border-t-2 border-amber-900/20 pt-8">
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Jogando como um Deus Menor</h2>
+      </div>
+    ),
+  },
+  {
+    id: "deus-menor-jogador",
+    chip: "Jogando como deus menor",
+    title: "Jogando como um Deus Menor",
+    content: () => (
+      <div className="deuses-regras space-y-6">
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Arton é um mundo de problemas, mas também de oportunidades. Aqui qualquer mortal tem a possibilidade de atingir a divindade (ainda que menor), desde que se dedique a ser o representante de um conceito, valor ou causa importante o suficiente para atrair a fé de outros mortais. Embora o caminho para se tornar um deus menor não seja exclusivo de aventureiros, pela natureza de suas vidas eles estão entre os principais candidatos a alcançar o status divino.</p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Tornando-se Deus Menor</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Tornando-se Deus Menor</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Ser um deus parece muito divertido, certo? Ganhar poderes divinos, ser quase imortal, ter um monte de devotos para lhe servir. Bem, se fosse assim tão simples, qualquer ser minimamente poderoso em Arton teria esse status.</p>
                   <p className="font-medium mb-2">A verdade é que, embora qualquer personagem possa tentar se tornar um deus menor, apenas alguns conseguem reunir a capacidade, vontade e oportunidade para tal. Ascender à divindade, mesmo como um deus menor, é uma tarefa difícil e, muitas vezes, perigosa.</p>
@@ -261,20 +251,20 @@ const RulesSection = () => {
                   <p className="font-medium mb-2">Para ser bem-sucedido, você precisa acumular duas recompensas (que não oferecem outros benefícios). As recompensas não precisam ser obtidas na mesma busca e as buscas não precisam ser sequenciais. Uma vez que obtenha as recompensas, você se torna um deus menor de status divino 1. Sua natureza será mortal ascendido, a menos que seja um guardião divino (veja o quadro). Você perde qualquer devoção e se torna devoto de si mesmo, a menos que seja um guardião divino. Caso seja um guardião divino, você se torna devoto do novo deus menor.</p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Evoluindo Seu Status Divino</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Evoluindo Seu Status Divino</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Uma vez que o personagem (ou que a entidade da qual ele é o guardião divino) se torne um deus menor de status divino 1, é hora de espalhar a fé. Como todas as divindades artonianas, o poder de um deus menor vem de seus fiéis. Mais precisamente, da quantidade de adoradores que o cultuam. Assim, tudo que um deus menor precisa fazer para aumentar seu status divino é obter mais seguidores.</p>
                   <p className="font-medium mb-2">Em termos de regras, obter seguidores é uma busca especial que segue as mesmas regras descritas em "Tornando-se Deus Menor". A forma exata de cada busca depende de como o personagem pretende executá-la: ele pode passar algum tempo construindo um pequeno santuário para seus fiéis se reunirem ou peregrinando entre comunidades de uma região enquanto soluciona problemas e espalhando sua fé, por exemplo. Uma vez que tenha obtido as duas recompensas nessas buscas, o personagem aumenta seu status divino em 1.</p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Dádivas de Deuses menores</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Dádivas de Deuses menores</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Além dos benefícios que concede a seus fiéis (como poder concedido e acesso a magias divinas), um deus menor recebe benefícios pessoais, chamados de dádivas, conforme sua natureza e status divino.</p>
                   <p className="font-medium mb-2">Dádivas não são conquistadas automaticamente. Uma vez que se torne um deus menor, o personagem pode dedicar seu tempo entre aventuras para aprimorar seus poderes divinos. Isso é uma busca, como descrito em "Tornando-se Deus Menor". Entretanto, para cada recompensa nessa busca, o personagem recebe uma dádiva a sua escolha. Um deus menor só pode conquistar dádivas cujos pré-requisitos cumpra, e pode ter um número máximo de dádivas igual a duas vezes seu status divino. Benefícios de dádivas contam como bônus de estruturas e não se acumulam com outros bônus de estruturas (como os de bases, domínios e negócios).</p>
                   <p><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Dádivas e Itens Despertos.</span><span className="font-medium"> Poderes marcados com funcionam de forma diferente se o deus menor for um item desperto. Nesse caso, em vez de receber o benefício listado, o deus menor pode conceder o benefício a seu usuário (a critério do próprio deus).</span></p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Dádivas</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Dádivas</h3>
               <div className="space-y-4 mb-8">
                   <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Ampliar Conhecimento</span><br/><span className="font-medium"> Você se torna treinado em até três perícias associadas ao seu conceito (aprovadas pelo mestre). Pré-requisito: conceito vivo.</span></p>
                   <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Aprimoramento Divino</span><br/><span className="font-medium"> Você recebe +1 em um atributo. Pré-requisito: status divino 2.</span></p>
@@ -294,7 +284,7 @@ const RulesSection = () => {
                   <p className="mb-2"><span className="text-red-800 font-bold uppercase tracking-widest text-sm"> Vigor Divino</span><br/><span className="font-medium"> Você recebe +10 PV por status divino.</span></p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Desafios Divinos</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Desafios Divinos</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Tornar-se deus menor é relativamente simples; continuar sendo é bem mais trabalhoso. Uma divindade menor ausente, que não demonstra afeição ou preocupação por seus servos, acaba por perder seu respeito e sua fé em pouco tempo. Se ninguém mais conta histórias, se nenhum milagre acontece aqui ou ali, não há motivo para acreditar. Mesmo um deus maligno ainda precisa manter a lealdade de seus cultistas, através de intimidação ou promessas de poder. Quando elas acabam, o mesmo vale para a divindade.</p>
                   <p className="font-medium mb-2">Mas não são apenas as demandas dos fiéis que podem atribular a vida de uma divindade menor. Ao trilhar este caminho, você está lidando com forças divinas e energias cósmicas, sujeitando-se a perigos e desafios dignos… dos deuses.</p>
@@ -312,7 +302,7 @@ const RulesSection = () => {
                   </div>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Guardiões Divinos</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Guardiões Divinos</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">As regras para jogar como um deus menor presumem que o próprio personagem irá se tornar uma divindade, geralmente um mortal ascendido. Entretanto, existem casos em que um jogador deseja promover a fé em um deus menor de outra natureza (como um conceito vivo ou um item desperto). Nesse caso, em vez de ser o deus menor, ele será seu guardião divino.</p>
                   <p className="font-medium mb-2">Um guardião divino é o principal representante de um deus menor em sua busca por reconhecimento e poder. Ele pode ser o paladino encarregado de empunhar um deus-escudo, um orador dedicado a espalhar a fé em um conceito vivo e assim por diante. Em termos de regras, é o guardião divino quem executa todas as ações necessárias para que o deus aumente seu status divino e obtenha dádivas (como se ele próprio fosse o deus menor). Jogar como guardião divino é indicado quando o deus menor é um NPC ou possui uma natureza não adequada a um personagem jogador (como um item desperto).</p>
@@ -321,26 +311,31 @@ const RulesSection = () => {
                   <p className="font-medium mb-2 italic border-l-4 border-red-800 pl-4 py-3 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r">Ghortur, um orc caçador, foi escolhido por seu povo como o guardião divino de Alzakir, o Deus Menor das Flechas, um arco longo desperto de status divino 1. Como seu guardião, Ghortur pode realizar quaisquer ações necessárias para aumentar o status divino de Alzakir e obter novas dádivas para ele. Em troca, Ghortur pode empunhar Alzakir como uma de suas armas e se beneficia de quaisquer dádivas que se apliquem a ele.</p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Paladino Único</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Paladino Único</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Um paladino único é um guerreiro sagrado, protetor, campeão e, muitas vezes, melhor amigo do deus menor. Cada paladino único fornece os seguintes benefícios. Iniciante: você recebe +2 em testes de ataque e na Defesa. Veterano: você pode usar a habilidade Golpe Divino* como um paladino de nível igual ao seu. Mestre: muda para +3 em testes de ataque e na Defesa, e você pode usar a habilidade Cura Pelas Mãos* como um paladino de nível igual ao seu.</p>
                   <p className="font-medium mb-2 italic">*Se tiver alguma dessas habilidades, em vez disso seu custo diminui em –1 PM.</p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Devotos Fervorosos</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Devotos Fervorosos</h3>
               <div className="space-y-4 mb-8">
                   <p className="font-medium mb-2">Você possui um grupo de capangas devotos que o acompanham como um único parceiro. Iniciante: seis devotos (deslocamento 9m, Defesa 10 + sua Sabedoria, 1 PV, dano 1d6+1 de perfuração cada). Veterano: o grupo aumenta para sete devotos. Mestre: o grupo aumenta para nove devotos e o dano deles se torna 1d8+1.</p>
                   <p className="font-medium mb-2">Para usar os devotos em combate, você precisa gastar uma ação completa para posicionar cada um em um espaço desocupado em alcance curto. Uma vez posicionados, você pode gastar uma ação de movimento para fazê-los se mover seu deslocamento ou uma ação padrão para fazê-los causar dano automático a criaturas adjacentes. Os devotos falham automaticamente em qualquer teste oposto. Um devoto reduzido a 0 PV não pode ser usado pelo restante da cena. Para mais informações sobre capangas, veja Heróis de Arton, Capítulo 4: Regras Opcionais.</p>
               </div>
 
-              <h2 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Deuses Jogadores ou NPCs</h2>
+              <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Deuses Jogadores ou NPCs</h3>
               <div className="space-y-4">
                   <p className="font-medium mb-2">As regras para se tornar um deus menor e promover sua divindade descritas aqui se destinam apenas a personagens jogadores que sejam deuses menores ou guardiões divinos. Demais deuses menores (ou seja, NPCs) dispensam estas regras.</p>
               </div>
-          </div>
-
-          <section>
-            <h2 className="font-display text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Crossovers</h2>
+      </div>
+    ),
+  },
+  {
+    id: "crossovers",
+    chip: "Crossovers",
+    title: "Crossovers",
+    content: () => (
+      <div className="deuses-regras space-y-6">
             <p className="font-medium mb-4">
                 A matéria apresenta novos elementos de jogo para aqueles que desejam usar personagens devotos inspirados pela mitologia de Sandman, mas é declaradamente uma adaptação com bastante licença poética. Um exercício de imaginação. A presença dos seres e artefatos apresentados NÃO é oficial em Arton.
             </p>
@@ -352,10 +347,7 @@ const RulesSection = () => {
                 Não é um material canônico. E sim herético. Use por sua conta e risco!
                 </p>
             </div>
-          </section>
-
-          <section className="border-t-2 border-amber-900/20 pt-8 mt-8">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-red-800 mb-6 tracking-wide">O panteão dos perpétuos</h2>
+            <h3 className="font-display text-3xl md:text-4xl font-bold text-red-800 mb-6 tracking-wide">O panteão dos perpétuos</h3>
             <p className="font-medium mb-4">No começo, havia apenas a Noite e o Tempo. Da conjunção dessas entidades distantes, antes mesmo de que os seres vivos existissem, materializou-se o primeiro perpétuo. Como os demais seres desse tipo, não exatamente um deus. Algo mais. Não tinha nem mesmo nome real — era uma função fundamental do universo, tão duradoura quanto.</p>
             <p className="font-medium mb-4">Da mesma maneira que deuses maiores esculpem o mundo com sua personalidade e caprichos, e seres com poder e seguidores o bastante se tornam deuses menores, perpétuos são capazes de imbuir os mortais que os seguem com poderes e dádivas.</p>
             <p className="font-medium mb-4">Sua suposta existência é apenas especulada entre os intrigados teólogos de Arton, que atribuem os poderes dos clérigos dessas divindades a outras fontes, ou criam complexas teorias quanto à posição do panteão forasteiro na ordem cosmológica das coisas. Em termos práticos, alguém que não seja treinado em Religião, não consegue distinguir um perpétuo de divindades maiores, mas há diferenças sutis e marcantes.</p>
@@ -370,344 +362,512 @@ const RulesSection = () => {
             <p className="font-medium mb-4">Perpétuos podem ter quantos paladinos desejarem, como qualquer deus maior, mas esse tipo de herói a seu serviço é muito raro, pois só surgem em determinada ocasião: quando um perpétuo é removido da existência temporariamente, sendo aprisionado por um ritual, ou afastado de alguma outra maneira de seu reino.</p>
             <p className="font-medium mb-4">Nesse caso, a realidade tenta compensar o vácuo deixado para trás. Forja um campeão especial, que reproduz a aparência do perpétuo (adaptada à sua própria cultura) e age inspirado pela entidade — mesmo que, muitas vezes, o próprio paladino não tenha consciência disso. Entre os perpétuos listados a seguir, apenas Morte e Sonho podem ter paladinos.</p>
             <p className="font-medium">Segundo alguns viajantes extraplanares, existem sete perpétuos ao todo. Mas até hoje apenas o culto de quatro deles foi identificado nas terras do Reinado. O que não quer dizer que não existam outros escondidos por aí...</p>
-          </section>
-
-        </div>
       </div>
-    </div>
-  );
-};
+    ),
+  },
+];
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 
-export default function DeusesPage() {
-  const [selectedGod, setSelectedGod] = useState<God | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
+/* ---------- Peças ---------- */
 
-  useEffect(() => {
-    if (selectedGod) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [selectedGod]);
-
-  const filteredGods = gods
-    .filter(
-      (god) =>
-        god.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        god.beliefs.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) {
-      setSelectedGod(null);
-    }
-  };
-
+function StatusPips({ level }: { level: number }) {
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <span className="inline-flex items-center gap-0.5" title={`Status divino ${level}`} aria-label={`Status divino ${level} de 5`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className={`w-1.5 h-1.5 rotate-45 ${i <= level ? "bg-[rgb(var(--gilt-rgb))]" : "bg-amber-950/15 border border-[rgb(var(--gilt-rgb))]/30"}`} />
+      ))}
+    </span>
+  );
+}
 
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">Início</Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Deuses</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Deuses
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-          </div>
-          <p className="text-amber-950/85 font-medium text-lg leading-relaxed">
-            Em Arton, você pode trabalhar a serviço dos deuses, cumprindo seus desígnios. Um personagem que serve a uma divindade é chamado devoto e, em troca de seguir certas obrigações, recebe poderes. Ser devoto é uma escolha. Por exemplo, você pode ser um cavaleiro normal, sem obrigações, ou um cavaleiro devoto de Khalmyr, com obrigações e poderes.
-          </p>
-        </div>
-
-        <RulesSection />
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Divindade
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome ou doutrinas..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredGods.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Grid de Deuses */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-x-6 gap-y-10 w-full">
-          {filteredGods.map((god) => (
+/* Retratos do deus: troca manual, sem girar sozinho */
+function Portraits({ god }: { god: God }) {
+  const list = imagesOf(god);
+  const [i, setI] = useState(0);
+  if (list.length === 0) {
+    return (
+      <div className="rpg-arch aspect-[3/4] w-full bg-[rgb(var(--portrait-rgb))] flex flex-col items-center justify-center text-[rgb(60,55,50)]/40">
+        <TempleGlyph className="mb-2" />
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest">Sem imagem oficial</span>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="rpg-arch relative aspect-[3/4] w-full bg-[rgb(var(--portrait-rgb))] overflow-hidden">
+        {list.map((src, k) => (
+          <img
+            key={src}
+            src={src}
+            alt={k === i ? god.name : ""}
+            className={`absolute inset-0 w-full h-full object-contain px-3 pt-7 pb-3 mix-blend-multiply transition-opacity duration-500 ${k === i ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
+      </div>
+      {list.length > 1 && (
+        <div className="mt-3 flex justify-center gap-2" role="group" aria-label="Outras imagens">
+          {list.map((src, k) => (
             <button
-              key={god.id}
-              onClick={() => setSelectedGod(god)}
-              className="card-grain group relative mt-6 rounded-md bg-[radial-gradient(ellipse_at_50%_0%,rgba(var(--accent-rgb),0.07),transparent_60%),rgb(var(--bg-card-rgb))] border border-amber-900/20 outline outline-1 outline-offset-4 outline-amber-900/5 hover:border-[rgb(var(--accent-rgb))]/55 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] text-left flex flex-col shadow-sm"
+              key={src}
+              type="button"
+              onClick={() => setI(k)}
+              aria-label={`Imagem ${k + 1} de ${list.length}`}
+              aria-pressed={k === i}
+              className={`w-12 h-14 rounded-t-full overflow-hidden border bg-[rgb(var(--portrait-rgb))] transition-all ${FOCUS} ${
+                k === i ? "border-[rgb(var(--gilt-rgb))] ring-1 ring-[rgb(var(--gilt-rgb))]" : "border-[rgb(var(--gilt-rgb))]/30 opacity-60 hover:opacity-100"
+              }`}
             >
-              <CornerOrnament className="absolute -top-px -left-px z-10 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-50 group-hover:opacity-100 transition-opacity" />
-
-              {/* Imagem */}
-              <div className="w-full h-56 rounded-t-md border-b border-amber-900/15 bg-[rgb(var(--portrait-rgb))] flex items-center justify-center relative overflow-hidden">
-                <ImageGallery images={god.image} alt={god.name} />
-              </div>
-
-              {/* Conteúdo do Card */}
-              <div className="relative z-10 p-5 flex-1 flex flex-col rounded-b-md">
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-amber-950 group-hover:text-red-800 transition-colors mb-2 tracking-wide break-words leading-tight">
-                  {god.name}
-                </h3>
-                {god.subtitle && (
-                  <p className="font-display text-amber-950/60 text-[10px] font-bold uppercase tracking-widest mb-3">
-                    {god.subtitle}
-                  </p>
-                )}
-                {god.status && (
-                  <span
-                    className={`hex-badge self-start font-display text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-[rgb(var(--bg-inset-rgb))] border rounded-sm mb-4 shadow-sm ${godBadgeAccent(god.status)}`}
-                  >
-                    {getStatusLabel(god.status)}
-                  </span>
-                )}
-                <p className="text-amber-950/85 text-sm line-clamp-3 leading-relaxed font-medium">
-                  {god.history}
-                </p>
-              </div>
+              <img src={src} alt="" loading="lazy" className="w-full h-full object-contain p-1 mix-blend-multiply" />
             </button>
           ))}
         </div>
+      )}
+    </div>
+  );
+}
 
-        {filteredGods.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-            <PageGlyph className="text-amber-950/40" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum deus encontrado nos registros sagrados.
-            </p>
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="py-2.5 border-b border-[rgb(var(--gilt-rgb))]/15 last:border-b-0">
+      <dt className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[rgb(var(--gilt-rgb))]">{label}</dt>
+      <dd className="mt-0.5 text-amber-950 text-[1.0625rem] leading-snug">{children}</dd>
+    </div>
+  );
+}
+
+function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-4">
+      <h3 className="font-display text-xl sm:text-2xl font-bold text-heading tracking-wide mb-4 flex items-center gap-3">
+        <span className="w-2 h-2 rotate-45 bg-[rgb(var(--gilt-rgb))] shrink-0" aria-hidden="true" />
+        {title}
+        <span className="h-px flex-1 bg-gradient-to-r from-[rgb(var(--gilt-rgb))]/40 to-transparent" aria-hidden="true" />
+      </h3>
+      {children}
+    </section>
+  );
+}
+
+/* ---------- Página ---------- */
+
+type SectionId = "geral" | "historia" | "devocao" | "poderes" | "igreja";
+
+export default function DeusesPage() {
+  const [tab, setTab] = useState<TabId>("panteao");
+  const [search, setSearch] = useState("");
+  const [energy, setEnergy] = useState<Energy | "todas">("todas");
+  const [level, setLevel] = useState(0);
+  const [nature, setNature] = useState("todas");
+  const [selected, setSelected] = useState<God | null>(null);
+  const rules = useRulesModal(CHAPTER_IDS);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  useItemLink("deus", gods, selected, setSelected, (g) => setTab((Object.keys(TAB_STATUS) as TabId[]).find((t) => TAB_STATUS[t] === statusOf(g)) ?? "panteao"));
+
+  /* Abas com link direto: /deuses#menores */
+  useEffect(() => {
+    const h = window.location.hash.replace("#", "");
+    if (h === "menores" || h === "caidos" || h === "crossover") setTab(h);
+  }, []);
+  const changeTab = (t: TabId) => {
+    setTab(t);
+    setLevel(0);
+    setNature("todas");
+    const base = window.location.pathname + window.location.search;
+    window.history.replaceState(null, "", t === "panteao" ? base : `${base}#${t}`);
+  };
+
+  const term = norm(search.trim());
+  const matches = (g: God) =>
+    (!term || [g.name, g.subtitle, g.otherNames, g.areasOfInfluence, g.beliefs].some((t) => t && norm(t).includes(term))) &&
+    (energy === "todas" || energyOf(g) === energy);
+  const inTab = (t: TabId) => SORTED.filter((g) => statusOf(g) === TAB_STATUS[t] && matches(g));
+  const list = useMemo(
+    () =>
+      inTab(tab).filter((g) => {
+        if (tab !== "menores") return true;
+        const r = rankInfo(g);
+        return (!level || r.level === level) && (nature === "todas" || r.nature === nature);
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tab, term, energy, level, nature]
+  );
+  const tabs = (Object.keys(TAB_LABEL) as TabId[]).map((t) => ({ id: t, ...TAB_LABEL[t], count: inTab(t).length }));
+
+  /* ----- Modal ----- */
+  const granted = useMemo(() => (selected ? grantedOf(selected) : []), [selected]);
+  const sections: { id: SectionId; label: string; short: string }[] = selected
+    ? ([
+        { id: "geral", label: "Visão geral", short: "Geral" },
+        selected.history ? { id: "historia", label: "História", short: "História" } : null,
+        selected.devotees || selected.obligationsRestrictions ? { id: "devocao", label: "Devoção", short: "Devoção" } : null,
+        granted.length ? { id: "poderes", label: `Poderes concedidos (${granted.length})`, short: "Poderes" } : null,
+        selected.motivations || selected.relationships || selected.churchAndClergy ? { id: "igreja", label: "Igreja e relações", short: "Igreja" } : null,
+      ].filter(Boolean) as { id: SectionId; label: string; short: string }[])
+    : [];
+  const spy = useScrollSpy(bodyRef, sections.map((s) => s.id), "sec-", !!selected);
+  useCenterInStrip(stripRef, `tab-${spy.current}`);
+  const close = () => setSelected(null);
+
+  const filtering = !!term || energy !== "todas" || level > 0 || nature !== "todas";
+  const clear = () => {
+    setSearch("");
+    setEnergy("todas");
+    setLevel(0);
+    setNature("todas");
+  };
+
+  return (
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
+
+      <SiteHeader current="Deuses" themeToggle={<ThemeToggle />} />
+
+      <main className="relative z-10 w-full px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Deuses</PageTitle>
+        <p className="-mt-4 mb-8 text-amber-950/80 text-lg leading-relaxed max-w-[70ch]">
+          O Panteão, os deuses menores e as divindades que já caíram. Escolha um para ver suas crenças, devotos, obrigações e poderes concedidos.
+        </p>
+
+        {/* Como se tornar devoto */}
+        <section aria-label="Devoção" className="rpg-frame card-grain relative mb-8 rounded-sm bg-[rgb(var(--bg-card-rgb))] px-4 py-5 sm:px-8 sm:py-6">
+          <Corners />
+          <div className="grid gap-5 md:grid-cols-[1fr_1fr_auto] md:items-center">
+            <div className="flex gap-3">
+              <span className="rpg-seal shrink-0 !w-9 !h-9 text-base" aria-hidden="true">✦</span>
+              <p className="text-amber-950/85 text-[1.0625rem] leading-[1.6]">
+                Você pode se tornar devoto na construção de seu personagem ou sempre que subir de nível. Porém, só pode ter uma devoção e não pode mudá-la (exceto sob critério do mestre).
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <span className="rpg-seal shrink-0 !w-9 !h-9 text-base" aria-hidden="true">☩</span>
+              <p className="text-amber-950/85 text-[1.0625rem] leading-[1.6]">
+                Ao se tornar devoto, você recebe um poder concedido à sua escolha da lista do deus e passa a seguir as Obrigações & Restrições dele.
+              </p>
+            </div>
+            <button type="button" onClick={rules.openRules} className={`rpg-btn shrink-0 px-4 py-2.5 text-sm self-start md:self-center ${FOCUS}`}>
+              <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+              Regras de devoção
+            </button>
+          </div>
+        </section>
+
+        {/* Abas: marcadores de livro */}
+        <nav aria-label="Grupos de deuses" className="mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-1 border-b border-[rgb(var(--gilt-rgb))]/30 min-w-max">
+            {tabs.map((t) => {
+              const active = t.id === tab;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => changeTab(t.id)}
+                  className={`relative -mb-px flex items-center gap-2 rounded-t-sm border px-4 py-2.5 font-display text-sm sm:text-base font-bold tracking-wide transition-colors ${FOCUS} ${
+                    active ? "border-[rgb(var(--gilt-rgb))]/50 border-b-[rgb(var(--bg-rgb))] bg-[rgb(var(--bg-card-rgb))] text-amber-950" : "border-transparent text-amber-950/60 hover:text-amber-950"
+                  }`}
+                >
+                  {active && <span className="absolute inset-x-3 top-0 h-0.5 bg-[rgb(var(--gilt-rgb))]" aria-hidden="true" />}
+                  {t.label}
+                  <span className={`text-xs font-semibold ${active ? "text-[rgb(var(--gilt-rgb))]" : "text-amber-950/45"}`}>{t.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Busca e filtros */}
+        <div className="mb-4 flex flex-col lg:flex-row gap-3">
+          <div className="relative flex-1">
+            <label htmlFor="busca-deuses" className="sr-only">Buscar deus</label>
+            <input
+              id="busca-deuses"
+              type="search"
+              placeholder="Buscar por nome, título, área de influência ou crença..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-5 pr-4 py-3 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/45 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-colors"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Energia canalizada">
+            {(["todas", "Positiva", "Negativa", "Qualquer"] as const).map((e) => {
+              const on = energy === e;
+              return (
+                <button
+                  key={e}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setEnergy(on && e !== "todas" ? "todas" : e)}
+                  className={`inline-flex items-center gap-2 rounded border px-3.5 py-2.5 font-display text-sm font-semibold tracking-wide transition-colors ${FOCUS} ${
+                    on ? "border-[rgb(var(--gilt-rgb))] bg-[rgb(var(--gilt-rgb))]/20 text-amber-950" : "border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))]/60 text-amber-950/75 hover:border-[rgb(var(--gilt-rgb))]/70"
+                  }`}
+                >
+                  {e !== "todas" && <EnergyGlyph energy={e} className={ENERGY_TONE[e]} />}
+                  {e === "todas" ? "Toda energia" : e}
+                </button>
+              );
+            })}
+            <button type="button" onClick={rules.openRules} className={`rpg-btn px-4 py-2.5 text-sm lg:hidden ${FOCUS}`}>
+              <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+              Ler regras
+            </button>
+          </div>
+        </div>
+
+        {/* Deuses menores: status divino e natureza */}
+        {tab === "menores" && (
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="font-display text-xs font-bold uppercase tracking-widest text-amber-950/55 mr-1">Status divino</span>
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={level === n}
+                onClick={() => setLevel(level === n ? 0 : n)}
+                className={`min-w-10 rounded border px-2.5 py-1.5 font-display text-sm font-bold transition-colors ${FOCUS} ${
+                  level === n ? "border-[rgb(var(--gilt-rgb))] bg-[rgb(var(--gilt-rgb))]/20 text-amber-950" : "border-[rgb(var(--gilt-rgb))]/30 text-amber-950/70 hover:border-[rgb(var(--gilt-rgb))]/70"
+                }`}
+              >
+                {n === 0 ? "Todos" : n}
+              </button>
+            ))}
+            <label htmlFor="filtro-natureza" className="sr-only">Natureza</label>
+            <select
+              id="filtro-natureza"
+              value={nature}
+              onChange={(e) => setNature(e.target.value)}
+              className="ml-auto font-display text-sm font-semibold px-3 py-2 rounded border bg-[rgb(var(--bg-card-rgb))] border-[rgb(var(--gilt-rgb))]/35 text-amber-950/85 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] cursor-pointer"
+            >
+              <option value="todas">Toda natureza</option>
+              {NATURES.map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {tab === "crossover" && (
+          <p className="mb-4 rounded-sm border-l-4 border-l-[rgb(var(--blood-hi-rgb))] bg-[rgb(var(--bg-card-rgb))]/60 px-4 py-3 font-display font-bold tracking-wide text-heading">
+            Não é um material canônico. E sim herético. Use por sua conta e risco!
+          </p>
+        )}
+
+        <div className="mb-2 flex items-baseline gap-3 border-b border-[rgb(var(--gilt-rgb))]/20 pb-2">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">{TAB_LABEL[tab].title}</h2>
+          <span className="text-sm text-amber-950/55">{list.length} {list.length === 1 ? "divindade" : "divindades"}</span>
+          {filtering && (
+            <button type="button" onClick={clear} className={`ml-auto font-display text-xs font-bold uppercase tracking-widest text-amber-950/60 hover:text-amber-950 ${FOCUS}`}>
+              Limpar filtros
+            </button>
+          )}
+          <button type="button" onClick={rules.openRules} className={`hidden lg:inline-flex ${filtering ? "" : "ml-auto"} items-center gap-2 font-display text-sm font-bold text-amber-950/70 hover:text-amber-950 ${FOCUS}`}>
+            <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+            Ler regras
+          </button>
+        </div>
+
+        {list.length === 0 ? (
+          <div className="mt-6">
+            <EmptyResults>Nenhuma divindade encontrada nos registros sagrados.</EmptyResults>
+          </div>
+        ) : (
+          <div
+            className={`grid gap-x-3 gap-y-1 sm:gap-x-5 ${
+              tab === "panteao" ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6"
+            }`}
+          >
+            {list.map((g) => {
+              const e = energyOf(g);
+              const r = rankInfo(g);
+              return (
+                <RpgCard key={g.id} name={g.name} image={imagesOf(g)[0]} fallback={<TempleGlyph className="text-[rgb(60,55,50)]/35" />} onOpen={() => setSelected(g)}>
+                  <div className="mt-2.5 px-1 text-center">
+                    {g.subtitle && <p className="font-display text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-amber-950/70 leading-snug line-clamp-2">{g.subtitle}</p>}
+                    <div className="mt-2 flex items-center justify-center gap-2.5 text-xs text-amber-950/60">
+                      {e && (
+                        <span className="inline-flex items-center gap-1" title={`Canaliza energia ${e.toLowerCase()}`}>
+                          <EnergyGlyph energy={e} className={ENERGY_TONE[e]} />
+                          <span className="sr-only">Energia</span> {e}
+                        </span>
+                      )}
+                      {r.level > 0 && <StatusPips level={r.level} />}
+                    </div>
+                  </div>
+                </RpgCard>
+              );
+            })}
           </div>
         )}
       </main>
 
-      {/* Modal */}
-      {selectedGod && (
-        <div
-          onClick={handleBackdropClick}
-          className="fixed inset-0 bg-[rgb(var(--void-rgb))]/80 backdrop-blur-sm flex items-center justify-center z-50 p-2 md:p-4"
+      {/* ================= Modal do deus ================= */}
+      {selected && (
+        <ModalShell
+          labelledBy="deus-titulo"
+          onClose={close}
+          wide
+          bodyRef={bodyRef}
+          header={
+            <>
+              <ModalTitle id="deus-titulo" name={selected.name} origin={selected.subtitle || TAB_LABEL[(Object.keys(TAB_STATUS) as TabId[]).find((t) => TAB_STATUS[t] === statusOf(selected)) ?? "panteao"].label} onClose={close} />
+              <SectionTabs items={sections} current={spy.current} onSelect={(id) => spy.goTo(id)} idPrefix="tab-" stripRef={stripRef} label="Seções do deus" />
+            </>
+          }
         >
-          <div className="bg-[rgb(var(--bg-inset-rgb))] border-4 border-double border-amber-900/40 rounded-xl shadow-[0_0_60px_rgba(var(--bg-rgb),0.3)] max-w-4xl w-full max-h-[95vh] overflow-y-auto relative custom-scrollbar">
-
-            <button
-              onClick={() => setSelectedGod(null)}
-              className="absolute top-4 right-4 md:top-6 md:right-6 text-amber-950/70 hover:text-red-800 transition-colors z-20 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 hover:border-red-800/50 rounded-full w-10 h-10 flex items-center justify-center text-2xl pb-1 shadow-sm"
-            >
-              ×
-            </button>
-
-            <div className="p-6 md:p-12 pb-6 md:pb-8 border-b-2 border-amber-900/20 text-center mt-6 md:mt-0">
-              <h2 className="font-display text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-700 via-red-800 to-amber-950 mb-3 tracking-wider uppercase drop-shadow-sm">
-                {selectedGod.name}
-              </h2>
-              {selectedGod.subtitle && (
-                <p className="text-amber-950/70 text-lg md:text-xl font-medium italic mb-4">{selectedGod.subtitle}</p>
-              )}
-              {selectedGod.status && (
-                <div className="flex justify-center mt-2">
-                  <div className={`font-display px-4 py-1.5 rounded-sm text-xs md:text-sm font-bold uppercase tracking-widest text-white shadow-sm ${godBadgeClass(selectedGod.status)}`}>
-                    {getStatusLabel(selectedGod.status)}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="p-5 md:p-12 pt-6 space-y-10 font-serif">
-
-              <div className="w-full bg-[rgb(var(--portrait-rgb))] h-80 md:h-96 flex items-center justify-center border-2 border-amber-900/20 rounded-xl overflow-hidden relative shadow-inner">
-                <ImageGallery images={selectedGod.image} alt={selectedGod.name} />
+          <div className="px-4 py-7 sm:px-6 md:px-10 md:py-9 space-y-14">
+            {/* Visão geral */}
+            <section id="sec-geral" className="grid gap-8 md:grid-cols-[minmax(0,15rem)_1fr]">
+              <div className="mx-auto w-52 md:w-full">
+                <Portraits key={selected.id} god={selected} />
               </div>
-
-              {selectedGod.history && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-6 md:p-8 rounded-xl border-2 border-amber-900/20 shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 left-0 w-1 md:w-2 h-full bg-amber-900/20"></div>
-                  <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                    História
-                  </h3>
-                  <p className="text-amber-950/90 leading-relaxed text-base md:text-lg whitespace-pre-line font-medium text-left md:text-justify first-letter:text-5xl md:first-letter:text-6xl first-letter:font-bold first-letter:text-red-800 first-letter:mr-2 first-letter:float-left">
-                    {selectedGod.history}
-                  </p>
-                </div>
-              )}
-
-              <div className="flex flex-col gap-6">
-                {selectedGod.rank && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Natureza & Status</h3>
-                    <p className="text-amber-950/85 leading-relaxed whitespace-pre-line font-medium">{selectedGod.rank}</p>
-                  </div>
+              <div className="min-w-0">
+                {selected.motto && (
+                  <blockquote className="relative mb-6 pl-5 border-l-2 border-[rgb(var(--gilt-rgb))]">
+                    <p className="font-display text-xl sm:text-2xl italic text-amber-950 leading-snug">“{selected.motto.trim().replace(/^["“”]+|["“”]+$/g, "")}”</p>
+                  </blockquote>
                 )}
-                {selectedGod.motivations && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Motivações</h3>
-                    <p className="text-amber-950/85 leading-relaxed whitespace-pre-line font-medium">{selectedGod.motivations}</p>
-                  </div>
+                {selected.beliefs && (
+                  <>
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[rgb(var(--gilt-rgb))] mb-1">Crenças e objetivos</p>
+                    <Paragraphs text={selected.beliefs} className={`text-amber-950/90 ${READING_TEXT}`} />
+                  </>
                 )}
-                {selectedGod.relationships && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Relações</h3>
-                    <p className="text-amber-950/85 leading-relaxed whitespace-pre-line font-medium">{selectedGod.relationships}</p>
-                  </div>
-                )}
-                {selectedGod.churchAndClergy && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Igreja e Clero</h3>
-                    <p className="text-amber-950/85 leading-relaxed whitespace-pre-line font-medium">{selectedGod.churchAndClergy}</p>
-                  </div>
-                )}
-                {selectedGod.otherNames && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Outros Nomes</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.otherNames}</p>
-                  </div>
-                )}
-                {selectedGod.areasOfInfluence && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Áreas de Influência</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.areasOfInfluence}</p>
-                  </div>
-                )}
-                {selectedGod.beliefs && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Crenças e Objetivos</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.beliefs}</p>
-                  </div>
-                )}
-                {selectedGod.motto && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10 text-center">
-                    <h3 className="font-display text-sm font-bold text-red-800/60 mb-2 uppercase tracking-widest">Lema</h3>
-                    <p className="text-amber-950/90 text-xl md:text-2xl leading-relaxed italic font-bold">"{selectedGod.motto}"</p>
-                  </div>
-                )}
-                {selectedGod.significantColors && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Cores Significativas</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.significantColors}</p>
-                  </div>
-                )}
-                {selectedGod.sacredSymbol && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Símbolo Sagrado</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.sacredSymbol}</p>
-                  </div>
-                )}
-                {selectedGod.channelEnergy && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Canalizar Energia</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.channelEnergy}</p>
-                  </div>
-                )}
-                {selectedGod.preferredWeapon && (
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    <h3 className="font-display text-lg font-bold text-red-800 mb-2 uppercase tracking-wide">Arma Preferida</h3>
-                    <p className="text-amber-950/85 leading-relaxed font-medium">{selectedGod.preferredWeapon}</p>
-                  </div>
-                )}
-              </div>
-
-              {selectedGod.devotees && (
-                <div className="border-t-2 border-amber-900/20 pt-8">
-                  <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide">Devotos</h3>
-                  <p className="text-amber-950/85 leading-relaxed text-lg font-medium bg-[rgb(var(--bg-card-rgb))]/30 p-5 rounded-xl border border-amber-900/10">
-                    {selectedGod.devotees}
-                  </p>
-                </div>
-              )}
-
-              {selectedGod.grantedPowers && selectedGod.grantedPowers.length > 0 && (
-                <div className="border-t-2 border-amber-900/20 pt-8">
-                  <h3 className="font-display text-2xl font-bold text-red-800 mb-6 tracking-wide">Poderes Concedidos</h3>
-                  <div className="flex flex-wrap gap-3">
-                    {selectedGod.grantedPowers.map((power: string, index: number) => (
-                      <span key={index} className="hex-badge font-display px-4 py-2 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 text-amber-950 font-bold shadow-sm text-sm">
-                        {power}
+                <dl className="mt-6 grid sm:grid-cols-2 gap-x-8 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/50 px-4 py-1">
+                  {selected.sacredSymbol && <Fact label="Símbolo sagrado">{selected.sacredSymbol}</Fact>}
+                  {selected.channelEnergy && (
+                    <Fact label="Canalizar energia">
+                      <span className="inline-flex items-center gap-2">
+                        <EnergyGlyph energy={energyOf(selected)} className={ENERGY_TONE[energyOf(selected)] ?? ""} />
+                        {selected.channelEnergy}
                       </span>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    </Fact>
+                  )}
+                  {selected.preferredWeapon && (
+                    <Fact label="Arma preferida">
+                      {weaponLink(selected.preferredWeapon) ? (
+                        <Link href={weaponLink(selected.preferredWeapon)!} className={`underline decoration-dotted decoration-[rgb(var(--gilt-rgb))] underline-offset-4 hover:text-heading ${FOCUS}`}>
+                          {selected.preferredWeapon}
+                        </Link>
+                      ) : (
+                        selected.preferredWeapon
+                      )}
+                    </Fact>
+                  )}
+                  {selected.significantColors && <Fact label="Cores significativas">{selected.significantColors}</Fact>}
+                  {selected.areasOfInfluence && <Fact label="Áreas de influência">{selected.areasOfInfluence}</Fact>}
+                  {selected.otherNames && <Fact label="Outros nomes">{selected.otherNames}</Fact>}
+                  {selected.rank && (
+                    <Fact label="Natureza e status">
+                      <span className="inline-flex flex-wrap items-center gap-2">
+                        <span className="whitespace-pre-line">{selected.rank}</span>
+                        {rankInfo(selected).level > 0 && <StatusPips level={rankInfo(selected).level} />}
+                      </span>
+                    </Fact>
+                  )}
+                </dl>
+              </div>
+            </section>
 
-              {selectedGod.obligationsRestrictions && (
-                <div className="p-6 md:p-8 bg-[rgb(var(--bg-inset-rgb))] border-2 border-dashed border-red-800/40 rounded-xl shadow-sm mt-8">
-                  <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-4 tracking-wide uppercase">
-                    Obrigações e Restrições
-                  </h3>
-                  <p className="text-amber-950/90 leading-relaxed whitespace-pre-line font-medium text-lg">
-                    {selectedGod.obligationsRestrictions}
-                  </p>
+            {selected.history && (
+              <Block id="sec-historia" title="História">
+                <Paragraphs text={selected.history} className={`text-amber-950/90 ${READING_TEXT}`} />
+              </Block>
+            )}
+
+            {(selected.devotees || selected.obligationsRestrictions) && (
+              <Block id="sec-devocao" title="Devoção">
+                {selected.devotees && (
+                  <div className="mb-6">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[rgb(var(--gilt-rgb))] mb-1">Devotos</p>
+                    <p className={`text-amber-950/90 ${READING_TEXT}`}>{selected.devotees}</p>
+                  </div>
+                )}
+                {selected.obligationsRestrictions && (
+                  <div className="relative rounded-sm border border-[rgb(var(--blood-hi-rgb))]/45 bg-[rgb(var(--blood-rgb))]/[0.07] px-4 py-4 sm:px-6">
+                    <p className="font-display text-sm font-bold uppercase tracking-[0.14em] text-heading mb-2 flex items-center gap-2">
+                      <span className="rpg-seal !w-6 !h-6 text-[11px]" aria-hidden="true">!</span>
+                      Obrigações & Restrições
+                    </p>
+                    <Paragraphs text={selected.obligationsRestrictions} className={`text-amber-950/90 ${READING_TEXT}`} />
+                  </div>
+                )}
+              </Block>
+            )}
+
+            {granted.length > 0 && (
+              <Block id="sec-poderes" title="Poderes concedidos">
+                <p className="mb-4 text-amber-950/70">Ao se tornar devoto, você escolhe um destes.</p>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {granted.map((p) => (
+                    <article key={p.name} className="rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/60 px-4 py-3">
+                      <h4 className="font-display text-base sm:text-lg font-bold text-heading tracking-wide">{p.name}</h4>
+                      {p.prerequisite && (
+                        <p className="mt-1 text-sm text-amber-950/70">
+                          <strong className="font-semibold text-amber-950">Pré-requisito:</strong> {p.prerequisite}
+                        </p>
+                      )}
+                      {p.description ? (
+                        <p className="mt-1.5 text-amber-950/85 text-[1.0rem] leading-[1.6]">{p.description}</p>
+                      ) : (
+                        <p className="mt-1.5 text-amber-950/50 italic text-sm">Descrição não encontrada nos poderes concedidos.</p>
+                      )}
+                      {p.origin && <p className="mt-2 font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/45">{p.origin}</p>}
+                    </article>
+                  ))}
                 </div>
-              )}
-            </div>
+                <p className="mt-4 text-sm text-amber-950/60">
+                  Lista completa em{" "}
+                  <Link href="/poderes/poderes-gerais-concedidos" className={`underline decoration-dotted decoration-[rgb(var(--gilt-rgb))] underline-offset-4 hover:text-amber-950 ${FOCUS}`}>
+                    Poderes concedidos
+                  </Link>
+                  .
+                </p>
+              </Block>
+            )}
+
+            {(selected.motivations || selected.relationships || selected.churchAndClergy) && (
+              <Block id="sec-igreja" title="Igreja e relações">
+                <div className="space-y-6">
+                  {selected.churchAndClergy && (
+                    <div>
+                      <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[rgb(var(--gilt-rgb))] mb-1">Igreja e clero</p>
+                      <Paragraphs text={selected.churchAndClergy} className={`text-amber-950/90 ${READING_TEXT}`} />
+                    </div>
+                  )}
+                  {selected.motivations && (
+                    <div>
+                      <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[rgb(var(--gilt-rgb))] mb-1">Motivações</p>
+                      <Paragraphs text={selected.motivations} className={`text-amber-950/90 ${READING_TEXT}`} />
+                    </div>
+                  )}
+                  {selected.relationships && (
+                    <div>
+                      <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[rgb(var(--gilt-rgb))] mb-1">Relações</p>
+                      <Paragraphs text={selected.relationships} className={`text-amber-950/90 ${READING_TEXT}`} />
+                    </div>
+                  )}
+                </div>
+              </Block>
+            )}
           </div>
-        </div>
+        </ModalShell>
       )}
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      {rules.open && (
+        <RulesModal title="Regras de Devoção" chapters={CHAPTERS} initialChapter={rules.initialChapter} onChapter={rules.onChapter} onClose={rules.closeRules} />
+      )}
+
+      <style jsx global>{`
+        .deuses-regras p {
+          margin-bottom: 0.75rem;
+        }
+        .deuses-regras h3 {
+          margin-top: 1.5rem;
+        }
+      `}</style>
+
+      <SiteFooter />
     </div>
   );
 }
