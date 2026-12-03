@@ -14479,5 +14479,311 @@ export const adventures: Adventure[] = [
     }
   ]
   },
+  { id: "A Relíquia",
+  name: "A Relíquia",
+  theme: "Exploração de Ruínas, Goblinoides e Puristas",
+  image: "/aventuras/a-reliquia.png",
+  summary: "Contratados por um boticário no sul de Deheon para recuperar uma espada mágica em ruínas antigas, os heróis encontram um trio de goblinoides estudiosos, armadilhas e um guardião espectral — apenas para descobrirem uma emboscada purista liderada pelo próprio contratante.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou que comecem uma nova campanha. Se precisarem de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se A Relíquia."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Com a ascensão de Thwor Khoskothruk, seu povo escolhido, os duyshidakk, também avançou a um novo patamar de existência. Porém, sem a liderança do Ayrrak, hoje esse se divide em centenas de bandos de guerra. Mas nem todo goblinoide é assim."
+    },
+    {
+      type: "text",
+      content: "Construções antigas e esquecidas existem espalhadas por Arton, dos athrid anões a misteriosas ruínas anteriores a Grande Batalha. Esses lugares guardam ecos de outros tempos, e por vezes estão prontos a punir invasores. Entretanto, isso não parece desencorajar certos vilões."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "A Relíquia é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 2º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Contratado por um alquimista, o grupo deve explorar ruínas antigas em busca de uma antiga espada mágica. Lá, encontrará um trio de goblinoides também em busca do objeto, porém o encontro surpresa pode levar a uma luta."
+    },
+    {
+      type: "text",
+      content: "Então os personagens terão de desbravar as construções antigas, lidando com os espectros do passado, inclusive enfrentando um de seus antigos habitantes. Mas ao retornar, encontrarão puristas, com o plano de levar o artefato para seus superiores, liderados pelo próprio contratante!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – O boticário"
+    },
+    {
+      type: "text",
+      content: "Uma missão foi anunciada em um quadro no centro de uma pequena cidade no sul de Deheon: ir a uma ruína e recuperar uma antiga espada. Nada fora do ordinário para uma tarefa como essa, mas a proposta de T$ 400 pode atrair a atenção de aventureiros. Mais detalhes seriam fornecidos pelo boticário local, um homem chamado Lester."
+    },
+    {
+      type: "text",
+      content: "O alquimista recebe todos muito bem em sua loja, conta que foi aluno da Academia Arcana, e agora está aqui para ajudar a população com seus preparados. Entretanto, vinha analisando diários antigos que mencionam uma arma mágica perdida em um conjunto de ruínas, e seu desejo é estudá-la."
+    },
+    {
+      type: "text",
+      content: "Lester sabe quão perigosa a missão pode ser, então oferece duas essências de mana a cada um, e mais o valor em tibares no retorno com o item. Caso os personagens decidam negociar, conseguem aumentar o valor total para T$ 600, independente do resultado no teste Diplomacia para barganha."
+    },
+    {
+      type: "text",
+      content: "O contratante, porém, guarda um segredo: apesar de realmente ter estudado na Academia Arcana, juntou-se às forças puristas no início da Guerra Artoniana. Sempre um covarde, nunca teve uma participação notável, e até hoje tenta impressionar seus superiores, controlando uma “célula purista” (nada mais que um bando de idiotas locais)."
+    },
+    {
+      type: "text",
+      content: "Quando os personagens aceitam a missão, Lester fornece a eles um mapa para o lugar."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – Ruínas esquecidas"
+    },
+    {
+      type: "text",
+      content: "Alguns dias de viagem separam a cidade, localizada em uma região de colinas, de outra de matas fechadas. Apesar de possuir desafios, a jornada não oferece nenhum perigo que não possa ser superado através de atenção redobrada."
+    },
+    {
+      type: "text",
+      content: "É possível incrementar a dificuldade do caminho usando o perigo complexo Jornada pelos Ermos (Tormenta20, capítulo 7), com CD 15 e exigindo três sucessos. Porém, não é necessário, e logo o grupo começa a encontrar pedaços de construções abandonadas, como escombros e paredes, identificando o ponto onde desejam chegar."
+    },
+    {
+      type: "text",
+      content: "Peça a todos um teste de Sobrevivência (CD 20). Aqueles que passarem no teste descobrem três pares de pegadas, dois obviamente maiores e um bem menor, o que significa que não estão sozinhos aqui. E logo, encontram os donos dos rastros."
+    },
+    {
+      type: "text",
+      content: "No meio dos prédios avariados, há uma bugbear alta, com pelos negros e diversas tatuagens, vestindo um peitoral de armadura e portando uma montante enorme. Do lado dela, uma outra figura, envolta em mantos, esconde as feições com as sombras do capuz."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Ngarka e Greng (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Se aproximar abertamente, demonstrando o desejo de dialogar e não combater, é o suficiente para evitar uma briga. Entretanto, caso se aproximem furtivamente ou com armas em punho, Ngarka parte para cima, sem querer ouvir os argumentos, enquanto Greng, o encapuzado, se mantém mais afastado."
+    },
+    {
+      type: "text",
+      content: "Caso um dos goblinoides ou um personagem seja reduzido a 0 PV, um goblin aparece correndo, agitando os braços."
+    },
+    {
+      type: "text",
+      content: "“Esperem, esperem! Vamos conversar, não precisamos dessa confusão toda.”"
+    },
+    {
+      type: "text",
+      content: "O goblin se apresenta como Bakor, e explica o motivo de estarem ali: ele é um estudioso de culturas antigas, e o local possui características de diversos povos, incluindo goblinoides e humanos. Ngarka e Greng também se identificam, e o segundo remove o capuz, revelando um jovem hobgoblin. Ambos se juntaram a Bakor quando ele os ajudou."
+    },
+    {
+      type: "text",
+      content: "Após essas apresentações, o estudioso goblinoide pergunta se eles podem acompanhar o grupo, auxiliando como parceiros (veja NPCs & Criaturas). Entretanto, se desconfiarem dos goblinoides, eles manterão sua distância, reaparecendo na cena final."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Clássicas armadilhas"
+    },
+    {
+      type: "text",
+      content: "As construções ao redor são todas parcialmente abertas, com paredes derrubadas pelo tempo, enquanto colunas expostas ainda se mantêm de pé, tudo envolto pela vegetação local. Em um ponto, chega-se ao que um dia deve ter sido um átrio, o chão é coberto de um mosaico circular desgastado demais."
+    },
+    {
+      type: "text",
+      content: "Armadilhas foram colocadas aqui em algum momento, seja no passado ou por saqueadores tempos depois. Todos devem fazer um teste de Investigação (CD 20), e aqueles que falharem ativam a armadilha, sofrendo 4d6 pontos de dano de perfuração (Reflexos CD 20 reduz o dano à metade), vindos de estacas metálicas que se projetam do chão."
+    },
+    {
+      type: "text",
+      content: "Caso tenham aliado-se ao grupo de Bakor, ele avisa sobre a armadilha, evitando a ativação dela, salvando os que falharam no teste de Investigação. Além disso, o goblin se oferece para auxiliar no processo de desarmá-la (através de seu benefício como parceiro)."
+    },
+    {
+      type: "text",
+      content: "Se tiverem ativado a armadilha, ela trava, não oferecendo mais perigo. Entretanto, caso tenham a percebido e evitado, é necessário a desarmar para seguir em frente, com um teste de Ladinagem (CD 20). Caso o personagem que esteja realizando o teste role 1 no dado do teste, infelizmente, a armadilha ativa, causando dano (sem direito ao teste de Reflexos para reduzir o dano), mas inutilizando-a."
+    },
+    {
+      type: "text",
+      content: "Depois de suplantarem o perigo, Ngarka sugere que armem um acampamento, que com auxílio dela e de Bakor contará como condição de descanso confortável. Durante o descanso, todos começam a ouvir sussurros aparentemente vindos das próprias paredes."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – Ecos do passado"
+    },
+    {
+      type: "text",
+      content: "Investigando mais profundamente as estruturas, os aventureiros encontram algo arrepiante: espectros luminosos, apenas contornos de pessoas, vagando aparentemente sem rumo. Todos são completamente incorpóreos, atravessando criaturas paradas em seu caminho, mas sem representar qualquer perigo, inclusive não parecendo notar a chegada do grupo."
+    },
+    {
+      type: "text",
+      content: "Estes “ecos” não são exatamente fantasmas, lembrando mais uma ilusão deixada pelas pessoas que viveram aqui. Talvez seja possível decifrar o que houve, entretanto, seriam necessários meses de estudo e diversos testes de perícias como Conhecimento, Misticismo e Religião."
+    },
+    {
+      type: "text",
+      content: "Porém, é possível percebê-los evitando passar por outros como eles e pelas paredes que ainda estão em pé. Passando em um teste de Intuição ou Investigação (CD 15) os personagens notam que isso se deve, provavelmente, a estarem agindo como antes do evento responsável por esta funesta manifestação."
+    },
+    {
+      type: "text",
+      content: "Vasculhando os escombros, é possível encontrar objetos interessantes, com um teste de Investigação (CD 20): uma lança certeira, uma cota de malha reforçada e joias no valor de venda de T$ 120."
+    },
+    {
+      type: "text",
+      content: "Observando a movimentação dos ecos, os aventureiros descobrem a construção mais intacta até o momento."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – O pedestal"
+    },
+    {
+      type: "text",
+      content: "Ao adentrar no prédio, é possível sentir algo de natureza divina em seu interior. As paredes podem ainda estar intactas, mas qualquer marcação existente um dia foi apagada pelo tempo inclemente."
+    },
+    {
+      type: "text",
+      content: "Personagens treinados em Religião percebem o contexto ritualístico do ambiente e isso, somado à movimentação no lugar, indica ter se tratado de um templo, mas é impossível identificar a quem era dedicada a adoração."
+    },
+    {
+      type: "text",
+      content: "A construção possui diversas câmaras em que podem ser encontrados objetos abandonados. Há 1d6 itens, rolados aleatoriamente na tabela 8-1: Tesouro por Nível de Desafio, em Tormenta20, na sessão de ND 3. Para serem encontrados é preciso um teste de Investigação (CD 20)."
+    },
+    {
+      type: "text",
+      content: "Depois de caminharem por algum tempo no interior do templo, chegam a uma câmara com um pedestal entalhado finamente. Em seu topo há uma espada de duas mãos, brilhando de leve. Seu estilo claramente indica os ares de outra época. É a arma que foram contratados para buscar."
+    },
+    {
+      type: "text",
+      content: "Mas, antes de qualquer um poder se aproximar do objeto, a espada flutua, sua lâmina se desfaz em poeira, mantendo apenas a guarda e o cabo intactos. Uma figura similar aos ecos se manifesta, porém mais “encarnada”, mais física, e, diferente dos anteriores, parece perceber a existência das pessoas, mesmo não tendo feições. Dentro de suas mentes, todos ouvem:"
+    },
+    {
+      type: "text",
+      content: "“Invasores que ousam perturbar a paz desse templo, não oferecem outra opção a este servo, exceto puni-los em nome dos deuses!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Guardião Espectral (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Caso os personagens protestem, o guardião não pode ser convencido a parar seus ataques, porém, um clérigo ou paladino é capaz de recitar textos sagrados com um teste de Religião (CD 20). Se o personagem passar no teste, o espírito não age durante uma rodada, e em seguinte declara: “Se serve os deuses, me enfrente pela dádiva de portar esta espada.\" Quando derrotado, o guardião se desfaz, e a guarda da arma pousa gentilmente no piso. O objeto tem uma aura mágica muito fraca, sem possuir qualquer poder. Entretanto, analisá-lo por uma hora e passar em um teste de Misticismo (CD 15) revela que existem poderes ocultos no item."
+    },
+    {
+      type: "text",
+      content: "Saindo do templo, os espectros não estão mais lá. O caminho de retorno é tranquilo, e é possível descansar no interior das ruínas (Ngarka, se estiver com o grupo, sugere isso). Quando estão perto de deixar a área, os aventureiros começam a ouvir uma voz alta."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6 – Emboscada às avessas"
+    },
+    {
+      type: "text",
+      content: "“Olha, vocês são jovens, não sabem como era na guerra. Emboscadas eram prática comum! Vamos esperar eles saírem das ruínas, cansados, matamos todo mundo e pegamos a relíquia. Se entregarmos aos nossos superiores, seremos todos promovidos no exército purista!”"
+    },
+    {
+      type: "text",
+      content: "A voz é familiar. Ela pertence a Lester, o alquimista que os contratou. Se aproximar sorrateiramente requer um teste de Furtividade oposto a Percepção de Lester, permitindo observar o grupo mais de perto: há quatro recrutas, jovens vestindo armaduras gastas e portando alabardas velhas, e o próprio boticário, trajado em robes negros surrados com uma insígnia purista."
+    },
+    {
+      type: "text",
+      content: "Não é possível evitar esses inimigos, mas se os personagens tiverem passado no teste de Furtividade, os oponentes estarão surpreendidos na primeira rodada."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Lester (NPCs & Criaturas) e recrutas puristas x4 (Tormenta20, capítulo 7)."
+    },
+    {
+      type: "text",
+      content: "Se não tiverem se associado aos goblinoides, eles estarão aqui no acampamento purista, amarrados e amordaçados. É possível usar uma ação completa para libertar um deles, porém, feito isso, os recrutas tentarão executar aqueles ainda amarrados, o que requer se aproximar com uma ação de movimento e usar uma ação completa para aplicar um golpe de misericórdia."
+    },
+    {
+      type: "text",
+      content: "Os recrutas combatem com o ódio presente em seu treinamento, focando seus golpes em não-humanos. Lester, entretanto, é um covarde que se mantém longe da briga, usando suas poções para causar dano. Caso todos os recrutas sejam derrotados, Lester usa o preparado alquímico pó do desaparecimento (Tormenta20, capítulo 3) para fugir invisível."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – O verdadeiro inimigo"
+    },
+    {
+      type: "text",
+      content: "Após o combate, se investigarem o arremedo de acampamento dos vilões, os personagens encontram dois bálsamos restauradores, três essências de mana e duas poções mágicas (Misticismo CD 20 revela ser uma poção de disfarce ilusório e uma curar ferimentos de 2d8+2 PV)."
+    },
+    {
+      type: "text",
+      content: "Retornando à pequena cidade, o grupo vê as pessoas fofocando sobre o boticário não ter aberto seu estabelecimento hoje. Será que outras pessoas aqui estão apoiando os puristas? Talvez estejam infiltrados, esperando ordens para atacar os não-humanos ou planejando converter outros para sua cruzada maldita. Quem pode saber?"
+    },
+    {
+      type: "text",
+      content: "A relíquia recuperada nas ruínas é um misterioso objeto de estudo. Se tiverem ajudado Bakor, ele pede para estudar o item, sob a vigilância dos aventureiros. As informações que consegue fornecer são as mesmas adquiríveis com o teste de Misticismo, mas talvez mais possa ser revelado com o devido tempo."
+    },
+    {
+      type: "text",
+      content: "Os personagens avançam para o 3º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "NGARKA (ND 1)\nHumanoide (bugbear) Médio\nIniciativa +4, Percepção +3, faro, visão no escuro\nDefesa 16, Fort +11, Ref +4, Von +0, resistência a medo +2\nPontos de Vida 35\nDeslocamento 9m (6q)\nCorpo a Corpo Montante +9 (3d6+5, 19).\nÊxtase no Medo Ngarka sofre metade do dano de criaturas sob algum efeito de medo.\nFor 5, Des 2, Con 3, Int –1, Sab +1, Car –1\nPerícias Atletismo +7, Furtividade +4, Intimidação +7.\nEquipamento Bálsamo restaurador x2, couraça, montante aumentada. Tesouro Metade.\nParceira Narga pode atuar como uma parceira do tipo fortão iniciante."
+    },
+    {
+      type: "text",
+      content: "GRENG (ND 1)\nHumanoide (hobgoblin) Médio\nIniciativa +4, Percepção +1, sentidos\nDefesa 12, Fort +7, Ref +X, Von +9\nPontos de Vida 20\nDeslocamento 9m (6q)\nPontos de Mana 22\nCorpo a Corpo Espada curta +4 (1d6+2, 19).\nMagias Greng lança magias como um arcanista de 3º nível (CD 16).\n- Adaga Mental (Padrão, 3 PM) Uma criatura em alcance curto sofre 3d6 pontos de dano psíquico e fica atordoada por uma rodada (Vontade reduz o dano à metade e evita a condição). Uma criatura só pode ficar atordoada por essa magia uma vez por cena.\n- Amedrontar (Padrão, 3 PM) Um humanoide em alcance curto fica apavorado por 1d4+1 rodadas, e depois abalado pela cena (Vontade muda para abalado por 1d4 rodadas).\n- Armadura Arcana (Reação, 2 PM) Quando sofre um ataque, Greng recebe +5 na Defesa contra esse ataque.\nFor 0, Des 2, Con 2, Int 4, Sab –1, Car –1\nEquipamento Espada curta, essência de mana x3, grimório (com as magias acima e mais três de 1º círculo à escolha do mestre). Tesouro Nenhum.\nParceiro Greng pode atuar como um parceiro do tipo adepto iniciante.."
+    },
+    {
+      type: "text",
+      content: "BAKOR (PARCEIRO INICIANTE)\nEnquanto Ngarka cumpre o papel de músculos do grupo e Greng conjura feitiços arcanos, Bakor é, de certa forma, a mente analítica. Nascido em Valkaria, é dotado de uma mente curiosa como nenhuma outra, estudando cada objeto em que punha a mão, tentando torna-lo útil para todos ao seu redor.\nBakor não é um combatente, sendo incapaz de ferir alguém. Entretanto, como parceiro ajudante iniciante, fornece +2 em Investigação e Ladinagem."
+    },
+    {
+      type: "text",
+      content: "GUARDIÃO ESPECTRAL (ND 3)\nEspírito Médio\nIniciativa +4, Percepção +3, percepção às cegas, visão no escuro\nDefesa 21, Fort +9, Ref +3, Von +15\nPontos de Vida 105\nDeslocamento 9m (6q)\nCorpo a Corpo Relíquia Fantasmagórica +14 (3d6+12 corte, 19).\nEntre Planos (Movimento) O guardião se torna incorpóreo. Caso sofra dano por algum efeito mágico, deixa de ser incorpóreo. Recarga (sofrer dano mundano).\nRelíquia Fantasmagórica A lâmina projetada da antiga relíquia é capaz de causar dano contra inimigos incorpóreos quando o guardião está em sua forma física, e contra criaturas físicas quando ele está na forma incorpórea.\nFor 6, Des 2, Con 2, Int –1, Sab 1, Car 0\nTesouro Nenhum."
+    },
+    {
+      type: "text",
+      content: "LESTER, ALQUIMISTA DE GUERRA (ND 1)\nHumanoide (humano) Médio\nIniciativa +3, Percepção +1\nDefesa 14, Fort +7, Ref +11, Von +0\nPontos de Vida 30\nA distância Besta leve +5 (1d8, 19).\nAlquimista Veterano Todos os itens alquímicos usados por Lester têm CD 16 para resistir e ele aplica bálsamos restauradores com uma ação de movimento, em vez de uma ação completa.\nGranadas Arcanas (Movimento) Lester arremessa uma de suas granadas em alcance curto, causando o efeito abaixo a partir do ponto que ela atinge (CD 16 para resistir).\n- Área Escorregadia. A granada cobre um quadrado de 3m, e as criaturas na área caem (Reflexos evita). Nas rodadas seguintes, criaturas que tentem se movimentar pela área devem fazer um teste de Acrobacia para equilíbrio (CD 15).\n- Explosão de Chamas. Cria um cone de 6m; criaturas na área sofrem 3d6 pontos de dano de fogo e ficam em chamas (Reflexos reduz o dano à metade e evita a condição).\n- Leque Cromático. Um cone de 4,5m surge, deixando animais e humanoides no interior atordoados por 1 rodada e ofuscados e vulneráveis pela cena (Vontade anula o atordoamento). Uma criatura só pode ser atordoada dessa forma uma vez por cena.\n- Névoa. Uma nuvem verde cáustica e espessa, com 6m de raio e 6m de altura, faz com que criaturas a até 1,5m tenham camuflagem leve e criaturas a partir de 3m tenham camuflagem total. Além disso, todas as criaturas no interior sofrem 2d4 pontos de dano de ácido.\n- Ódio Puro. Lester recebe +5 em Vontade quando está seguindo ordens de um purista com ND maior e +2 em rolagens de dano contra humanoides não humanos.\nFor 0, Des 3, Con 1, Int 4, Sab –1, Car 1\nPerícias Enganação +5, Misticismo +8, Ofício (Alquimia) +8.\nEquipamento Ácido x2, bálsamo restaurador x4, bandoleira de poções, besta leve, fogo alquímico x2, máscara de boticário aprimorada (fornece +2 em Fortitude), pó do desaparecimento x2 e virotes x10. Tesouro Nenhum."
+    }
+  ]
+  },
   
 ];

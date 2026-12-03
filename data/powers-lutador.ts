@@ -132,6 +132,87 @@ export const powersLutador: Power[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 190
+  { id: "Escudo de Punhos",
+    name: "Escudo de Punhos",
+    description: "Você recebe um bônus na Defesa igual à quantidade de ataques desarmados que acertou no seu turno. Esse bônus dura até o começo do seu próximo turno.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Meditação de Ataque",
+    name: "Meditação de Ataque",
+    description: "Você pode gastar uma ação de movimento e 1 PM para meditar, concentrando sua mente no ataque. Seu próximo ataque desarmado feito nesta cena tem o dano aumentado em um passo e causa dano dobrado contra objetos.",
+    prerequisite: "treinado em Misticismo.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Mente Sã em Corpo São",
+    name: "Mente Sã em Corpo São",
+    description: "Você pode gastar uma ação de movimento e uma quantidade de PM à sua escolha (limitado pela sua Sabedoria) para se curar. Cada PM gasto recupera 1d10 PV.",
+    prerequisite: "treinado em Vontade, Sab 1.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Onda de Choque",
+    name: "Onda de Choque",
+    description: "Você pode gastar 3 PM e uma ação padrão para golpear o chão. Todas as criaturas em uma linha de 9m a partir de você sofrem o dano de seu ataque desarmado e ficam caídas (Reflexos CD For evita o dano e a condição).",
+    prerequisite: "6º nível, Força 4.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Passo Leve",
+    name: "Passo Leve",
+    description: "Você ganha deslocamento de escalada igual ao seu deslocamento base e +10 em testes de Atletismo para saltar. Caso termine seu deslocamento em uma superfície vertical ou de ponta-cabeça, cai e sofre dano normal pela queda.",
+    prerequisite: "treinado em Acrobacia ou Atletismo.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Pontos de Pressão (Poder de Lutador)",
+    name: "Pontos de Pressão (Poder de Lutador)",
+    description: "A CD de suas habilidades de lutador aumenta em +2.",
+    prerequisite: "treinado em Cura.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Segredo da Essência",
+    name: "Segredo da Essência",
+    description: "Quando acerta um alvo com dois ou mais ataques desarmados no mesmo turno, você pode gastar 1 PM para causar dano de essência igual ao dano de um ataque desarmado contra esse mesmo alvo.",
+    prerequisite: "Sexto Sentido.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Sexto Sentido",
+    name: "Sexto Sentido",
+    description: "Se você não estiver usando armadura, soma sua Sabedoria na Defesa, limitado pelo seu nível.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Terceira Mão",
+    name: "Terceira Mão",
+    description: "Quando faz um ataque corpo a corpo com uma arma simples, você pode usar o dano básico da arma ou seu dano básico desarmado, o que for maior.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Terceira Mão: Adaga",
+    name: "Terceira Mão: Adaga",
+    description: "Você pode usar ataques com adagas como parte de um ataque relâmpago.",
+    prerequisite: "Terceira Mão.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Terceira Mão: Bordão",
+    name: "Terceira Mão: Bordão",
+    description: "Você pode usar qualquer poder de lutador que permita um teste de resistência usando um bordão. Caso o faça, a CD do teste de resistência aumenta em +2.",
+    prerequisite: "Terceira Mão.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Terceira Mão: Espada Curta",
+    name: "Terceira Mão: Espada Curta",
+    description: "Você aumenta a margem de crítico de espadas curtas para 17-20.",
+    prerequisite: "Terceira Mão.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Terceira Mão: Lança",
+    name: "Terceira Mão: Lança",
+    description: "Você aumenta o multiplicador de crítico de lanças para x4.",
+    prerequisite: "Terceira Mão.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "Toque Cegante",
+    name: "Toque Cegante",
+    description: "Quando faz um ataque desarmado contra uma criatura, você pode gastar 2 PM. Se fizer isso e acertar o ataque, a criatura fica cega por uma rodada (Fortitude CD Sab nega). Esse é um efeito de metabolismo.",
+    origin: "Dragão Brasil - 190"
+  },
   // Dragão Brasil - 212
   { id: "Cascos Caprinos",
     name: "Cascos Caprinos",

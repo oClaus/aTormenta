@@ -179,3 +179,175 @@
   .ember.e2 { width: 420px; height: 420px; bottom: 5%; left: -140px; background: radial-gradient(circle, rgba(127,29,29,0.16), transparent 70%); }
   .ember.e3 { width: 300px; height: 300px; top: 40%; right: 10%; background: radial-gradient(circle, rgba(var(--accent-rgb),0.12), transparent 70%); }
 }
+/* =====================================================================
+   Grimório — peças de RPG reaproveitáveis no site todo.
+   Tudo aqui é adicional: nenhuma classe antiga muda de comportamento.
+   - Ouro velho (--gilt-rgb) é o metal das molduras e filetes.
+   - A luz arcana (--accent-rgb) continua sendo o brilho de interação.
+   - O vermelho da Tormenta fica nos estandartes, selos e títulos.
+   ===================================================================== */
+:root {
+  --gilt-rgb: 201,169,110;
+  --blood-rgb: 127,29,29;
+  --blood-hi-rgb: 185,45,40;
+  --heading-rgb: 239,106,96;
+  --parchment-ink-rgb: 248,236,214;
+}
+
+[data-theme="light"] {
+  --gilt-rgb: 138,102,42;
+  --heading-rgb: 153,27,27;
+}
+
+@layer components {
+  /* Título vermelho legível nos dois temas */
+  .text-heading { color: rgb(var(--heading-rgb)); }
+
+  /* Moldura de painel com filete duplo dourado, como a borda de um livro de regras */
+  .rpg-frame {
+    position: relative;
+    border: 1px solid rgba(var(--gilt-rgb), 0.5);
+    box-shadow:
+      inset 0 0 0 3px rgb(var(--bg-card-rgb)),
+      inset 0 0 0 4px rgba(var(--gilt-rgb), 0.22),
+      0 10px 30px rgba(0,0,0,0.28);
+  }
+
+  /* Janela de retrato em arco, com borda de metal */
+  .rpg-arch {
+    border-radius: 50% 50% 4px 4px / 24% 24% 4px 4px;
+    border: 1px solid rgba(var(--gilt-rgb), 0.55);
+    box-shadow: inset 0 0 0 3px rgba(var(--gilt-rgb), 0.12), inset 0 -18px 30px rgba(0,0,0,0.12);
+  }
+
+  /* Estandarte vermelho com rabo de andorinha e borda dourada */
+  .rpg-ribbon {
+    --notch: 10px;
+    display: block;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(var(--gilt-rgb),0.95), rgba(var(--gilt-rgb),0.55));
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch)) 50%, 100% 100%, 0 100%, var(--notch) 50%);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35));
+  }
+  .rpg-ribbon > span {
+    display: block;
+    padding: 0.45rem calc(var(--notch) + 0.6rem);
+    background: linear-gradient(180deg, rgb(var(--blood-hi-rgb)), rgb(var(--blood-rgb)) 70%);
+    color: rgb(var(--parchment-ink-rgb));
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch)) 50%, 100% 100%, 0 100%, var(--notch) 50%);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.45);
+  }
+
+  /* Gema engastada (PV/PM) */
+  .rpg-gem {
+    --gem: 185,45,40;
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 34% 28%, rgba(255,255,255,0.55), rgba(var(--gem),1) 38%, rgba(0,0,0,0.55) 100%), rgb(var(--gem));
+    border: 2px solid rgba(var(--gilt-rgb), 0.85);
+    box-shadow: 0 0 0 2px rgb(var(--bg-card-rgb)), 0 0 12px rgba(var(--gem), 0.45);
+    color: #fff;
+    font-family: var(--font-cinzel), Cambria, serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  }
+  .rpg-gem.gem-mana { --gem: 37,99,235; }
+  .rpg-gem.gem-lg { width: 3.25rem; height: 3.25rem; font-size: 1.35rem; }
+
+  /* Selo de cera (nível da habilidade) */
+  .rpg-seal {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, rgb(var(--blood-hi-rgb)), rgb(var(--blood-rgb)) 62%, rgb(70,12,12));
+    color: rgb(var(--parchment-ink-rgb));
+    font-family: var(--font-cinzel), Cambria, serif;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow:
+      inset 0 0 0 3px rgba(0,0,0,0.18),
+      inset 0 0 0 4px rgba(255,255,255,0.08),
+      0 2px 5px rgba(0,0,0,0.35);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+  }
+
+  /* Botão gravado em metal */
+  .rpg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(var(--gilt-rgb), 0.6);
+    border-radius: 4px;
+    background: linear-gradient(180deg, rgba(var(--gilt-rgb),0.16), rgba(var(--gilt-rgb),0.04));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 0 3px rgba(0,0,0,0.12);
+    color: rgb(var(--ink-rgb));
+    font-family: var(--font-cinzel), Cambria, serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+  }
+  .rpg-btn:hover {
+    border-color: rgb(var(--gilt-rgb));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), inset 0 0 0 3px rgba(0,0,0,0.12), 0 0 14px rgba(var(--accent-rgb),0.3);
+  }
+
+  /* Botão de ação principal: estandarte vermelho com filete dourado */
+  .rpg-btn-blood {
+    background: linear-gradient(180deg, rgb(var(--blood-hi-rgb)), rgb(var(--blood-rgb)));
+    color: rgb(var(--parchment-ink-rgb));
+    border: 1px solid rgba(var(--gilt-rgb), 0.8);
+    box-shadow: inset 0 0 0 3px rgba(0,0,0,0.18), inset 0 0 0 4px rgba(var(--gilt-rgb),0.35), 0 4px 14px rgba(0,0,0,0.3);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.45);
+    transition: filter .2s;
+  }
+  .rpg-btn-blood:hover { filter: brightness(1.12); }
+}
+
+@layer components {
+  /* Escudo heráldico (Defesa): filete dourado em volta, número no centro */
+  .rpg-shield {
+    --w: 2.6rem;
+    display: inline-block;
+    width: var(--w);
+    height: calc(var(--w) * 1.15);
+    padding: 2px;
+    background: linear-gradient(180deg, rgba(var(--gilt-rgb),1), rgba(var(--gilt-rgb),0.55));
+    clip-path: polygon(50% 0, 100% 10%, 100% 55%, 50% 100%, 0 55%, 0 10%);
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+  }
+  .rpg-shield > span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 12%;
+    clip-path: polygon(50% 0, 100% 10%, 100% 55%, 50% 100%, 0 55%, 0 10%);
+    background: radial-gradient(circle at 40% 25%, rgba(255,255,255,0.12), transparent 60%), rgb(var(--bg-inset-rgb));
+    color: rgb(var(--ink-rgb));
+    font-family: var(--font-cinzel), Cambria, serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .rpg-shield.shield-lg { --w: 3.4rem; }
+  .rpg-shield.shield-lg > span { font-size: 1.35rem; }
+
+  /* Verbetes de regra (ex.: Habilidades Gerais): filete dourado entre eles */
+  .rules-entries > div:not(.rpg-frame) + div:not(.rpg-frame) {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(var(--gilt-rgb), 0.2);
+  }
+
+  /* Selo de ND: o selo de cera em tamanho maior, com o rótulo em cima */
+  .rpg-seal.seal-lg { width: 3.5rem; height: 3.5rem; }
+}

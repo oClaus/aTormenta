@@ -130,6 +130,13 @@ export const powerCategories: PowerCategory[] = [
     description: "Poderes exclusivos de Místico.",
     origin: "Dragão Brasil"
   },
+  // Dragão Brasil
+  { id: "Escola de Combate",
+    name: "Poderes Gerais de Escolas de Combate",
+    slug: "poderes-gerais-escola",
+    description: "Maneira mais específica e até mais eficiente de lutar",
+    origin: "Dragão Brasil"
+  },
 
   
   

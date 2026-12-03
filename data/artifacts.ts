@@ -44,23 +44,6 @@ export const artifacts: Artifact[] = [
   //#endregion
 
   //#region Dragão Brasil
-  // Dragão Brasil - 193
-  { id: "lua-de-sangue",
-    name: "Lua de Sangue",
-    description: "A nodachi Lua Minguante é um artefato famoso, empunhada pelo próprio Arsenal em combate. A família Shirosaki sempre assumiu a autoria da lâmina, mas nunca conseguiu provar. O ferreiro Ichiro Shirosaki criou uma lâmina-irmã para essa arma magnífica, alimentado pela saudade que tinha de sua amada Sho.\nLua de Sangue é uma katana de aço-rubi atroz maciça ameaçadora formidável. Sua grande lâmina de aço-rubi tem aspecto bruto e inacabado. Embora não seja tão formidável quanto Lua Minguante em combate corporal regular, Lua de Sangue guarda uma versão reversa de seu poder secreto, revelada apenas após muita prática: quando o usuário executa uma manobra no ângulo e velocidade certos, a lâmina expele uma onda sombria de essência mágica em forma de lua crescente, capaz de atingir alvos distantes. Existe ainda uma técnica de saque rápido para usar essa manobra logo no início do combate, fazendo surgir uma lua de sangue acima do usuário, tornando seu primeiro ataque muito mais perigoso.\nO usuário de Lua de Sangue pode gastar uma ação padrão e 2 PM para emitir uma onda de trevas contra uma criatura em alcance curto; isso conta como um ataque corpo a corpo com a Lua contra o alvo. Caso tenha Foco em Arma (katana), na primeira rodada de combate, e sempre que obtém um acerto crítico, o portador da Lua pode emitir a onda de trevas gastando 2 PM e uma ação livre.\nDa mesma forma que Lua Minguante, Lua de Sangue é um artefato; não tem preço fixo e não pode ser reproduzida.",
-    origin: "Dragão Brasil - 193"
-  },
-  // Dragão Brasil - 204
-  { id: "Bastão Mágico",
-    name: "Bastão Mágico",
-    description: "O pilar utilizado como bastão por Sun Wukong é um bordão atroz pungente magnífico. Como uma ação livre, seu usuário pode mudar seu tamanho, desde pequeno o bastante para ser indetectável quanto grande o bastante para atingir oponentes em alcance longo. Na prática, isso permite fazer ataques corpo a corpo em alcance longo e sacar o bastão com uma ação livre. Uma vítima atingida duas vezes pelo bastão na mesma rodada fica atordoada por uma rodada (Fort CD For evita). Uma vítima atordoada pelo Bastão Mágico não pode ser atordoada novamente por ele na mesma cena.",
-    origin: "Dragão Brasil - 204",
-  },
-  { id: "Nuvem Voadora",
-    name: "Nuvem Voadora",
-    description: "A Nuvem Voadora concede deslocamento de voo 24m para seu usuário, com possibilidade de carregar um passageiro Grande ou menor. Uma vez por cena, o usuário pode lançar Teleporte. Mesmo quando não está com seu dono, a nuvem pode ser invocada com um grito, chegando imediatamente para atender seus pedidos.",
-    origin: "Dragão Brasil - 204",
-  },
   // Dragão Brasil - 183
   { id: "elmo-de-morpheus",
     name: "Elmo de Morpheus",
@@ -111,6 +94,34 @@ export const artifacts: Artifact[] = [
     name: "Colar de Neruite",
     description: "Neruite, a Deusa do Sono e dos Sonhos, é identificada como uma das centenas de divindades menores cultuadas em Arton — e também inimiga dos Lordes do Pesadelo (o que quer que essas criaturas sejam). Este é um colar de mitral adornado com luas e estrelas, supostamente forjado pela própria Neruite. Aquele que o usa terá seu sono totalmente protegido pela deusa. Enquanto está dormindo ou inconsciente (e APENAS nesses casos!) não poderá ser ferido por nenhum tipo de arma ou ataque, nem afetado por gases, veneno, ou magia mental. Sua condição de descanso também funciona como se dormisse em uma estalagem luxuosa.\nSempre que o portador do colar adormece, vai despertar apenas após oito horas — e nenhum poder do mundo poderá acordá-lo antes disso. Durante o sono é impossível mover o usuário, remover o colar, ou quaisquer outros itens que ele carregue consigo.\nNenhum desses efeitos se manifesta enquanto o usuário está acordado, e o colar não cancela magias, condições ou efeitos de habilidades que tenham sido recebidos antes de dormir. O portador também pode lançar a magia Sono.",
     origin: "Dragão Brasil - 183"
+  },
+  // Dragão Brasil - 190
+  { id: "master-sword-a-algoz-do-mal",
+    name: "Master Sword, a Algoz do Mal",
+    description: "A espada para selar as trevas. Forjada em tempos ancestrais, esta arma é uma espada longa de adamante pungente harmonizada precisa magnífica e sagrada. É a única arma capaz de causar dano a Demise, Ganon ou qualquer que seja a encarnação do mal que ponha em risco o reino de Hyrule e a Triforce. Por isso, só pode ser empunhada por aquele que nasceu com o espírito do herói.\nAlém de tudo isso, quem empunhar esta espada pode gastar 3 PM e uma ação de movimento para carregar um golpe de energia. Esse golpe deve ser disparado com uma ação padrão no mesmo turno, tem alcance curto e funciona como um ataque corpo a corpo para todos os efeitos. O dano causado dessa forma é do tipo luz.",
+    origin: "Dragão Brasil - 190"
+  },
+  { id: "a-triforce",
+    name: "A Triforce",
+    description: "A Triforce foi criada como um último presente das Deusas Douradas para o mundo de Hyrule. Sob proteção de Hylia, o artefato estaria seguro, já que nenhuma divindade pode usufruir de seus poderes. No entanto, a Triforce sempre esteve em disputa ao longo das eras. Seu poder já foi usado para os atos mais vis e para os gestos mais nobres.\nMuitas vezes, os triângulos da Triforce estão separados pelo mundo. Cada triângulo tem seus próprios poderes, o que torna o portador de qualquer um deles alguém muito poderoso. Veja a seguir quais são:\n\n- *Poder.* O portador deste triângulo se torna virtualmente imortal e só pode ser morto por um outro portador da Triforce. Você também pode lançar a magia Mata-Dragão.\n- *Coragem.* O portador deste triângulo recebe +10 em testes de ataque contra inimigos que causam dano de trevas e +10 em todos os testes de resistência. Você também pode lançar a magia Invulnerabilidade.\n- *Sabedoria.* Você é capaz de lançar as magias Alterar Destino, Aprisionamento e Intervenção Divina.\n\nQuando os três triângulos estão reunidos, uma pessoa pode fazer um desejo. O efeito ocorre exatamente como na magia Desejo, mas sem a necessidade de sacrificar PM e sem correr o risco de ser mal interpretado — a Triforce conhece a verdade no coração de qualquer um. Se a pessoa que fizer o pedido possuir o equilíbrio entre as virtudes do Poder, da Coragem e da Sabedoria, a Triforce se mantém unida, permanecendo no mesmo lugar. Caso o personagem não possua tal equilíbrio, o desejo ainda se realiza, mas os triângulos se separam, buscando os cantos mais recônditos do mundo, e a pessoa permanece apenas com o triângulo com o qual mais se identifica. Fica a critério do mestre — ou de uma conversa entre mestre e grupo — se o personagem possui o equilíbrio necessário para manter a Triforce unida ou não.",
+    origin: "Dragão Brasil - 190"
+  },
+  // Dragão Brasil - 193
+  { id: "lua-de-sangue",
+    name: "Lua de Sangue",
+    description: "A nodachi Lua Minguante é um artefato famoso, empunhada pelo próprio Arsenal em combate. A família Shirosaki sempre assumiu a autoria da lâmina, mas nunca conseguiu provar. O ferreiro Ichiro Shirosaki criou uma lâmina-irmã para essa arma magnífica, alimentado pela saudade que tinha de sua amada Sho.\nLua de Sangue é uma katana de aço-rubi atroz maciça ameaçadora formidável. Sua grande lâmina de aço-rubi tem aspecto bruto e inacabado. Embora não seja tão formidável quanto Lua Minguante em combate corporal regular, Lua de Sangue guarda uma versão reversa de seu poder secreto, revelada apenas após muita prática: quando o usuário executa uma manobra no ângulo e velocidade certos, a lâmina expele uma onda sombria de essência mágica em forma de lua crescente, capaz de atingir alvos distantes. Existe ainda uma técnica de saque rápido para usar essa manobra logo no início do combate, fazendo surgir uma lua de sangue acima do usuário, tornando seu primeiro ataque muito mais perigoso.\nO usuário de Lua de Sangue pode gastar uma ação padrão e 2 PM para emitir uma onda de trevas contra uma criatura em alcance curto; isso conta como um ataque corpo a corpo com a Lua contra o alvo. Caso tenha Foco em Arma (katana), na primeira rodada de combate, e sempre que obtém um acerto crítico, o portador da Lua pode emitir a onda de trevas gastando 2 PM e uma ação livre.\nDa mesma forma que Lua Minguante, Lua de Sangue é um artefato; não tem preço fixo e não pode ser reproduzida.",
+    origin: "Dragão Brasil - 193"
+  },
+  // Dragão Brasil - 204
+  { id: "Bastão Mágico",
+    name: "Bastão Mágico",
+    description: "O pilar utilizado como bastão por Sun Wukong é um bordão atroz pungente magnífico. Como uma ação livre, seu usuário pode mudar seu tamanho, desde pequeno o bastante para ser indetectável quanto grande o bastante para atingir oponentes em alcance longo. Na prática, isso permite fazer ataques corpo a corpo em alcance longo e sacar o bastão com uma ação livre. Uma vítima atingida duas vezes pelo bastão na mesma rodada fica atordoada por uma rodada (Fort CD For evita). Uma vítima atordoada pelo Bastão Mágico não pode ser atordoada novamente por ele na mesma cena.",
+    origin: "Dragão Brasil - 204",
+  },
+  { id: "Nuvem Voadora",
+    name: "Nuvem Voadora",
+    description: "A Nuvem Voadora concede deslocamento de voo 24m para seu usuário, com possibilidade de carregar um passageiro Grande ou menor. Uma vez por cena, o usuário pode lançar Teleporte. Mesmo quando não está com seu dono, a nuvem pode ser invocada com um grito, chegando imediatamente para atender seus pedidos.",
+    origin: "Dragão Brasil - 204",
   },
   // Dragão Brasil - 222
   { id: "gladio-da-alvorada",

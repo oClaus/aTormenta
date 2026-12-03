@@ -84,6 +84,146 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 179,
   },
   //#endregion
+  //#region DB - 190
+  {
+    id: "DB190-01",
+    question: "> Caros membros do STR, primeiramente, bom dia. Segundamente, busquem um assento porque lá vem textão:\n\nRecentemente, alguns amigos e eu entramos em um bug mental devido à mecânica de Imunidade em *Tormenta 20*.\n\n1) Na descrição de Imunidade na página 229 da versão *Jogo do Ano*, é dito que uma criatura imune a algo não vai sofrer nenhuma consequência direta daquilo contra qual é imune, podendo ser afetadas apenas de forma indireta, mas afinal, o que seria uma consequência direta e uma consequência indireta?",
+    answer: "> Imuníssimo conselheiro Gilmar, vamos às suas respostas!\n\n1) Consequências diretas se aplicam à criatura. Se não se aplica à criatura, não é direto.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-02",
+    question: "2) Essa imunidade se estende para itens que o personagem carrega e/ou efeitos que ele gera? Por exemplo, lefous são imunes a todos os efeitos de uma área de Tormenta, entretanto, um desses efeitos é fazer itens mágicos encantados perderem um de seus encantamentos enquanto estiverem dentro dela. Um item mágico encantado sendo portado por um lefou perde um de seus encantamentos quando dentro de uma área de Tormenta?",
+    answer: "2) Não. Efeitos que afetem itens são indiretos.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-03",
+    question: "3) Outra questão é relacionada a criaturas imunes a magia. Um conjurador que, porventura, seja imune a magias, pode lançar magias sobre si próprio?",
+    answer: "3) Depende da fonte dessa imunidade. Imunidades que venham de fontes fixas não podem ser desligadas, mas aquelas oriundas de magias ou habilidades adquiridas podem. A palavra final sempre será do mestre.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-04",
+    question: "4) Supondo que esse conjurador imune a magia use *Conjurar Monstro* e ordene que a criatura conjurada (que é um efeito gerado pelo conjurador) adentre um *Campo Antimagia*, esse monstro desaparece? E, se ele usar uma *Bola de Fogo* ou outra magia (efeitos gerados pelo conjurador, mas não ele em si) em um alvo dentro de um *Campo Antimagia*, essa magia é suprimida?",
+    answer: "4) A imunidade se aplica apenas para o conjurador. Nenhum dos efeitos gerados por ele adquire essa imunidade. O monstro desaparece e a bola de fogo é suprimida.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-05",
+    question: "5) Esse mesmo conjurador imune a magia, estando dentro de um *Campo Antimagia*, conseguiria usar magias ou, por magias serem efeitos gerados pelo conjurador e não o conjurador em si, elas ainda seriam suprimidas?",
+    answer: "5) Ainda seriam suprimidas.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-06",
+    question: "6) Um conjurador imune a magia pode ignorar Defesa, RD ou resistências a efeitos de um alvo quando os mesmos são originados por magia?\n\n7) Por fim, uma questão muito importante: os membros deste tribunal possuem alguma imunidade legal nos tribunais de Khalmyr?",
+    answer: "6) Não.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-07",
+    question: "1) Excelentíssimos ministros deste nobre tribunal, na magia *Concentração de Combate*, os aprimoramentos de + 2PM e de + 5PM são cumulativos? Ou seja, se eu gastar 7 PM, o inimigo deve rolar dois dados e ficar com o pior por toda a cena?",
+    answer: "> Saudações, concentradíssimo conselheiro Daniel!\n\n1) Sim. Mas perceba que isso se aplica somente em ataques contra o conjurador.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-08",
+    question: "2) Poderes e armas que dão bônus em manobra dão esses mesmos bônus se você for o alvo da manobra?",
+    answer: "2) Sim. Um teste de manobra continua sendo um teste de manobra, independente de quem iniciou a manobra.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-09",
+    question: "3) É possível recarregar uma besta leve tendo um escudo leve equipado?",
+    answer: "3) Sim. Você pode usar a mão de um escudo leve para recarregar, mas não para atacar com uma arma.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-10",
+    question: "4) Os dados rerrolados com o poder *Destruidor*, podem ser rerrolados novamente se os resultados forem 1 ou 2?",
+    answer: "4) Não. A condição necessária para ativar o poder é causar dano, então só pode ser usado quando essa condição ocorre. Na segunda rolagem a condição não ocorre, portanto o poder não se aplica.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-11",
+    question: "5) Se um adversário prepara uma ação para atacar o arcanista quando ele lançar uma magia, esse dano conta na CD pra concentração para lançar a magia?",
+    answer: "5) Sim. Perceba que uma ação preparada é justamente um ataque feito como reação, como descrito sob concentração na página 170.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-12",
+    question: "> Salve, Supremo Tribunal!\n\nMinha dúvida é um pouco mais sobre o conceito de como o jogo é enxergado. Em diversas magias, temos a diferenciação entre magias com área \"quadrado\" e área \"cubo\"; a diferença sendo que um quadrado não afeta altura. A questão é que uma dessas magias é a *Chuva de Meteoros*. A minha dúvida é: existe a necessidade de se diferenciar quadrado de cubo? Sei que o sistema é simplificado e esses meandros são escusos, mas isso fica ironicamente complicado quando há criaturas que pairam e, mesmo que a compreensão correta seja que elas ocupam o mais baixo nível ocupado pela grid (olhando o mapa de maneira tridimensional), se elas estiverem voando pelo menos 1,5m acima já não podem ser alvos dos meteoros. Essa é a simplória dúvida, aguardando resposta.",
+    answer: "> Meteoríssimo conselheiro Gustavo, a questão mencionada é assaz pertinente. Como mencionou, prezamos pela simplificação. São poucos os exemplos de magias nas quais a diferenciação entre quadrado e cubo tenha um efeito prático, normalmente surgindo em casos muito específicos, como a presença de criaturas que pairam pouco acima do chão. Nessas situações, a decisão final cabe ao mestre. Caso faça sentido que uma criatura seja afetada por uma magia, por sua descrição e posicionamento ficcional, então o mestre pode (e deve!) afirmar que a criatura foi, sim, afetada pela magia.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-13",
+    question: "> Criativos juízes do STR, venho jogando com um inventor. Adoro a classe e entendo porque foi necessário nerfá-la um pouco. Surgiu uma dúvida, pensei em perguntar para o mestre, mas queria o parecer do STR.\n\nPosso entender que engenhocas agora se comportam como item (exigindo vestir ou empunhar engenhocas, permitindo que elas sejam destruídas, etc). Assim, posso aplicar modificações em engenhocas (usando como parâmetro os esotéricos) e transformá-las em um item superior?\n\nPor exemplo, gostaria que minha engenhoca de *Curar Ferimentos* recebesse a modificação \"canalizador\" aumentando o limite de gastos de PM que posso usar. Ou ainda, a minha engenhoca de *Sono* recebesse a modificação \"poderosa\", aumentando a CD para resistir em +1?",
+    answer: "> Inventoríssimo conselheiro Everton, esse humilde tribunal agradece a deferência. Lembre-se, porém, de que a palavra final na sua mesa sempre será a do mestre, independente das determinações desta tribuna.\n\nIsto posto, itens mundanos podem receber melhorias e uma engenhoca é um item mundano. As melhorias, porém, são divididas pelas categorias às quais um item pertence e a engenhoca não pertence a nenhuma delas. Então, basicamente, engenhocas não podem receber melhorias, exceto em casos sob autorização especial do mestre.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-14",
+    question: "> Senhores, trago-lhes uma dúvida. Um guerreiro de 15 níveis com *golpe pessoal*, se passar para o 16 e escolher um nível de caçador, por exemplo, pode refazer seu *golpe pessoal*?",
+    answer: "> Pessoalíssimo conselheiro Gabriel, quando a descrição de uma classe menciona nível, refere-se ao nível da classe, exceto quando apontado o contrário. Dessa forma, *Golpe Pessoal* só pode ser refeito quando o personagem avança como guerreiro.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-15",
+    question: "> Bom dia ilustres e sábios juízes deste tribunal, venho com dúvidas que vêm atormentado artonianos e afligido… ghanorianos, ghanorienses, ghanorianianos? Vamos de galera de Ghanor. Se trata do 5° círculo de magias para bardos e druidas no livro, primeiramente como tem sido pensado sobre isso e depois uma maneira que meu grupo decidiu averiguar tal questão.\n\n1) Círculos de magias são compartilhados em multiclasse? Exemplo, um Mago de 17° nível passa a aprender magias de 5° círculo, se ele agora pegar níveis de bardo pode escolher magias de 5° círculo da lista de bardo a partir do segundo nível nesta classe? Ou os círculos são separados para cada classe?",
+    answer: "> Ghanoríssimo conselheiro Douglas, essa é de fato uma questão muito pertinente. As listas de magias de 5o círculo para essas classes existem para situações nas quais um desses personagens obtenha, de alguma outra forma, acesso a esse círculo de magias. São uma forma de tornar as classes mais amigáveis a futuras expansões das regras. Isto posto, vamos às respostas:\n\n1) Não. Círculos de magia são determinados de forma independente para cada classe.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-16",
+    question: "2) Seriam as construções dos domínios a solução para este dilema? Pois em minha mesa o grupo adquiriu um domínio e nele havia a construção Abadia, que fornece uma magia divina da lista do personagem ao mesmo. Essa magia pode ser de qualquer círculo, mesmo que o personagem ainda não possa lançar magias deste círculo?",
+    answer: "2) Não. A regra geral de aprendizado de magias (página 130) informa que, caso a fonte não especifique exatamente qual magia é aprendida, ela deve vir de uma lista e um círculo acessíveis ao personagem.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-17",
+    question: "3) Sobre a magia ser divina. Caso uma barda receba o bônus de uma abadia, ela pode escolher uma magia de sua lista que também seja da lista de um druida ou clérigo? Ou todas as magias da lista dela seriam arcanas?",
+    answer: "3) Pela leitura rígida das regras, todas as magias da lista de bardo são arcanas. Porém, o mestre poderia permitir que um bardo com uma abadia em seu domínio escolhesse uma magia de sua lista que também esteja em uma lista divina.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-18",
+    question: "> Excelentíssimos, primeiramente boa Tenebra. Que Thyatis guie vossos futuros e Nimb role bons dados.\n\nSegundamente, uma dúvida simples surgiu em uma de nossas campanhas, mas rendeu discussões acaloradas: os bônus de Defesa de um escudo somam com os bônus de Defesa de uma armadura, mas isso vale para suas modificações? No caso, a RD de um escudo de adamante somaria com a RD de uma armadura de adamante (totalizando RD 7 para um personagem com escudo e armadura pesada de adamante)?",
+    answer: "> Panteoníssimo conselheiro Eduardo, os bônus de Defesa de armadura e escudo sempre se acumulam. Redução de dano é ainda mais abrangente: efeitos diferentes de redução de dano sempre se acumulam. Seu combatente blindado em adamante teria, sim RD 7.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-19",
+    question: "Uma criatura agarrada pela magia *Amarras Etéreas* é vítima de um ataque à distância. Esse ataque sofre 50% de chance de acertar uma das amarras. Como seria se fosse uma criatura agarrando o alvo?",
+    answer: "> Eteríssimo conselheiro Lukas, os laços gerados pela magia *Amarras Etéreas* não são criaturas, e portanto não sofrem chance de ser atingidos por ataques à distância realizados contra a criatura que estão agarrando.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-20",
+    question: "*Visão no Escuro* é uma habilidade geral que permite ver na escuridão total em alcance curto, mas em um alcance maior que esse, um personagem com essa habilidade sofre os efeitos de escuridão leve ou simplesmente não vê nada? O quão longe uma criatura com visão no escuro consegue enxergar em um ambiente de escuridão leve (penumbra)?",
+    answer: "> Visioníssimo conselheiro Gilmar, visão no escuro não tem nenhum efeito sobre escuridão leve. Além do alcance de sua visão no escuro, a criatura sofre os efeitos normais de escuridão total.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-21",
+    question: "1) O que é dano mundano? Na ficha do Dragão Rei, diz que ele recebe metade do dano de fontes mundanas, isso exclui uma espada mágica? Em ND20 todo mundo tem itens mágicos, então a habilidade do dragão parece não funcionar.",
+    answer: "> Diretíssimo conselheiro Julio Cesar, vamos às suas respostas.\n\n1) Dano mundano é qualquer dano advindo de fontes não-mágicas. A habilidade do dragão pode não ter efeito contra um grupo de aventureiros de nível equivalente, mas é o que impede um exército de milhares de soldados armados com arcos mundanos de acabar com ele!",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-22",
+    question: "2) Nas últimas duas DBs, foi dito que nas magias com duração cena, modificações que aumentem o dano funcionam apenas no primeiro dano da magia, qual a base para essa resposta? Procurei no capítulo de magias, e não achei nada sobre isso, gostaria de entender a lógica por trás disso.",
+    answer: "2) A leitura do que acontece nesses casos não é totalmente fechada, permitindo interpretações diferentes para cada mestre. Aqui no STR e no FAQ apresentamos a leitura que usamos.",
+    magazineNumber: 190,
+  },
+  {
+    id: "DB190-23",
+    question: "3) Debilitado não deveria ser um efeito de fadiga? Digo isso por causa da magia *Rogar Maldição*. No quarto círculo essa magia vira uma vitória automática praticamente, afinal mesmo se o alvo passar no teste, ele ainda fica debilitado, caído etc. Mesmo criaturas imunes a fadiga ficam debilitadas, como construtos e mortos-vivos, juntando isso com uma *Oração*, o inimigo toma uma penalidade de -9 a -10, depois é só jogar um *Buraco Negro*, *Roubar a Alma*, *Assassino Fantasmagórico*, etc. Já vi morte instantânea em um Dragão Rei combinando essas magias.",
+    answer: "3) Debilitado não é nem deveria ser um efeito de fadiga. No caso do Dragão Rei, ele tem resistência a magia +5 e acesso a *Controlar o Tempo*, *Globo da Invulnerabilidade* e *Segunda Chance*. É muito pouco provável que ele sequer seja afetado por *Rogar Maldição*; caso o seja, pode desfazer o efeito com *Segunda Chance*, voltar o tempo e se proteger com antecedência com *Globo da Invulnerabilidade*, parar o tempo e esperar o efeito passar dentro da bolha antes de continuar ou uma vasta gama de outras opções. *Rogar Maldição* é uma magia poderosa e combinar seus melhores aprimoramentos com *Oração* é uma excelente estratégia para enfrentar inimigos poderosos, mas definitivamente não é “vitória automática” contra um Dragão Rei.",
+    magazineNumber: 190,
+  },
+  //#endregion
   //#region DB - 191
   {
     id: "DB191-01",

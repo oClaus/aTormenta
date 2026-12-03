@@ -1042,6 +1042,119 @@ export const races: Race[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 190
+  { id: "Gorons",
+    name: "Gorons Ω",
+    origin: "Dragão Brasil - 190",
+    image: "/racas/gorons.png",
+    description: "Conhecidos como o povo das rochas, essas criaturas corpulentas e fortes vivem em regiões montanhosas, onde se alimentam de pedras e trabalham com mineração para sobreviver. Gorons costumam ser maiores que outras raças — alguns indivíduos lendários podem chegar ao tamanho de uma montanha! Por viverem em montanhas vulcânicas como a Death Mountain (“Montanha da Morte” em inglês), os gorons não são abalados pelo calor, fogo ou lava. Também são conhecidos por sua longa tradição na forja de armas e equipamentos.",
+    abilities: [
+      {
+      name: "Dieta Rochosa",
+      description: "Você só se alimenta de verdade ao comer pedras. Se não puder se alimentar de pedras por um dia inteiro, você deve fazer um teste de Fortitude.",
+    },
+    {
+      name: "Grande como a Montanha",
+      description: "Seu tamanho é Grande e seu deslocamento é 6m.",
+    },
+    {
+      name: "Filho da Montanha",
+      description: "Você é imune a dano de fogo e não precisa fazer testes de Fortitude para resistir ao calor.",
+    },
+    {
+      name: "Rolar como uma Pedra",
+      description: "Você pode gastar 2 PM para abraçar suas pernas com seus braços e assumir uma forma arredondada como um pedregulho por uma rodada. Nesta forma, seu deslocamento se torna 9m, você ignora terreno difícil não mágico e, se executar uma investida, não sofre a penalidade de –2 em Defesa.",
+    },
+    ],
+    attributeModifiers: [
+      { attribute: "for", modifier: 2 },
+      { attribute: "con", modifier: 1 },
+      { attribute: "des", modifier: -1 }
+    ],
+  },
+  { id: "Korok",
+    name: "Koroks Ω",
+    origin: "Dragão Brasil - 190",
+    image: "/racas/korok.png",
+    description: "Essas criaturas astutas e admiráveis não são nada mais que um pequeno tronco de madeira com vida e locomoção. Usam uma folha de árvore com um rosto desenhado como máscara para expressarem seus sentimentos, mesmo que consigam falar normalmente. Koroks costumam ser reclusos, escondendo-se na natureza e levando uma vida sem grandes preocupações. São capazes de se esconder debaixo ou atrás de qualquer coisa, tornando-se praticamente invisíveis. Por isso, são poucos os que já viram um korok na vida. Atuam como guardiões das florestas em que habitam, guiando viajantes que merecem sua ajuda e fazendo pessoas com más intenções se perderem pela mata.",
+    abilities: [
+      {
+        name: "Pequeno Notável",
+        description: "Seu tamanho é Pequeno e seu deslocamento é 6m."
+      },
+      {
+        name: "Boiar de Boas",
+        description: "Por ser um tronco de árvore, você nunca se afoga e não precisa fazer testes de Atletismo para evitar afogamento."
+      },
+      {
+        name: "Fogo, Não!",
+        description: "Você tem vulnerabilidade a dano de fogo."
+      },
+      {
+        name: "Ver no Breu da Mata",
+        description: "Você tem visão no escuro."
+      },
+      {
+        name: "Pique-Esconde",
+        description: "Você pode gastar 3 PM e realizar um teste de Furtividade contra CD 20 para se esconder atrás ou debaixo de qualquer objeto, mesmo que não haja espaço para seu corpo. Se for bem-sucedido, é considerado invisível, a não ser que alguém investigue seu esconderijo ou você resolva atacar ou se revelar de alguma outra forma."
+      },
+      {
+        name: "Descida Serena",
+        description: "Em meio a uma queda, você pode usar sua reação e gastar 1 PM para invocar uma Folha Korok, que o faz planar e cair lentamente, sem sofrer nenhum dano por queda."
+      }
+    ],
+    attributeModifiers: [
+      { attribute: "sab", modifier: 2 },
+      { attribute: "car", modifier: 1 },
+      { attribute: "for", modifier: -1 }
+    ]
+  },
+  { id: "Rito",
+    name: "Rito Ω",
+    origin: "Dragão Brasil - 190",
+    image: "/racas/rito.png",
+    description: "Os rito são seres humanoides com feições de ave, bico, penas, asas no lugar dos braços e garras no lugar dos pés. Mesmo com as asas, possuem mãos nas extremidades dos braços e por isso são capazes de empunhar e segurar objetos. Rito agem como mensageiros entre os povos e entre o seu. Sua capacidade de voar foi capaz de conectar os diversos povos de Hyrule nos momentos de maior necessidade.",
+    abilities: [
+      {
+      name: "Habitante das Alturas",
+      description: "Você recebe +2 em Acrobacia e redução de frio 5.",
+    },
+    {
+      name: "Visão de Cima",
+      description: "Você tem visão na penumbra e, quando está voando, recebe +5 em testes de Percepção para observar.",
+    },
+    {
+      name: "Voo Veloz",
+      description: "Você pode gastar 1 PM por rodada para voar com deslocamento de 9m. Se não tiver mais PM para gastar em meio ao voo ou for derrubado por qualquer motivo, cai e sofre dano de queda normalmente."
+    }
+    ],
+    attributeModifiers: [
+      { attribute: "des", modifier: 2 },
+      { attribute: "sab", modifier: 1 },
+      { attribute: "con", modifier: -1 }
+    ]
+  },
+  { id: "Zora",
+    name: "Zora Ω",
+    origin: "Dragão Brasil - 190",
+    image: "/racas/Zora.png",
+    description: "Este povo é composto por pessoas humanoides com características aquáticas e anfíbias. Possuem guelras e uma cauda em sua cabeça, além de um corpo escamoso e úmido, que varia entre as cores branca, azul, vermelho e cinza. Costumam viver em lagos, rios e mares, especialmente nas partes submersas, e por isso são considerados os guardiões das águas. Sua cultura é conhecida pela grande admiração pela música e suas canções curativas e restauradoras. Apesar disso, ao longo das eras de Hyrule, muitos zora rescindiram a hábitos mais animalescos e irracionais, tornando-se inimigos da família real e do herói.",
+    abilities: [
+      {
+      name: "Melodias do Povo Zora",
+      description: "Você pode conjurar duas das seguintes magias: Área Escorregadia, Curar Ferimentos, Orientação, Primor Atlético ou Suporte Ambiental (atributo-chave Sabedoria). Caso aprenda novamente uma dessas magias, seu custo diminui em –1 PM.",
+    },
+    {
+      name: "Um com a Água",
+      description: "Você tem deslocamento de natação de 9m e pode falar (e lançar magias) debaixo d'água.",
+    }
+    ],
+    attributeModifiers: [
+      { attribute: "sab", modifier: 2 },
+      { attribute: "des", modifier: 1 },
+      { attribute: "int", modifier: -1 }
+    ],
+  },
   // Dragão Brasil - 196
   { id: "Danim",
     name: "Danim",
@@ -1240,7 +1353,7 @@ export const races: Race[] = [
   },
   // Dragão Brasil - 231
   { id: "Sahiri - Dahllan",
-    name: "Sahiri - Dahllan",
+    name: "Sahiri Dahllan",
     origin: "Dragão Brasil - 231",
     image: "/racas/sahiri.png",
     description: "NÃO TEM TEXTO OFICIAL AINDA!!!!!!!!!!!!!!!!!!!!!!!!! \n\n\n Houve época em que meias-dríades eram muito, muito raras. Nascidas da união improvável entre uma dríade — uma fada das florestas — e um humano, eram consideradas meras lendas. Mesmo assim, bastou uma delas para tornar a raça conhecida em todos os reinos: Lisandra de Galrasia. Após uma campanha dramática para tentar ressuscitar o Paladino de Arton, não apenas se tornaria a maior druida guerreira no mundo, mas também a sumo-sacerdotisa de Allihanna, e uma das mortais mais poderosas a existir. \n Por algum motivo, algo mudou. \n Recentemente, jovens meias-dríades começaram a surgir no Reinado. A maior parte emergiu de matas profundas, tendo sido criadas por animais ou fadas. Outras, misteriosamente, nasceram de famílias humanas. Todas femininas; há rumores sobre meios-dríades masculinos, nunca confirmados. De qualquer forma, por não serem necessariamente filhas de dríades, receberam outro nome. Dahllan. \n Até hoje ninguém tem resposta para o mistério de sua origem. A própria Allihanna deve ser responsável, mas com que propósito? Uma tentativa de ajudar meu povo a proteger as florestas, dizem alguns. Uma resposta da Mãe Natureza contra a Tormenta, teorizam outros — um contra-ataque das forças primordiais de Arton contra a tempestade rubra. Embora tenham forte ligação com a Deusa da Natureza, nem todas as dahllan se tornam druidas. Têm sido vistas abraçando as mais variadas carreiras, desde arcanistas e bucaneiras até inventoras e cavaleiras. \n Dahllan são ágeis e sábias, mas também um tanto rústicas. Assim como as árvores antigas onde as almas das dríades habitam, as dahllan têm tipos físicos variados. Algumas são musculosas, outras esguias, outras ainda têm curvas acentuadas. O cabelo, como as folhas, pode ser verde, vermelho ou dourado — em algumas, a cor muda conforme as estações — mas os olhos são invariavelmente verdes e brilhantes. Não raro, trazem a cabeça ornamentada com caules ou filamentos delicados, como antenas feéricas. Também é normal ver flores brotando em seu cabelo, além de uma ocasional borboleta ou joaninha vinda sabe-se lá de onde. \n Por serem recém-chegadas a Arton, o tempo de vida dahllan é desconhecido. Talvez sejam tão longevas quanto os mais antigos carvalhos, ou mais. Talvez nunca envelheçam de fato, enquanto houver vida natural no mundo. \n — Arasthoriel, elfo mago. \n\n Parte humanas, parte fadas, as dahllan são uma raça de mulheres com a seiva de árvores correndo nas veias. Falam com os animais, controlam as plantas — mas também são ferozes em batalha, retorcendo madeira para formar armaduras.",
@@ -2567,60 +2680,7 @@ export const races: Race[] = [
   },
   
   
-  { id: "Gorons",
-    name: "Gorons Ω",
-    origin: "Dragão Brasil - Zelda",
-    image: "/racas/gorons.png",
-    description: "Conhecidos como o povo das rochas, essas criaturas corpulentas e fortes vivem em regiões montanhosas, onde se alimentam de pedras e trabalham com mineração para sobreviver. Gorons costumam ser maiores que outras raças — alguns indivíduos lendários podem chegar ao tamanho de uma montanha! Por viverem em montanhas vulcânicas como a Death Mountain (“Montanha da Morte” em inglês), os gorons não são abalados pelo calor, fogo ou lava. Também são conhecidos por sua longa tradição na forja de armas e equipamentos.",
-    abilities: [
-      {
-      name: "Dieta Rochosa",
-      description: "Você só se alimenta de verdade ao comer pedras. Se não puder se alimentar de pedras por um dia inteiro, você deve fazer um teste de Fortitude.",
-    },
-    {
-      name: "Grande como a Montanha",
-      description: "Seu tamanho é Grande e seu deslocamento é 6m.",
-    },
-    {
-      name: "Filho da Montanha",
-      description: "Você é imune a dano de fogo e não precisa fazer testes de Fortitude para resistir ao calor.",
-    },
-    {
-      name: "Rolar como uma Pedra",
-      description: "Você pode gastar 2 PM para abraçar suas pernas com seus braços e assumir uma forma arredondada como um pedregulho por uma rodada. Nesta forma, seu deslocamento se torna 9m, você ignora terreno difícil não mágico e, se executar uma investida, não sofre a penalidade de –2 em Defesa.",
-    },
-    ],
-    attributeModifiers: [
-      { attribute: "for", modifier: 2 },
-      { attribute: "con", modifier: 1 },
-      { attribute: "des", modifier: -1 }
-    ],
-  },
-  { id: "Rito",
-    name: "Rito Ω",
-    origin: "Dragão Brasil - Zelda",
-    image: "/racas/rito.png",
-    description: "Os rito são seres humanoides com feições de ave, bico, penas, asas no lugar dos braços e garras no lugar dos pés. Mesmo com as asas, possuem mãos nas extremidades dos braços e por isso são capazes de empunhar e segurar objetos. Rito agem como mensageiros entre os povos e entre o seu. Sua capacidade de voar foi capaz de conectar os diversos povos de Hyrule nos momentos de maior necessidade.",
-    abilities: [
-      {
-      name: "Habitante das Alturas",
-      description: "Você recebe +2 em Acrobacia e redução de frio 5.",
-    },
-    {
-      name: "Visão de Cima",
-      description: "Você tem visão na penumbra e, quando está voando, recebe +5 em testes de Percepção para observar.",
-    },
-    {
-      name: "Voo Veloz",
-      description: "Você pode gastar 1 PM por rodada para voar com deslocamento de 9m. Se não tiver mais PM para gastar em meio ao voo ou for derrubado por qualquer motivo, cai e sofre dano de queda normalmente."
-    }
-    ],
-    attributeModifiers: [
-      { attribute: "des", modifier: 2 },
-      { attribute: "sab", modifier: 1 },
-      { attribute: "con", modifier: -1 }
-    ]
-  },
+  
   { id: "Duende",
     name: "Duende",
     origin: "Herois de Arton",
@@ -2872,27 +2932,7 @@ export const races: Race[] = [
     longevidade: "Normal.",
     devotos: "Allihanna, Hyninn, Marah, Nimb, Wynna.",
   },
-  { id: "Zora",
-    name: "Zora Ω",
-    origin: "Dragão Brasil - Zelda",
-    image: "/racas/Zora.png",
-    description: "Este povo é composto por pessoas humanoides com características aquáticas e anfíbias. Possuem guelras e uma cauda em sua cabeça, além de um corpo escamoso e úmido, que varia entre as cores branca, azul, vermelho e cinza. Costumam viver em lagos, rios e mares, especialmente nas partes submersas, e por isso são considerados os guardiões das águas. Sua cultura é conhecida pela grande admiração pela música e suas canções curativas e restauradoras. Apesar disso, ao longo das eras de Hyrule, muitos zora rescindiram a hábitos mais animalescos e irracionais, tornando-se inimigos da família real e do herói.",
-    abilities: [
-      {
-      name: "Melodias do Povo Zora",
-      description: "Você pode conjurar duas das seguintes magias: Área Escorregadia, Curar Ferimentos, Orientação, Primor Atlético ou Suporte Ambiental (atributo-chave Sabedoria). Caso aprenda novamente uma dessas magias, seu custo diminui em –1 PM.",
-    },
-    {
-      name: "Um com a Água",
-      description: "Você tem deslocamento de natação de 9m e pode falar (e lançar magias) debaixo d'água.",
-    }
-    ],
-    attributeModifiers: [
-      { attribute: "sab", modifier: 2 },
-      { attribute: "des", modifier: 1 },
-      { attribute: "int", modifier: -1 }
-    ],
-  },
+  
   
   
   
