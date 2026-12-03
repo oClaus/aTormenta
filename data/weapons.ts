@@ -183,6 +183,22 @@ export const weapons: Weapon[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 189
+  { id: "Bazuca",
+    name: "Bazuca",
+    description: "Este item é alvo de muitos boatos. Alguns dizem que foi uma arma desenvolvida pelo mestre armeiro Ingram Brassbones. Outros apontam que é uma aplicação marcial de ferramentas duyshidakk. O que praticamente todos concordam é se tratar de uma arma grande, barulhenta, desajeitada e muito pouco prática… mas extremamente letal. Uma bazuca requer o uso das duas mãos, tem alcance médio e usa bombas como munição. Um acerto causa 2d8 de dano de perfuração e a explosão da bomba. Um alvo atingido sofre –2 em seu teste de Reflexos contra a explosão ou –5 no caso de um acerto crítico. Recarregar uma bazuca requer duas ações completas.",
+    origin: "Dragão Brasil - 189",
+    purpose: "Distância",
+    proficiency: "Fogo",
+    grip: "Duas Mãos",
+    price: "T$ 1.000",
+    damage: "2d8",
+    critical: "x2",
+    range: "Médio",
+    type: "Perfuração",
+    spaces: 2,
+    image: "/armas/bazuca.png",
+  },
   // Dragão Brasil - 199
   { id: "Wakizashi",
     name: "Wakizashi",

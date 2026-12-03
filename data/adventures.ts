@@ -14785,5 +14785,539 @@ export const adventures: Adventure[] = [
     }
   ]
   },
+  { id: "Serpentes em Valkaria",
+  name: "Serpentes em Valkaria",
+  theme: "Investigação, Intriga e Culto de Sszzaas",
+  image: "/aventuras/serpentes-em-valkaria.png",
+  summary: "Um aliado de confiança pede aos heróis que investiguem o assassinato de um mercador hynne em uma casa de jogos da nobreza em Valkaria. As pistas levam a um jovem aristocrata e revelam uma trama traiçoeira orquestrada por sszzaazitas e um perigoso impostor.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou que comecem uma nova campanha. Se precisarem de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Serpentes em Valkaria."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Um vizinho, um amigo de longa data, ou até mesmo um familiar. Em Arton, um perigo pérfido espreita secretamente, e qualquer um pode na verdade ser um sszzazita, um cultista do deus da traição. Anteriormente considerado morto, seus servos estão infiltrados em todas as camadas da sociedade."
+    },
+    {
+      type: "text",
+      content: "Hoje, de volta a sua glória passada como membro do Panteão, devotos do Senhor dos Venenos e das Víboras espalham desinformação, enganando a população em geral para acreditar que Sszzaas continua morto. Mas aqueles que recebem uma adaga envenenada nas costas sabem muito bem: a traição continua bem viva."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Serpentes em Valkaria é uma breve jornada, uma aventura curta pensada para uma sessão única, que também pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 3º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Um conhecido de confiança pede auxílio em uma investigação delicada: um parceiro comercial foi assassinado em uma casa de jogos, porém a situação é complicada por ser um ambiente frequentado pela nobreza da cidade. Quando vasculham a cena do crime, encontram pistas apontando para um jovem aristocrata."
+    },
+    {
+      type: "text",
+      content: "Ao procurá-lo, encontram sua propriedade fechada, e em seu interior, uma guarda pessoal e um nagah protegendo-o. Após vencerem os combatentes, o nobre se entrega, mas revela uma ligação perigosa com o contato do grupo. Ao procurá-lo, são alvos de uma armadilha venenosa, e então partem para um combate traiçoeiro."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – Aos velhos amigos"
+    },
+    {
+      type: "text",
+      content: "Todos recebem uma mensagem, seja carregada por um mensageiro, entregue por magia ou através de seus contatos. É um convite a uma taverna, local conhecido, onde já estiveram em um passado recente. Chegando um a um, veem uma figura familiar observando o fundo de uma caneca, mas que logo abre um sorriso ao vê-los."
+    },
+    {
+      type: "text",
+      content: "Para esta aventura é importante usar um NPC já conectado ao grupo, afinal, não é uma traição se ninguém tiver confiança. Pode ser um antigo contratante, responsável por envolvê-los em enrascadas, mas que também os tenha recompensado e ajudado em outros momentos. Também é possível usar uma pessoa do passado de um dos aventureiros, um mentor palpiteiro, um familiar ou alguém considerado importante."
+    },
+    {
+      type: "text",
+      content: "O NPC saúda a todos, pagando uma rodada de bebidas e perguntando como estão. Alguns momentos depois, é perceptível que não está bebendo e parece um pouco sombrio."
+    },
+    {
+      type: "text",
+      content: "O motivo, revelado quando questionado, é também a razão para o convite: um comerciante hynne de Sambúrdia, chamado Bindo Moeda-de-Prata, amigo seu de longa data, foi morto, e aparentemente a própria guarda não deseja investigar a fundo."
+    },
+    {
+      type: "text",
+      content: "A proposta é que investiguem a cena do crime, tentando encontrar qualquer pista que leve a um suspeito, para então levá-lo à justiça. Caso fiquem confusos com isso, explicará que nem todo crime pode ser resolvido por guardas, e o local onde o crime aconteceu é frequentado por nobres, complicando ainda mais a situação."
+    },
+    {
+      type: "text",
+      content: "Tendo apresentado a tarefa, fará uma oferta bem generosa: graças ao falecido, pode oferecer T$ 200 para cada um, além de prometer algo que já seja desejado pelos personagens. Esse algo pode ser uma informação buscada há muito tempo, um item almejado ou outra coisa mais difícil, desde que esteja ao alcance de aventureiros de 3º nível."
+    },
+    {
+      type: "text",
+      content: "Idealmente, por ser alguém de confiança, seria impensável questionar o NPC, caso os personagens peçam diretamente, é possível realizar um teste de Intuição oposto a Enganação de seu contratante (teste +19). Se passarem, percebem algo sendo escondido, mas não o quê. Caso insistam, o NPC contará que se envergonha, mas que teve uma discussão com Bindo dias antes de sua morte (permitindo um novo teste de Enganação)."
+    },
+    {
+      type: "text",
+      content: "Quando o grupo aceita a missão, o contratante reage de forma afetuosa adequada à sua relação, paga a conta e os direciona ao local do crime: uma casa de jogos."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – Cena do Crime"
+    },
+    {
+      type: "text",
+      content: "Normalmente reservadas às elites, essa casa de jogos costuma funcionar tanto durante o dia quanto à noite. Entretanto, o lugar está fechado sob a desculpa de renovação nas instalações para melhor atender sua clientela refinada, mas os donos do estabelecimento fazem pressão para que o crime seja resolvido rapidamente, e da forma mais discreta possível."
+    },
+    {
+      type: "text",
+      content: "O local tem guardas em sua entrada, mas ao se identificarem como aventureiros contratados para investigar o crime, eles dão passagem, parecendo até mesmo aliviados. Um teste de Intuição (CD 15) confirma este pensamento, especialmente porque assim eles não terão de se envolver com problemas da aristocracia valkariana."
+    },
+    {
+      type: "text",
+      content: "O salão em que o crime ocorreu, assim como toda a construção, não possui janelas. Nas paredes enfeitadas há apenas quadros e tapeçarias. Várias mesas estão dispostas, com cartas espalhadas, assim como algumas fichas de madeira abandonadas pelos apostadores. No chão, de barriga para baixo, está um hynne ricamente adornado, os olhos ainda arregalados em uma expressão de surpresa, e um ferimento profundo nas costas."
+    },
+    {
+      type: "text",
+      content: "Cada personagem pode escolher uma dentre três ações: procurar por pistas na sala, examinar o corpo da vítima ou questionar os trabalhadores do estabelecimento. O teste principal só pode ser realizado por uma pessoa, mas alguém que não escolha fazer uma das três ações pode ajudar um colega."
+    },
+    {
+      type: "text",
+      content: "Procurar pistas é um teste de Investigação (CD 15), e o sucesso revela o básico do acontecimento: alguém parece ter discutido com Bindo e, no momento que o hynne deu as costas, deu-lhe um golpe mortal. Caso o resultado do teste seja 20 ou mais, nota-se o braço de Bindo apontando em direção a um quadro. Se alguém seguir a pista e mexer na decoração, cai uma adaga com um brasão gravado (veja abaixo)."
+    },
+    {
+      type: "text",
+      content: "Examinar o corpo requer um teste de Cura (CD 15, apenas treinado) e indica que o ataque foi desferido por alguém sem treinamento formal para combate com um objeto perfurante, possivelmente uma adaga. Porém, com um resultado de 20 ou mais, há um detalhe adicional sinistro: a ferida não foi a causa da morte, mas sim um veneno colocado na arma do crime."
+    },
+    {
+      type: "text",
+      content: "Finalmente, questionar os funcionários é uma tarefa mais difícil, visto que trabalhar em uma casa como esta requer discrição. Para convencê-los a falar é necessário passar em um teste de Diplomacia ou Investigação (CD 20), que exigem o gasto de T$ 3d6, mas permitem gastar o dobro (T$ 6d6) para receber um bônus de +2, ou então Intimidação (CD 22). O sucesso revela a última pessoa a ser vista com o mercador: lorde Albert Castalan, um jovem nobre da cidade."
+    },
+    {
+      type: "text",
+      content: "Após conseguirem as informações necessárias, os guardas entram no salão para avisar que o lugar deve ser esvaziado, e os parentes de Bindo querem seu corpo para que um velório seja feito. Se não tiverem conseguido nenhuma pista, enquanto saem, alguém mexe em um quadro torto na sala, fazendo uma adaga ensanguentada cair no chão. Esta adaga possui um brasão gravado, pertencente à família Castalan."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Prenda-me se for capaz"
+    },
+    {
+      type: "text",
+      content: "Descobrindo a ligação com os Castalan, o próximo passo lógico é visitar sua propriedade, ao menos para questionar a participação nos eventos. O casarão é imponente, com uma fachada antiga de mármore, entretanto, suas pesadas portas de madeira estão fechadas."
+    },
+    {
+      type: "text",
+      content: "São necessários testes de Investigação (CD 15) para colher informações, tanto com transeuntes quanto através da observação da construção. Cada sucesso revela uma das informações abaixo, escolha uma ou role 1d4 para definir qual:"
+    },
+    {
+      type: "text",
+      content: "1 Existem pessoas no interior, e ninguém, nem mesmo os servos, saem desde o dia anterior.\n2 Essa não é a rotina comum da mansão. Normalmente pessoas vão e vêm o tempo todo.\n3 Um contingente de pessoas vestindo armaduras entrou na noite anterior na propriedade.\n4 Apesar de jovem, o lorde Albert é conhecido por ser gentil."
+    },
+    {
+      type: "text",
+      content: "O portão está trancado com uma fechadura simples, que pode ser aberta com um teste de Ladinagem (CD 20). Opcionalmente, existe a possibilidade de arrombar as portas com um teste de Força (CD 15)."
+    },
+    {
+      type: "text",
+      content: "Ao adentrarem no casarão, não veem qualquer movimento de servos, porém, ao atravessar a antessala, chegam a um salão principal, onde existe um pequeno contingente do que parece uma guarda pessoal, liderada por um homem usando uma armadura de mais qualidade. No alto das escadas está o jovem aristocrata, visivelmente assustado, e um humanoide de grande porte, a parte abaixo de seu torso é como o de uma imensa serpente: é um nagah. Antes de recuar para outro aposento com lorde Albert, ele grita:"
+    },
+    {
+      type: "text",
+      content: "“Não permitam que se aproximem do jovem amo!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Sargento da Guarda (Tormenta20, capítulo 7), e Bando de Guardas (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "O líder desses homens, um servo de longa data da família Castalan, lutará até ficar inconsciente. O bando, entretanto, não possui a mesma devoção: caso o sargento seja derrotado, lutam apenas até chegar à metade de seus PV, fugindo em seguida."
+    },
+    {
+      type: "text",
+      content: "Após lidarem com os combatentes, o grupo deve subir as escadas para continuar a perseguição."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – O Guarda-Costas"
+    },
+    {
+      type: "text",
+      content: "O cômodo para onde o nagah e o lorde se retiraram é um quarto muito elegante, com um pé-direito altíssimo e uma cama com dossel. Albert está agachado, se escondendo na lateral da cama, enquanto no centro do aposento, o guerreiro nagah se posiciona para defendê-lo."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Nagah Guardião (Tormenta20, capítulo 7)."
+    },
+    {
+      type: "text",
+      content: "O guardião lutará até a morte, defendendo seu protegido indefeso até o fim. Com a derrota dele, o nobre se entrega pacificamente. Se tentarem atacá-lo, ele implora por sua vida, admite o crime e diz se envergonhar por ter se escondido, mas não deseja causar mais confusão."
+    },
+    {
+      type: "text",
+      content: "Questionado sobre seu comportamento, Albert diz que Bindo constantemente o provocava, tratando-o mal e ridicularizando o aristocrata em frente à nata da alta sociedade valkariana. Naquela noite, entretanto, o lorde bebera demais com um amigo da família, que o havia acabado de presentear com uma adaga nova. Quando a zombaria do hynne começou, Albert não aguentou, vingando-se."
+    },
+    {
+      type: "text",
+      content: "Com lágrimas nos olhos, é perceptível que está arrependido, e tem consciência de que pagará por seu crime. Porém, em um momento comenta algo estranho: a pessoa que lhe deu a adaga, com quem bebera e que organizou a defesa da mansão, era o NPC que contatou o grupo para investigar o crime!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – A sala em que acontece"
+    },
+    {
+      type: "text",
+      content: "Após entregarem o nobre à guarda, a pergunta sobre por que seu contratante os envolveria em algo assim retorna. No caminho de volta à taverna, em busca da merecida recompensa, todos permanecem tensos."
+    },
+    {
+      type: "text",
+      content: "A mesma taverna do começo seria o ponto de encontro, porém o local está deserto. As luzes estão acesas, mas não há ninguém. É como se todos tivessem sumido. O grupo deve fazer um teste de Percepção (CD 20), e aqueles que falharem acabam entrando na taverna sem notar qualquer perigo."
+    },
+    {
+      type: "text",
+      content: "Assim que alguém entra, as portas se trancam e uma armadilha de gás venenoso (Tormenta20, capítulo 7) é ativada no interior. É possível fazer um teste de Investigação (CD 25) para localizar o mecanismo, e então um de Ladinagem (CD 25) para desarmá-lo. A porta da entrada é feita de madeira reforçada, podendo ser arrombada com Força (CD 20) (todos, no exterior ou interior, podem ajudar), ou destruída com ataques (a porta tem RD 5 e 30 PV)."
+    },
+    {
+      type: "text",
+      content: "Ao lidarem com essa armadilha, são surpreendidos com uma gargalhada vinda da esquina."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6 – Falsos Amigos"
+    },
+    {
+      type: "text",
+      content: "“Vocês são umas pestes insistentes, não? Tentei dar um fim misericordioso a vocês com esse veneno, porém, creio que a solução agora é usar minhas próprias mãos” a voz, agora reconhecível, é de seu conhecido, braços cruzados e um sorriso malicioso no rosto."
+    },
+    {
+      type: "text",
+      content: "Na verdade este não é o personagem que o grupo conhece, mas sim um golem-réplica, uma criatura criada através de magia profana pelo culto de Sszzaas para imitar perfeitamente uma determinada pessoa, impossível de diferenciar através de meios mundanos."
+    },
+    {
+      type: "text",
+      content: "Criatura. Golem-Réplica (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "O golem-réplica usará manipulação de emoções para provocar, porém todo dano que causar será não-letal. O plano é incapacitá-los, sem matar, afinal, se sobreviveram até aqui, podem ser peões valiosos futuramente. Se, por extrema sorte, conseguirem vencer, a criatura se desfaz numa fumaça tóxica, sem efeitos e sem deixar um corpo para trás."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Não confie em ninguém"
+    },
+    {
+      type: "text",
+      content: "Caso tenham sido derrotados, acordarão em um templo, seus ferimentos sendo tratados. Se perguntarem como chegaram ali, será dito que o golem-réplica chamou guardas da cidade, e então foram levados àquele santuário. A princípio, não faz sentido. Talvez tenha sido uma última provocação. Por enquanto."
+    },
+    {
+      type: "text",
+      content: "Algum tempo depois, enquanto descansam, o verdadeiro NPC vem procurá-los pedindo perdão e contando ter sido sequestrado por sszzaazitas, torturado e copiado. Depois de um dia, do nada, foi libertado. Ele oferece o pagamento prometido pelo impostor, mas será que o grupo poderá confiar novamente?"
+    },
+    {
+      type: "text",
+      content: "Todos avançam para o 4º nível, agora constantemente se questionando quem é amigo e quem é traidor."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "BANDO DE GUARDAS (ND 4)\nHumanoide (humano) Grande (lacaio)\nIniciativa +6, Percepção +5\nDefesa 15, Fort +7, Ref +4, Von +3\nPontos de Vida 40\nDeslocamento 9m (6q)\nCorpo a Corpo Maça +17 (2d8+10).\nAtaque em Bando Se um ataque do bando exceder a Defesa do inimigo por 10 ou mais, ele causa o dobro do dano. Se um ataque do bando errar, ele ainda assim causa metade do dano.\nForma Coletiva O bando é imune a efeitos que afetam apenas uma criatura e não causam dano, como a magia raio do enfraquecimento, mas sofre 50% a mais de dano de efeitos de área, como uma bola de fogo. Um personagem com o poder Trespassar que acerte um bando pode fazer um ataque adicional.\nFor 2, Des 1, Con 2, Int 0, Sab 0, Car 0\nPerícias Atletismo +7.\nEquipamento Apito, couro batido, maça (1d8 de cada).\nTesouro nenhum."
+    },
+    {
+      type: "text",
+      content: "GOLEM-RÉPLICA (ND 8)\nEssas estranhas criaturas artificiais são criadas quando uma seita sszzaazita sequestra alguém e através de um profano ritual criam uma cópia, contendo até mesmo parte das memórias da vítima. Apesar de parecer de carne e osso, o construto é feito de materiais transmutados para serem idênticos a um corpo real.\nConstruto Médio (especialista)\nIniciativa +14, Percepção +11, visão no escuro\nDefesa 31, Fort +8, Ref +21, Von +15, imunidade a veneno, redução de dano 5\nPontos de Vida 224\nDeslocamento 9m (6q)\nCorpo a Corpo Pancada +22 (1d8+15, mais veneno).\nAtaque Furtivo Uma vez por rodada, o golem-réplica causa +2d8 pontos de dano com ataques corpo a corpo, contra alvos desprevenidos ou que estejam flanqueandos.\nFalsa Inocência Na primeira rodada do combate, todos inimigos do golem ficam surpreendidos.\nFinta Aprimorada (Livre) Uma vez por rodada, o golem faz uma finta como ação livre.\nImpostor O golem substitui testes de perícias baseadas em Car, Int ou Sab por Enganação.\nVeneno Peçonha concentrada (perde 1d12 pontos de vida por rodada durante 3 rodadas, Fortitude CD 28 reduz a duração para uma rodada).\nFor 4, Des 4, Con 2, Int 3, Sab 1, Car 6\nPerícias Enganação +19.\nTesouro Dobro."
+    }
+  ]
+  },
+  { id: "Aposta Moreau",
+  name: "Aposta Moreau",
+  theme: "Moreania, Caça ao Tesouro e Traição",
+  image: "/aventuras/aposta-moreau.png",
+  summary: "Na cidade suspensa de Prendik, em Moreania, os aventureiros participam de um jogo de cartas com uma astuta herdeira da raposa e ganham um mapa do tesouro. Após enfrentarem piratas e goblins salteadores até ruínas antigas, descobrem que a busca esconde uma emboscada traiçoeira.",
+  sections: [
+    {
+      type: "text",
+      content: "Ao leste do continente de Arton, cruzando os mares, se encontra Moreania. Uma terra formada por ilhas, com profundo respeito pela natureza. O povo que lá vive, os moreau, foram animais um dia segundo suas lendas. Isso serve de explicação para os curiosos traços possuídos por eles, como orelhas, presas e escamas de determinados animais. Hoje as nações moreau são exemplos de tradição e inovação, especialmente no jovem reino de Laughton."
+    },
+    {
+      type: "text",
+      content: "No Piso Sandoram, da cidade suspensa de Prendik, além da maior parte da população, também se encontra grande parte da criminalidade. Os moradores de Laughton ligam pouco para tradição e ordem, então diversos grupos de criminosos, inclusive de piratas e pistoleiros, usam o porto abaixo de base. Aqueles que chegam da Terra Desconhecida, como os locais chamam Arton, encontram aqui tanto oportunidade quanto desafios."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "RESUMO DA AVENTURA"
+    },
+    {
+      type: "text",
+      content: "Aposta Moreau é uma breve jornada, uma aventura pensada para uma sessão única, que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Em Prendik, os aventureiros são convidados a participar de um jogo de cartas local. Roxane, uma herdeira da raposa e “negociante de objetos perdidos”, aposta um mapa que leva até um tesouro enterrado. Se vencerem, ou não, ela os presenteia com o pergaminho. Infelizmente, alguns piratas, também estão interessados no mapa..."
+    },
+    {
+      type: "text",
+      content: "No caminho para o local marcado, também são atacados por goblinoides raivosos. O destino, entretanto, é um tipo de ruína antiga. O grupo deve analisar o mapa para encontrar onde exatamente se esconde o prêmio. Quando menos esperam, a mesma moreau da raposa os ataca!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1: O DOBRO OU NADA!"
+    },
+    {
+      type: "text",
+      content: "Nos céus, as camadas da cidade suspensa de Prendik fascinam tanto os locais quanto estrangeiros vindos das Terras Desconhecidas além-mar. Pessoas com traços de animais andam pelas ruas, sem causar nenhum espanto. Afinal, aqui não é Arton, mas sim Moreania."
+    },
+    {
+      type: "text",
+      content: "Os personagens podem tanto ser recém-chegados vindos de Arton, em busca de aventura, quanto nativos. Se os personagens pertencerem ao segundo caso, e você tiver acesso aos livros Ameaças de Arton ou Atlas de Arton, considere usar a raça moreau e as origens relacionadas a esta parte do mundo. Porém, muitas das pessoas aqui nascidas não apresentam qualquer traço dos herdeiros, e podem usar a raça humano presente em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Todos estão em Prendik, o principal porto de entrada para Moreania. A cidade foi construída sobre misteriosas placas flutuantes, desbravada por aventureiros. Hoje, como capital do reino de Laughton, mistura inovação e transgressão, ainda que mantendo o respeito moreau à natureza."
+    },
+    {
+      type: "text",
+      content: "Permita que os personagens visitem a cidade, ou ao menos as docas e o primeiro disco, o Piso Sandoram. É um mundo novo para aqueles acostumados a Arton, e a curiosidade é natural. Em algum momento, encontrarão uma taverna animada no primeiro piso de Prendik. No seu interior, uma mesa de jogo de cartas está em curso. Uma belíssima mulher com traços de raposa gargalha enquanto joga, e quando nota os aventureiros, faz um convite."
+    },
+    {
+      type: "text",
+      content: "“Ei, vocês aí! Por que não se sentam aqui e jogam um pouquinho?”"
+    },
+    {
+      type: "text",
+      content: "A herdeira da raposa, que se apresenta como Sandura Ninteles, é uma comerciante marítima. Se estiverem relutantes em participar de um jogo de azar, ela pode oferecer em troca informações que os personagens estejam buscando ou se oferecer para contratá-los para uma missão muito bem recompensada."
+    },
+    {
+      type: "text",
+      content: "Para jogar, primeiro devem pegar as cartas, fazendo um teste de sorte, rolando 1d20. Resultados acima de 10 fornecem um bônus de +2, enquanto um resultado 1 no dado significa uma penalidade de –5, e um 20 um bônus de +5. Este bônus (ou penalidade) só se aplica a um dos testes. Então começa a aposta, de T$ 1 à T$ 5. Depois disso um personagem pode fazer um teste de Jogatina ou Enganação oposto à Enganação de Sandura. Quem tiver o maior resultado, vence a rodada."
+    },
+    {
+      type: "text",
+      content: "“Viram? Não é preciso saber jogar para ganhar aqui! Apenas blefar muito bem.”"
+    },
+    {
+      type: "text",
+      content: "A moreau possui T$ 25, e sempre vai apostar T$ 5. Se tiver perdido todo seu dinheiro, ela suspira e diz: “Ok, eu não tenho mais dinheiro... mas tenho algo ainda mais interessante!” e abre um mapa do tesouro bastante detalhado. “Eu estava guardando isso aqui caso encontrasse alguém disposto, mas se me vencerem, ele é de vocês.”"
+    },
+    {
+      type: "text",
+      content: "No fim, Sandura quer perder o mapa para os personagens, e falhará propositalmente. Se os aventureiros perderem todo seu dinheiro, seja na rodada final ou antes, a herdeira os “presenteará” com o mapa. “Boa sorte! Especialmente se voltarem com esse tesouro enterrado!” e então pisca para um dos membros do grupo. Em seguida, ela se levanta e parte."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2: PIRATAS ENCRENQUEIROS"
+    },
+    {
+      type: "text",
+      content: "Em algum momento da noite vocês saem da taverna, tendo se divertido e possivelmente conquistado um novo objetivo. Entretanto, assim que estão saindo, quatro sujeitos mal-encarados posicionam-se na frente de vocês. “Parem aí! Vimos que pegaram um negócio que a gente quer, então podem ir passando esse mapa para cá que ninguém se machuca.”"
+    },
+    {
+      type: "text",
+      content: "Os piratas moreau primeiro querem intimidar, numa tentativa de adquirir o mapa ganho no jogo, mas assim que receberem a negativa, sacam suas cimitarras e partem para a briga."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Piratas x4 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Os criminosos não possuem qualquer lealdade entre si, e seu objetivo é claro. Se souberem qual personagem guarda o mapa, vão focar seus ataques nele. Apenas se todos forem derrotados o combate cessa. E, somente neste momento, a guarda aparece."
+    },
+    {
+      type: "text",
+      content: "Personagens nativos de Moreania podem fazer um teste de Sobrevivência (CD 15) para analisar o pergaminho. Se passarem percebem que, exceto pelo ponto exato do x que marca o tesouro, o caminho está bem demarcado e claro. Seguir o mapa em si não é o desafio, mas provavelmente terão de encarar monstros e outros perigos da ilha nobre."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3: BEM-VINDOS À FLORESTA"
+    },
+    {
+      type: "text",
+      content: "A beleza natural de Moreania fascina aqueles mais citadinos. A influência da Dama Altiva é perceptível na diversidade da flora e fauna. Pequenos altares naturais devotados à deusa da natureza se espalham por todos os lados. Entretanto, a outra divindade protetora do arquipélago também se faz presente. Os filhos do Indomável estão espalhados pelo caminho, com seus muitos olhos e presas."
+    },
+    {
+      type: "text",
+      content: "A travessia da floresta é tranquila quanto ao deslocamento. Existem trilhas e muitas pessoas viajam pela mata sem preocupações. Entretanto, os perigos que se escondem aqui são de outra natureza."
+    },
+    {
+      type: "text",
+      content: "Em um ponto da estrada, seis goblins espreitam. Todos parecem famintos, vestindo couro rústico e portando armas improvisadas. Aqueles vindos de Arton, especialmente goblinoides, veem estes salteadores como seres muito diferentes de sua contraparte continental. Não há o mesmo brilho inspirado que gera engenhocas impossíveis. Só há raiva e sofreguidão. “Carne fresca! Carne fresca!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Goblins salteadores x6 (Tormenta20, p. 300)."
+    },
+    {
+      type: "text",
+      content: "Os humanoides ferais atacam como uma alcateia, cercando os alvos mais perigosos. Eles não se comunicam, apenas rugem e agridem em busca de sua próxima refeição: os personagens! Se forem derrotados, encontram um amontoado de pertences desconjuntados apoiados nas raízes de uma árvore. Possivelmente espólios de viajantes menos capazes que os heróis (o tesouro dos goblins salteadores)."
+    },
+    {
+      type: "text",
+      content: "A viagem segue, passando pelos pontos marcados no mapa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4: ONDE ESTÁ O X?"
+    },
+    {
+      type: "text",
+      content: "Após alguns dias, vocês finalmente chegam a um descampado curioso, marcado no mapa. A ausência de árvores também revela a presença de várias ruínas, blocos misteriosos de pedra entalhada, possivelmente do mesmo povo que construiu a estrutura dos discos de Prendik. Em algum lugar destas ruínas se esconde o tesouro, mas, infelizmente, a localização não é precisa como o caminho."
+    },
+    {
+      type: "text",
+      content: "Neste momento os personagens deverão acampar e analisar não apenas o mapa, mas também o terreno. Usando o perigo complexo abaixo, o grupo precisa procurar pelo local onde o tesouro foi enterrado."
+    },
+    {
+      type: "text",
+      content: "PROCURANDO O X (ND 2)\nOBJETIVO Encontrar o tesouro\nEFEITO O grupo precisa acumular 6 sucessos para encontrar o tesouro. Para cada falha, os personagens perdem 1 PM devido ao esforço mental; um personagem reduzido a 0 PM desta forma fica frustrado até o fim do dia. Se o grupo acumular 4 falhas, todos os personagens ficam frustrados até o fim do dia e só podem tentar novamente no dia seguinte (mas mantêm os sucessos acumulados).\nANALISAR TERRENO (SOBREVIVÊNCIA CD 15) O personagem vasculha o local, procurando indícios como terra diferente ou padrões de movimentação antigos.\nCONSULTAR O SOBRENATURAL (MISTICISMO OU RELIGIÃO CD 15) O personagem, arcano ou divino, pode usar suas habilidades para sentir as energias do local, especialmente se ligado à Dama Altiva ou Allihanna, que recebe +2 neste teste. Cada personagem só pode usar esta ação uma vez.\nESTUDAR O MAPA (CONHECIMENTO CD 18) O personagem analisa pistas e algumas notas estranhas escritas no mapa, que ajudam a identificar locais possíveis nas ruínas.\nAJUDAR (VARIA CD 10) O personagem faz um teste para ajudar (veja Tormenta20, p. 221) um aliado. O jogador pode usar qualquer perícia que conseguir justificar — Atletismo para escalar as ruínas para melhor visão, Intuição para sentir por onde pessoas andariam etc. Este uso não conta como um sucesso."
+    },
+    {
+      type: "text",
+      content: "A cada noite que acamparem, há a chance de um encontro. Role 1d6 ou escolha um dos encontros abaixo."
+    },
+    {
+      type: "text",
+      content: "1) Estátua Espreitadora: Enquanto investigavam as ruínas, uma estranha estátua erodida pelo tempo impressiona pela sua perfeição. Durante a noite, entretanto, o objeto ganha vida, atacando os aventureiros enquanto descansam! O grupo é atacado por uma Gárgula (Tormenta20, p. 287)."
+    },
+    {
+      type: "text",
+      content: "2) Guerreiros Guturais: Um grupo barulhento chega às ruínas ao cair da noite. Quatro orcs brutos passam pelo meio das ruínas, andando a esmo. Entretanto, se notarem os personagens, avançam para brigar. Permita aos personagens um teste de Furtividade oposto à Percepção dos Orcs Combatentes (Tormenta20, p. 286). Se falharem, os orcs começam um combate."
+    },
+    {
+      type: "text",
+      content: "3) Mortos Malfeitores: Em lugares antigos às vezes sussurros revelam coisas sombrias. Nesta noite, quatro cadáveres ambulantes vagam por essas partes. É impossível identificar se eram moreau, ghob-kin ou pertencentes a outro povo, devido ao estado de putrefação. Entretanto, os trapos vestidos por eles não parecem com nada conhecido. Quatro Zumbis (Tormenta20, p. 297) surgem no meio da noite, silenciosos, mas movidos por um ódio além-túmulo."
+    },
+    {
+      type: "text",
+      content: "4) Fera Ferida: Vocês ouvem os ganidos de um animal. Logo se aproxima um lobo, mancando e perceptivelmente ferido. Ainda assim, ele rosna, evitando qualquer aproximação abrupta. Um rastro de sangue é deixado por onde passa. Um Lobo (Tormenta20, p. 290) sangrando, com apenas 7 PV chega perto do grupo. Se nada fizerem, ele simplesmente parte, e possivelmente morrerá logo. Entretanto, se for acalmado (com perícia ou magia), é possível usar a perícia Cura para primeiros socorros (Tormenta20, p. 117). Alternativamente, mesmo que o lobo não seja acalmado, é possível curá-lo com magia. De uma forma ou de outra, se o ajudarem, ele ficará por perto, auxiliando um dos personagens como um parceiro fortão iniciante."
+    },
+    {
+      type: "text",
+      content: "5) Monstruosidade Mastigadora: Uma criatura réptil com seis patas vem atravessando a mata desembestada. Não parece um animal comum, mas sim uma das diversas crias do Indomável. Suas presas gotejam um líquido pegajoso. Para representar esta criatura, use um Gorlogg (Tormenta20, p. 291), porém mude seu tipo para Monstro. Além disso, adicione a habilidade “Veneno Perde 1d12 pontos de vida (Fort CD 14 evita)”, ligada à mordida dele."
+    },
+    {
+      type: "text",
+      content: "6) Presente Passado: Há algo enterrado aqui, mas obviamente não é o tesouro. Role na Tabela 8–1: Tesouro por Nível de Desafio, na seção de ND 2, tanto em dinheiro quanto item (Tormenta20, p. 326)."
+    },
+    {
+      type: "text",
+      content: "Assim que o grupo encontrar o tesouro, eles devem cavar. Acham um baú reforçado com ferro, extremamente pesado (ocupa 10 espaços). Sua fechadura é superior e está enfeitiçada, sendo aberta apenas com um teste de Ladinagem (CD 50). O objeto tem defesa 10, mas RD 35 e 100 PV, sem falar que destruí-lo poderia danificar seu interior."
+    },
+    {
+      type: "text",
+      content: "Repentinamente, há o estampido de uma pistola."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5: TIRO NAS COSTAS"
+    },
+    {
+      type: "text",
+      content: "Antes de qualquer coisa, Sandura atira em um dos personagens, que está desprevenido."
+    },
+    {
+      type: "text",
+      content: "“Nossa, muito obrigado! Se não fossem vocês abrindo o caminho, eu teria demorado bem mais para encontrar esse tesouro. Adoro aventureiros ambiciosos como vocês. Infelizmente, agora que encontraram meu baú, não preciso mais da sua ajuda.” Ela então aponta a pistola-punhal e solta uma gargalhada. “Facilitem para mim. Seria uma pena ter que matar todos vocês.”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Sandura Ninteles, raposa bucaneira (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "A raposa não vai renunciar seu tesouro, seja o que for. Por outro lado, Sandura não é tola, e acredita em viver para lutar outro dia. Se ela for reduzida a 6 PV ou menos, mas ainda estiver consciente, vai causar uma explosão de fumaça para fugir."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo: O BAÚ"
+    },
+    {
+      type: "text",
+      content: "O combate foi feroz, e todos precisam descansar para retornar. O caminho de volta é novamente tranquilo, mas é importante manterem guarda. Afinal, apesar das maravilhas naturais de Moreania, seus perigos são igualmente grandiosos. Mas resta um grande mistério: o que há no baú?"
+    },
+    {
+      type: "text",
+      content: "Se tiverem capturado Sandura, é possível entregá-la às autoridades em troca do equivalente à T$ 1.000. Caso tentem quebrar o baú, ele explode, causando 12d6 de dano, metade de impacto, metade de trevas, à todas as criaturas em alcance curto (Ref CD 25 reduz à metade). Talvez haja alguém que saiba como destrancar este mistério."
+    },
+    {
+      type: "text",
+      content: "Porém, por enquanto, o grupo deve se contentar em sobir para o 2º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "PIRATA (ND ½)\nHumanoide (humano) Médio\nINICIATIVA +6, PERCEPÇÃO +2\nDEFESA 14, FORT +2, REF +5, VON +1\nPONTOS DE VIDA 8\nDESLOCAMENTO 9m (6q)\nCORPO A CORPO Cimitarra +9 (1d6+6, 18).\nFor 0, Des 0, Con 1, Int 0, Sab 1, Car –1\nPERÍCIAS Acrobacia +6, Atletismo +4.\nEQUIPAMENTO Cimitarra. TESOURO Metade."
+    },
+    {
+      type: "text",
+      content: "SANDURA NINTELES, RAPOSA BUCANEIRA\nHumanoide (moreau) Médio\nINICIATIVA +7, PERCEPÇÃO +3, faro, visão na penumbra\nDEFESA 18, FORT +7, REF +14, VON +1, evasão\nPONTOS DE VIDA 46\nDESLOCAMENTO 12m (8q)\nCORPO A CORPO Pistola-punhal +12 (1d6+4, 19).\nÀ DISTÂNCIA Pistola-punhal +10 (2d6+6, 19/x3, alcance curto).\nAUDÁCIA Uma vez por rodada, a bucaneira soma seu Carisma em um teste de perícia (exceto em ataque).\nCOBRIR DE PÓLVORA (MOVIMENTO) A bucaneira joga um punhado de pólvora em um alvo em alcance curto. Até o fim da cena, o próximo ataque contra este alvo causa +1d6 pontos de dano de fogo e o deixa em chamas.\nESTAMPIDO ENSURDECEDOR Quando a bucaneira dispara com sua pistola-punhal (à distância ou em corpo a corpo), todas as criaturas adjacentes a ela ficam abaladas e surdas (Fort CD 18 reduz a duração para 1 rodada).\nPISTOLA-PUNHAL Quando ataca em corpo a corpo com sua pistola-punhal, a raposa bucaneira pode disparar sua bala para causar +2d6 pontos de dano de perfuração.\nPISTOLEIRA VELOZ A bucaneira não sofre a penalidade padrão de –5 em ataques por disparar contra oponentes envolvidos em combate corpo a corpo, e pode recarregar sua pistola-punhal como uma ação de movimento.\nFor 0, Des 4, Con 2, Int 2, Sab –1, Car 3\nPERÍCIAS Acrobacia +7, Atletismo +3, Enganação +9, Intimidação +6, Nobreza +7.\nEQUIPAMENTO Balas x20, capa esvoaçante, pistola-punhal. TESOURO Padrão."
+    }
+  ]
+  },
   
 ];

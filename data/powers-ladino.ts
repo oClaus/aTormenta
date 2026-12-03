@@ -18,10 +18,6 @@ export const powersLadino: Power[] = [
   
     //#endregion
 
-
-
-
-
   //#region Tormenta20 - Jogo do Ano
   { id: "Assassinar",
     name: "Assassinar",
@@ -141,6 +137,24 @@ export const powersLadino: Power[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 189
+  { id: "Bomba Improvisada",
+    name: "Bomba Improvisada",
+    description: "Você pode gastar 1 PM e uma ação de movimento para transformar vinte balas em uma bomba acesa.",
+    prerequisite: "treinado em Ofício (alquimia).",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "Matar ou Morrer",
+    name: "Matar ou Morrer",
+    description: "Você pode gastar 1 PM para assumir uma postura de tudo ou nada. Quando faz isso você fica desprevenido por uma rodada (esta condição não pode ser evitada), mas seu próximo ataque contra um alvo em alcance curto feito nesta rodada é considerado um ataque furtivo e um acerto crítico, caso acerte.",
+    prerequisite: "5º nível de ladino.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "Situação de Barril",
+    name: "Situação de Barril",
+    description: "Quando está sob cobertura, você pode gastar 2 PM para dobrar os bônus recebidos pela cobertura (enquanto estiver protegido por ela).",
+    origin: "Dragão Brasil - 189"
+  },
   // Dragão Brasil - 212
   { id: "Furtividade Murídea",
     name: "Furtividade Murídea",

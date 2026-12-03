@@ -25,10 +25,6 @@ export const powersBucaneiro: Power[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Tormenta20 - Jogo do Ano
   { id: "Abusar dos Fracos",
     name: "Abusar dos Fracos",
@@ -140,6 +136,30 @@ export const powersBucaneiro: Power[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 189
+  { id: "Ainda Tenho uma Bala",
+    name: "Ainda Tenho uma Bala",
+    description: "Você pode gastar 1 PM para atirar com uma arma de fogo descarregada, como se ela ainda estivesse carregada. Essa munição é sempre considerada normal, sem melhorias, independente do que estava carregado na arma antes. Você não pode usar esse poder novamente antes de recarregar a arma normalmente.",
+    prerequisite: "Car 2, Pistoleiro.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "Bravura Indômita",
+    name: "Bravura Indômita",
+    description: "Enquanto tiver uma quantidade de pontos de vida igual ou inferior ao seu nível, seus poderes de bucaneiro custam –1 PM.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "Pegou no Chapéu",
+    name: "Pegou no Chapéu",
+    description: "Ao ser atingido por um ataque, você pode gastar 3 PM e destruir um item de vestuário que esteja usando para negar o ataque, zerando o dano sofrido e ignorando efeitos adicionais.",
+    prerequisite: "Car 2, 6º nível de bucaneiro.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "Vou, Vejo e Disparo",
+    name: "Vou, Vejo e Disparo",
+    description: "Se você for o primeiro na iniciativa e tiver uma arma de fogo carregada em mãos, pode gastar uma ação livre e 2 PM para fazer um ataque com essa arma contra uma criatura que possa ver.",
+    prerequisite: "treinado em Iniciativa, Pistoleiro.",
+    origin: "Dragão Brasil - 189"
+  },
   // Dragão Brasil - 212
   { id: "Amigo do Passado",
     name: "Amigo do Passado",

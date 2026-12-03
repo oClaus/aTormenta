@@ -720,7 +720,42 @@ export const improvements: Improvement[] = [
     description: "Uma arma com esta modificação possui uma reserva de neon que pode ser ativada para gerar uma luz forte e intensa. Você pode gastar 1 PM para fazer a arma emitir luz azulada como uma tocha até o fim da cena. Se fizer isso em combate, criaturas adjacentes quando você ativa o neon ficam ofuscadas por uma rodada.",
     origin: "Dragão Brasil - 183"
   },
-
+  // Dragão Brasil - 189
+  { id: "cano_duplo",
+    name: "Cano Duplo",
+    effect: "Armazena duas balas carregadas por vez",
+    category: ["Arma"],
+    description: "Você pode ter duas balas carregadas por vez. Cada cano requer uma ação de recarga separada. Só pode ser aplicado a armas que disparem balas.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "cartucho_de_papel",
+    name: "Cartucho de Papel",
+    effect: "Recarga diminui em um passo, +1 chance de falha, –2 contra fogo",
+    category: ["Munição"],
+    description: "Essa melhoria pode ser aplicada apenas a balas como pacotes de munição. Trata-se de um pequeno tubo de papel tratado alquimicamente que contém tanto a pólvora quanto a bala. A recarga é muito mais rápida com cartuchos de papel, diminuindo em um passo. Porém, a chance de falha aumenta em um (além do normal pela melhoria) e carregar qualquer quantidade de cartuchos de papel impõe um redutor de –2 em testes de resistência contra qualquer efeito de fogo. Caso obtenha um resultado 1 em um teste de resistência contra efeitos de fogo, o portador fica em chamas e todos os seus cartuchos de papel são destruídos. Só pode ser aplicado a balas.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "engraxado",
+    name: "Engraxado",
+    effect: "+2 em Iniciativa, –2 para resistir a desarmar",
+    category: ["Arma"],
+    description: "Uma solução alquímica permite que a arma seja sacada rapidamente, concedendo +2 em iniciativa. O usuário sofre –2 em testes para resistir contra a manobra desarmar.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "municao_expansiva",
+    name: "Munição Expansiva",
+    effect: "–5 em Medicina e cura pela metade no alvo",
+    category: ["Munição"],
+    description: "Essa melhoria cruel faz com que a munição se expanda e torne um ferimento ainda pior depois de acertar. Até que o alvo recupere todos os seus pontos de vida, qualquer teste de Medicina para ajudá-lo sofre penalidade de –5 e qualquer magia de cura tem efeito pela metade (o conjurador pode gastar +1 PM para causar efeito total). Só pode ser aplicado em balas.",
+    origin: "Dragão Brasil - 189"
+  },
+  { id: "tambor",
+    name: "Tambor",
+    effect: "Armazena até três tiros",
+    category: ["Arma"],
+    description: "Essa evolução do cano duplo permite que até três tiros sejam armazenados em um tambor, que é girado conforme a arma dispara. Só pode ser aplicado a armas que disparem balas. Pré-requisito: cano duplo.",
+    origin: "Dragão Brasil - 189"
+  },
   // Dragão Brasil - 192
   { id: "Agulha", 
     name: "Agulha", 

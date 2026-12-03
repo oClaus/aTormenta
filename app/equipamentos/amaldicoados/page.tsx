@@ -1,315 +1,350 @@
 "use client";
 
-import { useState, useMemo } from "react";
 import Link from "next/link";
+import { useState, useMemo, useEffect } from "react";
 import { enchantments } from "@/data/curseds";
 import { Enchantment } from "@/types/cursed";
+import { getOriginGroup } from "@/types/power";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  RichText,
+  PageTitle,
+  CatalogToolbar,
+  ResultsHeading,
+  EmptyResults,
+  RulesModal,
+  useRulesModal,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Constantes                                                          */
+/* ------------------------------------------------------------------ */
 
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
+type TabId = "todas" | "armas" | "armaduras";
 
-// --- Componente Auxiliar: Formatação de Texto (Estilo Pergaminho) ---
-const formatTextWithBreaks = (text: string) => {
-  if (!text) return null;
-  const lines = text.split('\\n');
-
-  return lines.map((line, index) => {
-    let formattedLine = line
-      // Negrito forte / Itálico
-      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="text-red-800 font-serif italic">$1</strong>')
-      // Negrito padrão
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-950/90 font-serif">$1</strong>')
-      // Itálico
-      .replace(/\*(.*?)\*/g, '<em class="text-amber-950/85 font-serif font-medium">$1</em>')
-      // Listas
-      .replace(/- (.*?)\./g, '<div class="mt-3 flex items-start gap-3"><span class="text-red-800/60 mt-1.5 text-[10px] shrink-0">◆</span><span class="font-medium">$1.</span></div>')
-      // Citações
-      .replace(/> (.*)/g, '<blockquote class="border-l-4 border-red-800 pl-4 py-3 my-4 text-sm md:text-base italic text-amber-950/85 bg-[rgb(var(--bg-inset-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">$1</blockquote>')
-      // Destaque para o símbolo de Complicação/Maldição Comportamental (†)
-      .replace(/†/g, '<span class="text-red-800 font-bold text-xl align-middle" title="Complicação Comportamental">†</span>');
-
-    return (
-      <div key={index} dangerouslySetInnerHTML={{ __html: formattedLine }} className="mb-3 last:mb-0 text-amber-950/85 text-sm md:text-base leading-relaxed font-serif font-medium" />
-    );
-  });
+const TYPE_OF: Record<Exclude<TabId, "todas">, Enchantment["type"]> = {
+  armas: "Armas",
+  armaduras: "Armaduras e Escudos",
 };
 
-// --- Componente: Card de Maldição ---
-const EnchantmentCard = ({ enchantment }: { enchantment: Enchantment }) => {
-  const isBehavioral = enchantment.description.includes("†");
+const originsOf = (items: { origin: string }[]) =>
+  Array.from(new Set(items.map((i) => getOriginGroup(i.origin)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
 
+const matchesOrigin = (origin: string, filter: string) => filter === "todos" || getOriginGroup(origin) === filter;
+
+/* ------------------------------------------------------------------ */
+/* Glifos                                                              */
+/* ------------------------------------------------------------------ */
+
+function SwordGlyph({ className = "" }: { className?: string }) {
   return (
-    <div className="card-grain group relative p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 hover:border-[rgb(var(--accent-rgb))]/55 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] flex flex-col transition-all duration-300 hover:-translate-y-1 h-full w-full">
-
-      <CornerOrnament className="absolute -top-px -left-px z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      {/* Cabeçalho do Card */}
-      <div className="mb-4 pb-3 border-b-2 border-amber-900/10 group-hover:border-amber-900/30 transition-colors flex justify-between items-start gap-3">
-        <h3 className="font-display text-xl font-bold text-red-800 group-hover:text-red-700 transition-colors break-words tracking-wide flex items-center gap-2">
-          {enchantment.name}
-          {isBehavioral && <span className="text-red-800 text-2xl leading-none -mt-1" title="Complicação Comportamental">†</span>}
-        </h3>
-
-        {/* Badge do Tipo (Armas ou Armaduras) */}
-        {enchantment.type && (
-           <span className="font-display shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-md border border-amber-900/20 bg-[rgb(var(--bg-inset-rgb))] text-amber-950/70 uppercase tracking-widest shadow-sm">
-             {enchantment.type}
-           </span>
-        )}
-      </div>
-
-      {/* Descrição */}
-      <div className="flex-grow font-serif">
-        {formatTextWithBreaks(enchantment.description)}
-      </div>
-
-      {/* Rodapé */}
-      <div className="mt-6 pt-4 border-t-2 border-amber-900/10 flex justify-end items-center w-full">
-          <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/70 italic uppercase tracking-widest font-bold shadow-sm inline-block">
-             Origem: {enchantment.origin}
-          </span>
-      </div>
-    </div>
-  );
-};
-
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M14.5 3.5H20.5V9.5L9 21 3 15z" />
+      <path d="M7 13l4 4" />
+      <path d="M4.5 19.5l-2 2" />
     </svg>
   );
 }
 
-// --- Página Principal ---
+function ShieldGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" />
+    </svg>
+  );
+}
+
+/* Caveira rachada: marca das maldições */
+function CurseGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.2 4.5 3 5.7V19a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3.3c1.8-1.2 3-3.3 3-5.7a7 7 0 0 0-7-7z" />
+      <circle cx="9.3" cy="11" r="1.4" />
+      <circle cx="14.7" cy="11" r="1.4" />
+      <path d="M12 3l-1 3 1.5 1.5-1 2" />
+      <path d="M10.5 20v-2M13.5 20v-2" />
+    </svg>
+  );
+}
+
+const TYPE_ICON: Record<string, (p: { className?: string }) => React.ReactElement> = {
+  Armas: SwordGlyph,
+  "Armaduras e Escudos": ShieldGlyph,
+};
+
+/* ------------------------------------------------------------------ */
+/* Regras de Itens Amaldiçoados (texto preservado)                     */
+/* ------------------------------------------------------------------ */
+
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "removendo-maldicoes",
+    chip: "Removendo maldições",
+    title: "Removendo Maldições",
+    content: () => (
+      <>
+        <p>Uma vez que um personagem use um item amaldiçoado, ele se torna alvo da maldição. Para esse efeito, “usar” significa vestir o item ou empregá-lo para seu propósito (como atacar com uma arma ou usar uma ferramenta para um teste de Ofício). Uma vez que isso aconteça, o personagem não pode mais se livrar do item até se livrar dessa maldição. Se o item é vestido, ele não consegue removê-lo e, se o item é empunhado, ele surge magicamente em sua mão em qualquer situação na qual poderia ser usado (a critério do mestre). A magia Purificação com o aprimoramento de +3 PM permite que o personagem se livre do item. Entretanto, ela não remove a maldição do item em si.</p>
+        <p>Para remover a maldição de um item, é necessário usar uma magia como Desejo ou Intervenção Divina. Alternativamente, a maldição pode ser removida por alguma ação específica, como vingar a morte do antigo dono do item ou banhar o item nas águas de uma fonte específica. A forma exata para remover a maldição de cada item fica a cargo do mestre e descobri-la pode ser uma aventura por si só.</p>
+      </>
+    ),
+  },
+  {
+    id: "maldicoes-ou-bencaos",
+    chip: "Maldições ou bênçãos?",
+    title: "Maldições ou Bênçãos?",
+    content: () => (
+      <>
+        <p>Certas maldições, como acalentadora e pró-criatura, têm efeitos que poderiam ser usados em prol dos heróis — anular condições negativas e curar dano, nesses casos. O texto diz explicitamente que as maldições não funcionam para isso, o que pode parecer um pouco arbitrário…</p>
+        <p>E é arbitrário mesmo! Itens amaldiçoados são feitos para prejudicar o usuário. Não são magia “neutra”, mas efeitos maldosos, irritantes e incômodos. Sempre pedras no sapato, nunca oportunidades. Em princípio, nenhum uso de itens amaldiçoados que beneficie os personagens é válido.</p>
+        <p>Contudo, o mestre pode, em raras exceções, permitir que jogadores com ótimas ideias encontrem um uso benéfico para um item amaldiçoado em uma situação específica. Digamos que a guerreira (usando pela primeira vez uma espada pró-criatura) acabou de fazer um acerto crítico e curou todo o dano do ogro que o grupo está enfrentando, sem saber que isso aconteceria. O bardo então faz um teste de Diplomacia (com todas as penalidades por fazer isso em uma rodada) para acalmar o grandalhão, argumentando que tudo não passa de um mal-entendido — afinal, a guerreira acabou de curá-lo!</p>
+        <p>Em casos como esses, itens amaldiçoados podem fornecer um bônus ou dar subsídios para um plano. A criatividade é uma das bases do RPG, afinal. Mas eles nunca devem ser fontes constantes e previsíveis de recursos ou efeitos positivos.</p>
+      </>
+    ),
+  },
+];
+
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
+
 export default function ItensAmaldicoadosPage() {
-  const [enchantmentSearch, setEnchantmentSearch] = useState("");
-  const [typeFilter, setTypeFilter] = useState<"Todos" | "Armas" | "Armaduras e Escudos">("Todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabId>("todas");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [originFilter, setOriginFilter] = useState("todos");
+  const rules = useRulesModal(CHAPTER_IDS);
 
-  const filteredEnchantments = useMemo(() => {
-    const term = enchantmentSearch.toLowerCase();
+  /* Abas com link direto: /equipamentos/amaldicoados#armaduras */
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash === "armas" || hash === "armaduras") setActiveTab(hash);
+  }, []);
 
-    return enchantments.filter(enc => {
-      const matchesSearch =
-          enc.name.toLowerCase().includes(term) ||
-          enc.origin.toLowerCase().includes(term) ||
-          enc.description.toLowerCase().includes(term);
+  const changeTab = (tab: TabId) => {
+    setActiveTab(tab);
+    setSearchTerm("");
+    setOriginFilter("todos");
+    const base = window.location.pathname + window.location.search;
+    window.history.replaceState(null, "", tab === "todas" ? base : `${base}#${tab}`);
+  };
 
-      const matchesType = typeFilter === "Todos" || enc.type === typeFilter;
+  const byTab = useMemo(() => (activeTab === "todas" ? enchantments : enchantments.filter((e) => e.type === TYPE_OF[activeTab])), [activeTab]);
+  const origins = useMemo(() => originsOf(byTab), [byTab]);
 
-      return matchesSearch && matchesType;
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
-  }, [enchantmentSearch, typeFilter]);
+  const tabs: { id: TabId; label: string; count: number; icon: React.ReactNode }[] = (
+    [
+      ["todas", "Todas"],
+      ["armas", "Armas"],
+      ["armaduras", "Armaduras e escudos"],
+    ] as [TabId, string][]
+  ).map(([id, label]) => {
+    const type = id === "todas" ? null : TYPE_OF[id];
+    const Icon = type ? TYPE_ICON[type] : CurseGlyph;
+    return {
+      id,
+      label,
+      count: type ? enchantments.filter((e) => e.type === type).length : enchantments.length,
+      icon: <Icon className="w-4 h-4" />,
+    };
+  });
+
+  const filtered = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return byTab
+      .filter(
+        (enc) =>
+          (!term ||
+            enc.name.toLowerCase().includes(term) ||
+            enc.origin.toLowerCase().includes(term) ||
+            enc.description.toLowerCase().includes(term)) &&
+          matchesOrigin(enc.origin, originFilter)
+      )
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  }, [byTab, searchTerm, originFilter]);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
 
-      {/* Background Effect */}
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header Padronizado */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
-            <Link href="/" className="inline-block group self-start md:self-auto">
-                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                    a-Tormenta
-                </h1>
-            </Link>
-            <div className="flex items-center gap-3 self-end md:self-auto">
-              <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-                  <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                      Início
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <Link href="/equipamentos" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                      Equipamentos
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <span className="text-red-800 whitespace-nowrap">Amaldiçoados</span>
-              </div>
-              <ThemeToggle />
-            </div>
+      {/* Cabeçalho com o caminho Início / Equipamentos / Amaldiçoados */}
+      <header className="relative z-10 w-full px-4 py-4 sm:p-6 border-b-4 border-double border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
+        <div className="w-full sm:px-4 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+          <Link href="/" className="inline-block group">
+            <span
+              className="block font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125"
+              style={{ textShadow: "0 1px 2px rgba(var(--bg-rgb),0.1)" }}
+            >
+              a-Tormenta
+            </span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Navegação" className="font-display flex items-center flex-wrap gap-x-3 gap-y-1 text-sm font-bold tracking-widest uppercase">
+              <Link href="/" className="text-amber-950/70 hover:text-amber-950 transition-colors">Início</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <Link href="/equipamentos" className="text-amber-950/70 hover:text-amber-950 transition-colors">Equipamentos</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <span className="text-heading" aria-current="page">Amaldiçoados</span>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Itens Amaldiçoados</PageTitle>
 
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Itens Amaldiçoados
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
+        {/* Abas do capítulo: marcadores de livro */}
+        <nav aria-label="Tipos de maldição" className="mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-1 border-b border-[rgb(var(--gilt-rgb))]/30 min-w-max">
+            {tabs.map((tab) => {
+              const active = tab.id === activeTab;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => changeTab(tab.id)}
+                  className={`relative -mb-px flex items-center gap-2 rounded-t-sm border px-4 py-2.5 font-display text-sm sm:text-base font-bold tracking-wide transition-colors ${FOCUS} ${
+                    active
+                      ? "border-[rgb(var(--gilt-rgb))]/50 border-b-[rgb(var(--bg-rgb))] bg-[rgb(var(--bg-card-rgb))] text-amber-950"
+                      : "border-transparent text-amber-950/60 hover:text-amber-950"
+                  }`}
+                >
+                  {active && <span className="absolute inset-x-3 top-0 h-0.5 bg-[rgb(var(--gilt-rgb))]" aria-hidden="true" />}
+                  {tab.icon}
+                  {tab.label}
+                  <span className={`text-xs font-semibold ${active ? "text-[rgb(var(--gilt-rgb))]" : "text-amber-950/45"}`}>{tab.count}</span>
+                </button>
+              );
+            })}
           </div>
-        </div>
+        </nav>
 
-        {/* Acordeão de Regras */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras Gerais e Remoção
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir o funcionamento das maldições, purificação e efeitos narrativos.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
+        <CatalogToolbar
+          searchId="busca-maldicoes"
+          searchLabel="Buscar maldição"
+          placeholder="Buscar por nome, descrição ou origem..."
+          searchTerm={searchTerm}
+          onSearch={setSearchTerm}
+          origins={origins}
+          originFilter={originFilter}
+          onOrigin={setOriginFilter}
+          onOpenRules={rules.openRules}
+        />
 
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8 font-medium">
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Maldição Encontrada" : "Maldições Encontradas"}
+        </ResultsHeading>
 
-              <section>
-                <p className="mb-4">Itens amaldiçoados são objetos mágicos que, por acidente ou de propósito, receberam efeitos negativos que prejudicam seu portador. Esses efeitos são representados por maldições.</p>
-                <p>Em termos de regras, uma maldição funciona de forma semelhante a um encanto. Para criar um item amaldiçoado, o mestre escolhe um item qualquer, com ou sem encantos, e adiciona a ele quantas maldições achar apropriado (até um máximo de três).</p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/10 pt-6">
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide">Removendo Maldições</h3>
-                <p className="mb-4">Uma vez que um personagem use um item amaldiçoado, ele se torna alvo da maldição. Para esse efeito, “usar” significa vestir o item ou empregá-lo para seu propósito (como atacar com uma arma ou usar uma ferramenta para um teste de Ofício). Uma vez que isso aconteça, o personagem não pode mais se livrar do item até se livrar dessa maldição. Se o item é vestido, ele não consegue removê-lo e, se o item é empunhado, ele surge magicamente em sua mão em qualquer situação na qual poderia ser usado (a critério do mestre). A magia Purificação com o aprimoramento de +3 PM permite que o personagem se livre do item. Entretanto, ela não remove a maldição do item em si.</p>
-                <p>Para remover a maldição de um item, é necessário usar uma magia como Desejo ou Intervenção Divina. Alternativamente, a maldição pode ser removida por alguma ação específica, como vingar a morte do antigo dono do item ou banhar o item nas águas de uma fonte específica. A forma exata para remover a maldição de cada item fica a cargo do mestre e descobri-la pode ser uma aventura por si só.</p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/10 pt-6">
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide">Maldições ou Bênçãos?</h3>
-                <p className="mb-4">Certas maldições, como acalentadora e pró-criatura, têm efeitos que poderiam ser usados em prol dos heróis — anular condições negativas e curar dano, nesses casos. O texto diz explicitamente que as maldições não funcionam para isso, o que pode parecer um pouco arbitrário…</p>
-                <p className="mb-4">E é arbitrário mesmo! Itens amaldiçoados são feitos para prejudicar o usuário. Não são magia “neutra”, mas efeitos maldosos, irritantes e incômodos. Sempre pedras no sapato, nunca oportunidades. Em princípio, nenhum uso de itens amaldiçoados que beneficie os personagens é válido.</p>
-                <p className="mb-4">Contudo, o mestre pode, em raras exceções, permitir que jogadores com ótimas ideias encontrem um uso benéfico para um item amaldiçoado em uma situação específica. Digamos que a guerreira (usando pela primeira vez uma espada pró-criatura) acabou de fazer um acerto crítico e curou todo o dano do ogro que o grupo está enfrentando, sem saber que isso aconteceria. O bardo então faz um teste de Diplomacia (com todas as penalidades por fazer isso em uma rodada) para acalmar o grandalhão, argumentando que tudo não passa de um mal-entendido — afinal, a guerreira acabou de curá-lo!</p>
-                <p>Em casos como esses, itens amaldiçoados podem fornecer um bônus ou dar subsídios para um plano. A criatividade é uma das bases do RPG, afinal. Mas eles nunca devem ser fontes constantes e previsíveis de recursos ou efeitos positivos.</p>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* --- Seção de Listagem das Maldições --- */}
-        <section className="w-full">
-
-          {/* Header da Seção com Título e Filtros */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-6">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold flex items-center gap-3 text-red-800 tracking-wide">
-                <span className="text-red-800 text-3xl">❖</span> Acervo de Maldições
-            </h2>
-
-            {/* Filtros de Tipo */}
-            <div className="flex flex-wrap gap-2">
-                {(["Todos", "Armas", "Armaduras e Escudos"] as const).map((type) => (
-                    <button
-                    key={type}
-                    onClick={() => setTypeFilter(type)}
-                    className={`font-display px-4 py-1.5 rounded-md text-xs uppercase tracking-widest font-bold transition-all border shadow-sm ${
-                        typeFilter === type
-                        ? "bg-red-800 text-[rgb(var(--bg-inset-rgb))] border-red-900"
-                        : "bg-[rgb(var(--bg-inset-rgb))] text-amber-950/70 border-amber-900/20 hover:border-red-800/50 hover:text-red-800"
-                    }`}
-                    >
-                    {type}
-                    </button>
-                ))}
-            </div>
-          </div>
-
-          {/* Busca - ESTILO CAIXA PADRÃO */}
-          <div className="mb-8 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                Buscar Maldição
-            </label>
-            <div className="relative">
-                <input
-                type="text"
-                placeholder="Nome, descrição ou origem..."
-                value={enchantmentSearch}
-                onChange={(e) => setEnchantmentSearch(e.target.value)}
-                className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-                />
-                {enchantmentSearch ? (
-                  <button
-                    onClick={() => setEnchantmentSearch("")}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                    title="Limpar busca"
-                  >
-                    ✕
-                  </button>
-                ) : (
-                  <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-                )}
-            </div>
-            {enchantmentSearch && (
-              <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-                Exibindo {filteredEnchantments.length} resultado(s) para "{enchantmentSearch}".
-              </p>
-            )}
-          </div>
-
-          {/* Grid de Cards limitado a no máximo 3 colunas para manter a legibilidade */}
-          {filteredEnchantments.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch mb-16">
-              {filteredEnchantments.map((enc) => (
-                <EnchantmentCard key={enc.id} enchantment={enc} />
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhuma maldição encontrada com os filtros aplicados.</EmptyResults>
+        ) : (
+          <>
+            {/* Celular: verbetes */}
+            <div className="md:hidden space-y-3 mb-16">
+              {filtered.map((enc) => (
+                <CurseEntry key={enc.id} item={enc} />
               ))}
             </div>
-          ) : (
-            <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 mb-16 gap-3">
-              <PageGlyph className="text-amber-950/40" />
-              <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                Nenhuma maldição encontrada com os filtros aplicados.
-              </p>
-            </div>
-          )}
-        </section>
-
+            {/* Computador: tabela de referência */}
+            <div className="hidden md:block rpg-frame rounded-sm overflow-x-auto mb-16">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-[rgb(var(--bg-card-rgb))] border-b-2 border-[rgb(var(--gilt-rgb))]/40 font-display text-sm text-amber-950/75">
+                  <th scope="col" className="py-3 px-4 font-bold tracking-wide">Maldição</th>
+                  <th scope="col" className="py-3 px-4 font-bold tracking-wide">Tipo de item</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((item, i) => {
+                  const TIcon = TYPE_ICON[item.type] ?? CurseGlyph;
+                  return (
+                  <tr
+                    key={item.id}
+                    className={`border-b border-[rgb(var(--gilt-rgb))]/10 last:border-b-0 transition-colors hover:bg-[rgb(var(--accent-rgb))]/[0.07] ${i % 2 === 0 ? "bg-[rgb(var(--bg-inset-rgb))]" : "bg-[rgb(var(--bg-card-rgb))]/60"}`}
+                  >
+                    <td className="py-3 px-4 align-top">
+                      <p className="font-display text-base lg:text-lg font-bold text-heading leading-snug flex items-center gap-2"><CurseGlyph className="text-[rgb(var(--blood-hi-rgb))] w-4 h-4 shrink-0" />{item.name}{item.description.includes("†") && <span title="Complicação Comportamental">†</span>}</p>
+                      <div className="mt-1">
+                        <RichText text={item.description} className="text-amber-950/85 text-[1rem] leading-[1.6]" />
+                      </div>
+                      <p className="mt-1.5 font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/45">{item.origin}</p>
+                    </td>
+                    <td className="py-3 px-4 align-top whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-[rgb(var(--gilt-rgb))]">
+                        <TIcon className="w-4 h-4" />
+                        {item.type}
+                      </span>
+                    </td>
+                  </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          </>
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos sono reservados a editora.
-        </p>
-      </footer>
+      {/* ================= Modal: Regras de Itens Amaldiçoados ================= */}
+      {rules.open && (
+        <RulesModal
+          title="Regras Gerais e Remoção"
+          intro={
+            <>
+              <p>Itens amaldiçoados são objetos mágicos que, por acidente ou de propósito, receberam efeitos negativos que prejudicam seu portador. Esses efeitos são representados por maldições.</p>
+              <p>Em termos de regras, uma maldição funciona de forma semelhante a um encanto. Para criar um item amaldiçoado, o mestre escolhe um item qualquer, com ou sem encantos, e adiciona a ele quantas maldições achar apropriado (até um máximo de três).</p>
+            </>
+          }
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
+  );
+}
+
+
+/* Verbete da maldição: texto inteiro na página. † marca complicação comportamental. */
+function CurseEntry({ item }: { item: Enchantment }) {
+  const Icon = TYPE_ICON[item.type] ?? CurseGlyph;
+  const isBehavioral = item.description.includes("†");
+  return (
+    <article
+      className="relative overflow-hidden rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/60 px-4 sm:px-5 pt-4 pb-3"
+      style={{ backgroundImage: "radial-gradient(ellipse at 100% 0%, rgba(var(--blood-hi-rgb),0.10), transparent 55%)" }}
+    >
+      <span className="absolute left-0 inset-y-0 w-[3px] bg-[rgb(var(--blood-hi-rgb))]/70" aria-hidden="true" />
+      <header className="flex items-start justify-between gap-3 mb-2">
+        <h3 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide leading-snug flex items-start gap-2">
+          <CurseGlyph className="text-[rgb(var(--blood-hi-rgb))] w-4 h-4 shrink-0 mt-1" />
+          {item.name}
+          {isBehavioral && (
+            <span className="text-heading text-xl leading-none" title="Complicação Comportamental">†</span>
+          )}
+        </h3>
+        {item.type && (
+          <span className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 rounded-sm border border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-inset-rgb))]/70 px-2 py-0.5 font-display text-xs font-bold text-[rgb(var(--gilt-rgb))] whitespace-nowrap">
+            <Icon className="w-3.5 h-3.5" />
+            {item.type}
+          </span>
+        )}
+      </header>
+
+      <RichText text={item.description} className="text-amber-950/85 text-[1.0625rem] leading-[1.65]" />
+
+      <footer className="mt-3 pt-2 border-t border-[rgb(var(--gilt-rgb))]/15">
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/50">{item.origin}</span>
+      </footer>
+    </article>
   );
 }

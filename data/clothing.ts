@@ -1,11 +1,28 @@
 import { Gear } from "@/types/gear";
-//#region Tormenta20 - Jogo do Ano
-//#endregion
+
 
 
 
 
 export const clothing: Gear[] = [
+  //#region Dragão Brasil
+  //Dragão Brasil - 189
+  { id: "colete-a-prova-de-balas",
+    name: "Colete à Prova de Balas",
+    description: "Essa chapa de metal desajeitada e acolchoada é um item de vestuário que pode ser combinado com qualquer armadura em um processo equivalente a vestir uma armadura leve. O colete aumenta a penalidade de armadura em –2 e concede redução 10 contra perfuração, mas não fornece proteção contra acertos críticos. Quando reduz dano de perfuração em uma cena, precisa ser consertado (veja a perícia Ofício) antes de oferecer redução de dano novamente.",
+    origin: "Dragão Brasil - 189",
+    price: "T$ 100",
+    spaces: "1"
+  },
+  { id: "manopla-explosiva",
+    name: "Manopla Explosiva",
+    description: "Essa manopla inclui um mecanismo de disparo, ativado com o impacto de um golpe particularmente poderoso. Quando o usuário obtém um acerto crítico com um ataque desarmado, causa +2d6 pontos de dano de impacto. A manopla carrega apenas um tiro por vez e deve ser recarregada como uma ação completa antes de ser usada novamente. Funciona como uma manopla normal.",
+    origin: "Dragão Brasil - 189",
+    price: "T$ 100",
+    spaces: "1"
+  },
+  //#endregion
+
   //#region A Lenda de Ghanor
   { id: "colar-de-cristal",
     name: "Colar de Cristal",
@@ -15,10 +32,6 @@ export const clothing: Gear[] = [
     spaces: "1"
   },
   //#endregion
-
-
-
-
 
   //#region Uma visita a Vectora
   { id: "Pijama Hynne",
