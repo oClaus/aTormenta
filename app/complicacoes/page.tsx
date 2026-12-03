@@ -1,512 +1,671 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { complications } from "@/data/complicacoes";
-import { ageComplications, ruleSections } from "@/data/rules";
-import { Condition } from "@/types/condition";
+import { ageComplications, ageGroups, ruleSections } from "@/data/rules";
+import { classes } from "@/data/classes";
+import { Condition } from "@/types/complicacao";
 import { AgeComplication } from "@/types/rule";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  Corners,
+  SearchGlyph,
+  OpenBookGlyph,
+  PageTitle,
+  EmptyResults,
+  RulesModal,
+  useRulesModal,
+  slugify,
+  SiteHeader,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+/* ---------- Glifos ---------- */
+
+function ChainGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <rect x="2.5" y="8.5" width="9" height="7" rx="3.5" transform="rotate(-35 7 12)" />
+      <rect x="12.5" y="8.5" width="9" height="7" rx="3.5" transform="rotate(-35 17 12)" />
     </svg>
   );
 }
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+function StarGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M12 2.5l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L12 16.8l-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" />
     </svg>
   );
 }
 
-function PageGlyph({ className = "" }: { className?: string }) {
+function HourglassGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9" />
     </svg>
   );
 }
 
-// --- Formatação de Texto (Estilo Pergaminho Padronizado) ---
-const formatTextWithBreaks = (text: string) => {
-  if (!text) return null;
-  const lines = text.split('\n');
-
-  return lines.map((line, index) => {
-    let formattedLine = line
-      // Negrito forte / Itálico
-      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="text-red-800 font-serif italic">$1</strong>')
-      // Negrito padrão
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-950/90 font-serif">$1</strong>')
-      // Itálico
-      .replace(/\*(.*?)\*/g, '<em class="text-amber-950/85 font-serif font-medium">$1</em>')
-      // Listas
-      .replace(/- (.*?)\./g, '<div class="mt-3 flex items-start gap-3"><span class="text-red-800/60 mt-1.5 text-[10px] shrink-0">◆</span><span class="font-medium">$1.</span></div>')
-      // Citações
-      .replace(/> (.*)/g, '<blockquote class="border-l-4 border-red-800 pl-4 py-3 my-4 text-sm md:text-base italic text-amber-950/85 bg-[rgb(var(--bg-inset-rgb))]/60 rounded-r-xl font-serif font-medium shadow-sm">$1</blockquote>')
-      // Destaque para o símbolo de Complicação Comportamental (†)
-      .replace(/†/g, '<span class="text-red-800 font-bold text-xl align-middle" title="Complicação Comportamental">†</span>');
-
-    return (
-      <div key={index} dangerouslySetInnerHTML={{ __html: formattedLine }} className="mb-3 last:mb-0 text-amber-950/85 text-sm md:text-base leading-relaxed font-serif font-medium" />
-    );
-  });
-};
-
-// --- Componente: Seção de Regras Gerais (Acordeão Padronizado) ---
-const GeneralRulesSection = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
+function LinkGlyph({ className = "" }: { className?: string }) {
   return (
-    <div className="mb-12 w-full">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-      >
-        <div className="flex items-center gap-3">
-          <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-          <div className="text-left">
-            <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-              Regras e Definições de Complicações
-            </h2>
-            <p className="text-sm text-amber-950/70 italic font-bold">
-              Clique para expandir como funcionam as restrições, penalidades e ganhos de poderes.
-            </p>
-          </div>
-        </div>
-        <span className={`text-red-800 text-2xl transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>
-          ▼
-        </span>
-      </button>
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" />
+      <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" />
+    </svg>
+  );
+}
 
-      <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-        <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6 font-medium">
+/* ---------- Capítulos das regras (texto preservado) ---------- */
 
-          <p>
-            Complicações são restrições e penalidades com as quais seu personagem precisa lidar. Quando você cria seu personagem, pode escolher uma complicação para ele (e apenas uma). Se fizer isso, recebe um poder geral extra. Você é livre para escolher o poder, mas deve preencher seus pré-requisitos.
+const idadesVariadas = ruleSections.find((s) => s.id === "idades-variadas");
+
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "regras",
+    chip: "Complicações",
+    title: "Regras e definições",
+    content: () => (
+      <>
+        <p>
+          Complicações são restrições e penalidades com as quais seu personagem precisa lidar. Quando você cria seu personagem, pode escolher uma complicação para ele (e apenas uma). Se fizer isso, recebe um poder geral extra. Você é livre para escolher o poder, mas deve preencher seus pré-requisitos.
+        </p>
+        <p>
+          Note que você sempre pode criar adversidades pessoais para seu personagem. Nada o impede de jogar com um bárbaro impulsivo ou um nobre pedante, por exemplo. No entanto, complicações oferecem efeitos em regras para representar isso. Traduzir tudo isso em regras tem duas vantagens: primeiro, garante que essa característica “apareça” nas aventuras e tenha peso na história. Segundo, permite que você tenha um poder a mais sem desequilibrar o jogo, o que por sua vez o ajuda a personalizar ainda mais seu personagem.
+        </p>
+        <p>
+          Em termos de regras, complicações contam como habilidades. Se uma complicação impõe uma condição, você a sofre mesmo que seja imune a ela.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "tipos",
+    chip: "Tipos",
+    title: "Tipos de complicações",
+    content: () => (
+      <p>
+        Assim como poderes, complicações são divididas entre gerais e específicas de cada classe. Sua complicação pode ser escolhida entre a lista geral ou entre a lista de sua classe do 1º nível. Se você tiver uma complicação de classe, só recebe e pode usar o poder proveniente dela se pelo menos metade de seus níveis totais forem nessa classe. Por exemplo, se um arcanista 2/guerreiro 2 que tenha uma complicação de arcanista subir de nível de guerreiro, não poderá usar seu poder geral proveniente da complicação.
+      </p>
+    ),
+  },
+  {
+    id: "comportamentais",
+    chip: "Comportamentais †",
+    title: "Complicações comportamentais †",
+    content: () => (
+      <p>
+        Certas complicações restringem as ações de um herói, seja por traduzirem uma limitação de sua personalidade, seja por representarem um código ou voto que ele decidiu seguir. Essas complicações são marcadas pelo símbolo <strong className="text-heading">†</strong>. De forma similar aos Códigos de Honra de certas classes (como cavaleiro e paladino), esse símbolo significa que, se você violar a complicação, perde todos os seus PM e só pode recuperá-los a partir do próximo dia.
+      </p>
+    ),
+  },
+  {
+    id: "idades",
+    chip: "Idades variadas",
+    title: "Idades Variadas (Opcional — Heróis de Arton)",
+    content: () => <div className="rules-age space-y-5">{idadesVariadas?.content}</div>,
+  },
+];
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ---------- Dados derivados ---------- */
+
+const isBehavioral = (c: Condition) => c.description.includes("†");
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name, "pt-BR");
+
+const GENERAL = complications.filter((c) => !c.efeito || c.efeito === "Geral").sort(byName);
+const BY_CLASS = complications.filter((c) => c.efeito && c.efeito !== "Geral");
+const CLASS_NAMES = Array.from(new Set(BY_CLASS.map((c) => c.efeito as string))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+const classInfo = (name: string) => classes.find((k) => norm(k.name) === norm(name));
+const AGES = [...ageComplications].sort((a, b) => a.name.replace(/[“”"]/g, "").localeCompare(b.name.replace(/[“”"]/g, ""), "pt-BR"));
+// Quantas complicações de idade cada faixa pede (O Peso da Idade)
+const AGE_COUNT: Record<string, number> = { Adulto: 1, Maduro: 2, Velho: 3, Ancião: 4 };
+
+type SectionId = "gerais" | "classe" | "idade";
+
+/* Texto da complicação: parágrafos, com o † em destaque (texto idêntico) */
+function Desc({ text }: { text: string }) {
+  return (
+    <div className="space-y-3">
+      {text
+        .split(/\n+/)
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .map((p, i) => (
+          <p key={i} className="text-amber-950/85 text-[1.0625rem] leading-[1.65]">
+            {p.split("†").map((part, j, arr) => (
+              <span key={j}>
+                {part}
+                {j < arr.length - 1 && (
+                  <abbr title="Complicação comportamental" className="no-underline font-bold text-heading">
+                    †
+                  </abbr>
+                )}
+              </span>
+            ))}
           </p>
-          <p>
-            Note que você sempre pode criar adversidades pessoais para seu personagem. Nada o impede de jogar com um bárbaro impulsivo ou um nobre pedante, por exemplo. No entanto, complicações oferecem efeitos em regras para representar isso. Traduzir tudo isso em regras tem duas vantagens: primeiro, garante que essa característica “apareça” nas aventuras e tenha peso na história. Segundo, permite que você tenha um poder a mais sem desequilibrar o jogo, o que por sua vez o ajuda a personalizar ainda mais seu personagem.
-          </p>
-          <p>
-            Em termos de regras, complicações contam como habilidades. Se uma complicação impõe uma condição, você a sofre mesmo que seja imune a ela.
-          </p>
-
-          <div className="border-t-2 border-amber-900/20 pt-6 mt-2">
-            <h3 className="font-display text-2xl font-bold text-red-800 mb-3 tracking-wide">Tipos de complicações</h3>
-            <p>
-                Assim como poderes, complicações são divididas entre gerais e específicas de cada classe. Sua complicação pode ser escolhida entre a lista geral ou entre a lista de sua classe do 1º nível. Se você tiver uma complicação de classe, só recebe e pode usar o poder proveniente dela se pelo menos metade de seus níveis totais forem nessa classe. Por exemplo, se um arcanista 2/guerreiro 2 que tenha uma complicação de arcanista subir de nível de guerreiro, não poderá usar seu poder geral proveniente da complicação.
-            </p>
-          </div>
-
-          <div className="border-t-2 border-amber-900/20 pt-6 mt-2">
-            <h3 className="font-display text-2xl font-bold text-red-800 mb-3 tracking-wide flex items-center gap-2">
-                Complicações comportamentais <span className="text-red-800 text-3xl">†</span>
-            </h3>
-            <p>
-                Certas complicações restringem as ações de um herói, seja por traduzirem uma limitação de sua personalidade, seja por representarem um código ou voto que ele decidiu seguir. Essas complicações são marcadas pelo símbolo <strong className="text-red-800">†</strong>. De forma similar aos Códigos de Honra de certas classes (como cavaleiro e paladino), esse símbolo significa que, se você violar a complicação, perde todos os seus PM e só pode recuperá-los a partir do próximo dia.
-            </p>
-          </div>
-
-        </div>
-      </div>
+        ))}
     </div>
   );
-};
+}
 
-// --- Componente: Seção de Regras de Idade (Acordeão) ---
-// Reaproveita o conteúdo completo de "idades-variadas" definido em data/rules.ts,
-// para garantir que o texto fique idêntico ao da página de Regras (nada resumido).
-const AgeRulesSection = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const idadesVariadasSection = ruleSections.find((s) => s.id === "idades-variadas");
-
+/* Botão discreto que copia o link direto da complicação */
+function CopyLink({ slug, name }: { slug: string; name: string }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?complicacao=${slug}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setDone(true);
+      window.setTimeout(() => setDone(false), 1800);
+    } catch {
+      window.history.replaceState(null, "", `?complicacao=${slug}`);
+    }
+  };
   return (
-    <div className="mb-12 w-full">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-      >
-        <div className="flex items-center gap-3">
-          <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-          <div className="text-left">
-            <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-              Idades Variadas (Opcional — Heróis de Arton)
-            </h2>
-            <p className="text-sm text-amber-950/70 italic font-bold">
-              Clique para expandir as faixas etárias, seus modificadores e o peso da idade.
-            </p>
-          </div>
-        </div>
-        <span className={`text-red-800 text-2xl transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>
-          ▼
-        </span>
-      </button>
-
-      <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isOpen ? 'max-h-[20000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-        <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed">
-          <div className="markdown-content">
-            {idadesVariadasSection?.content}
-          </div>
-        </div>
-      </div>
-    </div>
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={done ? "Link copiado" : `Copiar link de ${name}`}
+      title={done ? "Link copiado" : "Copiar link"}
+      className={`inline-flex items-center gap-1 rounded-sm px-1.5 py-1 font-display text-[11px] font-bold uppercase tracking-widest transition-colors ${
+        done ? "text-[rgb(var(--gilt-rgb))]" : "text-amber-950/45 hover:text-amber-950"
+      } ${FOCUS}`}
+    >
+      {done ? <span aria-hidden="true">✓</span> : <LinkGlyph />}
+      <span className="hidden sm:inline">{done ? "Copiado" : "Link"}</span>
+    </button>
   );
-};
+}
 
-// --- Componente: Card de Complicação Geral ---
-const ComplicationCard = ({ item }: { item: Condition }) => {
-  // Verifica se é comportamental procurando o símbolo na descrição
-  const isBehavioral = item.description.includes("†");
-
+/* Verbete de complicação: texto inteiro visível (o Ctrl+F encontra) */
+function FardoCard({
+  name,
+  text,
+  origin,
+  behavioral,
+  highlighted,
+}: {
+  name: string;
+  text: string;
+  origin: string;
+  behavioral?: boolean;
+  highlighted?: boolean;
+}) {
+  const slug = slugify(name);
   return (
-    <div className="card-grain group relative p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 hover:border-[rgb(var(--accent-rgb))]/55 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] flex flex-col h-full w-full">
-
-      <CornerOrnament className="absolute -top-px -left-px z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      {/* Cabeçalho do Card */}
-      <div className="mb-4 pb-3 border-b-2 border-amber-900/10 group-hover:border-amber-900/30 transition-colors flex justify-between items-start gap-3">
-        <h3 className="font-display text-xl font-bold text-red-800 group-hover:text-red-700 transition-colors break-words tracking-wide flex items-center gap-2">
-          {item.name}
-          {isBehavioral && <span className="text-red-800 text-2xl leading-none -mt-1" title="Complicação Comportamental">†</span>}
-        </h3>
-      </div>
-
-      {/* Descrição */}
-      <div className="flex-grow font-serif">
-        {formatTextWithBreaks(item.description)}
-      </div>
-
-      {/* Rodapé */}
-      <div className="mt-6 pt-4 border-t-2 border-amber-900/10 flex justify-between items-center w-full">
-        <div>
-          {item.efeito && (
-            <span className="font-display shrink-0 text-[10px] md:text-xs font-bold text-red-800 bg-[rgb(var(--bg-inset-rgb))] px-2 py-1 rounded border border-amber-900/20 uppercase tracking-widest shadow-sm">
-              {item.efeito}
-            </span>
-          )}
-        </div>
-        <span className="text-xs text-amber-900/60 italic flex items-center gap-1 font-medium">
-          <span className="text-red-800">◆</span>
-          <span className="font-display text-amber-950 font-bold">{item.origin}</span>
-        </span>
-      </div>
-    </div>
+    <article
+      id={`c-${slug}`}
+      className={`group relative scroll-mt-28 rounded-sm border bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-5 pt-4 pb-3 transition-[border-color,box-shadow] duration-300 hover:border-[rgb(var(--gilt-rgb))]/60 hover:shadow-[0_8px_28px_rgba(var(--accent-rgb),0.16)] ${
+        behavioral ? "border-l-[3px] border-l-[rgb(var(--blood-hi-rgb))] border-[rgb(var(--gilt-rgb))]/25" : "border-[rgb(var(--gilt-rgb))]/25"
+      } ${highlighted ? "fardo-alvo" : ""}`}
+    >
+      <Corners className="opacity-0 group-hover:opacity-80 transition-opacity" />
+      <header className="flex items-start justify-between gap-3 mb-2">
+        <h3 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide leading-snug">{name}</h3>
+        {behavioral && (
+          <span className="rpg-seal shrink-0 !w-8 !h-8 text-base -mt-0.5" title="Complicação comportamental: se violar, perde todos os PM até o próximo dia">
+            <span aria-hidden="true">†</span>
+            <span className="sr-only">Complicação comportamental</span>
+          </span>
+        )}
+      </header>
+      <Desc text={text} />
+      <footer className="mt-3 pt-2 border-t border-[rgb(var(--gilt-rgb))]/15 flex items-center justify-between gap-2">
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/50">{origin.replace(/^Herois de Arton$/, "Heróis de Arton")}</span>
+        <CopyLink slug={slug} name={name} />
+      </footer>
+    </article>
   );
-};
+}
 
-// --- Componente: Card de Complicação de Idade ---
-const AgeComplicationCard = ({ item }: { item: AgeComplication }) => {
+/* Colunas que mantêm a ordem alfabética da esquerda para a direita */
+function useColumnCount() {
+  const [count, setCount] = useState(1);
+  useEffect(() => {
+    const md = window.matchMedia("(min-width: 768px)");
+    const xl = window.matchMedia("(min-width: 1280px)");
+    const update = () => setCount(xl.matches ? 3 : md.matches ? 2 : 1);
+    update();
+    md.addEventListener("change", update);
+    xl.addEventListener("change", update);
+    return () => {
+      md.removeEventListener("change", update);
+      xl.removeEventListener("change", update);
+    };
+  }, []);
+  return count;
+}
+
+function Masonry<T>({ items, render }: { items: T[]; render: (item: T) => ReactNode }) {
+  const count = useColumnCount();
+  const columns: T[][] = Array.from({ length: count }, () => []);
+  items.forEach((item, i) => columns[i % count].push(item));
   return (
-    <div className="card-grain group relative p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 hover:border-[rgb(var(--accent-rgb))]/55 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] flex flex-col h-full w-full">
-
-      <CornerOrnament className="absolute -top-px -left-px z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      {/* Cabeçalho do Card */}
-      <div className="mb-4 pb-3 border-b-2 border-amber-900/10 group-hover:border-amber-900/30 transition-colors">
-        <h3 className="font-display text-xl font-bold text-red-800 group-hover:text-red-700 transition-colors break-words tracking-wide">
-          {item.name}
-        </h3>
-      </div>
-
-      {/* Efeito */}
-      <div className="flex-grow font-serif text-amber-950/85 text-sm md:text-base leading-relaxed font-medium">
-        {item.effect}
-      </div>
-
-      {/* Rodapé */}
-      <div className="mt-6 pt-4 border-t-2 border-amber-900/10 flex justify-end items-center w-full">
-        <span className="text-xs text-amber-900/60 italic flex items-center gap-1 font-medium">
-          <span className="text-red-800">◆</span>
-          <span className="font-display text-amber-950 font-bold">Herois de Arton</span>
-        </span>
-      </div>
+    <div className="flex items-start gap-4 sm:gap-5">
+      {columns.map((col, c) => (
+        <div key={c} className="flex-1 min-w-0 space-y-4 sm:space-y-5">
+          {col.map(render)}
+        </div>
+      ))}
     </div>
   );
-};
+}
 
-// --- Página Principal ---
+/* Abertura de cada aba: o título fica para leitores de tela, a explicação à vista */
+function PartTitle({ id, title, count, children }: { id: string; glyph?: ReactNode; title: string; count: number; children?: ReactNode }) {
+  return (
+    <header id={id} className="mb-6">
+      <h2 className="sr-only">
+        {title} ({count})
+      </h2>
+      {children && (
+        <p className="max-w-[80ch] border-l-2 border-[rgb(var(--gilt-rgb))]/60 pl-4 text-amber-950/80 text-[1.0625rem] leading-[1.65]">{children}</p>
+      )}
+    </header>
+  );
+}
+
+/* ---------- Página ---------- */
 
 export default function ComplicacoesPage() {
-  const [activeTab, setActiveTab] = useState<'gerais' | 'idade'>('gerais');
   const [search, setSearch] = useState("");
-  const [ageSearch, setAgeSearch] = useState("");
+  const [classFilter, setClassFilter] = useState("todas");
+  const [onlyBehavioral, setOnlyBehavioral] = useState(false);
+  const [target, setTarget] = useState<string | null>(null);
+  const [tab, setTab] = useState<SectionId>("gerais");
+  const rules = useRulesModal(CHAPTER_IDS);
+  const [rulesStart, setRulesStart] = useState<string | null>(null);
 
-  const filteredItems = useMemo(() => {
-    const term = search.toLowerCase();
+  const term = norm(search.trim());
+  const match = (...texts: (string | undefined)[]) => !term || texts.some((t) => t && norm(t).includes(term));
 
-    return complications.filter(item => {
-      return item.name.toLowerCase().includes(term) ||
-             item.description.toLowerCase().includes(term) ||
-             (item.efeito && item.efeito.toLowerCase().includes(term));
-    })
-    .sort((a, b) => {
-        return a.name.localeCompare(b.name);
-    });
-  }, [search]);
+  const general = useMemo(
+    () => GENERAL.filter((c) => (!onlyBehavioral || isBehavioral(c)) && match(c.name, c.description)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [term, onlyBehavioral]
+  );
+  const byClass = useMemo(
+    () =>
+      CLASS_NAMES.filter((k) => classFilter === "todas" || classFilter === k)
+        .map((k) => ({
+          name: k,
+          info: classInfo(k),
+          items: BY_CLASS.filter((c) => c.efeito === k && (!onlyBehavioral || isBehavioral(c)) && match(c.name, c.description, c.efeito)).sort(byName),
+        }))
+        .filter((g) => g.items.length),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [term, classFilter, onlyBehavioral]
+  );
+  const classCount = byClass.reduce((n, g) => n + g.items.length, 0);
+  const ages = useMemo(
+    () => AGES.filter((c) => match(c.name, c.effect)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [term]
+  );
 
-  const filteredAgeItems = useMemo(() => {
-    const term = ageSearch.toLowerCase();
+  const sections: { id: SectionId; label: string; short: string; count: number; glyph: ReactNode }[] = [
+    { id: "gerais", label: "Gerais", short: "Gerais", count: general.length, glyph: <ChainGlyph className="w-4 h-4" /> },
+    { id: "classe", label: "De classe", short: "Classe", count: classCount, glyph: <span className="text-sm leading-none" aria-hidden="true">⚔</span> },
+    { id: "idade", label: "De idade", short: "Idade", count: ages.length, glyph: <HourglassGlyph className="w-4 h-4" /> },
+  ];
 
-    return ageComplications.filter(item => {
-      return item.name.toLowerCase().includes(term) ||
-             item.effect.toLowerCase().includes(term);
-    })
-    .sort((a, b) => {
-        return a.name.localeCompare(b.name, 'pt-BR');
-    });
-  }, [ageSearch]);
+  /* Abas com link direto: /complicacoes#classe. Link de complicação abre a aba dela. */
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash === "classe" || hash === "idade") setTab(hash);
+    const slug = new URLSearchParams(window.location.search).get("complicacao");
+    if (!slug) return;
+    if (BY_CLASS.some((c) => slugify(c.name) === slug)) setTab("classe");
+    else if (AGES.some((c) => slugify(c.name) === slug)) setTab("idade");
+    else setTab("gerais");
+    setTarget(slug);
+    window.setTimeout(() => document.getElementById(`c-${slug}`)?.scrollIntoView({ block: "center" }), 120);
+    const t = window.setTimeout(() => setTarget(null), 4000);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const changeTab = (id: SectionId) => {
+    setTab(id);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("complicacao");
+    window.history.replaceState(null, "", url.pathname + url.search + (id === "gerais" ? "" : `#${id}`));
+  };
+
+  const filtering = !!term || (tab === "classe" && classFilter !== "todas") || (tab !== "idade" && onlyBehavioral);
+  const clearFilters = () => {
+    setSearch("");
+    setClassFilter("todas");
+    setOnlyBehavioral(false);
+  };
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">Início</Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800 whitespace-nowrap">Complicações</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <SiteHeader current="Complicações" themeToggle={<ThemeToggle />} />
 
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
+      <main className="relative z-10 w-full px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Complicações</PageTitle>
+        <p className="-mt-4 mb-8 text-amber-950/80 text-lg leading-relaxed max-w-[70ch]">
+          Fraquezas, juramentos e peculiaridades que moldam as imperfeições dos heróis de Arton.
+        </p>
 
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Complicações
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-          </div>
-          <p className="text-amber-950/85 font-medium text-lg leading-relaxed">
-            Fraquezas, juramentos e peculiaridades que moldam as imperfeições dos heróis de Arton.
-          </p>
-        </div>
-
-        {/* Sistema de Abas */}
-        <div className="flex flex-wrap gap-2 mb-10 bg-[rgb(var(--bg-card-rgb))] p-2 rounded-xl border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-fit">
-            <button
-                onClick={() => setActiveTab('gerais')}
-                className={`font-display px-6 py-2.5 rounded-lg font-bold uppercase text-[10px] md:text-xs tracking-widest transition-all ${activeTab === 'gerais' ? 'bg-red-800 text-[rgb(var(--bg-inset-rgb))] shadow-md' : 'text-amber-950/70 hover:text-red-800 hover:bg-[rgb(var(--bg-card-rgb))]/50'}`}
-            >
-                Complicações Gerais
-            </button>
-            <button
-                onClick={() => setActiveTab('idade')}
-                className={`font-display px-6 py-2.5 rounded-lg font-bold uppercase text-[10px] md:text-xs tracking-widest transition-all ${activeTab === 'idade' ? 'bg-red-800 text-[rgb(var(--bg-inset-rgb))] shadow-md' : 'text-amber-950/70 hover:text-red-800 hover:bg-[rgb(var(--bg-card-rgb))]/50'}`}
-            >
-                Complicações de Idade
-            </button>
-        </div>
-
-        {/* --- ABA 1: COMPLICAÇÕES GERAIS --- */}
-        {activeTab === 'gerais' && (
-          <div className="animate-in fade-in duration-500">
-            {/* Acordeão de Regras */}
-            <GeneralRulesSection />
-
-            {/* Busca */}
-            <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full">
-              <div className="flex flex-col">
-                <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                  Buscar Complicação
-                </label>
-                <div className="relative flex items-center">
-                  <input
-                    type="text"
-                    placeholder="Buscar por nome, classe ou descrição..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-                  />
-                  {search ? (
-                    <button
-                      onClick={() => setSearch("")}
-                      className="absolute right-4 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                      title="Limpar busca"
-                    >
-                      ✕
-                    </button>
-                  ) : (
-                    <SearchGlyph className="absolute right-4 text-amber-900/40 pointer-events-none" />
-                  )}
-                </div>
-                {search && (
-                  <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-                    Exibindo {filteredItems.length} resultado(s) para "{search}".
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Grid de Complicações */}
-            {filteredItems.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
-                {filteredItems.map((item) => (
-                  <ComplicationCard key={item.id} item={item} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-                <PageGlyph className="text-amber-950/40" />
-                <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                  Nenhuma complicação encontrada com o termo aplicado.
+        {/* O pacto: o que a complicação custa e o que ela dá */}
+        <section aria-label="Como funcionam" className="rpg-frame card-grain relative mb-8 rounded-sm bg-[rgb(var(--bg-card-rgb))] px-4 py-5 sm:px-8 sm:py-6">
+          <Corners />
+          <div className="grid gap-5 md:grid-cols-[1fr_auto_1fr] md:items-center">
+            <div className="flex gap-3">
+              <ChainGlyph className="text-heading shrink-0 mt-1" />
+              <div>
+                <p className="font-display text-sm font-bold tracking-widest uppercase text-heading mb-1">O fardo</p>
+                <p className="text-amber-950/85 text-[1.0625rem] leading-[1.6]">
+                  Complicações são restrições e penalidades com as quais seu personagem precisa lidar.
                 </p>
               </div>
-            )}
+            </div>
+            <span className="hidden md:grid place-items-center w-12 h-12 rounded-full border border-[rgb(var(--gilt-rgb))]/50 font-display text-xl text-[rgb(var(--gilt-rgb))]" aria-hidden="true">
+              ⇄
+            </span>
+            <div className="flex gap-3">
+              <StarGlyph className="text-[rgb(var(--gilt-rgb))] shrink-0 mt-1" />
+              <div>
+                <p className="font-display text-sm font-bold tracking-widest uppercase text-[rgb(var(--gilt-rgb))] mb-1">A recompensa</p>
+                <p className="text-amber-950/85 text-[1.0625rem] leading-[1.6]">
+                  Quando você cria seu personagem, pode escolher uma complicação para ele (e apenas uma). Se fizer isso, recebe um poder geral extra.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="mt-5 pt-4 border-t border-[rgb(var(--gilt-rgb))]/20 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <p className="flex-1 flex items-start gap-3 text-amber-950/80 text-[0.98rem] leading-[1.55]">
+              <span className="rpg-seal shrink-0 !w-8 !h-8 text-base" aria-hidden="true">†</span>
+              <span>
+                <strong className="font-display text-amber-950">Comportamentais:</strong> se você violar a complicação, perde todos os seus PM e só pode recuperá-los a partir do próximo dia.
+              </span>
+            </p>
+            <button type="button" onClick={rules.openRules} className={`rpg-btn shrink-0 px-4 py-2.5 text-sm self-start sm:self-auto ${FOCUS}`}>
+              <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+              Ler regras
+            </button>
+          </div>
+        </section>
+
+        {/* Abas do capítulo: marcadores de livro */}
+        <nav aria-label="Tipos de complicação" className="mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-1 border-b border-[rgb(var(--gilt-rgb))]/30 min-w-max">
+            {sections.map((s) => {
+              const active = s.id === tab;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => changeTab(s.id)}
+                  className={`relative -mb-px flex items-center gap-2 rounded-t-sm border px-4 py-2.5 font-display text-sm sm:text-base font-bold tracking-wide transition-colors ${FOCUS} ${
+                    active
+                      ? "border-[rgb(var(--gilt-rgb))]/50 border-b-[rgb(var(--bg-rgb))] bg-[rgb(var(--bg-card-rgb))] text-amber-950"
+                      : "border-transparent text-amber-950/60 hover:text-amber-950"
+                  }`}
+                >
+                  {active && <span className="absolute inset-x-3 top-0 h-0.5 bg-[rgb(var(--gilt-rgb))]" aria-hidden="true" />}
+                  <span className={active ? "text-[rgb(var(--gilt-rgb))]" : "text-amber-950/45"}>{s.glyph}</span>
+                  <span className="sm:hidden">{s.short}</span>
+                  <span className="hidden sm:inline">{s.label}</span>
+                  <span className={`text-xs font-semibold ${active ? "text-[rgb(var(--gilt-rgb))]" : "text-amber-950/45"}`}>{s.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* Busca e filtros da aba */}
+        <div className="mb-8 flex flex-col md:flex-row gap-3 w-full">
+          <div className="relative flex-1">
+            <label htmlFor="busca-complicacoes" className="sr-only">Buscar complicação</label>
+            <input
+              id="busca-complicacoes"
+              type="search"
+              placeholder={tab === "classe" ? "Buscar por nome, classe ou efeito..." : "Buscar por nome ou efeito..."}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-5 pr-12 py-3 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/45 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-colors"
+            />
+            <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-[rgb(var(--gilt-rgb))]/70" />
+          </div>
+          {tab !== "idade" && (
+            <div className="flex gap-3">
+              {tab === "classe" && (
+                <>
+                  <label htmlFor="filtro-classe" className="sr-only">Filtrar por classe</label>
+                  <select
+                    id="filtro-classe"
+                    value={classFilter}
+                    onChange={(e) => setClassFilter(e.target.value)}
+                    className="flex-1 md:flex-none md:min-w-48 font-display text-sm font-semibold tracking-wide px-4 py-3 rounded border bg-[rgb(var(--bg-card-rgb))] border-[rgb(var(--gilt-rgb))]/35 text-amber-950/85 hover:border-[rgb(var(--gilt-rgb))]/70 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] transition-colors cursor-pointer"
+                  >
+                    <option value="todas">Todas as classes</option>
+                    {CLASS_NAMES.map((k) => (
+                      <option key={k} value={k}>{k}</option>
+                    ))}
+                  </select>
+                </>
+              )}
+              <button
+                type="button"
+                aria-pressed={onlyBehavioral}
+                onClick={() => setOnlyBehavioral((v) => !v)}
+                className={`shrink-0 inline-flex items-center gap-2 rounded border px-4 py-3 font-display text-sm font-bold tracking-wide transition-colors ${FOCUS} ${
+                  onlyBehavioral
+                    ? "border-[rgb(var(--blood-hi-rgb))] bg-[rgb(var(--blood-rgb))]/80 text-[rgb(var(--parchment-ink-rgb))]"
+                    : "border-[rgb(var(--gilt-rgb))]/35 bg-[rgb(var(--bg-card-rgb))] text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))]/70"
+                }`}
+              >
+                <span className="text-base leading-none" aria-hidden="true">†</span>
+                <span className="hidden sm:inline">Comportamentais</span>
+                <span className="sm:hidden">Comport.</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Nada encontrado nesta aba: mostra onde há resultados */}
+        {sections.find((x) => x.id === tab)!.count === 0 && (
+          <div className="mb-10">
+            <EmptyResults>Nenhuma complicação encontrada nesta aba.</EmptyResults>
+            <div className="-mt-6 flex flex-wrap justify-center gap-3">
+              {sections
+                .filter((x) => x.id !== tab && x.count > 0 && term)
+                .map((x) => (
+                  <button key={x.id} type="button" onClick={() => changeTab(x.id)} className={`rpg-btn px-4 py-2 text-sm ${FOCUS}`}>
+                    Ver {x.count} em {x.label}
+                  </button>
+                ))}
+              {filtering && (
+                <button type="button" onClick={clearFilters} className={`rpg-btn px-4 py-2 text-sm ${FOCUS}`}>
+                  Limpar filtros
+                </button>
+              )}
+            </div>
           </div>
         )}
 
-        {/* --- ABA 2: COMPLICAÇÕES DE IDADE --- */}
-        {activeTab === 'idade' && (
-          <div className="animate-in fade-in duration-500">
-            {/* Acordeão de Regras (conteúdo completo, igual à página de Regras) */}
-            <AgeRulesSection />
-
-            {/* Busca */}
-            <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full">
-              <div className="flex flex-col">
-                <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                  Buscar Complicação de Idade
-                </label>
-                <div className="relative flex items-center">
-                  <input
-                    type="text"
-                    placeholder="Buscar por nome ou efeito..."
-                    value={ageSearch}
-                    onChange={(e) => setAgeSearch(e.target.value)}
-                    className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-                  />
-                  {ageSearch ? (
-                    <button
-                      onClick={() => setAgeSearch("")}
-                      className="absolute right-4 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                      title="Limpar busca"
-                    >
-                      ✕
-                    </button>
-                  ) : (
-                    <SearchGlyph className="absolute right-4 text-amber-900/40 pointer-events-none" />
-                  )}
-                </div>
-                {ageSearch && (
-                  <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-                    Exibindo {filteredAgeItems.length} resultado(s) para "{ageSearch}".
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Grid de Complicações de Idade */}
-            {filteredAgeItems.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
-                {filteredAgeItems.map((item) => (
-                  <AgeComplicationCard key={item.name} item={item} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-                <PageGlyph className="text-amber-950/40" />
-                <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                  Nenhuma complicação de idade encontrada com o termo aplicado.
-                </p>
-              </div>
-            )}
-          </div>
+        {/* ================= Gerais ================= */}
+        {tab === "gerais" && general.length > 0 && (
+          <section className="mb-16">
+            <PartTitle id="secao-gerais" glyph={<ChainGlyph />} title="Complicações gerais" count={general.length}>
+              Qualquer personagem pode escolher uma destas.
+            </PartTitle>
+            <Masonry
+              items={general}
+              render={(c: Condition) => (
+                <FardoCard key={c.id} name={c.name} text={c.description} origin={c.origin} behavioral={isBehavioral(c)} highlighted={target === slugify(c.name)} />
+              )}
+            />
+          </section>
         )}
 
+        {/* ================= De classe ================= */}
+        {tab === "classe" && classCount > 0 && (
+          <section className="mb-16">
+            <PartTitle id="secao-classe" glyph={<span className="font-display text-lg font-bold">⚔</span>} title="Complicações de classe" count={classCount}>
+              Escolhidas entre a lista de sua classe do 1º nível. Se você tiver uma complicação de classe, só recebe e pode usar o poder proveniente dela se pelo menos metade de seus níveis totais forem nessa classe.
+            </PartTitle>
+
+            {/* Atalhos por classe */}
+            {byClass.length > 1 && (
+              <div className="mb-8 flex flex-wrap gap-2">
+                {byClass.map((g) => (
+                  <a
+                    key={g.name}
+                    href={`#classe-${slugify(g.name)}`}
+                    className={`group inline-flex items-center gap-2 rounded-full border border-[rgb(var(--gilt-rgb))]/35 bg-[rgb(var(--bg-card-rgb))]/70 py-1 pl-1 pr-3 font-display text-sm font-semibold text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))] hover:text-amber-950 transition-colors ${FOCUS}`}
+                  >
+                    <span className="w-7 h-7 rounded-full overflow-hidden border border-[rgb(var(--gilt-rgb))]/50 bg-[rgb(var(--portrait-rgb))] shrink-0">
+                      {g.info?.image ? <img src={g.info.image} alt="" loading="lazy" className="w-full h-full object-cover object-top mix-blend-multiply" /> : null}
+                    </span>
+                    {g.name}
+                    <span className="text-xs text-amber-950/45">{g.items.length}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div className="space-y-10">
+              {byClass.map((g) => (
+                <div key={g.name} id={`classe-${slugify(g.name)}`} className="scroll-mt-24">
+                  <div className="mb-4 flex items-end gap-4">
+                    <div className="rpg-arch w-14 h-16 sm:w-16 sm:h-[4.5rem] shrink-0 overflow-hidden bg-[rgb(var(--portrait-rgb))]">
+                      {g.info?.image ? (
+                        <img src={g.info.image} alt="" loading="lazy" className="w-full h-full object-contain object-top pt-1.5 mix-blend-multiply" />
+                      ) : (
+                        <span className="grid place-items-center w-full h-full font-display text-2xl font-bold text-[rgb(var(--gilt-rgb))]">{g.name.charAt(0)}</span>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0 pb-1">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-amber-950 tracking-wide leading-tight">{g.name}</h3>
+                      <p className="text-sm text-amber-950/55">
+                        {g.items.length} {g.items.length === 1 ? "complicação" : "complicações"}
+                        {g.info && (
+                          <>
+                            {" · "}
+                            <Link href={`/classes?classe=${slugify(g.info.name)}`} className={`underline decoration-dotted decoration-[rgb(var(--gilt-rgb))]/70 underline-offset-4 hover:text-amber-950 ${FOCUS}`}>
+                              ver a classe
+                            </Link>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3 items-start">
+                    {g.items.map((c) => (
+                      <FardoCard key={c.id} name={c.name} text={c.description} origin={c.origin} behavioral={isBehavioral(c)} highlighted={target === slugify(c.name)} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* ================= De idade ================= */}
+        {tab === "idade" && ages.length > 0 && (
+          <section className="mb-8">
+            <PartTitle id="secao-idade" glyph={<HourglassGlyph />} title="Complicações de idade" count={ages.length}>
+              Regra opcional de <em>Heróis de Arton</em>. Personagens adultos ou mais velhos precisam escolher uma complicação de idade por faixa etária — ou seja, uma para adultos, duas para maduros, três para velhos e quatro para anciões. Seus efeitos se acumulam!
+            </PartTitle>
+
+            {/* Faixas etárias, da mais nova à mais velha */}
+            <div className="mb-8">
+              <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2" aria-label="Faixas etárias">
+                {ageGroups.map((g) => {
+                  const n = AGE_COUNT[g.name];
+                  return (
+                    <li
+                      key={g.name}
+                      className={`relative rounded-sm border px-3 pt-3 pb-3 ${
+                        n ? "border-[rgb(var(--gilt-rgb))]/45 bg-[rgb(var(--bg-card-rgb))]/80" : "border-[rgb(var(--gilt-rgb))]/20 bg-[rgb(var(--bg-card-rgb))]/40"
+                      }`}
+                    >
+                      <p className="font-display text-base font-bold text-amber-950 leading-tight">{g.name}</p>
+                      <p className="font-display text-sm font-bold text-heading">{g.age} anos</p>
+                      <p className="mt-2 text-[0.9rem] leading-snug text-amber-950/70 italic">{g.modifiers}</p>
+                      {n && (
+                        <p className="mt-2 inline-flex items-center gap-1.5 font-display text-xs font-bold text-[rgb(var(--gilt-rgb))]" title={`${n} complicação(ões) de idade`}>
+                          <span className="flex gap-0.5" aria-hidden="true">
+                            {Array.from({ length: n }).map((_, i) => (
+                              <span key={i} className="w-2 h-2 rotate-45 bg-[rgb(var(--blood-hi-rgb))]" />
+                            ))}
+                          </span>
+                          {n} de idade
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            <Masonry
+              items={ages}
+              render={(c: AgeComplication) => (
+                <FardoCard key={c.name} name={c.name} text={c.effect} origin="Heróis de Arton" highlighted={target === slugify(c.name)} />
+              )}
+            />
+            <p className="mt-6 text-amber-950/70">
+              As faixas etárias completas, as idades das raças e como envelhecer estão em{" "}
+              <a
+                href="#idades"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setRulesStart("idades");
+                  rules.onChapter("idades");
+                  rules.openRules();
+                }}
+                className={`underline decoration-dotted decoration-[rgb(var(--gilt-rgb))]/70 underline-offset-4 hover:text-amber-950 ${FOCUS}`}
+              >
+                Idades Variadas, nas regras
+              </a>
+              .
+            </p>
+          </section>
+        )}
       </main>
 
+      {rules.open && (
+        <RulesModal
+          title="Regras de Complicações"
+          chapters={CHAPTERS}
+          initialChapter={rulesStart ?? rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={() => {
+            setRulesStart(null);
+            rules.closeRules();
+          }}
+        />
+      )}
+
       <style jsx global>{`
-          .markdown-content h4 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #991b1b;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            font-family: var(--font-cinzel), Cambria, serif;
-            border-bottom: 2px solid rgba(120, 53, 15, 0.2);
-            padding-bottom: 0.5rem;
-            letter-spacing: 0.025em;
-          }
-          .markdown-content strong {
-            color: #991b1b;
-            font-weight: bold;
-          }
-          .markdown-content p {
-            margin-bottom: 1.25rem;
-            line-height: 1.75;
-            color: rgb(var(--ink-rgb) / 0.85);
-            font-weight: 500;
-          }
-          .markdown-content ul {
-            list-style-type: disc;
-            margin-left: 1.5rem;
-            margin-bottom: 1.25rem;
-            color: rgb(var(--ink-rgb) / 0.85);
-            font-weight: 500;
-          }
-          .markdown-content li {
-            margin-bottom: 0.5rem;
-            line-height: 1.6;
-          }
-          .markdown-content code {
-             background-color: rgba(120, 53, 15, 0.1);
-             padding: 0.15rem 0.4rem;
-             border-radius: 0.375rem;
-             color: #991b1b;
-             font-size: 0.9em;
-             font-weight: bold;
-             border: 1px solid rgba(120, 53, 15, 0.15);
-          }
+        .fardo-alvo {
+          border-color: rgb(var(--gilt-rgb)) !important;
+          box-shadow: 0 0 0 2px rgba(var(--gilt-rgb), 0.55), 0 0 28px rgba(var(--accent-rgb), 0.35);
+          animation: fardo-pulso 1.4s ease-in-out 2;
+        }
+        @keyframes fardo-pulso {
+          50% { box-shadow: 0 0 0 4px rgba(var(--gilt-rgb), 0.35), 0 0 36px rgba(var(--accent-rgb), 0.45); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fardo-alvo { animation: none; }
+        }
+        .rules-age table { width: 100%; }
+        .rules-age strong { color: rgb(var(--heading-rgb)); }
       `}</style>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

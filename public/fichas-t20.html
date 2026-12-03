@@ -440,6 +440,61 @@ label{color:rgba(var(--ink-rgb),.7)}
 label.skc{display:inline-flex;align-items:center;cursor:pointer;margin:0}
 label.skc.off{opacity:.35;cursor:not-allowed}
 h4.sub small b{color:var(--heading)}h4.sub small b.ok{color:var(--gilt)}
+
+/* Melhorias e encantos */
+.melb{display:grid;gap:6px;margin:8px 0;padding:10px 12px;border:1px solid rgba(var(--gilt-rgb),.3);border-radius:3px;background:rgb(var(--inset-rgb))}
+.melh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.melh b{font:700 .82rem Cinzel,serif;letter-spacing:.06em;color:var(--gilt)}.melh small{color:var(--mute)}.melh small.bad{color:var(--heading);font-weight:700}
+.melc{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;border:1px solid rgba(var(--gilt-rgb),.45);background:rgba(var(--gilt-rgb),.1);font-size:.9rem}
+.melc.encanto{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12)}
+.melc button{width:22px;height:22px;padding:0;border-radius:50%;font-size:.9rem;line-height:1}
+.melr{display:grid;gap:4px;margin:6px 0}.melr summary{cursor:pointer;list-style:none}.melr summary::-webkit-details-marker{display:none}.melr .melc{padding-right:10px}.melr .spd{margin:6px 0 2px}
+
+/* Complicações */
+.cfx{display:grid;gap:6px}.cfx>small{color:var(--mute);font-size:.82rem}.cfx .skc small{opacity:.65;font-size:.75rem;margin-left:3px}
+.cfx b.ok{color:var(--gilt)}
+.cbeh{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blood);color:#fff;font-size:.8rem;vertical-align:2px}
+.pkpad0{display:block;margin:0 0 10px;padding:8px 10px;border-radius:3px}
+
+/* Equipar */
+.eqb{flex:none;margin-left:auto;margin-right:8px;padding:3px 10px;border-radius:999px;font:600 .82rem "Crimson Pro",Georgia,serif;letter-spacing:0;border:1px solid rgba(var(--gilt-rgb),.45);background:transparent;color:inherit}
+.eqb.on{background:rgba(var(--gilt-rgb),.22);border-color:var(--gilt);color:var(--heading)}
+.spl summary .eqb+.qs{margin-left:0}
+.eqh{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:8px}.eqh span{color:var(--mute)}.eqh b{font:700 1.3rem Cinzel,serif;color:var(--gilt);margin-right:4px}.eqh .bad b,.eqh .bad{color:var(--heading)}
+.eqg{display:grid;gap:4px;margin-top:8px}.eqg>small{font:700 .75rem Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gilt)}
+.eqp{padding:4px 10px;border-radius:999px;font:600 .9rem "Crimson Pro",Georgia,serif;letter-spacing:0;border:1px solid rgba(var(--gilt-rgb),.45);background:rgba(var(--gilt-rgb),.1);color:inherit}.eqp span{opacity:.6;margin-left:2px}
+b.bad{color:var(--heading)}
+
+/* Barras de Vida e Mana */
+.rbar{position:relative;height:34px;border-radius:4px;border:1px solid rgba(var(--gilt-rgb),.5);background:rgb(var(--inset-rgb));box-shadow:inset 0 2px 6px rgba(0,0,0,.35);cursor:pointer;touch-action:none;user-select:none;overflow:hidden;margin-top:4px}
+.rbar:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.rbar .rf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#d9534f,#8f1d1d);transition:width .12s ease-out}
+.res.pm .rbar .rf{background:linear-gradient(180deg,#6fb0f2,#2a5f9e)}
+.rbar.drag .rf,.rbar.drag .rt{transition:none}
+.rbar .rf::after{content:'';position:absolute;right:-2px;top:3px;bottom:3px;width:4px;border-radius:2px;background:#fff;opacity:.85;box-shadow:0 0 6px rgba(255,255,255,.6)}
+.rbar .rt{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(var(--gilt-rgb),.75) 0 6px,rgba(var(--gilt-rgb),.45) 6px 12px);transition:left .12s,width .12s}
+.rbar .rk{position:absolute;inset:0;display:grid;place-items:center;font:700 .95rem Cinzel,serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none;letter-spacing:.04em}
+.rbar.low .rf{animation:rblow 1.6s ease-in-out infinite}
+@keyframes rblow{50%{filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.rbar .rf,.rbar .rt{transition:none}.rbar.low .rf{animation:none}}
+.rhint{margin:4px 0 0;font-size:.78rem;color:var(--mute)}
+@media(pointer:coarse){.rhint{display:none}.rbar{height:40px}}
+.res .tmp{display:flex;align-items:flex-end;gap:10px;margin-top:10px}.res .tmp label{margin:0;max-width:9rem}.res .tmp input{text-align:center;font:700 1.1rem Cinzel,serif}.res .tmp span{color:var(--mute);padding-bottom:8px}
+
+.pw.pkdraft{border-color:var(--gilt);box-shadow:0 0 0 1px var(--gilt),0 0 24px rgba(var(--gilt-rgb),.25)}
+.pkdh{margin:0 0 8px;font:700 .8rem Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gilt)}
+
+/* Macros: botão de gastar mana dentro do cartão */
+.mac{align-items:center}
+.mac .mt{align-self:stretch}
+.mgst{flex:none;display:inline-flex;align-items:center;gap:6px;margin:8px 12px 8px 0;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid rgba(90,155,224,.55);background:rgba(90,155,224,.12);color:inherit;font:600 .85rem "Crimson Pro",Georgia,serif;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
+.mgst i{font-style:normal;color:#6fb0f2;font-size:.75rem}
+.mgst span{color:var(--mute)}
+.mgst b{font:700 .85rem Cinzel,serif;color:#6fb0f2;letter-spacing:.04em}
+.mgst:hover{background:rgba(90,155,224,.24);border-color:#6fb0f2}
+.mgst:active{transform:translateY(1px)}
+[data-theme=light] .mgst i,[data-theme=light] .mgst b{color:#2a5f9e}
+@media(max-width:560px){.mac .mt{flex-basis:100%}.mgst{margin:0 12px 10px auto}}
+.mgst.inl{margin:0}
 </style>
 </head>
 <body>
@@ -455,7 +510,7 @@ const KEY='fichas-t20-v1';
 const ATTRS=['FOR','DES','CON','INT','SAB','CAR'];
 // [nome, atributo, flags] T = só treinada, A = penalidade de armadura
 const SK=[['Acrobacia','DES','A'],['Adestramento','CAR','T'],['Atletismo','FOR',''],['Atuação','CAR',''],['Cavalgar','DES',''],['Conhecimento','INT','T'],['Cura','SAB',''],['Diplomacia','CAR',''],['Enganação','CAR',''],['Fortitude','CON',''],['Furtividade','DES','A'],['Guerra','INT','T'],['Iniciativa','DES',''],['Intimidação','CAR',''],['Intuição','SAB',''],['Investigação','INT',''],['Jogatina','CAR','T'],['Ladinagem','DES','AT'],['Luta','FOR',''],['Misticismo','INT','T'],['Nobreza','INT','T'],['Ofício','INT','T'],['Percepção','SAB',''],['Pilotagem','DES','T'],['Pontaria','DES',''],['Reflexos','DES',''],['Religião','SAB','T'],['Sobrevivência','SAB',''],['Vontade','SAB','']];
-const ALVOS=[...ATTRS.map(a=>['a:'+a,'Atributo '+a]),['defesa','Defesa'],['ataque','Ataque (nas ações que puxarem)'],['dano','Dano (nas ações que puxarem)'],['desloc','Deslocamento (m)'],['penal','Penalidade de armadura'],['cd','CD das magias'],['cap','Limite de espaço (carga)'],['limpm','Limite de PM por magia'],['gpm','Custo de PM (botão Gastar)'],['pvmax','PV máximo'],['pmmax','PM máximo'],['pvtemp','PV temporários'],['pmtemp','PM temporários'],['p:*','Todas as perícias'],...SK.map(s=>['p:'+s[0],'Perícia: '+s[0]])];
+const ALVOS=[...ATTRS.map(a=>['a:'+a,'Atributo '+a]),['defesa','Defesa'],['ataque','Ataque (nas ações que puxarem)'],['dano','Dano (nas ações que puxarem)'],['desloc','Deslocamento (m)'],['penal','Penalidade de armadura'],['cd','CD das magias'],['cap','Limite de espaço (carga)'],['vest','Limite de itens vestidos'],['limpm','Limite de PM por magia'],['gpm','Custo de PM (botão Gastar)'],['pvmax','PV máximo'],['pmmax','PM máximo'],['pvtemp','PV temporários'],['pmtemp','PM temporários'],['p:*','Todas as perícias'],...SK.map(s=>['p:'+s[0],'Perícia: '+s[0]])];
 
 const $=s=>document.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -474,7 +529,7 @@ const fe=(p,k)=>p.efs.reduce((t,e)=>t+(e.alvo===k?(+e.valor||0):0),0);
 const rm=(c,m)=>{if(!m.src)return m;const p=[...c.poderes,...c.itens].find(x=>x.id===m.src);if(p){m.nome=p.nome||m.nome;m.atq=fe(p,'ataque');m.dano=fe(p,'dano')}return m};
 const novaAcao=()=>({id:uid(),nome:'',tipo:'Corpo a corpo',teste:'Luta',bAtq:0,dados:'',dAttr:'-',bDano:0,crit:'',tdano:'',alc:'',obs:'',atrA:'',atrX:[],dA:'',dX:[],macros:[]});
 const LAY=['atributos','vida','resist','defesa','macros','macrosit','poderes','magias','acoes','pericias'];
-const LAYT={atributos:'Atributos',vida:'Vida e mana',resist:'Resistências',defesa:'Defesa, deslocamento e CD',macros:'Macros de habilidades e poderes',macrosit:'Macros de equipamentos',poderes:'Habilidades e poderes',magias:'Magias',acoes:'Ações de combate',pericias:'Perícias'};
+const LAYT={atributos:'Atributos',vida:'Vida e mana',resist:'Resistências',defesa:'Defesa, deslocamento e CD',macros:'Macros de habilidades e poderes',macrosit:'Equipamentos',poderes:'Habilidades e poderes',magias:'Magias',acoes:'Ações de combate',pericias:'Perícias'};
 const PRE={padrao:['atributos','vida','resist','defesa','macros','macrosit','poderes','magias','acoes','pericias'],marcial:['vida','defesa','resist','acoes','macros','poderes','atributos','pericias','magias','macrosit'],conjurador:['vida','magias','resist','macros','poderes','defesa','atributos','acoes','pericias','macrosit']};
 const normLay=l=>{const r=(Array.isArray(l)?l:[]).filter((x,i,a)=>x&&LAY.includes(x.id)&&a.findIndex(y=>y.id===x.id)===i).map(x=>({id:x.id,on:x.on!==false}));LAY.forEach((id,i)=>{if(!r.find(x=>x.id===id)){const k=r.findIndex(x=>x.id===LAY[i-1]);r.splice(k>=0?k+1:r.length,0,{id,on:true})}});return r};
 const novaMagia=()=>({id:uid(),nome:'',url:'',circ:1,exec:'Padrão',alc:'Pessoal',alvo:'',dur:'',res:'',desc:'',tipo:'',esc:'',aprim:'',livro:''});
@@ -493,6 +548,22 @@ try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.chars=(S.chars||[]).map(norm);S.cur=null;S.tab='ficha';S.dr=CATS.map(k=>fixM({cat:k}));S.dro=CATS.map(()=>false);S.di=ICATS.map(k=>fixM({cat:k,espaco:1,qnt:1,valor:''}));S.dio=ICATS.map(()=>false);S.dm=novaMagia();S.dmo=false;S.uso=null;S.da=novaAcao();S.dao=false;S.ed=null;
 const C=()=>S.chars.find(x=>x.id===S.cur);
 function save(){try{localStorage.setItem(KEY,JSON.stringify({chars:S.chars}))}catch(e){toast('Sem espaço para salvar. Baixe um backup e use fotos menores.')}}
+// ---- Barras de Vida e Mana: tocar ou arrastar define o valor atual ----
+function rbPaint(b,c,o){const k=b.dataset.rb,max=Math.max(1,o[k+'max']||0),v=+c[k].atual||0,tp=Math.max(0,+c[k].temp||0),tot=max+tp;
+  b.querySelector('.rf').style.width=Math.max(0,Math.min(100,v/tot*100))+'%';
+  const rt=b.querySelector('.rt');rt.style.left=Math.max(0,Math.min(100,v/tot*100))+'%';rt.style.width=(tp/tot*100)+'%';
+  b.querySelector('.rk').textContent=v+' / '+max+(tp?' + '+tp:'');
+  b.classList.toggle('low',v<=max/4);b.setAttribute('aria-valuemax',max);b.setAttribute('aria-valuenow',v);b.setAttribute('aria-valuetext',v+' de '+max+(tp?', mais '+tp+' temporários':''))}
+function rbSet(b,v){const c=C();if(!c)return;const k=b.dataset.rb,max=calc(c)[k+'max']||0;v=Math.max(0,Math.min(max,Math.round(v)));if(v===+c[k].atual)return;c[k].atual=v;const i=document.querySelector('[data-p="'+k+'.atual"]');if(i)i.value=v;after()}
+function rbAt(b,x){const r=b.getBoundingClientRect(),c=C(),k=b.dataset.rb,o=calc(c),max=o[k+'max']||0,tot=max+Math.max(0,+c[k].temp||0);return Math.min(max,(x-r.left)/r.width*tot)}
+let rbDrag=null;
+addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.rbar');if(!b)return;e.preventDefault();rbDrag=b;b.setPointerCapture(e.pointerId);b.classList.add('drag');rbSet(b,rbAt(b,e.clientX))});
+addEventListener('pointermove',e=>{if(rbDrag)rbSet(rbDrag,rbAt(rbDrag,e.clientX))});
+addEventListener('pointerup',()=>{if(rbDrag){rbDrag.classList.remove('drag');rbDrag=null}});
+addEventListener('pointercancel',()=>{if(rbDrag){rbDrag.classList.remove('drag');rbDrag=null}});
+addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.rbar');if(!b)return;const c=C(),k=b.dataset.rb,v=+c[k].atual||0,max=calc(c)[k+'max']||0;
+  const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5}[e.key];
+  if(d!=null){e.preventDefault();rbSet(b,v+d)}else if(e.key==='Home'){e.preventDefault();rbSet(b,0)}else if(e.key==='End'){e.preventDefault();rbSet(b,max)}});
 let tm;function after(){refresh();clearTimeout(tm);tm=setTimeout(save,250)}
 addEventListener('beforeunload',save);
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
@@ -523,7 +594,7 @@ function calc(c){
   c.classes.forEach((k,i)=>{const q=+k.niveis||0,pl=(+k.pvNivel||0)+con;pv+=i===0&&q>0?(+k.pvIni||0)+con+(q-1)*pl:q*pl;pm+=q*(+k.pmNivel||0)});
   const fo=at('FOR'),cap=(fo>0?10+fo*2:10+fo)+(sum.cap||0),esp=c.itens.reduce((t,i)=>t+(+i.espaco||0)*(+i.qnt||0),0);
   const d=c.defesa;
-  return {at,n,trein,meio,per,acts,pen,lim:n+(sum.limpm||0),pvmax:pv,pmmax:pm,esp,cap,cd:10+meio+at(c.cd.atrib)+(+c.cd.outros||0)+(sum.cd||0),
+  return {at,n,trein,meio,per,acts,pen,lim:n+(sum.limpm||0),pvmax:pv,pmmax:pm,esp,cap,vest:4+(sum.vest||0),cd:10+meio+at(c.cd.atrib)+(+c.cd.outros||0)+(sum.cd||0),
     def:10+(d.atrib==='-'?0:at(d.atrib))+(+c.arm.bonus||0)+(+c.esc.bonus||0)+(+d.outros||0)+(sum.defesa||0),
     atq:(+c.ataque||0)+(sum.ataque||0),dano:sum.dano||0,desloc:(+c.desloc||0)+(sum.desloc||0),
     pvtemp:(+c.pv.temp||0)+(sum.pvtemp||0),pmtemp:(+c.pm.temp||0)+(sum.pmtemp||0),pvtm:sum.pvtemp||0,pmtm:sum.pmtemp||0,pvmm:sum.pvmax||0,pmmm:sum.pmmax||0,tib:(c.tib||[]).reduce((t,e)=>t+(+e.ganho||0)-(+e.gasto||0),0)};
@@ -536,7 +607,7 @@ function refresh(){
   o.acts.forEach((x,i)=>{m['ac:'+i+':atq']=x.atq;m['ac:'+i+':dano']=x.dano;m['ac:'+i+':sk']=x.sk;m['ac:'+i+':da']=x.da;m['ac:'+i+':dd']=x.dd});
   document.querySelectorAll('[data-o]').forEach(e=>{const v=m[e.dataset.o];if(v!==undefined)e.textContent=v});
   const eb=document.querySelector('[data-o=esp]');if(eb)eb.classList.toggle('bad',o.esp>o.cap);
-  document.querySelectorAll('progress[data-pg]').forEach(p=>{const k=p.dataset.pg;p.max=Math.max(1,o[k+'max']);p.value=Math.max(0,+c[k].atual||0)});
+  document.querySelectorAll('.rbar[data-rb]').forEach(b=>rbPaint(b,c,o));
 }
 
 // ---- telas ----
@@ -553,14 +624,23 @@ const alvos=s=>ALVOS.map(([v,l])=>`<option value="${v}"${v===s?' selected':''}>$
 const LS=(c,l)=>l==='dr'?S.dr:l==='di'?S.di:l==='dm'?[S.dm]:l==='da'?[S.da]:c[l];
 const grow=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 const growAll=()=>document.querySelectorAll('textarea[data-l],textarea[data-p]').forEach(t=>{if(t.offsetParent)grow(t)});
-const card=(l,p,i)=>{const d=`data-l="${l}" data-pi="${i}"`,it=l==='itens'||l==='di',dr=l==='dr'||l==='di';return `<article class="pw${p.macro&&p.ativo&&!dr?' on':''}"><div class="pwh"><input ${d} data-k="nome" placeholder="${it?'Nome do item':dr?'Nome da habilidade ou poder':'Nome'}" value="${esc(p.nome)}">${dr?'':`<button class="ghost" data-a="delp" ${d}>Remover</button>`}</div>
-  ${it?catSel(d,p.cat):''}${it?`<div class="ef3"><label>Espaço<input type="number" step="any" ${d} data-k="espaco" value="${p.espaco}"></label><label>Quantidade<input type="number" ${d} data-k="qnt" value="${p.qnt}"></label><label>Valor<input ${d} data-k="valor" value="${esc(p.valor)}"></label></div>`:''}
+const card=(l,p,i)=>{const d=`data-l="${l}" data-pi="${i}"`,it=l==='itens'||l==='di',dr=l==='dr'||l==='di';return `<article class="pw${p.macro&&p.ativo&&!dr?' on':''}${l==='di'&&p._pk?' pkdraft':''}">${l==='di'&&p._pk?'<p class="pkdh">Confira e ajuste antes de adicionar ao inventário</p>':''}<div class="pwh"><input ${d} data-k="nome" placeholder="${it?'Nome do item':dr?'Nome da habilidade ou poder':'Nome'}" value="${esc(p.nome)}">${dr?'':`<button class="ghost" data-a="delp" ${d}>Remover</button>`}</div>
+  ${it?catSel(d,p.cat)+`<label>Como é usado<select ${d} data-k="uso">${USOS.map(([v,t])=>`<option value="${v}"${usoOf(p)===v?' selected':''}>${t}</option>`).join('')}</select></label>`:''}${it?`<div class="ef3"><label>Espaço<input type="number" step="any" ${d} data-k="espaco" value="${p.espaco}"></label><label>Quantidade<input type="number" ${d} data-k="qnt" value="${p.qnt}"></label><label>Valor<input ${d} data-k="valor" value="${esc(p.valor)}"></label></div>`:''}
   ${it?'':`<label>Link do poder no A-Tormenta (opcional)<span class="urlrow"><input ${d} data-k="url" placeholder="https://a-tormenta.vercel.app/poderes/bucaneiro#Nome%20do%20poder" value="${esc(p.url)}"><button data-a="pullp" ${d}>Puxar do link</button></span></label>${S.st&&S.st[p.id]?`<p class="hint">${esc(S.st[p.id])}</p>`:''}`}
-  <textarea ${d} data-k="efeito" rows="${it?2:6}\" placeholder="Descrição e efeito">${esc(p.efeito)}</textarea>${sugBox(l,i,p)}
-  ${it&&!p.macro?'':`<label class="chk"><input type="checkbox" data-a="tfix" ${d} ${p.fixo?'checked':''}> ${it?'Mostrar o macro na ficha inicial':'Mostrar na ficha inicial'}</label>`}
-  <label class="chk"><input type="checkbox" data-a="tmacro" ${d} ${p.macro?'checked':''}> Tem macro: altera a ficha enquanto estiver ${it?'equipado':'ativo'}</label>
+  <textarea ${d} data-k="efeito" rows="${it?2:6}\" placeholder="Descrição e efeito">${esc(p.efeito)}</textarea>${l==='itens'?melBox(p,i):''}${sugBox(l,i,p)}
+  <label class="chk"><input type="checkbox" data-a="tfix" ${d} ${p.fixo?'checked':''}> ${it?'Mostrar na ficha inicial, em Equipamentos (mesmo guardado)':'Mostrar na ficha inicial'}</label>
+  <label class="chk"><input type="checkbox" data-a="tmacro" ${d} ${p.macro?'checked':''}> Tem macro: altera a ficha enquanto estiver ${it?'equipado':'ativo'}</label>${it?'<p class="hint">Para só marcar como equipado, use o botão Vestir ou Equipar na lista. Não precisa de macro.</p>':''}
   ${p.macro?`${p.efs.some(e=>e.alvo==='ataque'||e.alvo==='dano')?'<p class="hint">Ataque e Dano valem só nas ações de combate que puxarem este macro (aba Combate).</p>':''}${p.efs.some(e=>e.alvo==='gpm')?'<p class="hint">Ligar o macro não gasta mana. Use o botão “Gastar N PM” que aparece ao lado do macro quando pagar o custo. Assim o poder pode ser usado com ou sem mana. Mude o valor quando o custo variar.</p>':''}${p.efs.map((e,j)=>`<div class="ef"><select ${d} data-ei="${j}" data-k="alvo">${alvos(e.alvo)}</select><input type="number" ${d} data-ei="${j}" data-k="valor" value="${e.valor}" aria-label="Valor do efeito"><button class="ghost" data-a="dele" ${d} data-ei="${j}" aria-label="Remover efeito">×</button></div>`).join('')}<div class="bar"><button data-a="adde" ${d}>Adicionar efeito</button>${dr?'':`<button class="${p.ativo?'pri':''}" data-a="togp" ${d}>${p.ativo?(it?'Equipado':'Ativo'):(it?'Equipar':'Ativar')}</button>`}</div>`:''}
-  ${dr?`<div class="bar" style="margin-top:8px"><button class="pri" data-a="${l==='di'?'addi':'addd'}" data-pi="${i}">Adicionar à lista</button><button class="ghost" data-a="${l==='di'?'dio':'dro'}" data-pi="${i}">Minimizar</button></div>`:`<div class="bar" style="margin-top:8px"><button class="pri" data-a="done">Concluir edição</button></div>`}</article>`};
+  ${l==='di'&&p._pk?`${p._acao?`<label class="chk"><input type="checkbox" ${d} data-k="_acaoOn"${p._acaoOn?' checked':''}> Criar também a ação de combate</label>`:''}${p._vestir!=null?`<label class="chk"><input type="checkbox" ${d} data-k="_vestir"${p._vestir?' checked':''}> Vestir ao adicionar</label>`:''}<div class="bar" style="margin-top:8px"><button class="pri" data-a="addi" data-pi="${i}">Confirmar e adicionar</button><button class="ghost" data-a="dicancel" data-pi="${i}">Cancelar</button><button class="ghost" data-a="pki">Escolher outro</button></div>`:dr?`<div class="bar" style="margin-top:8px"><button class="pri" data-a="${l==='di'?'addi':'addd'}" data-pi="${i}">Adicionar à lista</button><button class="ghost" data-a="${l==='di'?'dio':'dro'}" data-pi="${i}">Minimizar</button></div>`:`<div class="bar" style="margin-top:8px"><button class="pri" data-a="done">Concluir edição</button></div>`}</article>`};
+// Melhorias e encantos registrados no item
+const melList=p=>(p.melh||[]);
+// "Varinha Arcana" + Energética = "Varinha Arcana energética"; desfazendo, volta ao nome base
+function melNome(it,antes){const suf=l=>l.map(m=>String(m.nome).replace(/\s*\([^)]*\)/g,'').trim().toLowerCase()).join(' ');
+  if(it.base==null)it.base=it.nome;else{const v=(it.base+' '+suf(antes)).trim();if(it.nome!==v){const sx=' '+suf(antes);it.base=antes.length&&it.nome.endsWith(sx)?it.nome.slice(0,-sx.length):it.nome}}
+  it.nome=(it.base+(melList(it).length?' '+suf(melList(it)):'')).trim();if(!melList(it).length)delete it.base}
+const melTag=p=>{const m=melList(p),a=m.filter(x=>x.tipo==='melhoria').length,b=m.length-a;return [a?a+(a>1?' melhorias':' melhoria'):'',b?b+(b>1?' encantos':' encanto'):''].filter(Boolean).join(', ')};
+const melBox=(p,i)=>{const m=melList(p),nm=m.filter(x=>x.tipo==='melhoria').length;return `<div class="melb"><div class="melh"><b>Melhorias e encantos</b>${nm?`<small class="${nm>4?'bad':''}">${nm} de 4 melhorias</small>`:''}</div>${m.length?`<div class="chips">${m.map((x,j)=>`<span class="melc ${x.tipo}" title="${esc(x.efeito)}">${x.tipo==='encanto'?'✦':'⚒'} ${esc(x.nome)}<button class="ghost" data-a="delmel" data-pi="${i}" data-mi="${j}" aria-label="Remover ${esc(x.nome)}">×</button></span>`).join('')}</div>`:''}<div class="bar"><button data-a="pkmel" data-pi="${i}">Adicionar melhoria ou encanto</button></div></div>`};
+const melRead=p=>{const m=melList(p);return m.length?`<div class="melr">${m.map(x=>`<details><summary><span class="melc ${x.tipo}">${x.tipo==='encanto'?'✦':'⚒'} ${esc(x.nome)}</span></summary><p class="spd">${esc(x.efeito)}</p></details>`).join('')}</div>`:''};
 const row=(p,ro,i)=>`<details class="spl" data-sid="${p.id}"${OP[p.id]?' open':''}><summary><span class="spn">${esc(p.nome||'Sem nome')}</span><small>${esc((ro?[p.cat]:[p.macro?(p.ativo?'macro ativo':'macro'):'',p.fixo?'na ficha':'']).filter(Boolean).join(', '))}</small></summary><div class="spb">${p.efeito?`<p class="spd">${esc(p.efeito)}</p>`:'<p class="hint">Sem descrição.</p>'}${p.macro?`<p class="hint">Macro: ${esc(p.efs.map(e=>(EF[e.alvo]||e.alvo)+' '+sg(+e.valor||0)).join(', ')||'sem efeitos')}</p>`:''}${ro?'':`<div class="bar">${p.macro?`<button class="${p.ativo?'pri':''}" data-a="togp" data-l="poderes" data-pi="${i}">${p.ativo?'Ativo':'Ativar'}</button>`:''}<button data-a="edp" data-id="${p.id}">Editar</button></div>`}</div></details>`;
 const TABS=[['ficha','Ficha'],['basico','Básico'],['habilidades','Habilidades'],['poderes','Poderes'],['pericias','Perícias'],['combate','Combate'],['macros','Macros'],['magias','Magias'],['itens','Itens'],['parceiros','Parceiros'],['notas','Notas']];
 const EF=Object.fromEntries(ALVOS),PMC=[1,3,6,10,15];
@@ -684,14 +764,14 @@ const FB={
 atributos:c=>`<section class="card"><h2>Atributos</h2><div class="at6">${ATTRS.map(a=>`<div><small>${a}</small><b data-o="f:${a}"></b></div>`).join('')}</div></section>`,
 vida:c=>`<section class="card"><div class="vm">${[['pv','Vida'],['pm','Mana']].map(([k,l])=>`<div class="res ${k}"><h2>${l}</h2>
     <div class="rv"><input type="number" data-n="1" data-p="${k}.atual" value="${c[k].atual}" aria-label="${l} atual"><span>de <b data-o="${k}max"></b> <small data-o="${k}mm"></small></span></div>
-    <progress data-pg="${k}"></progress>
-    <div class="adj"><button data-a="adj" data-k="${k}" data-d="-5">−5</button><button data-a="adj" data-k="${k}" data-d="-1">−1</button><button data-a="adj" data-k="${k}" data-d="1">+1</button><button data-a="adj" data-k="${k}" data-d="5">+5</button></div>
-    <div class="tmp"><h3 class="sub">Temporária</h3><div class="rv"><input type="number" data-n="1" data-p="${k}.temp" value="${c[k].temp}" aria-label="${l} temporária"><span data-o="${k}tm"></span></div>
-    <div class="adj">${[-5,-1,1,5].map(d=>`<button data-a="adj" data-k="${k}" data-f="temp" data-d="${d}">${d<0?'−':'+'}${Math.abs(d)}</button>`).join('')}</div></div></div>`).join('')}</div></section>`,
+    <div class="rbar" data-rb="${k}" role="slider" tabindex="0" aria-label="${l} atual: toque ou arraste para mudar" aria-valuemin="0"><i class="rf"></i><i class="rt"></i><span class="rk"></span></div>
+    <p class="rhint">Toque ou arraste a barra. No teclado, setas mudam 1 e Page Up/Down mudam 5.</p>
+    <div class="tmp"><label>Temporária<input type="number" min="0" data-n="1" data-p="${k}.temp" value="${c[k].temp}" aria-label="${l} temporária"></label><span data-o="${k}tm"></span></div></div>`).join('')}</div></section>`,
 defesa:c=>`<section class="card"><div class="row s"><div><label>Defesa</label><div class="out" data-o="def"></div></div><div><label>Deslocamento</label><div class="out" data-o="desloc"></div></div><div><label>CD das magias</label><div class="out" data-o="cd"></div></div><div><label>Penalidade de armadura</label><div class="out" data-o="pen"></div></div></div>${(()=>{const t=[c.arm.nome&&c.arm.nome+' (+'+(+c.arm.bonus||0)+')',c.esc.nome&&c.esc.nome+' (+'+(+c.esc.bonus||0)+')'].filter(Boolean).join(', ');return t?`<p class="hint" style="margin:10px 0 0">${esc(t)}</p>`:''})()}</section>`,
 resist:c=>`<section class="card"><h2>Resistências</h2>${c.res.filter(r=>r.tipo||+r.rd||r.imune||r.vuln).map(r=>`<div class="mrow"><div><b>${esc(r.tipo||'Sem tipo')}</b>${r.imune?'<span class="tg">Imune</span>':''}${+r.rd?`<span class="tg">RD ${+r.rd}</span>`:''}${r.vuln?'<span class="tg bad">Vulnerável</span>':''}${r.origem?`<br><small>${esc(r.origem)}</small>`:''}</div></div>`).join('')||'<p class="hint">Nenhuma resistência. Cadastre na aba Básico.</p>'}</section>`,
 macros:c=>{const g=(l,t)=>{const r=mlist(c).filter(x=>x[2]===l);return r.length?`<h3 class="sub">${t}</h3>${r.map(([p,i])=>MB(p,i,l)).join('')}`:''},h=g('poderes','Habilidades e poderes')+g('parceiros','Parceiros');return `<section class="card"><h2>Macros</h2><p class="hint">Toque para ativar ou desativar. Aparecem aqui só os macros que você marcou com “Mostrar na ficha inicial”.</p>${h||'<p class="hint">Nenhum macro de habilidade ou poder na ficha inicial. Marque “Mostrar na ficha inicial” no que tem macro.</p>'}</section>`},
-macrosit:c=>{const r=mlist(c).filter(x=>x[2]==='itens');return `<section class="card"><h2>Macros de equipamentos</h2><p class="hint">Toque para equipar ou guardar. Aparecem aqui só os itens com macro marcados com “Mostrar o macro na ficha inicial”.</p>${r.map(([p,i])=>MB(p,i,'itens')).join('')||'<p class="hint">Nenhum equipamento com macro na ficha inicial.</p>'}</section>`},
+macrosit:c=>{const r=c.itens.map((p,i)=>[p,i]).filter(([p])=>(p.ativo&&(usoOf(p)!=='outro'||p.macro))||p.fixo),lim=calc(c).vest,nv=vestidos(c),ne=c.itens.filter(x=>x.ativo&&usoOf(x)==='empunhado').length;
+  return `<section class="card"><h2>Equipamentos</h2><div class="eqh"><span class="${nv>lim?'bad':''}"><b>${nv}</b> de ${lim} vestidos</span><span><b>${ne}</b> empunhados</span></div><p class="hint">Toque para vestir, equipar ou guardar. Aparecem aqui os itens em uso e os marcados com “Mostrar na ficha inicial”. Itens sem macro só ficam marcados, sem mudar números.</p>${r.map(([p,i])=>MB(p,i,'itens')).join('')||'<p class="hint">Nada equipado. Use os botões Vestir e Equipar na aba Itens.</p>'}</section>`},
 poderes:c=>`<section class="card"><h2>Habilidades e poderes</h2>${c.poderes.filter(p=>p.fixo).sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)).map(p=>row(p,1)).join('')||'<p class="hint">Nada marcado para aparecer aqui. Marque “Mostrar na ficha inicial” nas abas Habilidades ou Poderes.</p>'}</section>`,
 magias:c=>`<section class="card"><h2>Magias</h2>${c.magias.length?[1,2,3,4,5].map(n=>{const m=c.magias.filter(x=>+x.circ===n);return m.length?`<h3 class="sub">${n}º círculo, ${PMC[n-1]} PM</h3>${m.map(x=>spellRow(x,'ficha')).join('')}`:''}).join(''):'<p class="hint">Nenhuma magia ainda. Adicione na aba Magias.</p>'}</section>`,
 acoes:c=>`<section class="card"><h2>Ações de combate</h2>${c.acoes.map((a,i)=>`<div class="act"><div><b>${esc(a.nome||'Sem nome')}</b><br><small>${esc(a.tipo)}, <span data-o="ac:${i}:sk"></span></small></div><div><label>Ataque</label><b class="v" data-o="ac:${i}:atq"></b></div><div><label>Dano</label><b class="v" data-o="ac:${i}:dano"></b></div><div><label>Crítico</label><span>${esc(a.crit||'—')}</span></div><div><label>Tipo</label><span>${esc(a.tdano||'—')}</span></div><div><label>Alcance</label><span>${esc(a.alc||'—')}</span></div>${(a.macros||[]).length?`<div class="ams">${a.macros.map((m0,j)=>{const m=rm(c,m0);return `<button class="${m.ativo?'pri':''}" data-a="togam" data-l="acoes" data-pi="${i}" data-mi="${j}" aria-pressed="${!!m.ativo}">${esc(m.nome||'Bônus')} <small>${esc(amr(m))}</small></button>`}).join('')}</div>`:''}${a.obs?`<p class="hint obs">${esc(a.obs)}</p>`:''}</div>`).join('')||'<p class="hint">Nenhuma ação ainda. Cadastre na aba Combate.</p>'}</section>`,
@@ -709,15 +789,30 @@ const pwPane=(c,cats,t,h,top)=>{const multi=cats.length>1,all=c.poderes.map((p,i
   ${all.length?groups.map(([k,l])=>`${multi&&!f?`<h3 class="pwg"><span>${k}</span><small>${l.length}</small></h3>`:''}<div class="pwl">${l.map(([p,i])=>p.id===S.ed?card('poderes',p,i):row(p,0,i)).join('')}</div>`).join(''):`<p class="pwe">${multi?'Nenhum poder ainda. Escolha no A-Tormenta ou escreva à mão.':'Nenhuma habilidade ainda.'}</p>`}
   </section>`};
 const obrigBox=c=>`<section class="card"><h2>${c.divindade?'Devoto de '+esc(c.divindade):'Divindade'}</h2><label>Obrigações &amp; Restrições<textarea data-p="obrig" rows="3" placeholder="Obrigações e restrições da sua divindade">${esc(c.obrig)}</textarea></label></section>`;
-const ITOP=c=>`<section class="card"><div class="bar" style="margin-bottom:12px"><button class="${S.itab==='tib'?'':'pri'}" data-a="itab" data-v="itens">Itens</button><button class="${S.itab==='tib'?'pri':''}" data-a="itab" data-v="tib">Tibares</button></div><div class="row s"><div><label>Espaço usado</label><b class="out" data-o="esp"></b></div><div><label>Tibares</label><b class="out" data-o="tib"></b></div></div></section>`;
+const ITOP=c=>`<section class="card"><div class="bar" style="margin-bottom:12px"><button class="${S.itab==='tib'?'':'pri'}" data-a="itab" data-v="itens">Itens</button><button class="${S.itab==='tib'?'pri':''}" data-a="itab" data-v="tib">Tibares</button></div><div class="row s"><div><label>Espaço usado</label><b class="out" data-o="esp"></b></div><div><label>Tibares</label><b class="out" data-o="tib"></b></div><div><label>Itens vestidos</label><b class="out${vestidos(c)>calc(c).vest?' bad':''}">${vestidos(c)} de ${calc(c).vest}</b></div></div></section>`;
 const TIB=c=>{const f=S.tf||(S.tf={desc:'',v:''}),L=c.tib.map((e,i)=>[e,i]).reverse(),ver=S.tibAll?L:L.slice(0,8);return `<section class="card"><h2>Tibares (T$)</h2><div class="row s"><div><label>Saldo</label><b class="out" data-o="tib"></b></div></div><p class="hint">Se o valor veio em cobre (TC), coloque em centavos; se veio em ouro (TO), coloque vezes 10.</p>
   <h3 class="sub">Adicionar ou tirar</h3><div class="tbf"><label>Descrição<input data-tf="desc" value="${esc(f.desc)}" placeholder="Opcional: loot, compra, pagamento"></label><label>Valor (T$)<input type="number" step="any" min="0" data-tf="v" value="${esc(f.v)}"></label><button class="pri" data-a="tibadd">Adicionar</button><button data-a="tibsub">Tirar</button></div>
   <h3 class="sub">Histórico${L.length?` (${L.length})`:''}</h3>${ver.map(([e,i])=>{const n=(+e.ganho||0)-(+e.gasto||0);return `<div class="tbl"><span class="${n<0?'neg':'pos'}">${n<0?'−':'+'}${Math.abs(n)}</span><span class="td">${esc(e.desc||'Sem descrição')}</span><button class="ghost" data-a="tibdel" data-pi="${i}" aria-label="Apagar lançamento">×</button></div>`}).join('')||'<p class="hint">Nenhum lançamento ainda.</p>'}${L.length>8?`<div class="bar" style="margin-top:8px"><button class="ghost" data-a="tibmore">${S.tibAll?'Mostrar só os últimos 8':'Ver tudo'}</button></div>`:''}</section>`};
 const efsTxt=p=>p.efs.map(e=>(EF[e.alvo]||e.alvo)+' '+sg(+e.valor||0)).join(', ')||'sem efeitos';
 const chips=(d,k,sel)=>`<span class="chips">${ATTRS.map(x=>`<label class="chp"><input type="checkbox" ${d} data-k="${k}" data-v="${x}"${(sel||[]).includes(x)?' checked':''}> ${x}</label>`).join('')}</span>`;
 const macEd=(d,p)=>`<label class="chk"><input type="checkbox" data-a="tmacro" ${d} ${p.macro?'checked':''}> Tem macro: altera a ficha enquanto estiver ativo</label>${p.macro?`<label class="chk"><input type="checkbox" data-a="tfix" ${d} ${p.fixo?'checked':''}> Mostrar o macro na ficha inicial</label>${p.efs.map((e,j)=>`<div class="ef"><select ${d} data-ei="${j}" data-k="alvo">${alvos(e.alvo)}</select><input type="number" ${d} data-ei="${j}" data-k="valor" value="${e.valor}" aria-label="Valor do efeito"><button class="ghost" data-a="dele" ${d} data-ei="${j}" aria-label="Remover efeito">×</button></div>`).join('')}<div class="bar"><button data-a="adde" ${d}>Adicionar efeito</button><button class="${p.ativo?'pri':''}" data-a="togp" ${d}>${p.ativo?'Ativo':'Ativar'}</button></div>`:''}`;
-const MB=(p,i,l)=>{const cu=fe(p,'gpm');return `<div class="mac${p.ativo?' on':''}"><button class="mt" data-a="togp" data-l="${l}" data-pi="${i}" aria-pressed="${!!p.ativo}"><span class="mn"><b>${esc(p.nome||'Sem nome')}</b><small>${esc(l==='parceiros'?PARC[i]:p.cat)}</small><span>${esc(p.efs.filter(e=>e.alvo!=='gpm').map(e=>(EF[e.alvo]||e.alvo)+' '+sg(+e.valor||0)).join(', ')||(cu>0?'Só gasta mana':'Sem efeitos'))}</span></span><span class="st">${p.ativo?(l==='itens'?'Equipado':'Ativo'):(l==='itens'?'Guardado':'Inativo')}</span></button>${cu>0?`<button class="gst" data-a="gastar" data-l="${l}" data-pi="${i}" title="Desconta ${cu} PM sem ligar nem desligar o macro">Gastar ${cu} PM</button>`:''}</div>`};
-const rowI=(p,i)=>`<details class="spl" data-sid="${p.id}"${OP[p.id]?' open':''}><summary><span class="spn">${esc(p.nome||'Sem nome')}</span><small>${esc([(+p.espaco||0)+' esp.',p.macro?(p.ativo?'equipado':'macro'):''].filter(Boolean).join(', '))}</small><span class="qs"><button data-a="iq" data-d="-1" data-pi="${i}" aria-label="Diminuir quantidade de ${esc(p.nome||'item')}">−</button><b aria-label="Quantidade">${+p.qnt||0}</b><button data-a="iq" data-d="1" data-pi="${i}" aria-label="Aumentar quantidade de ${esc(p.nome||'item')}">+</button></span></summary><div class="spb"><dl class="spm"><div><dt>Espaço</dt><dd>${(+p.espaco||0)*(+p.qnt||0)}</dd></div>${p.valor?`<div><dt>Valor</dt><dd>${esc(p.valor)}</dd></div>`:''}</dl>${p.efeito?`<p class="spd">${esc(p.efeito)}</p>`:'<p class="hint">Sem descrição.</p>'}${p.macro?`<p class="hint">Macro: ${esc(efsTxt(p))}</p>`:''}<div class="bar">${p.macro?`<button class="${p.ativo?'pri':''}" data-a="togp" data-l="itens" data-pi="${i}">${p.ativo?'Equipado':'Equipar'}</button>`:''}<button data-a="edp" data-id="${p.id}">Editar</button></div></div></details>`;
+const MB=(p,i,l)=>{const cu=fe(p,'gpm');return `<div class="mac${p.ativo?' on':''}"><button class="mt" data-a="togp" data-l="${l}" data-pi="${i}" aria-pressed="${!!p.ativo}"><span class="mn"><b>${esc(p.nome||'Sem nome')}</b><small>${esc(l==='parceiros'?PARC[i]:p.cat)}</small><span>${esc(l==='itens'&&!p.macro?'Sem macro':p.efs.filter(e=>e.alvo!=='gpm').map(e=>(EF[e.alvo]||e.alvo)+' '+sg(+e.valor||0)).join(', ')||(cu>0?'Só gasta mana':'Sem efeitos'))}</span></span><span class="st">${p.ativo?(l==='itens'?USOL[usoOf(p)]:'Ativo'):(l==='itens'?'Guardado':'Inativo')}</span></button>${cu>0?`<button class="mgst" data-a="gastar" data-l="${l}" data-pi="${i}" title="Desconta ${cu} PM sem ligar nem desligar o macro" aria-label="Gastar ${cu} PM de ${esc(p.nome||'macro')}"><i aria-hidden="true">◆</i><span>Gastar</span><b>${cu} PM</b></button>`:''}</div>`};
+// ---- Equipar sem macro. Itens vestidos: até 4 (mais o que os macros de “Limite de itens vestidos” somarem).
+const USOS=[['vestido','Vestido (conta no limite de 4)'],['empunhado','Empunhado'],['armadura','Armadura ou escudo'],['outro','Não se equipa / não conta']];
+const usoOf=p=>p.uso||(p.cat==='Vestuário'||p.cat==='Itens mágicos'?'vestido':p.cat==='Armaduras e escudos'?'armadura':['Armas','Esotéricos','Ferramentas','Instrumentos musicais'].includes(p.cat)?'empunhado':'outro');
+const USOL={vestido:'Vestido',empunhado:'Empunhado',armadura:'Vestido',outro:'Em uso'};
+const vestidos=c=>c.itens.filter(x=>x.ativo&&usoOf(x)==='vestido').length;
+const armSlot=p=>p.arm?(p.arm.esc?'esc':'arm'):/escudo/i.test(p.nome)?'esc':'arm';
+function eqToggle(c,p){const u=usoOf(p);
+  if(p.ativo){p.ativo=false;if(u==='armadura'){const al=armSlot(p);if(c[al]&&nrm(c[al].nome)===nrm(p.nome))c[al]={nome:'',bonus:0,pen:0}}return}
+  if(u==='vestido'){const lim=calc(c).vest;if(vestidos(c)>=lim){toast('Limite de '+lim+' itens vestidos. Tire outro antes, ou some o limite com um macro de “Limite de itens vestidos”.');return}}
+  if(u==='armadura'){const al=armSlot(p);c.itens.forEach(x=>{if(x!==p&&x.ativo&&usoOf(x)==='armadura'&&armSlot(x)===al)x.ativo=false});if(p.arm)c[al]={nome:p.nome,bonus:+p.arm.bonus||0,pen:+p.arm.pen||0};else c[al]={...c[al],nome:p.nome}}
+  p.ativo=true;p.fixo=true}
+const eqBtn=(p,i)=>{const u=usoOf(p);if(u==='outro'&&!p.macro)return '';return `<button class="eqb${p.ativo?' on':''}" data-a="togp" data-l="itens" data-pi="${i}" aria-pressed="${!!p.ativo}" title="${p.ativo?'Tirar':'Equipar'}">${p.ativo?'✓ '+USOL[u]:u==='vestido'||u==='armadura'?'Vestir':'Equipar'}</button>`};
+const EQUIP=c=>{const on=c.itens.map((p,i)=>[p,i]).filter(([p])=>p.ativo&&(usoOf(p)!=='outro'||p.macro)),lim=calc(c).vest,nv=vestidos(c);
+  const grp=(u,t)=>{const L=on.filter(([p])=>usoOf(p)===u);return L.length?`<div class="eqg"><small>${t}</small><div class="chips">${L.map(([p,i])=>`<button class="eqp" data-a="togp" data-l="itens" data-pi="${i}" title="Tirar ${esc(p.nome)}">${esc(p.nome)} <span aria-hidden="true">×</span></button>`).join('')}</div></div>`:''};
+  return `<div class="eqh"><span class="${nv>lim?'bad':''}"><b>${nv}</b> de ${lim} vestidos</span><span><b>${on.filter(([p])=>usoOf(p)==='empunhado').length}</b> empunhados</span></div>${grp('armadura','Armadura e escudo')}${grp('vestido','Vestidos')}${grp('empunhado','Empunhados')}${grp('outro','Outros com macro')}${on.length?'':'<p class="hint">Nada equipado. Use os botões Vestir e Equipar na aba Itens.</p>'}`};
+const rowI=(p,i)=>`<details class="spl" data-sid="${p.id}"${OP[p.id]?' open':''}><summary><span class="spn">${esc(p.nome||'Sem nome')}</span><small>${esc([(+p.espaco||0)+' esp.',melTag(p),p.macro?(p.ativo?'equipado':'macro'):''].filter(Boolean).join(', '))}</small>${eqBtn(p,i)}<span class="qs"><button data-a="iq" data-d="-1" data-pi="${i}" aria-label="Diminuir quantidade de ${esc(p.nome||'item')}">−</button><b aria-label="Quantidade">${+p.qnt||0}</b><button data-a="iq" data-d="1" data-pi="${i}" aria-label="Aumentar quantidade de ${esc(p.nome||'item')}">+</button></span></summary><div class="spb"><dl class="spm"><div><dt>Espaço</dt><dd>${(+p.espaco||0)*(+p.qnt||0)}</dd></div>${p.valor?`<div><dt>Valor</dt><dd>${esc(p.valor)}</dd></div>`:''}</dl>${p.efeito?`<p class="spd">${esc(p.efeito)}</p>`:'<p class="hint">Sem descrição.</p>'}${melRead(p)}${p.macro?`<p class="hint">Macro: ${esc(efsTxt(p))}</p>`:''}<div class="bar"><button data-a="edp" data-id="${p.id}">Editar</button></div></div></details>`;
 const magEd=(m,l,i)=>{const d=`data-l="${l}" data-pi="${i}"`,dm=l==='dm';return `<article class="pw"><div class="pwh"><input ${d} data-k="nome" placeholder="Nome da magia" value="${esc(m.nome)}">${dm?'':`<button class="ghost" data-a="delp" ${d}>Remover</button>`}</div>
     <label>Link da magia no A-Tormenta<span class="urlrow"><input ${d} data-k="url" placeholder="https://a-tormenta.vercel.app/magias#nome-da-magia" value="${esc(m.url)}"><button data-a="pull" ${d}>Puxar do link</button></span></label>
     ${S.st&&S.st[m.id]?`<p class="hint st">${esc(S.st[m.id])}</p>`:''}
@@ -766,7 +861,7 @@ basico:c=>`
 pericias:c=>`<section class="card"><h2>Perícias</h2><p class="hint">Metade do nível: <b data-o="meio"></b>. Bônus de treino: <b data-o="trein"></b>. Perícias que só treinados usam aparecem com traço até você marcar o treino. Se algum poder permitir usar outro atributo em uma perícia, troque na lista ao lado do nome.</p>
   <div class="sks">${SK.map(([nm,a,f])=>`<div class="sk"><input type="checkbox" data-p="pericias.${nm}.t" ${get(c,'pericias.'+nm+'.t')?'checked':''} aria-label="Treinada: ${nm}"><span>${nm}${f.includes('T')?' *':''}${f.includes('A')?' -':''}</span><select data-p="pericias.${nm}.a" aria-label="Atributo de ${nm}">${opts(ATTRS,get(c,'pericias.'+nm+'.a')||a)}</select><b data-o="s:${nm}"></b><input type="number" data-n="1" data-p="pericias.${nm}.o" value="${get(c,'pericias.'+nm+'.o')||0}" aria-label="Outros bônus: ${nm}"></div>`).join('')}</div>
   <p class="hint">* só treinada. - sofre a penalidade de armadura. A última coluna são outros bônus fixos.</p></section>`,
-poderes:c=>pwPane(c,CATS.filter(k=>k!=='Habilidades de classe'),'Poderes',podHint(c),`<button class="pri" data-a="pkp">Escolher no A-Tormenta</button>`)+obrigBox(c),
+poderes:c=>pwPane(c,CATS.filter(k=>k!=='Habilidades de classe'),'Poderes',podHint(c),`<button class="pri" data-a="pkp">Escolher no A-Tormenta</button><button data-a="pkcomp">Complicações</button>`)+obrigBox(c),
 combate:c=>`<section class="card"><h2>Ações de combate</h2><p class="hint">O teste de ataque é automático: 1d20 + Luta (corpo a corpo) ou Pontaria (à distância e arremesso). No corpo a corpo e no arremesso o dano soma a Força; disparo não soma. Você só informa os dados e os bônus. Para poderes que trocam o atributo, use “trocar”; para somar mais de um atributo, marque “Somar ao ataque” ou “Somar ao dano”. Toque em Adicionar ação, preencha e toque em Adicionar à lista. Depois, toque no nome para ler ou em Editar para mudar.</p>${S.dao?acEd(c,S.da,'da',0):`<div class="bar"><button class="pri" data-a="dao">Adicionar ação</button>${String(S.da.nome).trim()?'<span class="hint" style="align-self:center;margin:0">Rascunho guardado</span>':''}</div>`}${c.acoes.length?`<h3 class="sub">Adicionadas (${c.acoes.length})</h3>`:''}${c.acoes.map((a,i)=>a.id===S.ed?acEd(c,a,'acoes',i):rowA(a,i)).join('')}</section>`,
 magias:c=>`<section class="card"><h2>CD das magias</h2><div class="row s"><label>Atributo<select data-p="cd.atrib">${opts(ATTRS,c.cd.atrib)}</select></label>${inp(c,'cd.outros','Outras fontes','number')}<div><label>CD</label><div class="out" data-o="cd"></div></div></div><p class="hint">CD = 10 + metade do nível + modificador do atributo + outras fontes.</p></section>
   <section class="card"><h2>Magias</h2><p class="hint">Toque em Escolher magia no A-Tormenta para ver as que sua classe pode lançar (ou todas) e adicionar com um toque, já com os aprimoramentos. Se preferir, escreva à mão. Depois, toque no nome para ler ou em Editar para mudar.</p>
@@ -788,7 +883,7 @@ macros:c=>{const row=(p,i,l,sub)=>`<div class="mrow"><button class="${p.ativo?'p
  return `<section class="card"><h2>Todos os macros</h2><p class="hint">Veja e ligue ou desligue todos os macros num só lugar. Eles continuam sendo criados e editados nas abas de origem.</p>${P+I+R+A||'<p class="hint">Nenhum macro criado ainda.</p>'}</section>`},
 notas:c=>`<section class="card"><h2>Anotações</h2><textarea data-p="notas" rows="12" placeholder="Dinheiro, história, aliados">${esc(c.notas)}</textarea></section>`
 };
-const injGastar=c=>document.querySelectorAll('[data-a=togp]').forEach(b=>{if(b.closest('.mac'))return;const p=(LS(c,b.dataset.l)||[])[b.dataset.pi];if(!p||!p.efs)return;const cu=fe(p,'gpm');if(cu>0)b.insertAdjacentHTML('afterend',`<button class="gst" data-a="gastar" data-l="${b.dataset.l}" data-pi="${b.dataset.pi}">Gastar ${cu} PM</button>`)});
+const injGastar=c=>document.querySelectorAll('[data-a=togp]').forEach(b=>{if(b.closest('.mac'))return;const p=(LS(c,b.dataset.l)||[])[b.dataset.pi];if(!p||!p.efs)return;const cu=fe(p,'gpm');if(cu>0)b.insertAdjacentHTML('afterend',`<button class="mgst inl" data-a="gastar" data-l="${b.dataset.l}" data-pi="${b.dataset.pi}" title="Desconta ${cu} PM sem ligar nem desligar o macro"><i aria-hidden="true">◆</i><span>Gastar</span><b>${cu} PM</b></button>`)});
 function sheet(){
   const c=C();if(!c)return home();const y=scrollY;crumb(c);
   $('#app').innerHTML=`<header><button class="ghost" data-a="home">‹ Personagens</button><div class="bar"><button data-a="exp">Baixar esta ficha</button></div></header>
@@ -831,13 +926,18 @@ document.addEventListener('click',e=>{
   else if(a==='addc'){c.classes.push({nome:'',ref:'',niveis:1,pvIni:0,pvNivel:0,pmNivel:0});save();sheet()}
   else if(a==='delc'){if(c.classes.length>1){c.classes.splice(+t.dataset.ci,1);save();sheet()}}
   else if(a==='delp'){L.splice(+t.dataset.pi,1);S.ed=null;save();sheet()}
-  else if(a==='tmacro'){p.macro=t.checked;if(p.macro&&!p.efs.length)p.efs.push({alvo:'defesa',valor:0});if(!p.macro)p.ativo=false;save();sheet()}
+  else if(a==='tmacro'){p.macro=t.checked;if(p.macro&&!p.efs.length)p.efs.push({alvo:'defesa',valor:0});if(!p.macro&&t.dataset.l!=='itens')p.ativo=false;save();sheet()}
   else if(a==='pullm'){const sl=document.querySelector('[data-pull="'+t.dataset.pi+'"]'),src=sl&&[...c.poderes,...c.itens].find(x=>x.id===sl.value);if(!src||p.macros.some(m=>m.src===src.id))return;p.macros.push({id:uid(),nome:src.nome,atq:fe(src,'ataque'),dano:fe(src,'dano'),dados:'',ativo:false,src:src.id});save();sheet()}
   else if(a==='addam'){p.macros.push({id:uid(),nome:'',atq:0,dano:0,dados:'',ativo:false});save();sheet()}
   else if(a==='delam'){p.macros.splice(+t.dataset.mi,1);save();sheet()}
   else if(a==='togam'){const m=p.macros[+t.dataset.mi];m.ativo=!m.ativo;save();sheet()}
   else if(a==='dio'){const k=+t.dataset.pi;S.dio[k]=!S.dio[k];sheet();if(S.dio[k]){const n=document.querySelector('[data-l=di][data-pi="'+k+'"][data-k=nome]');if(n)n.focus()}}
-  else if(a==='addi'){const k=+t.dataset.pi,d=S.di[k];if(!String(d.nome).trim()&&!String(d.efeito).trim()){toast('Escreva o nome ou a descrição antes de adicionar.');return}c.itens.push({...d,id:uid(),ativo:false,efs:d.efs.map(e=>({...e}))});S.di[k]=fixM({cat:d.cat,espaco:1,qnt:1,valor:''});S.dio[k]=false;save();sheet();toast('Item adicionado à lista.')}
+  else if(a==='addi'){const k=+t.dataset.pi,d=S.di[k];if(!String(d.nome).trim()&&!String(d.efeito).trim()){toast('Escreva o nome ou a descrição antes de adicionar.');return}
+    const {_pk,_acao,_acaoOn,_vestir,...rest}=d,novo={...rest,id:uid(),ativo:false,efs:d.efs.map(e=>({...e}))};c.itens.push(novo);let extra='';
+    if(_acao&&_acaoOn){c.acoes.push({..._acao,nome:novo.nome||_acao.nome});extra+=', com ação de combate'}
+    if(_vestir){eqToggle(c,novo);if(novo.ativo)extra+=', vestido'}
+    S.di[k]=fixM({cat:d.cat,espaco:1,qnt:1,valor:''});S.dio[k]=false;save();sheet();toast((novo.nome||'Item')+' adicionado ao inventário'+extra+'.')}
+  else if(a==='dicancel'){const k=+t.dataset.pi;S.di[k]=fixM({cat:S.di[k].cat,espaco:1,qnt:1,valor:''});S.dio[k]=false;sheet()}
   else if(a==='dmo'){S.dmo=!S.dmo;sheet();if(S.dmo){const n=document.querySelector('[data-l=dm][data-k=nome]');if(n)n.focus()}}
   else if(a==='addmg'){if(!String(S.dm.nome).trim()&&!String(S.dm.url).trim()){toast('Escreva o nome ou cole o link da magia antes de adicionar.');return}c.magias.push({...S.dm,id:uid()});S.dm=novaMagia();S.dmo=false;save();sheet();toast('Magia adicionada à lista.')}
   else if(a==='usar'){S.uso={id:t.dataset.id,n:{}};OP[t.dataset.id]=true;sheet()}
@@ -859,7 +959,7 @@ document.addEventListener('click',e=>{
   else if(a==='dro'){const k=+t.dataset.pi;S.dro[k]=!S.dro[k];sheet();if(S.dro[k]){const n=document.querySelector('[data-l=dr][data-pi="'+k+'"][data-k=nome]');if(n)n.focus()}}
   else if(a==='edp'){S.ed=t.dataset.id;sheet()}
   else if(a==='done'){S.ed=null;save();sheet()}
-  else if(a==='togp'){p.ativo=!p.ativo;save();sheet()}
+  else if(a==='togp'){e.preventDefault();if(t.dataset.l==='itens')eqToggle(c,p);else p.ativo=!p.ativo;save();sheet()}
   else if(a==='gastar'){const cu=fe(p,'gpm');if(!(cu>0))return;const lim=calc(c).lim,pm=+c.pm.atual||0;if(cu>lim){toast('Passa do limite de PM por uso ('+lim+').');return}if(cu>pm){toast('PM atual insuficiente: precisa de '+cu+' PM.');return}c.pm.atual=pm-cu;save();sheet();toast('−'+cu+' PM')}
   else if(a==='led'){ED=!ED;sheet()}
   else if(a==='lup'||a==='ldn'){const i=c.layout.findIndex(l=>l.id===t.dataset.id),j=a==='lup'?i-1:i+1;if(i>=0&&j>=0&&j<c.layout.length){[c.layout[i],c.layout[j]]=[c.layout[j],c.layout[i]];save();sheet()}}
@@ -876,6 +976,9 @@ document.addEventListener('click',e=>{
   else if(a==='pkm'){pkOpen('magia')}
   else if(a==='pko'){pkOpen('origem')}
   else if(a==='pki'){pkOpen('item')}
+  else if(a==='pkcomp'){pkOpen('compl')}
+  else if(a==='pkmel'){pkOpen('melh',{ii:+t.dataset.pi})}
+  else if(a==='delmel'){const it=c.itens[+t.dataset.pi];if(it&&it.melh){const antes=it.melh.slice();it.melh.splice(+t.dataset.mi,1);melNome(it,antes);save();sheet()}}
   else if(a==='synch'){if(!online()){toast('Abra a ficha pelo A-Tormenta para receber as habilidades.');return}syncHab(c)}
   else if(a==='ifl'){S.ifl=t.dataset.v;sheet()}
   else if(a==='sug'){const al=t.dataset.alvo,v=+t.dataset.valor;p.macro=true;p.efs=p.efs.filter(x=>!(x.alvo==='defesa'&&!+x.valor));if(!p.efs.some(x=>x.alvo===al))p.efs.push({alvo:al,valor:v});save();sheet()}
@@ -920,7 +1023,7 @@ $('#tt').addEventListener('click',()=>{const n=luz()?'dark':'light';document.doc
 // Tudo que vem do A-Tormenta preenche os mesmos campos da ficha, que continuam editáveis.
 const API={};
 const online=()=>/^https?:/.test(location.protocol);
-const KEEP={poderes:'__P',magias:'__M',origens:'__O',itens:'__I',racas:'__R',deuses:'__D',classes:'_cls'};
+const KEEP={complicacoes:'__C',poderes:'__P',magias:'__M',origens:'__O',itens:'__I',racas:'__R',deuses:'__D',classes:'_cls'};
 function dados(p){if(!online())return Promise.reject(new Error('offline'));return API[p]||(API[p]=fetch('/api/ficha/'+p).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(r=>{API[KEEP[p]]=r;return r}).catch(e=>{delete API[p];throw e}))}
 const nrm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const SKN=Object.fromEntries(SK.map(s=>[nrm(s[0]),s[0]]));
@@ -969,7 +1072,7 @@ function sugMacro(txt){
   if((m=/(?:gastar|gasta|pagar|custo de)\s+(\d+)\s+PM/i.exec(t)))add('gpm',+m[1]);
   return out.slice(0,8);
 }
-const sugBox=(l,i,p)=>{const s=sugMacro(p.efeito).filter(x=>!p.efs.some(e=>e.alvo===x.alvo&&+e.valor===+x.valor));return s.length?`<div class="sug"><small>Sugestões de macro lidas no texto. Toque para usar:</small><span>${s.map(x=>`<button class="ghost" data-a="sug" data-l="${l}" data-pi="${i}" data-alvo="${esc(x.alvo)}" data-valor="${x.valor}">${esc((EF[x.alvo]||x.alvo).replace(/^Perícia: /,''))} ${x.alvo==='gpm'?x.valor+' PM':sg(x.valor)}</button>`).join('')}</span></div>`:''};
+const sugBox=(l,i,p)=>{const s=sugMacro([p.efeito,...(p.melh||[]).map(m=>m.efeito)].join('\n')).filter(x=>!p.efs.some(e=>e.alvo===x.alvo&&+e.valor===+x.valor));return s.length?`<div class="sug"><small>Sugestões de macro lidas no texto. Toque para usar:</small><span>${s.map(x=>`<button class="ghost" data-a="sug" data-l="${l}" data-pi="${i}" data-alvo="${esc(x.alvo)}" data-valor="${x.valor}">${esc((EF[x.alvo]||x.alvo).replace(/^Perícia: /,''))} ${x.alvo==='gpm'?x.valor+' PM':sg(x.valor)}</button>`).join('')}</span></div>`:''};
 
 // ==== Calculadora de atributos (Tormenta20 Jogo do Ano) ====
 // Pontos: começam em 0, 10 pontos; custo -1=+1 ponto, 0=0, 1=1, 2=2, 3=4, 4=7.
@@ -1044,8 +1147,8 @@ const clsInfo=c=>{const k=c.classes[0],d=clsOf(k);if(!d)return '';const man=d.sk
 const podHint=c=>{const n=slots(c),pc=c.poderes.filter(p=>p.cat==='Poderes de classe').length;return 'Toque no nome para ler, ativar o macro ou editar.'+(n?` Até o seu nível, suas classes dão <b>${n}</b> escolha(s) de poder (cada uma pode virar um poder geral). Você tem ${pc} de classe.`:'')};
 
 // ==== Seletor (janela por cima da ficha) ====
-const NEED={classe:['classes'],raca:['racas'],origem:['origens','poderes'],deus:['deuses','poderes'],poder:['classes','poderes','deuses'],magia:['classes','magias'],item:['itens']};
-const PKT={classe:'Escolher classe',raca:'Escolher raça',origem:'Escolher origem',deus:'Escolher divindade',poder:'Escolher poder',magia:'Escolher magia',item:'Adicionar item'};
+const NEED={compl:['complicacoes','classes'],melh:['itens'],classe:['classes'],raca:['racas'],origem:['origens','poderes'],deus:['deuses','poderes'],poder:['classes','poderes','deuses'],magia:['classes','magias'],item:['itens']};
+const PKT={compl:'Complicações',melh:'Melhorias e encantos',classe:'Escolher classe',raca:'Escolher raça',origem:'Escolher origem',deus:'Escolher divindade',poder:'Escolher poder',magia:'Escolher magia',item:'Adicionar item'};
 const GAL=['classe','raca','origem','deus'];
 function pkOpen(kind,extra){S.pk={kind,q:'',loading:true,full:{},...extra};pkRender();
   Promise.all(NEED[kind].map(dados)).then(()=>{if(!S.pk)return;S.pk.loading=false;pkInit();pkRender()}).catch(()=>{if(!S.pk)return;S.pk.loading=false;S.pk.erro=online()?'Não foi possível carregar os dados do A-Tormenta. Tente de novo em instantes.':'Para escolher na galeria, abra a ficha pelo A-Tormenta (a-tormenta.vercel.app/fichas-t20.html). Aberta direto do computador, ela não consegue ler os dados.';pkRender()});
@@ -1053,6 +1156,8 @@ function pkOpen(kind,extra){S.pk={kind,q:'',loading:true,full:{},...extra};pkRen
 function pkInit(){const c=C(),k=S.pk;
   if(k.kind==='poder'){const mine=[...new Set(c.classes.map(clsOf).filter(Boolean).map(d=>d.powersSlug).filter(Boolean))],d=deusOf(c);k.mine=mine;k.deus=d&&deusPow(d).length?d:null;k.g=k.g||mine[0]||(k.deus?'deus':'g:gerais')}
   if(k.kind==='magia'){const cap=spellCaps(c);k.m=cap.tipos.size?'classe':'todas';k.c='';k.t=''}
+  if(k.kind==='melh'){k.mt=k.mt||'melhoria';k.serve=true}
+  if(k.kind==='compl'){k.ct=k.ct||(compPrin(c).length&&c.faixa?'idade':'gerais')}
   if(k.kind==='item'){k.acao=true;k.vestir=true;k.cat=k.cat||''}
   if(k.kind==='classe'){k.sync=true;if(k.open){const d=CLS().find(x=>x.name===k.open);if(d)skInit(k,d,c)}}
   if(k.kind==='raca'){k.habs=true}
@@ -1066,14 +1171,35 @@ function pkRender(){const k=S.pk;if(!k)return;const el=$('#pk');el.hidden=false;
 function pkControls(){const k=S.pk,c=C(),q=`<input data-pkq type="search" placeholder="Buscar..." value="${esc(k.q)}" aria-label="Buscar">`;
   if(GAL.includes(k.kind))return k.open?'':q;
   if(k.kind==='poder')return q+pkGroups();
+  if(k.kind==='compl'){const C2=API.__C||{},cl=compClasse(c),ncl=(C2.classe||[]).filter(x=>nrm(x.classe)===nrm(cl)).length,pr=compPrin(c)[0],ni=compIdade(c).length,max=COMP_IDADE[c.faixa]||0;
+    const tab=(v,l,n)=>`<button class="${k.ct===v?'pri':'ghost'}" data-a="pkct" data-v="${v}">${l} <small>${n}</small></button>`;
+    return `${q}<div class="gch">${tab('gerais','Gerais',(C2.gerais||[]).length)}${tab('classe',cl?'De '+esc(cl.toLowerCase()):'Da sua classe',ncl)}${tab('idade','De idade',(C2.idade||[]).length)}</div>
+    ${k.ct==='idade'?`<div class="cfx"><small>Faixa etária do personagem</small><div class="chips">${(C2.faixas||[]).map(f=>`<button class="skc${c.faixa===f.name?' on':''}" data-a="pkfx" data-v="${esc(f.name)}" title="${esc(f.modifiers)}">${esc(f.name)} <small>${esc(f.age)}</small></button>`).join('')}</div>${c.faixa?`<p class="hint">${esc((C2.faixas.find(f=>f.name===c.faixa)||{}).modifiers||'')}. ${max?`Escolha <b>${max}</b> complicação(ões) de idade: <b class="${ni===max?'ok':''}">${ni} de ${max}</b>.`:'Esta faixa não pede complicações de idade.'}</p>`:'<p class="hint">Escolha a faixa: adultos escolhem 1 complicação de idade, maduros 2, velhos 3 e anciões 4 (regra opcional de Heróis de Arton).</p>'}</div>`
+    :`<p class="hint">Você pode ter <b>uma</b> complicação, geral ou da lista da sua classe do 1º nível, e recebe um poder geral extra. ${pr?`Atual: <b>${esc(pr.nome)}</b>. Escolher outra troca a atual.`:''}</p>`}`}
+  if(k.kind==='melh'){const it=c.itens[k.ii];return `${q}<div class="gch"><button class="${k.mt!=='encanto'?'pri':'ghost'}" data-a="pkmt" data-v="melhoria">Melhorias</button><button class="${k.mt==='encanto'?'pri':'ghost'}" data-a="pkmt" data-v="encanto">Encantos</button></div>${it&&(MELT[it.cat]||ENCT[it.cat])?`<label class="chk"><input type="checkbox" data-pkf="serve"${k.serve?' checked':''}> Só as que servem para ${esc(it.cat.toLowerCase())}</label>`:''}<p class="hint">Para: <b>${esc(it?it.nome:'')}</b>${it&&(it.melh||[]).length?` (já tem ${it.melh.length})`:''}.</p>`}
   if(k.kind==='magia'){const cap=spellCaps(c);return `${q}<div class="pkf"><label>Mostrar<select data-pkf="m"><option value="classe"${k.m==='classe'?' selected':''}${cap.tipos.size?'':' disabled'}>O que minha classe lança</option><option value="todas"${k.m==='todas'?' selected':''}>Todas as magias</option></select></label><label>Círculo<select data-pkf="c"><option value="">Todos</option>${[1,2,3,4,5].map(n=>`<option value="${n}"${String(k.c)===String(n)?' selected':''}>${n}º</option>`).join('')}</select></label>${k.m==='todas'?`<label>Tipo<select data-pkf="t"><option value="">Todos</option>${['Arcana','Divina','Universal'].map(t=>`<option${k.t===t?' selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>${k.m==='classe'&&cap.info.length?`<p class="hint">${esc(cap.info.join('. '))}. Algumas classes têm restrições de escola: confira na sua classe.</p>`:''}`}
-  if(k.kind==='item'){const I=API.__I||[],cat=I.find(x=>x.id===k.cat);return `${q}${cat?`<div class="pkf pkcrumb"><button class="ghost" data-a="pkcat" data-v="">‹ Categorias</button><b>${ICON_C[cat.id]||'◆'} ${esc(cat.titulo)}</b></div>`:''}${!cat||cat.id==='armas'?`<label class="chk"><input type="checkbox" data-pkf="acao"${k.acao?' checked':''}> Armas: criar também a ação de combate</label>`:''}${!cat||cat.id==='armaduras'?`<label class="chk"><input type="checkbox" data-pkf="vestir"${k.vestir?' checked':''}> Armaduras e escudos: vestir ao adicionar</label>`:''}`}
+  if(k.kind==='item'){const I=API.__I||[],cat=I.find(x=>x.id===k.cat);return `${q}${cat?`<div class="pkf pkcrumb"><button class="ghost" data-a="pkcat" data-v="">‹ Categorias</button><b>${ICON_C[cat.id]||'◆'} ${esc(cat.titulo)}</b></div>`:''}${!cat||cat.id==='armas'?``:''}${!cat||cat.id==='armaduras'?``:''}`}
   return q;
 }
+// Poderes concedidos: quem concede cada um
+function deusIdx(){if(API._dIdx)return API._dIdx;const m=new Map();DEU().forEach(d=>deusPow(d).forEach(x=>{if(!x.p)return;const L=m.get(x.p.name)||[];if(!L.includes(d.name))L.push(d.name);m.set(x.p.name,L)}));return API._dIdx=m}
+const semDeus=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim();
+const MELT={'Armas':['Arma','Munição'],'Armaduras e escudos':['Armadura','Escudo'],'Esotéricos':['Esotérico'],'Ferramentas':['Ferramenta'],'Vestuário':['Vestuário'],'Equipamento de aventura':['Aventura'],'Instrumentos musicais':['Ferramenta']};
+const ENCT={'Armas':['encantos-armas'],'Armaduras e escudos':['encantos-armaduras'],'Esotéricos':['encantos-esotericos'],'Vestuário':['encantos-acessorios'],'Itens mágicos':['encantos-armas','encantos-armaduras','encantos-esotericos','encantos-acessorios']};
+const ENC_ALL=['encantos-armas','encantos-armaduras','encantos-esotericos','encantos-acessorios'];
+function melPool(k,it){const I=API.__I||[],serve=k.serve;
+  if(k.mt==='encanto'){const ids=serve&&ENCT[it.cat]?ENCT[it.cat]:ENC_ALL;return I.filter(g=>ids.includes(g.id)).flatMap(g=>g.itens.map((x,i)=>({x,g,i})))}
+  const g=I.find(g=>g.id==='melhorias');if(!g)return [];const tipos=MELT[it.cat];
+  return g.itens.map((x,i)=>({x,g,i})).filter(({x})=>!serve||!tipos||/qualquer/i.test(x.extra)||tipos.some(t=>String(x.extra).includes(t)))}
+// ---- Complicações: uma geral ou da classe do 1º nível; as de idade dependem da faixa etária ----
+const COMP_IDADE={Adulto:1,Maduro:2,Velho:3,'Ancião':4};
+const compPrin=c=>c.poderes.filter(p=>String(p.src||'').startsWith('comp:p:'));
+const compIdade=c=>c.poderes.filter(p=>String(p.src||'').startsWith('comp:i:'));
+function compClasse(c){const d=clsOf(c.classes[0]);return d?d.name:(c.classes[0]||{}).nome||''}
 function pkGroups(){const k=S.pk,P=API.__P||{},cls=P.classes||[],ger=P.gerais||[];
   const chip=(v,t,n)=>`<button class="${k.g===v?'pri':'ghost'}" data-a="pkgr" data-v="${esc(v)}">${esc(t)} <small>${n}</small></button>`;
   const others=cls.filter(g=>!k.mine.includes(g.id));
-  return `<div class="gch">${k.mine.map(s=>{const g=cls.find(x=>x.id===s);return g?chip(s,g.nome,g.poderes.length):''}).join('')}${k.deus?chip('deus','Concedidos de '+k.deus.name,deusPow(k.deus).filter(x=>x.p).length):''}${ger.map(g=>chip('g:'+g.id,g.nome,g.poderes.length)).join('')}</div><label class="pkoth">Outras classes<select data-pkf="g"><option value="">Escolha uma classe…</option>${others.map(g=>`<option value="${g.id}"${k.g===g.id?' selected':''}>${esc(g.nome)} (${g.poderes.length})</option>`).join('')}</select></label>`}
+  return `<div class="gch">${k.mine.map(s=>{const g=cls.find(x=>x.id===s);return g?chip(s,g.nome,g.poderes.length):''}).join('')}${k.deus?chip('deus','Concedidos de '+k.deus.name,deusPow(k.deus).filter(x=>x.p).length):''}${ger.map(g=>chip('g:'+g.id,g.nome,g.poderes.length)).join('')}</div><label class="pkoth">Outras classes<select data-pkf="g"><option value="">Escolha uma classe…</option>${others.map(g=>`<option value="${g.id}"${k.g===g.id?' selected':''}>${esc(g.nome)} (${g.poderes.length})</option>`).join('')}</select></label>${k.g==='g:concedidos'?`<label class="pkoth">Divindade<select data-pkf="gd"><option value="">Todas as divindades</option>${DEU().slice().sort((a,b)=>a.name.localeCompare(b.name,'pt')).map(d=>{const n=deusPow(d).filter(x=>x.p).length;return n?`<option value="${esc(d.name)}"${k.gd===d.name?' selected':''}>${esc(d.name)} (${n})</option>`:''}).join('')}</select></label>`:''}`}
 function pkGroup(){const k=S.pk,P=API.__P;if(!P)return null;
   if(k.g==='deus'&&k.deus){const con=P.gerais.find(x=>x.id==='concedidos');return {id:'deus',nome:'Concedidos de '+k.deus.name,cat:'Divindade',url:con.url,poderes:deusPow(k.deus).filter(x=>x.p).map(x=>({...x.p,name:x.nome,full:x.p.name}))}}
   return k.g.startsWith('g:')?P.gerais.find(x=>x.id===k.g.slice(2)):P.classes.find(x=>x.id===k.g)}
@@ -1089,9 +1215,22 @@ function pkList(){const k=S.pk,c=C(),el=$('#pkl');if(!el)return;const q=nrm(k.q)
     h=`<div class="gal${k.kind==='origem'?' noimg':''}"><button class="gc gcus" data-a="pkd" data-id="__custom"><span class="gcp"><span class="ini">✎</span></span><span class="gcr">Personalizada</span><small>Escreva o nome</small></button>${list.map(x=>`<button class="gc${nrm(x.name)===nrm(cur)?' cur':''}" data-a="pkd" data-id="${esc(x.name)}"><span class="gcp">${pic(x.image,k.kind==='origem'?'✦':x.name)}</span><span class="gcr">${esc(x.name)}</span><small>${esc(sub(x))}</small></button>`).join('')}</div>`;
     el.innerHTML=list.length||!q?h:'<p class="hint">Nada encontrado.</p>';return}
   if(k.kind==='poder'){const g=pkGroup();if(!g){el.innerHTML='<p class="hint">Escolha uma lista acima.</p>';return}const lv=lvl(c);
-    const L=rank(g.poderes.filter(p=>match(p.name,p.description,p.prerequisite)),p=>p.name);
-    h=`<p class="hint">${L.length} poder(es) em ${esc(g.nome)}. Ao adicionar, o poder entra em “${esc(g.cat)}”.</p>`+L.map(p=>{const id=g.id+':'+p.name,dentro=has(c.poderes,p.name),nv=(String(p.prerequisite).match(/(\d+)º\s*nível/)||[])[1];
-      return `<article class="pki${dentro?' in':''}"><div class="pkih"><h4>${esc(p.name)}</h4>${dentro?'<span class="pkok">Na ficha</span>':`<button class="pri" data-a="pkpod" data-i="${g.poderes.indexOf(p)}">Adicionar</button>`}</div>${p.prerequisite?`<p class="pkpre"><b>Pré-requisito:</b> ${esc(p.prerequisite)}${nv&&lv<+nv?` <span class="pkwarn">pede ${nv}º nível</span>`:''}</p>`:''}${more(id,p.description)}<p class="pkmeta">${esc(p.origin)}</p></article>`}).join('')}
+    const conc=g.id==='concedidos',dI=conc||g.id==='deus'?deusIdx():null,dsel=conc&&k.gd?DEU().find(d=>d.name===k.gd):null,ok=dsel?new Set(deusPow(dsel).filter(x=>x.p).map(x=>x.p.name)):null;
+    const L=rank(g.poderes.filter(p=>(!ok||ok.has(p.full||p.name))&&match(p.name,p.description,p.prerequisite,...(dI&&conc?dI.get(p.name)||[]:[]))),p=>p.name);
+    h=`<p class="hint">${L.length} poder(es) em ${esc(dsel?'Concedidos de '+dsel.name:g.nome)}. Ao adicionar, o poder entra em “${esc(g.cat)}”.</p>`+L.map(p=>{const id=g.id+':'+p.name,dentro=has(c.poderes,p.name)||has(c.poderes,semDeus(p.name)),nv=(String(p.prerequisite).match(/(\d+)º\s*nível/)||[])[1];
+      return `<article class="pki${dentro?' in':''}"><div class="pkih"><h4>${esc(conc?semDeus(p.name):p.name)}</h4>${dentro?'<span class="pkok">Na ficha</span>':`<button class="pri" data-a="pkpod" data-i="${g.poderes.indexOf(p)}">Adicionar</button>`}</div>${p.prerequisite?`<p class="pkpre"><b>Pré-requisito:</b> ${esc(p.prerequisite)}${nv&&lv<+nv?` <span class="pkwarn">pede ${nv}º nível</span>`:''}</p>`:''}${more(id,p.description)}<p class="pkmeta">${conc&&dI.get(p.name)?`<b>Devotos de:</b> ${esc(dI.get(p.name).join(', '))}. `:''}${esc(p.origin)}</p></article>`}).join('')}
+  if(k.kind==='melh'){const it=c.itens[k.ii];if(!it){el.innerHTML='<p class="hint">Item não encontrado.</p>';return}const tem=(it.melh||[]).map(m=>nrm(m.nome));
+    const L=rank(melPool(k,it).filter(({x})=>match(x.name,x.description,x.extra)),o=>o.x.name);
+    el.innerHTML=(L.length?`<p class="hint">${L.length} ${k.mt==='encanto'?'encanto(s)':'melhoria(s)'}.</p>`:'<p class="hint">Nada encontrado.</p>')+L.map(({x,g,i})=>{const dentro=tem.includes(nrm(x.name));return `<article class="pki${dentro?' in':''}"><div class="pkih"><h4>${esc(x.name)}</h4>${dentro?'<span class="pkok">No item</span>':`<button class="pri" data-a="pkmeladd" data-c="${g.id}" data-i="${i}">Escolher</button>`}</div><p class="pkmeta">${esc([k.mt==='encanto'?g.titulo:x.extra,x.origin].filter(Boolean).join(', '))}</p>${more('ml:'+g.id+i,x.description,300)}</article>`}).join('');return}
+  if(k.kind==='compl'){const C2=API.__C||{},cl=compClasse(c),pr=compPrin(c)[0],ida=compIdade(c),max=COMP_IDADE[c.faixa]||0;
+    let pool=k.ct==='gerais'?C2.gerais:k.ct==='classe'?(C2.classe||[]).filter(x=>nrm(x.classe)===nrm(cl)):C2.idade;pool=pool||[];
+    if(k.ct==='classe'&&!cl){el.innerHTML='<p class="hint">Escolha a classe do 1º nível no Básico para ver as complicações dela.</p>';return}
+    if(k.ct==='classe'&&!pool.length){el.innerHTML=`<p class="hint">${esc(cl)} não tem complicações próprias no A-Tormenta. Use uma geral.</p>`;return}
+    const tot=lvl(c),nv=+((c.classes[0]||{}).niveis)||0,meia=k.ct==='classe'&&c.classes.length>1&&nv*2<tot;
+    const L=rank(pool.filter(x=>match(x.name,x.description)),x=>x.name);
+    el.innerHTML=(meia?`<p class="pkwarn pkpad0">Você tem ${nv} de ${tot} níveis em ${esc(cl)}. O poder geral de uma complicação de classe só vale com pelo menos metade dos níveis nessa classe.</p>`:'')+L.map(x=>{const id=k.ct==='idade'?'i':'p',dentro=c.poderes.some(p=>p.src==='comp:'+id+':'+x.name),cheio=k.ct==='idade'&&(!max||ida.length>=max);
+      const bt=dentro?'<span class="pkok">Na ficha</span>':k.ct==='idade'?(cheio?`<span class="pkmeta">${max?'Limite da faixa':'Escolha a faixa'}</span>`:`<button class="pri" data-a="pkcadd" data-n="${esc(x.name)}">Adicionar</button>`):`<button class="pri" data-a="pkcadd" data-n="${esc(x.name)}">${pr?'Trocar por esta':'Escolher'}</button>`;
+      return `<article class="pki${dentro?' in':''}"><div class="pkih"><h4>${esc(x.name)}${x.comportamental?' <span class="cbeh" title="Comportamental: se violar, perde todos os PM até o próximo dia">†</span>':''}</h4>${bt}</div>${more('cp:'+x.name,x.description,360)}<p class="pkmeta">${esc([x.classe,String(x.origin).replace(/^Herois de/,'Heróis de')].filter(Boolean).join(', '))}</p></article>`}).join('')||'<p class="hint">Nada encontrado.</p>';return}
   if(k.kind==='magia'){const cap=spellCaps(c);let L=API.__M||[];
     if(k.m==='classe')L=L.filter(s=>cap.tipos.has(s.type)&&s.circle<=cap.max);else if(k.t)L=L.filter(s=>s.type===k.t);
     if(k.c)L=L.filter(s=>s.circle===+k.c);L=rank(L.filter(s=>match(s.name,s.school,s.description)),s=>s.name);
@@ -1099,7 +1238,7 @@ function pkList(){const k=S.pk,c=C(),el=$('#pkl');if(!el)return;const q=nrm(k.q)
   if(k.kind==='item'){const I=API.__I||[],cat=I.find(x=>x.id===k.cat);
     if(!cat&&!q){h=`<div class="icats">${I.map(x=>`<button class="icat" data-a="pkcat" data-v="${x.id}"><span>${ICON_C[x.id]||'◆'}</span><b>${esc(x.titulo)}</b><small>${x.itens.length}</small></button>`).join('')}</div>`}
     else{const pool=cat?cat.itens.map((it,i)=>[it,cat,i]):I.flatMap(g=>g.itens.map((it,i)=>[it,g,i]));const L=rank(pool.filter(([it])=>match(it.name,it.extra,it.description)),x=>x[0].name);
-      h=`<p class="hint">${L.length} item(ns)${cat?'':' em todas as categorias'}.</p>`+L.slice(0,150).map(([it,g,i])=>`<article class="pki pkit">${it.image?`<span class="piimg">${pic(it.image,it.name)}</span>`:''}<div><div class="pkih"><h4>${esc(it.name)}</h4><button class="pri" data-a="pkitem" data-c="${g.id}" data-i="${i}">Adicionar</button></div><p class="pkmeta">${cat?'':esc(g.titulo)+(it.extra?', ':'')}${esc(it.extra)}</p>${it.arma?`<dl class="spm"><div><dt>Dano</dt><dd>${esc(it.arma.damage)}</dd></div><div><dt>Crítico</dt><dd>${esc(it.arma.critical)}</dd></div><div><dt>Alcance</dt><dd>${esc(it.arma.range)}</dd></div><div><dt>Tipo</dt><dd>${esc(it.arma.type)}</dd></div></dl>`:''}<p class="pkmeta">${[it.price,it.spaces!=null?it.spaces+' espaço(s)':''].filter(Boolean).map(esc).join(', ')}</p>${it.description?more('i:'+g.id+i,it.description,260):''}</div></article>`).join('')+(L.length>150?'<p class="hint">Mostrando os 150 primeiros. Refine a busca.</p>':'')}}
+      h=`<p class="hint">${L.length} item(ns)${cat?'':' em todas as categorias'}.</p>`+L.slice(0,150).map(([it,g,i])=>`<article class="pki pkit">${it.image?`<span class="piimg">${pic(it.image,it.name)}</span>`:''}<div><div class="pkih"><h4>${esc(it.name)}</h4><button class="pri" data-a="pkitem" data-c="${g.id}" data-i="${i}">Escolher</button></div><p class="pkmeta">${cat?'':esc(g.titulo)+(it.extra?', ':'')}${esc(it.extra)}</p>${it.arma?`<dl class="spm"><div><dt>Dano</dt><dd>${esc(it.arma.damage)}</dd></div><div><dt>Crítico</dt><dd>${esc(it.arma.critical)}</dd></div><div><dt>Alcance</dt><dd>${esc(it.arma.range)}</dd></div><div><dt>Tipo</dt><dd>${esc(it.arma.type)}</dd></div></dl>`:''}<p class="pkmeta">${[it.price,it.spaces!=null?it.spaces+' espaço(s)':''].filter(Boolean).map(esc).join(', ')}</p>${it.description?more('i:'+g.id+i,it.description,260):''}</div></article>`).join('')+(L.length>150?'<p class="hint">Mostrando os 150 primeiros. Refine a busca.</p>':'')}}
   el.innerHTML=h||'<p class="hint">Nada encontrado.</p>';
 }
 // ---- Detalhe da galeria (classe, raça, origem, divindade) ----
@@ -1188,7 +1327,7 @@ function pkAct(a,t,e){const c=C(),k=S.pk;if(!k||!c)return false;
   if(a==='pksou'){k.skou[+t.dataset.j]=t.dataset.v;const K=clsSk(CLS().find(x=>x.name===k.open));k.skopt=k.skopt.filter(x=>!K.fixa.includes(x)&&!k.skou.includes(x));const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y;return true}
   if(a==='pksopt'){const v=t.dataset.v,K=clsSk(CLS().find(x=>x.name===k.open));if(k.skopt.includes(v))k.skopt=k.skopt.filter(x=>x!==v);else if(k.skopt.length<K.n)k.skopt.push(v);const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y;return true}
   if(a==='pkback'){k.open=null;pkRender();return true}
-  if(a==='pkgr'){k.g=t.dataset.v;pkRender();return true}
+  if(a==='pkgr'){k.g=t.dataset.v;if(k.g==='g:concedidos'&&k.gd==null){const d=deusOf(c);k.gd=d?d.name:''}pkRender();return true}
   if(a==='pkcat'){k.cat=t.dataset.v;k.q='';pkRender();return true}
   if(a==='pkcus'){const n=String(k.cus||'').trim();if(!n){toast('Escreva um nome.');return true}
     if(k.kind==='classe'){const cl=c.classes[+k.ci||0];cl.nome=n;cl.ref=''}else if(k.kind==='raca'){c.raca=n}else if(k.kind==='origem'){c.origem=n}else c.divindade=n;
@@ -1217,21 +1356,38 @@ function pkAct(a,t,e){const c=C(),k=S.pk;if(!k||!c)return false;
       c.poderes.push(fixM({cat:'Origem',nome,efeito:p?((p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description):nome,url:info&&info.g?info.g.url+'#'+encodeURIComponent(p.name):'',src:'ori:'+o.name+':'+nome}));feitos.push(nome)});
     if(k.itens!==false)(o.items||[]).forEach(it=>{const v=moneyOf(it);if(v&&/^\s*T\$/.test(it)){c.tib.push({id:uid(),desc:'Origem: '+o.name,ganho:v,gasto:0})}else c.itens.push(fixM({cat:'Equipamento de aventura',nome:String(it).replace(/[.;]\s*$/,''),espaco:1,qnt:1,valor:''}))});
     pkClose();save();sheet();toast('Origem '+o.name+' escolhida'+(feitos.length?': '+feitos.join(', '):'')+'.');return true}
-  if(a==='pkpod'){const g=pkGroup(),p=g&&g.poderes[+t.dataset.i];if(!p)return true;
-    c.poderes.push(fixM({cat:g.cat,nome:p.name,efeito:(p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description,url:g.url+'#'+encodeURIComponent(p.full||p.name),src:'pod:'+g.id+':'+p.name}));save();sheet();pkList();toast(p.name+' adicionado em '+g.cat+'.');return true}
+  if(a==='pkct'){k.ct=t.dataset.v;k.q='';pkRender();return true}
+  if(a==='pkfx'){c.faixa=c.faixa===t.dataset.v?'':t.dataset.v;save();pkRender();return true}
+  if(a==='pkcadd'){const C2=API.__C||{},id=k.ct==='idade'?'i':'p',pool=k.ct==='idade'?C2.idade:k.ct==='classe'?C2.classe:C2.gerais,x=(pool||[]).find(y=>y.name===t.dataset.n);if(!x)return true;
+    if(id==='p'){const pr=compPrin(c);if(pr.length&&!confirm('Trocar '+pr.map(p=>p.nome).join(', ')+' por '+x.name+'?'))return true;c.poderes=c.poderes.filter(p=>!String(p.src||'').startsWith('comp:p:'))}
+    else{const max=COMP_IDADE[c.faixa]||0;if(compIdade(c).length>=max)return true}
+    c.poderes.push(fixM({cat:'Complicações',nome:x.name,efeito:x.description,url:x.url,src:'comp:'+id+':'+x.name}));save();sheet();
+    const y=$('#pkl').scrollTop;pkRender();$('#pkl').scrollTop=y;
+    toast(id==='p'?x.name+' é sua complicação. Você recebe um poder geral extra: escolha em Escolher poder.':x.name+' adicionada (complicação de idade).');return true}
+  if(a==='pkmt'){k.mt=t.dataset.v;k.q='';pkRender();return true}
+  if(a==='pkmeladd'){const it=c.itens[k.ii],g=(API.__I||[]).find(x=>x.id===t.dataset.c),x=g&&g.itens[+t.dataset.i];if(!it||!x)return true;
+    it.melh=it.melh||[];if(it.melh.some(m=>nrm(m.nome)===nrm(x.name)))return true;const antes=it.melh.slice();
+    const tipo=g.id==='melhorias'?'melhoria':'encanto';it.melh.push({tipo,nome:x.name,efeito:x.description,origem:x.origin});melNome(it,antes);
+    pkClose();save();sheet();setTimeout(()=>{const b=document.querySelector('.melb');if(b)b.scrollIntoView({block:'center',behavior:'smooth'})},30);
+    const n=it.melh.filter(m=>m.tipo==='melhoria').length;toast(x.name+' adicionad'+(tipo==='melhoria'?'a':'o')+' em '+it.nome+'.'+(tipo==='melhoria'&&n>4?' Atenção: passou de 4 melhorias.':''));return true}
+  if(a==='pkpod'){const g=pkGroup(),p=g&&g.poderes[+t.dataset.i];if(!p)return true;const nome=g.id==='concedidos'?semDeus(p.name):p.name;
+    c.poderes.push(fixM({cat:g.cat,nome,efeito:(p.prerequisite?'Pré-requisito: '+p.prerequisite+'\n\n':'')+p.description,url:g.url+'#'+encodeURIComponent(p.full||p.name),src:'pod:'+g.id+':'+p.name}));save();sheet();pkList();toast(nome+' adicionado em '+g.cat+'.');return true}
   if(a==='pkmag'){const s=API.__M[+t.dataset.i];if(!s)return true;
     c.magias.push({...novaMagia(),nome:s.name,circ:s.circle,exec:s.execution,alc:s.range,alvo:s.target,dur:s.duration,res:s.resistance,desc:s.description,tipo:s.type,esc:s.school,livro:s.origin,url:'/magias#'+slugf(s.name),aprim:s.enhancements.map(e=>e.cost+': '+e.effect).join('\n')});save();sheet();pkList();toast(s.name+' adicionada.');return true}
   if(a==='pkitem'){const g=(API.__I||[]).find(x=>x.id===t.dataset.c),it=g&&g.itens[+t.dataset.i];if(!it)return true;
-    c.itens.push(fixM({cat:g.cat,nome:it.name,espaco:it.spaces!=null?it.spaces:0,qnt:1,valor:it.price,efeito:[it.extra,it.arma?`Dano ${it.arma.damage}, crítico ${it.arma.critical}, alcance ${it.arma.range}, ${it.arma.type}.`:'',it.description].filter(Boolean).join('\n\n'),url:g.id==='armas'?'/equipamentos/armas?arma='+slugf(it.name):g.url}));
-    let extra='';
-    if(it.arma&&k.acao&&nrm(it.arma.purpose)!=='municao'){c.acoes.push({...novaAcao(),nome:it.name,tipo:nrm(it.arma.purpose)==='corpo a corpo'?'Corpo a corpo':'À distância',dados:it.arma.damage,crit:it.arma.critical,tdano:it.arma.type,alc:it.arma.range==='—'?'':it.arma.range});extra=', com ação de combate'}
-    if(it.armadura&&k.vestir){const al=it.armadura.type==='Escudo'?'esc':'arm';c[al]={nome:it.name,bonus:+it.armadura.defenseBonus||0,pen:Math.abs(+it.armadura.armorPenalty||0)};extra=', vestido'}
-    save();sheet();pkList();toast(it.name+' adicionado em '+g.cat+extra+'.');return true}
+    // Abre o item para conferir e editar; só entra no inventário ao confirmar
+    const USOG={acessorios:'vestido','armas-magicas':'empunhado','armaduras-magicas':'armadura','esotericos-magicos':'empunhado',artefatos:'outro'};
+    const d=fixM({cat:g.cat,uso:USOG[g.id]||undefined,arm:it.armadura?{esc:it.armadura.type==='Escudo',bonus:+it.armadura.defenseBonus||0,pen:Math.abs(+it.armadura.armorPenalty||0)}:undefined,nome:it.name,espaco:it.spaces!=null?it.spaces:0,qnt:1,valor:it.price,efeito:[it.extra,it.arma?`Dano ${it.arma.damage}, crítico ${it.arma.critical}, alcance ${it.arma.range}, ${it.arma.type}.`:'',it.description].filter(Boolean).join('\n\n'),url:g.id==='armas'?'/equipamentos/armas?arma='+slugf(it.name):g.url,_pk:1});
+    if(it.arma&&nrm(it.arma.purpose)!=='municao'){d._acao={...novaAcao(),nome:it.name,tipo:nrm(it.arma.purpose)==='corpo a corpo'?'Corpo a corpo':'À distância',dados:it.arma.damage,crit:it.arma.critical,tdano:it.arma.type,alc:it.arma.range==='—'?'':it.arma.range};d._acaoOn=k.acao!==false}
+    if(it.armadura)d._vestir=k.vestir!==false;
+    S.di[0]=d;S.dio[0]=true;S.itab='itens';S.tab='itens';pkClose();sheet();
+    setTimeout(()=>{const n=document.querySelector('[data-l=di][data-pi="0"][data-k=nome]');if(n){n.closest('article').scrollIntoView({block:'center',behavior:'smooth'});n.focus({preventScroll:true})}},30);
+    return true}
   return false;
 }
 function pkInput(t){const k=S.pk;if(!k)return false;
   if(t.dataset.pkq!==undefined){k.q=t.value;pkList();return true}
-  if(t.dataset.pkf!==undefined){const f=t.dataset.pkf;k[f]=t.type==='checkbox'?t.checked:t.value;if(['m','g','c','t'].includes(f))pkRender();return true}
+  if(t.dataset.pkf!==undefined){const f=t.dataset.pkf;k[f]=t.type==='checkbox'?t.checked:t.value;if(['m','g','c','t','gd','serve'].includes(f))pkRender();return true}
   const keep=()=>{const y=$('#pkl').scrollTop;pkList();$('#pkl').scrollTop=y};
   if(t.dataset.pkben!==undefined){const i=+t.dataset.pkben,sel=k.sel||(k.sel=[]);if(t.checked){if(sel.length<2&&!sel.includes(i))sel.push(i)}else k.sel=sel.filter(x=>x!==i);keep();return true}
   if(t.dataset.pkdp!==undefined){const i=+t.dataset.pkdp,sel=k.dsel||(k.dsel=[]);if(t.checked){if(!sel.includes(i))sel.push(i)}else k.dsel=sel.filter(x=>x!==i);keep();return true}

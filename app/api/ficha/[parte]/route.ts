@@ -32,6 +32,8 @@ import { services } from "@/data/services";
 import { improvements } from "@/data/superior_items";
 import { vehicles } from "@/data/vehicles";
 import { clothing } from "@/data/clothing";
+import { complications } from "@/data/complicacoes";
+import { ageComplications, ageGroups } from "@/data/rules";
 import { enchantments as weaponEnchantments, specificWeapons } from "@/data/magics";
 import { enchantments as accessoryEnchantments } from "@/data/acessorios";
 import type { GameClass, ClassAbility } from "@/types/class";
@@ -66,7 +68,7 @@ import { powersGeraisTormenta } from "@/data/powers-gerais-tormenta";
 
 export const dynamic = "force-static";
 
-const PARTES = ["classes", "poderes", "magias", "origens", "racas", "deuses", "itens"] as const;
+const PARTES = ["classes", "poderes", "magias", "origens", "racas", "deuses", "itens", "complicacoes"] as const;
 type Parte = (typeof PARTES)[number];
 
 export function generateStaticParams() {
@@ -362,6 +364,25 @@ function build(parte: Parte) {
       }));
     case "itens":
       return buildItems();
+    case "complicacoes": {
+      // Mesmo slug da página /complicacoes?complicacao=...
+      const slug = (v: string) =>
+        v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const one = (c: { name: string; description: string; origin: string }, classe = "") => ({
+        name: c.name,
+        description: c.description,
+        origin: c.origin,
+        classe,
+        comportamental: c.description.includes("†"),
+        url: `/complicacoes?complicacao=${slug(c.name)}`,
+      });
+      return {
+        gerais: complications.filter((c) => !c.efeito || c.efeito === "Geral").map((c) => one(c)),
+        classe: complications.filter((c) => c.efeito && c.efeito !== "Geral").map((c) => one(c, c.efeito as string)),
+        idade: ageComplications.map((c) => ({ name: c.name, description: c.effect, origin: "Heróis de Arton", url: `/complicacoes?complicacao=${slug(c.name)}` })),
+        faixas: ageGroups.map((g) => ({ name: g.name, age: g.age, modifiers: g.modifiers })),
+      };
+    }
   }
 }
 
