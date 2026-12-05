@@ -1,311 +1,209 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { forwardRef } from "react";
+import { Award, Bird, Bone, HandCoins, Leaf, Milk, Rat, type LucideIcon, type LucideProps } from "lucide-react";
 import { powersTreinador } from "@/data/powers-treinador";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
 
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
+/* Ícones que a lucide não tem, no mesmo traço dela */
+function makeIcon(paths: React.ReactNode) {
+  const Icon = forwardRef<SVGSVGElement, LucideProps>(({ size = 24, strokeWidth = 2, ...rest }, ref) => (
     <svg
+      ref={ref}
       viewBox="0 0 24 24"
-      width="18"
-      height="18"
+      width={size}
+      height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
+      {...rest}
     >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
+      {paths}
     </svg>
+  ));
+  Icon.displayName = "CustomIcon";
+  return Icon as unknown as LucideIcon;
+}
+
+const ButterflyIcon = makeIcon(
+  <>
+    <path d="M12 7v13" />
+    <path d="M12 9C10 5 4 3 3 6s2 6 9 6" />
+    <path d="M12 9c2-4 8-6 9-3s-2 6-9 6" />
+    <path d="M12 12c-4 0-7 2-6 5s5 1 6-2" />
+    <path d="M12 12c4 0 7 2 6 5s-5 1-6-2" />
+    <path d="M12 7 10 4M12 7l2-3" />
+  </>
+);
+
+const GeckoIcon = makeIcon(
+  <>
+    <path d="M12 3c1.5 0 2 1.2 2 2.5S13 8 12 8s-2-1.2-2-2.5S10.5 3 12 3z" />
+    <path d="M12 8c1.4 0 2 1.6 2 4s-.6 4-2 4-2-1.6-2-4 .6-4 2-4z" />
+    <path d="M12 16c0 2.5 1 3.5 3 4.5" />
+    <path d="M10.3 10 7 8.5 6 6.5M13.7 10 17 8.5l1-2M10.3 14 7 15.5 6 18M13.7 14l3.3 1.5 1 2.5" />
+  </>
+);
+
+/* Identidade do Treinador: verde-limão vibrante, roseta de medalha e arena ao fundo */
+const THEME: ClassTheme = {
+  slug: "treinador",
+  name: "Treinador",
+  title: "Poderes do Treinador",
+  icon: Award,
+  accent: { dark: "198,214,88", light: "96,108,8" },
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      {/* arena */}
+      <circle cx="100" cy="100" r="94" />
+      <circle cx="100" cy="100" r="86" strokeDasharray="1 5" strokeWidth="2" />
+      <path d="M6 100h188" strokeDasharray="4 4" />
+      {/* roseta da medalha */}
+      {Array.from({ length: 16 }).map((_, i) => (
+        <path key={i} d="M100 46l6 16h-12z" transform={`rotate(${i * 22.5} 100 100)`} />
+      ))}
+      <circle cx="100" cy="100" r="36" />
+      <circle cx="100" cy="100" r="28" />
+      {/* estrela */}
+      <path d="M100 82l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" />
+      {/* fitas */}
+      <path d="M86 134 74 180l14-8 8 14 10-46M114 134l12 46-14-8-8 14" />
+    </g>
+  ),
+  facts: [
+    { label: "PV", value: "12 + Constituição" },
+    { label: "PM", value: "4 PM por nível" },
+  ],
+  classLink: "/classes?classe=treinador",
+};
+
+/* ------------------------------------------------------------------ */
+/* Mascotes (texto preservado)                                         */
+/* ------------------------------------------------------------------ */
+
+const MASCOT_TEXT = [
+  "Um mascote é uma criatura com a qual você desenvolveu uma grande afinidade. Em termos de jogo, é um parceiro especial que não conta em seu limite de parceiros e com o qual você pode se comunicar através de gestos em alcance médio. Ele obedece a seus comandos, mas ainda está limitado ao que uma criatura de sua espécie pode fazer.",
+  "Mascotes fornecem seus benefícios tanto para você quanto para seus melhores amigos. Se perder um de seus mascotes, você pode treinar um novo com uma semana de trabalho e T$ 100.",
+];
+
+const MASCOTS: { name: string; text: string; icon: LucideIcon }[] = [
+  { name: "Águia Real.", text: "Uma vez por rodada, fornece +1d6 em uma rolagem de dano com arma.", icon: Bird },
+  { name: "Bicho Preguiça.", text: "Agarrado às costas (suas ou de seu melhor amigo), este animal ocupa o espaço de um item vestido, mas fornece um ataque natural de garra (dano 1d6, crítico x2, corte). Uma vez por rodada, quando usa a ação agredir para atacar com outra arma, você pode gastar 1 PM para fazer um ataque corpo a corpo extra com essa garra.", icon: Leaf },
+  { name: "Camundongo Espiritual.", text: "Aumenta a CD para resistir a habilidades mágicas em +1.", icon: Rat },
+  { name: "Fada-Borboleta.", text: "Diminui o custo de habilidades mágicas em –1.", icon: ButterflyIcon },
+  { name: "Gekko Malhado.", text: "Fornece +2 na Defesa e em Reflexos.", icon: GeckoIcon },
+  { name: "Mico-Leão Dourado.", text: "Permite usar Ladinagem para punga em alcance curto.", icon: HandCoins },
+  { name: "Minivaca.", text: "Fornece +1 em testes de ataque. Esse bônus dobra em investidas.", icon: Milk },
+  { name: "Ossinhos.", text: "O esqueleto de um animal reanimado. Fornece redução de corte, frio e perfuração 2.", icon: Bone },
+];
+
+const MASCOT_POWER = powersTreinador.find((p) => p.name.trim() === "Mascote");
+
+function MascotNotice() {
+  return (
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-5">
+      <div className="flex items-start gap-4">
+        <span className="hidden sm:grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_18px_rgba(var(--cls-rgb),0.3)]">
+          <ButterflyIcon size={22} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 text-amber-950/90 text-[1.0625rem] leading-[1.6]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Mascotes</h2>
+          {MASCOT_TEXT.map((t) => (
+            <p key={t} className="mt-1 text-amber-950/80">
+              {t}
+            </p>
+          ))}
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[rgb(var(--gilt-rgb))]/20 pt-3">
+            {/* fileira de mascotes que leva à aba */}
+            <a
+              href="#mascotes"
+              className={`group inline-flex items-center gap-3 rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--cls-rgb))]/10 px-3 py-1.5 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
+            >
+              <span className="flex -space-x-1.5" aria-hidden="true">
+                {MASCOTS.map(({ name, icon: Icon }) => (
+                  <span
+                    key={name}
+                    className="grid place-items-center w-7 h-7 rounded-full border border-[rgb(var(--cls-rgb))]/50 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))]"
+                  >
+                    <Icon size={14} strokeWidth={1.7} />
+                  </span>
+                ))}
+              </span>
+              <span className="font-display text-sm font-bold text-amber-950/90">Ver a Lista de Mascotes ›</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
   );
 }
 
-export default function TreinadorPowersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+/* ------------------------------------------------------------------ */
+/* Lista de Mascotes: um fichário de cartas colecionáveis              */
+/* ------------------------------------------------------------------ */
 
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersTreinador.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersTreinador
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
+function Mascotes({ term }: { term: string }) {
+  const list = MASCOTS.map((m, i) => ({ ...m, n: i + 1 })).filter(
+    (m) => !term || norm(`${m.name} ${m.text}`).includes(term)
+  );
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800 whitespace-nowrap">Treinador</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes de Treinador
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-          <p className="text-amber-950/85 text-lg font-medium max-w-3xl leading-relaxed">
-            Acervo de poderes e habilidades exclusivas da classe Treinador.
-          </p>
-        </div>
-
-        {/* Acordeão de Regras — CONTEÚDO INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
+    <div className="mb-16">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">Lista de Mascotes</h2>
+        {MASCOT_POWER && (
+          <a
+            href={hrefOf(MASCOT_POWER.id)}
+            className={`rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--cls-rgb))]/10 px-3 py-1.5 font-display text-sm font-bold text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
           >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras da Classe
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir as regras de funcionamento dos Mascotes.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6">
-              <section>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">Mascotes</h3>
-                <p className="font-medium mb-6">
-                  Um mascote é uma criatura com a qual você desenvolveu uma grande afinidade. Em termos de jogo, é um parceiro especial que não conta em seu limite de parceiros e com o qual você pode se comunicar através de gestos em alcance médio. Ele obedece a seus comandos, mas ainda está limitado ao que uma criatura de sua espécie pode fazer.
-                </p>
-                <p className="font-medium mb-8">
-                  Mascotes fornecem seus benefícios tanto para você quanto para seus melhores amigos. Se perder um de seus mascotes, você pode treinar um novo com uma semana de trabalho e T$ 100.
-                </p>
-
-                <h4 className="font-display text-xl font-bold text-amber-950 uppercase tracking-widest mb-4">Lista de Mascotes</h4>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Águia Real.</strong> Uma vez por rodada, fornece +1d6 em uma rolagem de dano com arma.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Bicho Preguiça.</strong> Agarrado às costas (suas ou de seu melhor amigo), este animal ocupa o espaço de um item vestido, mas fornece um ataque natural de garra (dano 1d6, crítico x2, corte). Uma vez por rodada, quando usa a ação agredir para atacar com outra arma, você pode gastar 1 PM para fazer um ataque corpo a corpo extra com essa garra.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Camundongo Espiritual.</strong> Aumenta a CD para resistir a habilidades mágicas em +1.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Fada-Borboleta.</strong> Diminui o custo de habilidades mágicas em –1.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Gekko Malhado.</strong> Fornece +2 na Defesa e em Reflexos.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Mico-Leão Dourado.</strong> Permite usar Ladinagem para punga em alcance curto.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Minivaca.</strong> Fornece +1 em testes de ataque. Esse bônus dobra em investidas.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium"><strong className="text-red-800 uppercase tracking-widest text-sm">Ossinhos.</strong> O esqueleto de um animal reanimado. Fornece redução de corte, frio e perfuração 2.</span>
-                  </li>
-                </ul>
-              </section>
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] font-serif w-full">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch mb-16">
-          {filteredPowers.map((power) => (
-            <PowerCard key={power.id} power={power} />
-          ))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder encontrado com o termo aplicado.
-            </p>
-          </div>
+            Ler o poder Mascote ›
+          </a>
         )}
-      </main>
+      </div>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {list.map(({ name, text, icon: Icon, n }) => (
+          <li
+            key={name}
+            className="card-grain group relative flex flex-col overflow-hidden rounded-lg border-2 border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--bg-card-rgb))] shadow-[0_6px_18px_-10px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-0.5"
+          >
+            {/* janela da carta */}
+            <div className="relative grid place-items-center h-28 border-b border-[rgb(var(--cls-rgb))]/35 bg-[radial-gradient(circle_at_50%_60%,rgba(var(--cls-rgb),0.28),transparent_70%)]">
+              <span className="absolute left-2.5 top-2 font-display text-xs font-bold tracking-widest text-amber-950/50">
+                #{String(n).padStart(2, "0")}
+              </span>
+              <span className="absolute right-2.5 top-2 font-display text-[10px] font-bold uppercase tracking-widest text-[rgb(var(--cls-rgb))]">
+                Mascote
+              </span>
+              <span className="grid place-items-center w-16 h-16 rounded-full border-2 border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_22px_rgba(var(--cls-rgb),0.35)] transition-transform group-hover:scale-105">
+                <Icon size={30} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+            </div>
+            <div className="flex-1 px-4 py-3">
+              <h3 className="font-display text-lg font-bold text-heading tracking-wide">{name.replace(/\.$/, "")}</h3>
+              <p className="mt-1 text-amber-950/85 text-[1rem] leading-[1.55]">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {list.length === 0 && <p className="py-12 text-center italic text-amber-950/60">Nenhum mascote encontrado.</p>}
     </div>
+  );
+}
+
+export default function TreinadorPoderesPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersTreinador}
+      notice={<MascotNotice />}
+      extraTab={{ id: "mascotes", label: "Mascotes", count: MASCOTS.length, render: (term) => <Mascotes term={term} /> }}
+    />
   );
 }

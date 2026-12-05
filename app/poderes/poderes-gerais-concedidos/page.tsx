@@ -1,264 +1,145 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { Sun } from "lucide-react";
 import { powersGeraisConcedido } from "@/data/powers-gerais-concedido";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
+import type { Power } from "@/types/power";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
+
+/* Poderes concedidos: azul celeste com sol radiante e o círculo do Panteão */
+const THEME: ClassTheme = {
+  slug: "poderes-gerais-concedidos",
+  name: "Concedidos",
+  title: "Poderes Gerais Concedidos",
+  icon: Sun,
+  accent: { dark: "120,184,250", light: "24,92,170" },
+  kicker: "Poderes gerais",
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      {/* vinte nós: o Panteão */}
+      <circle cx="100" cy="100" r="86" />
+      {Array.from({ length: 20 }).map((_, i) => (
+        <circle key={i} cx="100" cy="14" r="4" transform={`rotate(${i * 18} 100 100)`} />
+      ))}
+      {/* sol */}
+      {Array.from({ length: 12 }).map((_, i) => (
+        <path key={i} d="M100 40l6 26h-12z" transform={`rotate(${i * 30} 100 100)`} />
+      ))}
+      <circle cx="100" cy="100" r="30" />
+      <circle cx="100" cy="100" r="22" strokeDasharray="2 3" />
+    </g>
+  ),
+};
+
+/* texto de regra da página original (preservado) */
+const GRANTED_TEXT = "Todos os poderes desta seção possuem como pré-requisito ser devoto de um dos deuses indicados. O atributo-chave desses poderes é Sabedoria.";
+
+function GrantedNotice() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-4 shadow-[inset_4px_0_0_rgb(var(--cls-rgb))]">
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_18px_rgba(var(--cls-rgb),0.35)]">
+          <Sun size={22} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+        <p className="min-w-0 flex-1 text-amber-950/85 text-[1.0625rem] leading-[1.6]">{GRANTED_TEXT}</p>
+        <a
+          href="#divindades"
+          className={`shrink-0 rounded-sm border border-[rgb(var(--cls-rgb))]/50 bg-[rgb(var(--cls-rgb))]/15 px-4 py-2 font-display text-sm font-bold text-amber-950/95 hover:bg-[rgb(var(--cls-rgb))]/25 transition-colors ${FOCUS}`}
+        >
+          Ver por divindade ›
+        </a>
+      </div>
+    </aside>
   );
 }
 
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
+/* "Arquearia de Outrora (Glórienn)" → divindades entre parênteses no fim do nome */
+const deitiesOf = (p: Power) => {
+  const m = p.name.match(/\(([^()]+)\)\s*$/);
+  return m ? m[1].split(/\s*(?:,|\be\b)\s*/).map((d) => d.trim()).filter(Boolean) : [];
+};
+const shortName = (p: Power) => p.name.replace(/\s*\([^()]+\)\s*$/, "").trim();
 
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
+const DEITIES = (() => {
+  const map = new Map<string, Power[]>();
+  powersGeraisConcedido.forEach((p) => deitiesOf(p).forEach((d) => map.set(d, [...(map.get(d) ?? []), p])));
+  return [...map.entries()]
+    .map(([name, list]) => ({ name, list: list.sort((a, b) => shortName(a).localeCompare(shortName(b), "pt-BR")) }))
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+})();
 
-export default function GeraisPodersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersGeraisConcedido.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersGeraisConcedido
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+function Panteao({ term }: { term: string }) {
+  const deities = DEITIES.map((d) => ({
+    ...d,
+    list: !term || norm(d.name).includes(term) ? d.list : d.list.filter((p) => norm(`${p.name} ${p.description}`).includes(term)),
+  })).filter((d) => d.list.length);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <div className="mb-16">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">Por divindade</h2>
+      <p className="mt-1 mb-4 text-sm italic text-amber-950/65">Os poderes agrupados pela divindade indicada no nome. Um poder de mais de uma divindade aparece em cada uma.</p>
 
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Poderes Gerais - Concedidos</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes Gerais - Concedidos
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-        </div>
-
-        {/* Acordeão de Introdução — CONTEÚDO DAS REGRAS INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
+      {/* atalhos do Panteão */}
+      <nav aria-label="Divindades" className="mb-8 flex flex-wrap gap-1.5">
+        {deities.map((d) => (
+          <a
+            key={d.name}
+            href={`#deus-${encodeURIComponent(d.name)}`}
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById(`deus-${d.name}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className={`rounded-full border border-[rgb(var(--cls-rgb))]/40 px-2.5 py-0.5 font-display text-sm font-bold text-amber-950/85 hover:bg-[rgb(var(--cls-rgb))]/15 transition-colors ${FOCUS}`}
           >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as informações.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
+            {d.name} <span className="text-xs font-normal text-amber-950/50">{d.list.length}</span>
+          </a>
+        ))}
+      </nav>
 
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-              <p className="font-medium mb-6">Todos os poderes desta seção possuem como pré-requisito ser devoto de um dos deuses indicados. O atributo-chave desses poderes é Sabedoria.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
+      {deities.length === 0 && <p className="py-12 text-center italic text-amber-950/60">Nada encontrado.</p>}
+      <ul className="columns-1 md:columns-2 xl:columns-3 gap-5 [&>li]:mb-5">
+        {deities.map((d) => (
+          <li
+            key={d.name}
+            id={`deus-${d.name}`}
+            className="card-grain break-inside-avoid scroll-mt-6 rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] overflow-hidden"
           >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder de Concedido encontrado.
-            </p>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+            <header className="flex items-center gap-3 border-b border-[rgb(var(--cls-rgb))]/30 bg-[radial-gradient(circle_at_12%_50%,rgba(var(--cls-rgb),0.22),transparent_65%)] px-4 py-2.5">
+              <span className="grid place-items-center shrink-0 w-10 h-10 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] font-display text-lg font-bold text-[rgb(var(--cls-rgb))]">
+                {d.name.charAt(0)}
+              </span>
+              <h3 className="flex-1 font-display text-lg font-bold text-heading tracking-wide">{d.name}</h3>
+              <span className="font-display text-xs font-bold text-amber-950/50">{d.list.length}</span>
+            </header>
+            <ul className="flex flex-wrap gap-1.5 p-3">
+              {d.list.map((p) => (
+                <li key={p.id}>
+                  <a
+                    href={hrefOf(String(p.id))}
+                    className={`block rounded-sm border border-[rgb(var(--cls-rgb))]/35 bg-[rgb(var(--cls-rgb))]/[0.07] px-2 py-0.5 text-[0.95rem] text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
+                  >
+                    {shortName(p)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
     </div>
+  );
+}
+
+export default function PoderesGeraisConcedidosPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersGeraisConcedido}
+      notice={<GrantedNotice />}
+      extraTab={{ id: "divindades", label: "Por divindade", count: DEITIES.length, render: (term) => <Panteao term={term} /> }}
+    />
   );
 }

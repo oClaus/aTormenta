@@ -7,7 +7,7 @@
  */
 
 import Link from "next/link";
-import { useState, useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useState, useEffect, useRef, type ReactNode, type RefObject, type MouseEvent as ReactMouseEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 
 export const FOCUS =
@@ -849,3 +849,124 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Verbete expandido: clicar num item abre o modal com link próprio    */
+/* ------------------------------------------------------------------ */
+
+/* Estado do verbete aberto + link direto (?param=slug) + navegação pela lista visível.
+   `all` é usado para resolver o link; `visible` define anterior/próximo. */
+export function useEntryModal<T extends { name: string }>(
+  param: string,
+  all: T[],
+  visible: T[],
+  onOpenFromLink?: (item: T) => void
+) {
+  const [selected, setSelected] = useState<T | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useItemLink(param, all, selected, setSelected, onOpenFromLink);
+
+  const index = selected ? visible.indexOf(selected) : -1;
+  const prev = index > 0 ? visible[index - 1] : null;
+  const next = index >= 0 && index < visible.length - 1 ? visible[index + 1] : null;
+
+  const open = (item: T) => {
+    setSelected(item);
+    bodyRef.current?.scrollTo({ top: 0 });
+  };
+  const close = () => setSelected(null);
+
+  return { selected, open, close, prev, next, bodyRef };
+}
+
+/* Props para tornar uma linha/carta inteira clicável e acessível pelo teclado */
+export function entryTrigger(onOpen: () => void, label: string) {
+  return {
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-label": label,
+    onClick: (e: ReactMouseEvent) => {
+      // não abre o verbete quando o usuário está selecionando texto para copiar
+      if (window.getSelection()?.toString()) return;
+      if ((e.target as HTMLElement).closest("a,button,select,input")) return;
+      onOpen();
+    },
+    onKeyDown: (e: ReactKeyboardEvent) => {
+      if (e.target !== e.currentTarget) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onOpen();
+      }
+    },
+  };
+}
+
+/* Modal padrão de verbete: título com "Copiar link", corpo livre, anterior/próximo e setas do teclado */
+export function EntryModal<T extends { name: string }>({
+  id,
+  entry,
+  origin,
+  wide = false,
+  children,
+}: {
+  id: string;
+  entry: ReturnType<typeof useEntryModal<T>>;
+  origin: string;
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  const { selected, close, prev, next, open, bodyRef } = entry;
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" && prev) open(prev);
+      if (e.key === "ArrowRight" && next) open(next);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  if (!selected) return null;
+
+  return (
+    <ModalShell
+      labelledBy={id}
+      onClose={close}
+      wide={wide}
+      bodyRef={bodyRef}
+      header={<ModalTitle id={id} name={selected.name} origin={origin} onClose={close} />}
+    >
+      <div className="px-4 py-5 md:px-8 md:py-6 space-y-6">
+        {children}
+
+        {(prev || next) && (
+          <div className="grid grid-cols-2 gap-3 pt-5 border-t border-[rgb(var(--gilt-rgb))]/25 font-display">
+            <div>
+              {prev && (
+                <button type="button" onClick={() => open(prev)} className={`group text-left rounded-sm p-2 -m-2 ${FOCUS}`}>
+                  <span className="block text-xs text-amber-950/55 tracking-wide">‹ Anterior</span>
+                  <span className="block text-sm sm:text-base font-bold text-amber-950/85 group-hover:text-heading transition-colors">{prev.name}</span>
+                </button>
+              )}
+            </div>
+            <div className="text-right">
+              {next && (
+                <button type="button" onClick={() => open(next)} className={`group text-right rounded-sm p-2 -m-2 ${FOCUS}`}>
+                  <span className="block text-xs text-amber-950/55 tracking-wide">Próximo ›</span>
+                  <span className="block text-sm sm:text-base font-bold text-amber-950/85 group-hover:text-heading transition-colors">{next.name}</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        <EndFlourish />
+      </div>
+    </ModalShell>
+  );
+}
+
+/* Reaproveita o verbete do celular dentro do modal: sem moldura e sem repetir o nome (já está no título) */
+export const ENTRY_IN_MODAL =
+  "[&>article]:border-0 [&>article]:bg-transparent [&>article]:shadow-none [&>article]:p-0 [&>article]:rounded-none [&>article>header>h3]:hidden [&>article>svg]:hidden [&>article>header]:justify-start [&>article>header:empty]:hidden";

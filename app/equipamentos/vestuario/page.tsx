@@ -1,241 +1,228 @@
 "use client";
 
-import { useState, useMemo } from "react";
 import Link from "next/link";
+import { useState, useMemo } from "react";
 import { clothing } from "@/data/clothing";
 import { Gear } from "@/types/gear";
+import { getOriginGroup } from "@/types/power";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  RichText,
+  PageTitle,
+  CatalogToolbar,
+  ResultsHeading,
+  EmptyResults,
+  RulesModal,
+  useRulesModal,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+/* ------------------------------------------------------------------ */
+/* Constantes                                                          */
+/* ------------------------------------------------------------------ */
+
+const ORIGINS = Array.from(new Set(clothing.map((i) => getOriginGroup(i.origin)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+/* Valor vazio ou só um traço: mostra "—" sem etiqueta */
+const has = (v?: string) => !!v && !["-", "—", "–"].includes(v.trim());
+
+/* ------------------------------------------------------------------ */
+/* Glifo                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Manto com fecho */
+function ItemGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M9 3h6l1 3 4 15H4L8 6z" />
+      <path d="M9 3c0 2 1.3 3.5 3 3.5S15 5 15 3" />
+      <circle cx="12" cy="8.5" r="1" />
     </svg>
   );
 }
 
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Regras (texto preservado)                                           */
+/* ------------------------------------------------------------------ */
 
-// --- Componentes Auxiliares ---
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "regras-vestuario",
+    chip: "Vestuário",
+    title: "Vestuário",
+    content: () => (
+      <>
+        <p>Todos os itens desta seção precisam ser vestidos para fornecerem seus benefícios.</p>
+        <p className="rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))]/50 px-4 py-3 shadow-[inset_3px_0_0_rgb(var(--blood-hi-rgb))] font-semibold italic">
+          A CD para fabricar qualquer vestuário é <span className="text-heading not-italic">20</span>.
+        </p>
+      </>
+    ),
+  },
+];
 
-// Componente para a Tabela Filtrável de Equipamentos
-const GearFilterableTable = ({ allGear }: { allGear: Gear[] }) => {
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
+
+export default function VestuarioPage() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [originFilter, setOriginFilter] = useState("todos");
+  const rules = useRulesModal(CHAPTER_IDS);
 
-  const filteredGear = useMemo(() => {
-    let filtered = allGear;
-    const lowerCaseSearch = searchTerm.toLowerCase();
-
-    // 1. Filtrar por Nome, Origem ou Descrição
-    if (lowerCaseSearch) {
-      filtered = filtered.filter(item =>
-        item.name.toLowerCase().includes(lowerCaseSearch) ||
-        item.origin.toLowerCase().includes(lowerCaseSearch) ||
-        item.description.toLowerCase().includes(lowerCaseSearch)
-      );
-    }
-
-    // Ordenação Alfabética
-    return filtered.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-  }, [allGear, searchTerm]);
-
-  return (
-    <div className="space-y-6 w-full relative">
-      {/* Barra de Busca - ESTILO CAIXA PADRÃO */}
-      <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)]">
-        <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Vestuário
-        </label>
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="Buscar equipamento por nome ou descrição..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-          />
-          {searchTerm ? (
-            <button
-              onClick={() => setSearchTerm("")}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-              title="Limpar busca"
-            >
-              ✕
-            </button>
-          ) : (
-            <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-          )}
-        </div>
-        {searchTerm && (
-          <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-            Exibindo {filteredGear.length} resultado(s) para "{searchTerm}".
-          </p>
-        )}
-      </div>
-
-      {/* Tabela de Equipamentos */}
-      <div className="overflow-x-auto rounded-xl border-2 border-amber-900/20 shadow-sm w-full bg-[rgb(var(--bg-card-rgb))]">
-        <table className="min-w-full divide-y-2 divide-amber-900/20 table-fixed font-serif">
-          <thead className="bg-[rgb(var(--bg-edge-rgb))] text-amber-950/80 border-b-2 border-amber-900/20">
-            <tr>
-              <th scope="col" className="font-display w-[90%] px-4 py-4 text-left text-xs font-bold uppercase tracking-widest border-r-2 border-amber-900/20">Item</th>
-              <th scope="col" className="font-display w-[5%] px-4 py-4 text-center text-xs font-bold uppercase tracking-widest border-r-2 border-amber-900/20">Preço</th>
-              <th scope="col" className="font-display w-[5%] px-4 py-4 text-center text-xs font-bold uppercase tracking-widest">Espaços</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-amber-900/10 bg-[rgb(var(--bg-inset-rgb))]">
-            {filteredGear.map((item, index) => {
-               const rowClass = index % 2 === 0 ? "bg-[rgb(var(--bg-inset-rgb))]" : "bg-[rgb(var(--bg-card-rgb))]/30";
-
-               return (
-                <tr key={item.id} className={`${rowClass} hover:bg-[rgb(var(--bg-card-rgb))]/60 transition-colors group`}>
-                  <td className="px-4 py-4 border-r-2 border-amber-900/10 align-top">
-                    <div className="font-display font-bold text-amber-950 text-lg group-hover:text-red-800 transition-colors">{item.name}</div>
-                    <div className="text-sm text-amber-950/85 break-words font-serif font-medium mt-1 leading-relaxed">{item.description}</div>
-                    <div className="font-display mt-4 text-[10px] inline-block px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/70 uppercase tracking-widest shadow-sm font-bold">
-                        {item.origin}
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center text-sm text-red-800 font-bold font-serif align-middle border-r-2 border-amber-900/10">{item.price}</td>
-                  <td className="px-4 py-4 text-center text-sm text-amber-950/85 font-serif font-medium align-middle">{item.spaces}</td>
-                </tr>
-               )
-            })}
-          </tbody>
-        </table>
-        {filteredGear.length === 0 && (
-          <div className="text-center py-12 text-amber-950/70 bg-[rgb(var(--bg-inset-rgb))] italic text-lg border-t-2 border-amber-900/20 flex flex-col items-center gap-3">
-            <PageGlyph className="text-amber-950/40" />
-            Nenhum equipamento encontrado com os filtros aplicados.
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
-
-
-// --- Página Principal ---
-
-export default function GearPage() {
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const filtered = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return clothing
+      .filter(
+        (item) =>
+          (!term ||
+            item.name.toLowerCase().includes(term) ||
+            item.origin.toLowerCase().includes(term) ||
+            item.description.toLowerCase().includes(term)) &&
+          (originFilter === "todos" || getOriginGroup(item.origin) === originFilter)
+      )
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  }, [searchTerm, originFilter]);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
 
-      {/* Background Effect */}
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
-            <Link href="/" className="inline-block group self-start md:self-auto">
-                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                    a-Tormenta
-                </h1>
-            </Link>
-            <div className="flex items-center gap-3 self-end md:self-auto">
-              <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-                  <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                      Início
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <Link href="/equipamentos" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                      Equipamentos
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <span className="text-red-800">Vestuário</span>
-              </div>
-              <ThemeToggle />
-            </div>
+      {/* Cabeçalho com o caminho Início / Equipamentos / Vestuário */}
+      <header className="relative z-10 w-full px-4 py-4 sm:p-6 border-b-4 border-double border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
+        <div className="w-full sm:px-4 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+          <Link href="/" className="inline-block group">
+            <span
+              className="block font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125"
+              style={{ textShadow: "0 1px 2px rgba(var(--bg-rgb),0.1)" }}
+            >
+              a-Tormenta
+            </span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Navegação" className="font-display flex items-center flex-wrap gap-x-3 gap-y-1 text-sm font-bold tracking-widest uppercase">
+              <Link href="/" className="text-amber-950/70 hover:text-amber-950 transition-colors">Início</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <Link href="/equipamentos" className="text-amber-950/70 hover:text-amber-950 transition-colors">Equipamentos</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <span className="text-heading" aria-current="page">Vestuário</span>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Vestuário</PageTitle>
 
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                Vestuário
-            </h1>
-            <div className="flex items-center gap-3 w-full mb-6">
-              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-                <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-                <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-              </svg>
-              <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
+        <CatalogToolbar
+          searchId="busca-vestuario"
+          searchLabel="Buscar vestuário"
+          placeholder="Buscar por nome, descrição ou origem..."
+          searchTerm={searchTerm}
+          onSearch={setSearchTerm}
+          origins={ORIGINS}
+          originFilter={originFilter}
+          onOrigin={setOriginFilter}
+          onOpenRules={rules.openRules}
+        />
+
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Item Encontrado" : "Itens Encontrados"}
+        </ResultsHeading>
+
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhum item encontrado com os filtros aplicados.</EmptyResults>
+        ) : (
+          <>
+            {/* Celular: verbetes */}
+            <div className="md:hidden space-y-3 mb-16">
+              {filtered.map((item) => (
+                <GearEntry key={item.id} item={item} />
+              ))}
             </div>
-        </div>
 
-        {/* Acordeão de Regras */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras Gerais
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir informações sobre uso e fabricação.
-                </p>
-              </div>
+            {/* Computador: tabela de referência */}
+            <div className="hidden md:block rpg-frame rounded-sm overflow-x-auto mb-16">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[rgb(var(--bg-card-rgb))] border-b-2 border-[rgb(var(--gilt-rgb))]/40 font-display text-sm text-amber-950/75">
+                    <th scope="col" className="py-3 px-4 font-bold tracking-wide">Item</th>
+                    <th scope="col" className="py-3 px-3 font-bold tracking-wide text-center">Espaços</th>
+                    <th scope="col" className="py-3 px-4 font-bold tracking-wide text-right">Preço</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map((item, i) => (
+                    <tr
+                      key={item.id}
+                      className={`border-b border-[rgb(var(--gilt-rgb))]/10 last:border-b-0 transition-colors hover:bg-[rgb(var(--accent-rgb))]/[0.07] ${i % 2 === 0 ? "bg-[rgb(var(--bg-inset-rgb))]" : "bg-[rgb(var(--bg-card-rgb))]/60"}`}
+                    >
+                      <td className="py-3 px-4 align-top">
+                        <p className="font-display text-base lg:text-lg font-bold text-heading leading-snug flex items-center gap-2">
+                          <ItemGlyph className="text-[rgb(var(--gilt-rgb))] w-4 h-4 shrink-0" />
+                          {item.name}
+                        </p>
+                        <div className="mt-1">
+                          <RichText text={item.description} className="text-amber-950/85 text-[1rem] leading-[1.6]" />
+                        </div>
+                        <p className="mt-1.5 font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/45">{item.origin}</p>
+                      </td>
+                      <td className="py-3 px-3 align-top text-center text-amber-950/90 whitespace-nowrap">{has(item.spaces) ? item.spaces : "—"}</td>
+                      <td className="py-3 px-4 align-top text-right font-semibold text-[rgb(var(--gilt-rgb))] whitespace-nowrap">{has(item.price) ? item.price : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6">
-
-              <section>
-                <p className="font-medium text-lg leading-relaxed">
-                  Todos os itens desta seção precisam ser vestidos para fornecerem seus benefícios.
-                </p>
-                <div className="mt-6 p-6 bg-[rgb(var(--bg-card-rgb))]/50 rounded-xl border border-amber-900/20 shadow-sm border-l-4 border-l-red-800">
-                    <p className="font-bold text-amber-950 italic">
-                        A CD para fabricar qualquer vestuário é <span className="text-red-800 text-xl not-italic">20</span>.
-                    </p>
-                </div>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Tabela Completa e Filtrável */}
-        <section className="w-full">
-            <h2 className="font-display text-3xl font-bold text-red-800 mb-6 flex items-center gap-3 tracking-wide">
-                <span className="text-red-800 text-3xl">❖</span> Tabela Completa de Vestuário
-            </h2>
-            <GearFilterableTable allGear={clothing} />
-        </section>
+          </>
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      {/* ================= Modal: Regras ================= */}
+      {rules.open && (
+        <RulesModal
+          title="Regras de Vestuário"
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
+  );
+}
+
+/* Verbete do item (celular): texto inteiro, preço e espaço */
+function GearEntry({ item }: { item: Gear }) {
+  return (
+    <article className="rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/60 px-4 pt-4 pb-3">
+      <header className="flex items-start justify-between gap-3 mb-2">
+        <h3 className="font-display text-lg font-bold text-heading tracking-wide leading-snug flex items-start gap-2">
+          <ItemGlyph className="text-[rgb(var(--gilt-rgb))] w-4 h-4 shrink-0 mt-1" />
+          {item.name}
+        </h3>
+        {has(item.price) && (
+          <span className="shrink-0 mt-0.5 rounded-sm border border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-inset-rgb))]/70 px-2 py-0.5 font-display text-xs font-bold text-[rgb(var(--gilt-rgb))] whitespace-nowrap">
+            {item.price}
+          </span>
+        )}
+      </header>
+      <RichText text={item.description} className="text-amber-950/85 text-[1.0625rem] leading-[1.65]" />
+      <footer className="mt-3 pt-2 border-t border-[rgb(var(--gilt-rgb))]/15 flex items-center justify-between gap-3">
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/50">{item.origin}</span>
+        {has(item.spaces) && (
+          <span className="shrink-0 text-sm text-amber-950/65">
+            Espaço <b className="font-semibold text-amber-950/85">{item.spaces}</b>
+          </span>
+        )}
+      </footer>
+    </article>
   );
 }

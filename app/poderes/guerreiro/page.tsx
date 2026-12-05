@@ -1,475 +1,349 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Check, Copy, Minus, Plus, RotateCcw, Sword, Swords } from "lucide-react";
 import { powersGuerreiro } from "@/data/powers-guerreiro";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
+const GOLPE = powersGuerreiro.find((p) => p.name.trim() === "Golpe Pessoal");
+
+/* Identidade do Guerreiro: índigo de estandarte, escudo redondo e espadas cruzadas */
+const THEME: ClassTheme = {
+  slug: "guerreiro",
+  name: "Guerreiro",
+  title: "Poderes do Guerreiro",
+  icon: Sword,
+  accent: { dark: "140,150,246", light: "54,60,170" },
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      {/* escudo redondo com rebites */}
+      <circle cx="100" cy="100" r="62" />
+      <circle cx="100" cy="100" r="54" strokeDasharray="4 3" />
+      <circle cx="100" cy="100" r="16" />
+      <circle cx="100" cy="100" r="9" />
+      {Array.from({ length: 12 }).map((_, i) => (
+        <circle key={i} cx="100" cy="42" r="2" transform={`rotate(${i * 30} 100 100)`} />
+      ))}
+      {/* espadas cruzadas */}
+      <path d="M18 182 150 50l14-4-4 14L28 192zM182 182 50 50l-14-4 4 14 132 132z" />
+      <path d="M30 156l14 14M170 156l-14 14" strokeWidth="2.4" />
+      <path d="M16 184l-6 6M184 184l6 6" strokeWidth="2" />
+    </g>
+  ),
+  facts: [
+    { label: "PV", value: "20 + Constituição" },
+    { label: "PM", value: "3 PM por nível" },
+  ],
+  classLink: "/classes?classe=guerreiro",
+};
+
+/* ------------------------------------------------------------------ */
+/* Efeitos do Golpe Pessoal (texto e custos preservados)               */
+/* ------------------------------------------------------------------ */
+
+const EFFECTS_INTRO = "Seu Golpe Pessoal é único e moldado por você. Abaixo estão os efeitos que podem ser aplicados ao seu ataque:";
+
+type Effect = { name: string; cost: string; value: number; text: string; source?: string; max?: number; spell?: boolean };
+const EFFECTS: Effect[] = [
+  { name: "Amplo", cost: "+3 PM", value: 3, text: "Seu ataque atinge todas as criaturas em alcance curto (incluindo aliados, mas não você mesmo). Faça um único teste de ataque e compare com a Defesa de cada criatura." },
+  { name: "Atordoante", cost: "+2 PM", value: 2, text: "Uma criatura que sofra dano do ataque fica atordoada por uma rodada (apenas uma vez por cena; Fortitude CD For anula)." },
+  { name: "Brutal", cost: "+1 PM", value: 1, text: "Fornece um dado extra de dano do mesmo tipo." },
+  { name: "Conjurador", cost: "Magia +1 PM", value: 1, text: "Escolha uma magia de 1º ou 2º círculos que tenha como alvo uma criatura ou que afete uma área. Se acertar seu golpe, você lança a magia como uma ação livre, tendo como alvo a criatura atingida ou como centro de sua área o ponto atingido (atributo-chave é um mental à sua escolha). Considere que a mão da arma está livre.", spell: true },
+  { name: "Destruidor", cost: "+2 PM", value: 2, text: "Aumenta o multiplicador de crítico em +1." },
+  { name: "Distante", cost: "+1 PM", value: 1, text: "Aumenta o alcance em um passo (de corpo a corpo para curto, médio e longo). Outras características não mudam (um ataque corpo a corpo com alcance curto continua usando Luta e somando sua Força no dano)." },
+  { name: "Elemental", cost: "+2 PM", value: 2, text: "Causa +2d6 pontos de dano de ácido, eletricidade, fogo ou frio. Você pode escolher este efeito mais vezes para aumentar o dano em +2d6 (do mesmo tipo ou de outro), por +2 PM a cada vez.", max: 10 },
+  { name: "Impactante", cost: "+1 PM", value: 1, text: "Empurra o alvo 1,5m para cada 10 pontos de dano causado (arredondado para baixo). Por exemplo, 3m para 22 pontos de dano." },
+  { name: "Letal", cost: "+2 PM", value: 2, text: "Aumenta a margem de ameaça em +2. Você pode escolher este efeito duas vezes para aumentar a margem de ameaça em +5.", max: 2 },
+  { name: "Penetrante", cost: "+1 PM", value: 1, text: "Ignora 10 pontos de RD do alvo." },
+  { name: "Preciso", cost: "+1 PM", value: 1, text: "Quando faz o teste de ataque, você rola dois dados e usa o melhor resultado." },
+  { name: "Qualquer Arma", cost: "+1 PM", value: 1, text: "Você pode usar seu Golpe Pessoal com qualquer tipo de arma." },
+  { name: "Ricocheteante", cost: "+1 PM", value: 1, text: "A arma volta pra você após o ataque. Só pode ser usado com armas de arremesso." },
+  { name: "Teleguiado", cost: "+1 PM", value: 1, text: "Ignora penalidades por camuflagem ou cobertura leves." },
+  { name: "Lento", cost: "–2 PM", value: -2, text: "Seu ataque exige uma ação completa para ser usado." },
+  { name: "Perto da Morte", cost: "–2 PM", value: -2, text: "O ataque só pode ser usado se você estiver com um quarto de seus PV ou menos." },
+  { name: "Sacrifício", cost: "–2 PM", value: -2, text: "Sempre que usa seu Golpe Pessoal, você perde 10 PV." },
+  { name: "Anunciado", cost: "–1 PM", value: -1, text: "Você precisa gastar uma ação de movimento gritando o nome de seu golpe para usá-lo. Isso significa que não pode usá-lo furtivamente ou impedido de falar. Uma vez que grite, deve usar o golpe até o fim de seu próximo turno.", source: "Dragão Brasil" },
+  { name: "Desconcertante", cost: "+1 PM", value: 1, text: "Uma criatura que sofra dano do ataque fica Vulnerável por uma rodada.", source: "Dragão Brasil" },
+  { name: "Desgastante", cost: "–1 PM", value: -1, text: "Você fica fatigado após usar o golpe.", source: "Dragão Brasil" },
+  { name: "Paralisante", cost: "+2 PM", value: 2, text: "Uma criatura que sofra dano do ataque fica Paralisada por uma rodada (Fortitude CD For anula).", source: "Dragão Brasil" },
+  { name: "Avanço", cost: "+1 PM", value: 1, text: "Você pode percorrer até o seu deslocamento em linha reta antes de desferir o golpe." },
+  { name: "Brando", cost: "+0 PM", value: 0, text: "Seu golpe causa dano não letal." },
+  { name: "Carregado", cost: "+1 PM", value: 1, text: "Você pode gastar uma ação padrão para energizar seu ataque. Se você fizer isso e atacar até a próxima rodada, seu ataque causa +2d8 pontos de dano." },
+  { name: "Sequencial", cost: "+2 PM", value: 2, text: "Seu golpe causa +1d6 pontos de dano. A cada vez que você acerta o golpe na mesma cena, esse bônus aumenta em um passo." },
+  { name: "Sifão", cost: "+2 PM", value: 2, text: "Você recebe 1 PM temporário para cada 10 pontos da rolagem de dano. Você pode receber um máximo de PM temporários por cena igual ao seu nível e eles desaparecem no fim da cena." },
+  { name: "Golpe de Abertura", cost: "–2 PM", value: -2, text: "Seu golpe só pode ser usado em seu primeiro turno do combate." },
+  { name: "Truque Secreto", cost: "–2 PM", value: -2, text: "Seu golpe só pode ser usado uma vez contra cada alvo por cena." },
+];
+
+/* Conjurador custa o PM da magia +1: 1º círculo = 1 PM, 2º círculo = 3 PM */
+const SPELL_COST = { 1: 1, 2: 3 } as const;
+
+const fmt = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `–${Math.abs(n)}` : "+0");
+
+function GolpeNotice() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function GuerreiroPodersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersGuerreiro.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  }, []);
-
-  const filteredPowers = powersGuerreiro
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Poderes de Guerreiro</span>
-            </div>
-            <ThemeToggle />
-          </div>
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-4 shadow-[inset_4px_0_0_rgb(var(--cls-rgb))]">
+      <div className="flex flex-wrap items-center gap-4">
+        <span className="grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_18px_rgba(var(--cls-rgb),0.3)]">
+          <Swords size={22} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Efeitos do Golpe Pessoal</h2>
+          <p className="text-amber-950/80 text-[1.0625rem] leading-[1.6]">{EFFECTS_INTRO}</p>
         </div>
-      </header>
+        <a
+          href="#golpe-pessoal"
+          className={`shrink-0 rounded-sm border border-[rgb(var(--cls-rgb))]/50 bg-[rgb(var(--cls-rgb))]/15 px-4 py-2 font-display text-sm font-bold text-amber-950/95 hover:bg-[rgb(var(--cls-rgb))]/25 transition-colors ${FOCUS}`}
+        >
+          Forjar seu Golpe Pessoal ›
+        </a>
+      </div>
+    </aside>
+  );
+}
 
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
+/* ------------------------------------------------------------------ */
+/* Aba: a forja — escolha efeitos e veja o custo final                 */
+/* ------------------------------------------------------------------ */
 
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes de Guerreiro
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-        </div>
+function Forja({ term }: { term: string }) {
+  const [picks, setPicks] = useState<Record<string, number>>({});
+  const [circle, setCircle] = useState<1 | 2>(1);
+  const [title, setTitle] = useState("");
+  const [copied, setCopied] = useState(false);
 
-        {/* Acordeão de Introdução — CONTEÚDO DAS REGRAS INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as informações.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
+  const costOf = (e: Effect) => (e.spell ? SPELL_COST[circle] + 1 : e.value);
+  const chosen = EFFECTS.filter((e) => picks[e.name]);
+  const sum = chosen.reduce((acc, e) => acc + costOf(e) * picks[e.name], 0);
+  const total = Math.max(1, sum);
+
+  const set = (e: Effect, n: number) =>
+    setPicks((p) => {
+      const next = { ...p };
+      const v = Math.max(0, Math.min(e.max ?? 1, n));
+      if (v) next[e.name] = v;
+      else delete next[e.name];
+      return next;
+    });
+
+  const groups = useMemo(() => {
+    const list = EFFECTS.filter((e) => !term || norm(`${e.name} ${e.text} ${e.cost}`).includes(term));
+    return [
+      { id: "mais", title: "Efeitos", hint: "aumentam o custo", items: list.filter((e) => e.value > 0 || e.spell) },
+      { id: "zero", title: "Sem custo", hint: "não mudam o custo", items: list.filter((e) => e.value === 0 && !e.spell) },
+      { id: "menos", title: "Limitações", hint: "reduzem o custo", items: list.filter((e) => e.value < 0) },
+    ].filter((g) => g.items.length);
+  }, [term]);
+
+  const summary = `${title.trim() || "Golpe Pessoal"}: ${chosen
+    .map((e) => (picks[e.name] > 1 ? `${e.name} ×${picks[e.name]}` : e.spell ? `${e.name} (${circle}º círculo)` : e.name))
+    .join(", ") || "sem efeitos"} — ${total} PM`;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      /* sem permissão de área de transferência: nada a fazer */
+    }
+  };
+
+  const Summary = (
+    <div className="card-grain rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--bg-card-rgb))] p-4 shadow-[inset_0_3px_0_rgb(var(--cls-rgb))]">
+      <label className="block">
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Nome do golpe</span>
+        <input
+          value={title}
+          onChange={(ev) => setTitle(ev.target.value)}
+          placeholder="Ex.: Corte do Dragão Celeste"
+          className={`mt-1 w-full rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))] px-3 py-2 font-display text-base text-amber-950 placeholder:text-amber-950/35 ${FOCUS}`}
+        />
+      </label>
+
+      <div className="mt-4 flex items-end justify-between gap-3">
+        <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Custo do golpe</span>
+        <span className="font-display text-4xl font-bold text-[rgb(var(--cls-rgb))] leading-none" aria-live="polite">
+          {total} <span className="text-lg">PM</span>
+        </span>
+      </div>
+      {sum < 1 && chosen.length > 0 && (
+        <p className="mt-1 text-right text-xs italic text-amber-950/60">soma {fmt(sum)} PM — o mínimo é 1 PM</p>
+      )}
+
+      <ul className="mt-3 space-y-1 border-t border-[rgb(var(--gilt-rgb))]/20 pt-3 text-[0.95rem]">
+        {chosen.length === 0 && <li className="italic text-amber-950/55">Escolha efeitos ao lado para montar o golpe.</li>}
+        {chosen.map((e) => (
+          <li key={e.name} className="flex items-baseline justify-between gap-2">
+            <span className="text-amber-950/90">
+              {e.name}
+              {picks[e.name] > 1 && <span className="text-amber-950/55"> ×{picks[e.name]}</span>}
+              {e.spell && <span className="text-amber-950/55"> ({circle}º círculo)</span>}
             </span>
-          </button>
+            <span className="font-display text-sm font-bold tabular-nums text-amber-950/70">{fmt(costOf(e) * picks[e.name])}</span>
+          </li>
+        ))}
+      </ul>
 
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[5000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              {/* Seção: Efeitos do Golpe Pessoal */}
-              <section>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">
-                  Efeitos do Golpe Pessoal
-                </h3>
-                <p className="font-medium mb-6">
-                  Seu Golpe Pessoal é único e moldado por você. Abaixo estão os efeitos que podem ser aplicados ao seu ataque:
-                </p>
-
-                {/* Grid de 2 colunas para facilitar a leitura da lista enorme */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Amplo <span className="text-amber-950/60 font-black text-[10px]">(+3 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Seu ataque atinge todas as criaturas em alcance curto (incluindo aliados, mas não você mesmo). Faça um único teste de ataque e compare com a Defesa de cada criatura.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Atordoante <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Uma criatura que sofra dano do ataque fica atordoada por uma rodada (apenas uma vez por cena; Fortitude CD For anula).</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Brutal <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Fornece um dado extra de dano do mesmo tipo.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Conjurador <span className="text-amber-950/60 font-black text-[10px]">(Magia +1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Escolha uma magia de 1º ou 2º círculos que tenha como alvo uma criatura ou que afete uma área. Se acertar seu golpe, você lança a magia como uma ação livre, tendo como alvo a criatura atingida ou como centro de sua área o ponto atingido (atributo-chave é um mental à sua escolha). Considere que a mão da arma está livre.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Destruidor <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Aumenta o multiplicador de crítico em +1.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Distante <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Aumenta o alcance em um passo (de corpo a corpo para curto, médio e longo). Outras características não mudam (um ataque corpo a corpo com alcance curto continua usando Luta e somando sua Força no dano).</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Elemental <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Causa +2d6 pontos de dano de ácido, eletricidade, fogo ou frio. Você pode escolher este efeito mais vezes para aumentar o dano em +2d6 (do mesmo tipo ou de outro), por +2 PM a cada vez.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Impactante <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Empurra o alvo 1,5m para cada 10 pontos de dano causado (arredondado para baixo). Por exemplo, 3m para 22 pontos de dano.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Letal <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Aumenta a margem de ameaça em +2. Você pode escolher este efeito duas vezes para aumentar a margem de ameaça em +5.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Penetrante <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Ignora 10 pontos de RD do alvo.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Preciso <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Quando faz o teste de ataque, você rola dois dados e usa o melhor resultado.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Qualquer Arma <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Você pode usar seu Golpe Pessoal com qualquer tipo de arma.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Ricocheteante <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">A arma volta pra você após o ataque. Só pode ser usado com armas de arremesso.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Teleguiado <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Ignora penalidades por camuflagem ou cobertura leves.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Lento <span className="text-amber-950/60 font-black text-[10px]">(–2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Seu ataque exige uma ação completa para ser usado.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Perto da Morte <span className="text-amber-950/60 font-black text-[10px]">(–2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">O ataque só pode ser usado se você estiver com um quarto de seus PV ou menos.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Sacrifício <span className="text-amber-950/60 font-black text-[10px]">(–2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Sempre que usa seu Golpe Pessoal, você perde 10 PV.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2 flex-wrap">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Anunciado <span className="text-amber-950/60 font-black text-[10px]">(–1 PM)</span> <span className="bg-amber-900/20 text-amber-950/60 px-1.5 py-0.5 rounded text-[8px] ml-auto">Dragão Brasil</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Você precisa gastar uma ação de movimento gritando o nome de seu golpe para usá-lo. Isso significa que não pode usá-lo furtivamente ou impedido de falar. Uma vez que grite, deve usar o golpe até o fim de seu próximo turno.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2 flex-wrap">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Desconcertante <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span> <span className="bg-amber-900/20 text-amber-950/60 px-1.5 py-0.5 rounded text-[8px] ml-auto">Dragão Brasil</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Uma criatura que sofra dano do ataque fica Vulnerável por uma rodada.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2 flex-wrap">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Desgastante <span className="text-amber-950/60 font-black text-[10px]">(–1 PM)</span> <span className="bg-amber-900/20 text-amber-950/60 px-1.5 py-0.5 rounded text-[8px] ml-auto">Dragão Brasil</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Você fica fatigado após usar o golpe.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2 flex-wrap">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Paralisante <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span> <span className="bg-amber-900/20 text-amber-950/60 px-1.5 py-0.5 rounded text-[8px] ml-auto">Dragão Brasil</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Uma criatura que sofra dano do ataque fica Paralisada por uma rodada (Fortitude CD For anula).</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Avanço <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Você pode percorrer até o seu deslocamento em linha reta antes de desferir o golpe.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Brando <span className="text-amber-950/60 font-black text-[10px]">(+0 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Seu golpe causa dano não letal.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Carregado <span className="text-amber-950/60 font-black text-[10px]">(+1 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Você pode gastar uma ação padrão para energizar seu ataque. Se você fizer isso e atacar até a próxima rodada, seu ataque causa +2d8 pontos de dano.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Sequencial <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Seu golpe causa +1d6 pontos de dano. A cada vez que você acerta o golpe na mesma cena, esse bônus aumenta em um passo.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Sifão <span className="text-amber-950/60 font-black text-[10px]">(+2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Você recebe 1 PM temporário para cada 10 pontos da rolagem de dano. Você pode receber um máximo de PM temporários por cena igual ao seu nível e eles desaparecem no fim da cena.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Golpe de Abertura <span className="text-amber-950/60 font-black text-[10px]">(–2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Seu golpe só pode ser usado em seu primeiro turno do combate.</p>
-                  </div>
-
-                  <div className="bg-[rgb(var(--bg-card-rgb))]/50 p-4 md:p-5 rounded-xl border border-amber-900/10 shadow-sm">
-                    <h4 className="font-display text-red-800 font-bold uppercase tracking-widest text-sm mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 bg-red-800 rotate-45"></span> Truque Secreto <span className="text-amber-950/60 font-black text-[10px]">(–2 PM)</span>
-                    </h4>
-                    <p className="text-amber-950/85 font-medium text-sm md:text-base">Seu golpe só pode ser usado uma vez contra cada alvo por cena.</p>
-                  </div>
-
-                </div>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder de guerreiro encontrado.
-            </p>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      <div className="mt-4 flex gap-2">
+        <button
+          type="button"
+          onClick={copy}
+          disabled={!chosen.length}
+          className={`flex-1 inline-flex items-center justify-center gap-2 rounded-sm border border-[rgb(var(--cls-rgb))]/50 bg-[rgb(var(--cls-rgb))]/15 px-3 py-2 font-display text-sm font-bold text-amber-950/95 hover:bg-[rgb(var(--cls-rgb))]/25 disabled:opacity-40 transition-colors ${FOCUS}`}
+        >
+          {copied ? <Check size={15} /> : <Copy size={15} />}
+          {copied ? "Copiado" : "Copiar resumo"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setPicks({})}
+          disabled={!chosen.length}
+          aria-label="Limpar efeitos"
+          className={`inline-flex items-center justify-center rounded-sm border border-[rgb(var(--gilt-rgb))]/30 px-3 py-2 text-amber-950/70 hover:text-amber-950 disabled:opacity-40 ${FOCUS}`}
+        >
+          <RotateCcw size={15} />
+        </button>
+      </div>
+      {GOLPE && (
+        <a href={hrefOf(String(GOLPE.id))} className={`mt-3 block text-center font-display text-xs font-bold text-[rgb(var(--cls-rgb))] hover:underline ${FOCUS}`}>
+          Ler o poder Golpe Pessoal ›
+        </a>
+      )}
     </div>
+  );
+
+  return (
+    <div className="mb-16">
+      <div className="mb-6">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">Efeitos do Golpe Pessoal</h2>
+        <p className="mt-1 max-w-[90ch] text-amber-950/85 text-[1.0625rem] leading-[1.7]">{EFFECTS_INTRO}</p>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
+        <div className="space-y-10">
+          {groups.length === 0 && <p className="py-12 text-center italic text-amber-950/60">Nenhum efeito encontrado.</p>}
+          {groups.map((g) => (
+            <section key={g.id}>
+              <h3 className="mb-3 flex items-baseline gap-3 font-display text-xl font-bold text-heading tracking-wide">
+                {g.title}
+                <span className="text-sm font-normal italic text-amber-950/55">{g.hint}</span>
+              </h3>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {g.items.map((e) => {
+                  const n = picks[e.name] ?? 0;
+                  const on = n > 0;
+                  const multi = (e.max ?? 1) > 1;
+                  return (
+                    <li key={e.name}>
+                      <div
+                        className={`card-grain relative flex h-full flex-col rounded-sm border bg-[rgb(var(--bg-card-rgb))] transition-colors ${
+                          on ? "border-[rgb(var(--cls-rgb))] shadow-[0_0_0_1px_rgb(var(--cls-rgb)),0_0_22px_-6px_rgba(var(--cls-rgb),0.6)]" : "border-[rgb(var(--gilt-rgb))]/30"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => set(e, on && !multi ? 0 : n + 1)}
+                          className={`flex flex-1 flex-col justify-start text-left px-4 pt-3 pb-3 rounded-sm ${FOCUS}`}
+                        >
+                          <span className="flex items-start justify-between gap-2">
+                            <span className="flex items-center gap-2">
+                              <span
+                                className={`grid place-items-center w-5 h-5 rounded-sm border transition-colors ${
+                                  on ? "border-[rgb(var(--cls-rgb))] bg-[rgb(var(--cls-rgb))] text-[rgb(var(--bg-rgb))]" : "border-amber-900/35"
+                                }`}
+                                aria-hidden="true"
+                              >
+                                {on && (multi ? <span className="text-[11px] font-bold">{n}</span> : <Check size={13} strokeWidth={3} />)}
+                              </span>
+                              <span className="font-display text-base font-bold text-heading tracking-wide uppercase">{e.name}</span>
+                            </span>
+                            <span
+                              className={`shrink-0 rounded-sm px-1.5 py-0.5 font-display text-xs font-bold ${
+                                e.value < 0 ? "bg-emerald-600/15 text-emerald-700" : "bg-[rgb(var(--cls-rgb))]/15 text-amber-950/85"
+                              }`}
+                            >
+                              ({e.cost})
+                            </span>
+                          </span>
+                          <span className="mt-1.5 block text-amber-950/85 text-[0.98rem] leading-[1.55]">{e.text}</span>
+                        </button>
+                        {(e.source || multi || (e.spell && on)) && (
+                          <div className="flex flex-wrap items-center gap-2 border-t border-[rgb(var(--gilt-rgb))]/20 px-4 py-2">
+                            {e.spell && on && (
+                              <span className="flex items-center gap-1 text-xs text-amber-950/70">
+                                Magia:
+                                {([1, 2] as const).map((c) => (
+                                  <button
+                                    key={c}
+                                    type="button"
+                                    onClick={() => setCircle(c)}
+                                    aria-pressed={circle === c}
+                                    className={`rounded-sm border px-1.5 py-0.5 font-display font-bold ${FOCUS} ${
+                                      circle === c ? "border-[rgb(var(--cls-rgb))] bg-[rgb(var(--cls-rgb))]/20" : "border-amber-900/25"
+                                    }`}
+                                  >
+                                    {c}º círculo ({SPELL_COST[c]} PM)
+                                  </button>
+                                ))}
+                              </span>
+                            )}
+                            {multi && (
+                              <span className="flex items-center gap-1">
+                                <button type="button" onClick={() => set(e, n - 1)} disabled={!n} aria-label={`Menos ${e.name}`} className={`grid place-items-center w-6 h-6 rounded-sm border border-amber-900/25 disabled:opacity-30 ${FOCUS}`}>
+                                  <Minus size={12} />
+                                </button>
+                                <span className="w-5 text-center font-display text-sm font-bold tabular-nums">{n}</span>
+                                <button type="button" onClick={() => set(e, n + 1)} disabled={n >= (e.max ?? 1)} aria-label={`Mais ${e.name}`} className={`grid place-items-center w-6 h-6 rounded-sm border border-amber-900/25 disabled:opacity-30 ${FOCUS}`}>
+                                  <Plus size={12} />
+                                </button>
+                                <span className="ml-1 text-xs text-amber-950/55">{e.max === 2 ? "até 2 vezes" : "várias vezes"}</span>
+                              </span>
+                            )}
+                            {e.source && (
+                              <span className="ml-auto rounded bg-amber-900/15 px-1.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-amber-950/60">{e.source}</span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        {/* resumo: fixo ao lado no computador */}
+        <div className="hidden lg:block sticky top-6">{Summary}</div>
+        {/* no celular, logo abaixo da lista */}
+        <div className="lg:hidden">{Summary}</div>
+      </div>
+
+      {/* barra do custo no celular enquanto escolhe */}
+      {chosen.length > 0 && (
+        <div className="lg:hidden fixed inset-x-3 bottom-3 z-30 flex items-center justify-between rounded-sm border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-card-rgb))]/95 px-4 py-2.5 shadow-lg backdrop-blur">
+          <span className="text-sm text-amber-950/80">
+            {chosen.length} {chosen.length === 1 ? "efeito" : "efeitos"}
+          </span>
+          <span className="font-display text-xl font-bold text-[rgb(var(--cls-rgb))]">{total} PM</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function GuerreiroPoderesPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersGuerreiro}
+      notice={<GolpeNotice />}
+      extraTab={{ id: "golpe-pessoal", label: "Golpe Pessoal", count: EFFECTS.length, render: (term) => <Forja term={term} /> }}
+    />
   );
 }

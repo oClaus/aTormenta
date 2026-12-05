@@ -1,289 +1,91 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { UserX, UsersRound } from "lucide-react";
 import { powersGeraisGrupo } from "@/data/powers-gerais-grupo";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+/* Poderes de grupo: azul de estandarte, figuras de mãos dadas num círculo */
+const THEME: ClassTheme = {
+  slug: "poderes-gerais-grupo",
+  name: "Grupo",
+  title: "Poderes Gerais de Grupo",
+  icon: UsersRound,
+  accent: { dark: "100,176,240", light: "20,86,166" },
+  kicker: "Poderes gerais",
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="100" cy="100" r="64" strokeDasharray="3 4" />
+      {Array.from({ length: 6 }).map((_, i) => (
+        <g key={i} transform={`rotate(${i * 60} 100 100)`}>
+          <circle cx="100" cy="22" r="9" />
+          <path d="M84 56c0-14 7-22 16-22s16 8 16 22" />
+          <path d="M116 46l22 10" />
+        </g>
+      ))}
+      <circle cx="100" cy="100" r="18" />
+    </g>
+  ),
+};
+
+/* texto em pedaços: [1, texto] fica em destaque (o negrito do original) */
+const GROUP_TEXT: [number, string][][] = [
+  [[0, "Poderes de grupo fornecem bônus maiores que outros poderes; contudo, "], [1, "só funcionam se houver outro personagem com o mesmo poder na cena"], [0, ". Assim, se apenas você comprar um poder de grupo, ele não terá efeito!"]],
+  [[0, "Muitas vezes, poderes de grupo se tornam mais eficientes de acordo com o número de personagens com o mesmo poder na cena. O pré-requisito de ter um aliado com o mesmo poder na cena nunca pode ser cumprido por NPCs, parceiros e outros coadjuvantes — apenas por personagens jogadores. Também não pode ser cumprido por efeitos que permitam a um personagem usar um poder sem possuí-lo. Em suma, funcionam apenas se dois ou mais membros do grupo efetivamente tiverem escolhido o poder."]],
+  [[0, "Caso um membro do grupo morra e um poder de grupo fique inativo, você pode gastar tempo entre aventuras para treinar e trocar o poder, ou esperar que o jogador em questão faça outro personagem com o mesmo poder de grupo."]],
+];
+const ABSENT_TEXT = [
+  "Poderes de grupo são feitos para incentivar a integração e o pensamento tático entre os jogadores. Por isso só funcionam para heróis: não estariam “incentivando a integração” se um só jogador pudesse cumprir os requisitos sozinho. Contudo, isso leva a uma questão: o que fazer com personagens cujos jogadores faltaram à sessão? Se eles estiverem sendo tratados como NPCs, continuam contando para cumprir os pré-requisitos?",
+  "Isso é uma decisão do grupo como um todo, mas aconselhamos a seguinte regra: se o personagem está em risco na sessão (ou seja, se pode morrer ou sofrer consequências negativas, mesmo com o jogador ausente), então deve contar para o pré-requisito. Caso contrário, não.",
+];
+
+function GroupNotice() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function GeraisGrupoPowersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersGeraisGrupo.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersGeraisGrupo
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800 whitespace-nowrap">Grupo</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes Gerais - Grupo
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-          <p className="text-amber-950/85 text-lg font-medium max-w-3xl leading-relaxed">
-            Acervo de poderes desenvolvidos com base em cooperação e táticas conjuntas.
-          </p>
-        </div>
-
-        {/* Acordeão de Regras — CONTEÚDO INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras de Poderes de Grupo
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir informações sobre funcionamento, condições e jogadores ausentes.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6">
-
-              <section>
-                <p className="font-medium mb-4">
-                  Poderes de grupo fornecem bônus maiores que outros poderes; contudo, <strong className="text-red-800">só funcionam se houver outro personagem com o mesmo poder na cena</strong>. Assim, se apenas você comprar um poder de grupo, ele não terá efeito!
-                </p>
-                <p className="font-medium mb-4">
-                  Muitas vezes, poderes de grupo se tornam mais eficientes de acordo com o número de personagens com o mesmo poder na cena. O pré-requisito de ter um aliado com o mesmo poder na cena nunca pode ser cumprido por NPCs, parceiros e outros coadjuvantes — apenas por personagens jogadores. Também não pode ser cumprido por efeitos que permitam a um personagem usar um poder sem possuí-lo. Em suma, funcionam apenas se dois ou mais membros do grupo efetivamente tiverem escolhido o poder.
-                </p>
-                <p className="font-medium">
-                  Caso um membro do grupo morra e um poder de grupo fique inativo, você pode gastar tempo entre aventuras para treinar e trocar o poder, ou esperar que o jogador em questão faça outro personagem com o mesmo poder de grupo.
-                </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-6 mt-2">
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">O Dilema do Jogador Ausente</h3>
-                <p className="font-medium mb-4">
-                  Poderes de grupo são feitos para incentivar a integração e o pensamento tático entre os jogadores. Por isso só funcionam para heróis: não estariam “incentivando a integração” se um só jogador pudesse cumprir os requisitos sozinho. Contudo, isso leva a uma questão: o que fazer com personagens cujos jogadores faltaram à sessão? Se eles estiverem sendo tratados como NPCs, continuam contando para cumprir os pré-requisitos?
-                </p>
-                <p className="font-medium">
-                  Isso é uma decisão do grupo como um todo, mas aconselhamos a seguinte regra: se o personagem está em risco na sessão (ou seja, se pode morrer ou sofrer consequências negativas, mesmo com o jogador ausente), então deve contar para o pré-requisito. Caso contrário, não.
-                </p>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] font-serif w-full">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
+    <aside className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] text-amber-950/90 text-[1.0625rem] leading-[1.6]">
+      <div className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-5">
+        <div className="flex items-start gap-4">
+          {/* duas figuras: o poder só acorda quando há outro igual */}
+          <span className="hidden sm:flex shrink-0 items-center -space-x-3" aria-hidden="true">
+            {[0, 1].map((i) => (
+              <span key={i} className="grid place-items-center w-11 h-11 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_16px_rgba(var(--cls-rgb),0.3)]">
+                <UsersRound size={18} strokeWidth={1.6} />
+              </span>
             ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch mb-16">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder encontrado com o termo aplicado.
-            </p>
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Poderes de grupo</h2>
+            {GROUP_TEXT.map((parts, i) => (
+              <p key={i} className="mt-1.5 text-amber-950/80">
+                {parts.map(([strong, t], k) =>
+                  strong ? (
+                    <strong key={k} className="font-bold text-[rgb(var(--cls-rgb))]">
+                      {t}
+                    </strong>
+                  ) : (
+                    <span key={k}>{t}</span>
+                  )
+                )}
+              </p>
+            ))}
           </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
-    </div>
+        </div>
+      </div>
+      <div className="relative overflow-hidden rounded-sm border border-dashed border-[rgb(var(--cls-rgb))]/50 bg-[rgb(var(--bg-inset-rgb))] px-4 sm:px-6 py-5">
+        <div className="flex items-center gap-3">
+          <span className="grid place-items-center shrink-0 w-10 h-10 rounded-full border border-dashed border-[rgb(var(--cls-rgb))]/60 text-[rgb(var(--cls-rgb))]">
+            <UserX size={18} strokeWidth={1.6} aria-hidden="true" />
+          </span>
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">O Dilema do Jogador Ausente</h2>
+        </div>
+        {ABSENT_TEXT.map((t) => (
+          <p key={t} className="mt-2 text-amber-950/80">
+            {t}
+          </p>
+        ))}
+      </div>
+    </aside>
   );
+}
+
+export default function PoderesGeraisGrupoPage() {
+  return <ClassPowersPage theme={THEME} powers={powersGeraisGrupo} notice={<GroupNotice />} />;
 }

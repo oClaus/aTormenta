@@ -1,346 +1,383 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { artifacts } from "@/data/artifacts";
 import { Artifact } from "@/types/artifact";
+import { getOriginGroup } from "@/types/power";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  READING_TEXT,
+  Corners,
+  RichText,
+  EndFlourish,
+  PageTitle,
+  CatalogToolbar,
+  ResultsHeading,
+  EmptyResults,
+  ModalShell,
+  ModalTitle,
+  RulesModal,
+  useRulesModal,
+  useItemLink,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+/* ------------------------------------------------------------------ */
+/* Constantes                                                          */
+/* ------------------------------------------------------------------ */
+
+const ORIGINS = Array.from(new Set(artifacts.map((a) => getOriginGroup(a.origin)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+/* Texto corrido para a prévia do card (sem marcações) */
+const plain = (text: string) =>
+  text
+    .replace(/\\n|\r?\n/g, " ")
+    .replace(/^>\s*/gm, "")
+    .replace(/\s-\s/g, " ")
+    .replace(/\*+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/* Inicial para o relicário, sem o artigo ("A Joia da Alma" → J) */
+const initialOf = (name: string) => name.replace(/^(?:As?|Os?)\s+/i, "").charAt(0).toUpperCase();
+
+/* ------------------------------------------------------------------ */
+/* Glifos                                                              */
+/* ------------------------------------------------------------------ */
+
+/* Relicário: gema lapidada com raios */
+function RelicGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M16 14h16l6 8-14 18L10 22z" />
+      <path d="M10 22h28M16 14l4 8 4-8 4 8 4-8M20 22l4 18 4-18" />
+      <path d="M24 3v5M9 8l3.5 3.5M39 8l-3.5 3.5M4 18h4M40 18h4" strokeLinecap="round" />
     </svg>
   );
 }
 
-function PageGlyph({ className = "" }: { className?: string }) {
+function ImageGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <circle cx="8.5" cy="8.5" r="1.5" />
+      <path d="M21 15l-5-5L5 21" />
     </svg>
   );
 }
 
-// --- 1. Formatação de Texto (Estilo Pergaminho) ---
-const formatTextWithBreaks = (text: string) => {
-  const lines = text.split('\n');
+function ZoomGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M20 20l-4.8-4.8M10.5 7.5v6M7.5 10.5h6" />
+    </svg>
+  );
+}
 
-  return lines.map((line, index) => {
-    if (!line.trim()) return <div key={index} className="h-4" />;
+/* ------------------------------------------------------------------ */
+/* Regras de Artefatos (texto preservado)                              */
+/* ------------------------------------------------------------------ */
 
-    let formattedLine = line
-      // Negrito -> Vermelho Escuro / Destacado
-      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="text-red-800 font-serif italic">$1</strong>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-red-800 font-serif">$1</strong>')
-      // Itálico -> Âmbar Escuro
-      .replace(/\*(.*?)\*/g, '<em class="text-amber-950/85 font-serif font-medium">$1</em>')
-      // Listas (Bullet points) -> Transforma a linha inteira em um item de lista estilizado
-      .replace(/^- (.*)/g, '<div class="mt-3 flex items-start gap-3"><span class="text-red-800/60 mt-1.5 text-[10px] shrink-0">◆</span><span class="text-amber-950/85 font-medium">$1</span></div>')
-      // Citações -> Borda Vermelha e Fundo Pergaminho
-      .replace(/^> (.*)/g, '<blockquote class="border-l-4 border-red-800 pl-4 py-3 my-4 text-sm md:text-base italic text-amber-950/85 bg-[rgb(var(--bg-inset-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">$1</blockquote>');
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "o-que-e-um-artefato",
+    chip: "Artefatos",
+    title: "Relíquias Lendárias",
+    content: () => (
+      <>
+        <p>
+          Um artefato é um item mágico único extremamente poderoso. Normalmente, apenas divindades maiores têm poder para criar estas peças, e elas sempre são forjadas com um propósito específico. Os deuses cuidam para que artefatos caiam nas mãos de seus servos mais poderosos, mas às vezes o destino leva essas peças até aventureiros menores.
+        </p>
+        <p>
+          Artefatos não são simplesmente “outro tipo de item mágico”. São relíquias fabulosas, lendárias. A busca para recuperar ou destruir um deles pode ser a base para uma campanha inteira. Não há tabelas para geração aleatória de artefatos, nem custo para fabricá-los. Esses itens devem entrar em uma campanha apenas por decisão deliberada do mestre.
+        </p>
+      </>
+    ),
+  },
+];
 
-    return (
-      <div
-        key={index}
-        dangerouslySetInnerHTML={{ __html: formattedLine }}
-        className="mb-2 last:mb-0 text-sm md:text-base leading-relaxed text-amber-950/85 font-serif font-medium"
-      />
-    );
-  });
-};
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 
-// --- Componente: Modal de Imagem (Lightbox) ---
-const ImageModal = ({ src, alt, onClose }: { src: string, alt: string, onClose: () => void }) => {
+/* ------------------------------------------------------------------ */
+/* Card do artefato                                                    */
+/* ------------------------------------------------------------------ */
+
+function RelicCard({ artifact, onOpen }: { artifact: Artifact; onOpen: () => void }) {
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label={`Abrir ${artifact.name}`}
+      onClick={onOpen}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className={`group relative cursor-pointer rounded-sm ${FOCUS}`}
+    >
+      <article className="rpg-frame card-grain relative h-full flex flex-col rounded-sm bg-[rgb(var(--bg-card-rgb))] p-4 transition-all duration-300 sm:group-hover:-translate-y-1 group-hover:shadow-[0_10px_30px_rgba(var(--accent-rgb),0.22)]">
+        <Corners className="opacity-50 group-hover:opacity-100 transition-opacity" />
+
+        <div className="relative z-[2] flex items-start gap-4">
+          {/* Relicário: arte (quando existe) ou a gema */}
+          <div
+            className={`rpg-arch relative shrink-0 w-20 h-24 sm:w-24 sm:h-28 overflow-hidden flex items-center justify-center ${
+              artifact.image ? "bg-[rgb(var(--portrait-rgb))]" : "bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/30"
+            }`}
+          >
+            {artifact.image ? (
+              <img
+                src={artifact.image}
+                alt=""
+                loading="lazy"
+                className="w-full h-full object-contain px-1.5 pt-3 pb-1.5 mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+              />
+            ) : (
+              <>
+                <RelicGlyph className="absolute w-16 h-16 text-[rgb(var(--gilt-rgb))] opacity-20" />
+                <span className="relative font-display text-3xl font-bold text-[rgb(var(--gilt-rgb))]">{initialOf(artifact.name)}</span>
+              </>
+            )}
+          </div>
+
+          <div className="min-w-0 flex-1 pt-1">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide leading-snug group-hover:brightness-110">{artifact.name}</h3>
+            <p className="mt-1 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[rgb(var(--gilt-rgb))]">{artifact.origin}</p>
+            {artifact.image && (
+              <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-amber-950/55">
+                <ImageGlyph />
+                Ilustrado
+              </p>
+            )}
+          </div>
+        </div>
+
+        <p className="relative z-[2] mt-3 text-[1rem] leading-[1.6] text-amber-950/80 line-clamp-4 flex-1">{plain(artifact.description)}</p>
+
+        <footer className="relative z-[2] mt-3 pt-2 border-t border-[rgb(var(--gilt-rgb))]/15 flex justify-end">
+          <span className="font-display text-sm font-bold text-amber-950/60 group-hover:text-heading transition-colors">Ler artefato ›</span>
+        </footer>
+      </article>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Arte ampliada                                                       */
+/* ------------------------------------------------------------------ */
+
+function ImageZoom({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopImmediatePropagation();
+        onClose();
+      }
     };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [onClose]);
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[rgb(var(--void-rgb))]/80 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Arte de ${alt}`}
+      className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm cursor-zoom-out"
       onClick={onClose}
     >
-      <div
-        className="relative max-w-[90vw] max-h-[90vh] flex flex-col items-center"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute -top-12 right-0 text-amber-950/40 hover:text-red-800 transition-colors p-2 bg-[rgb(var(--bg-inset-rgb))] rounded-full border border-amber-900/20 shadow-sm"
-          title="Fechar"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-
-        <img
-          src={src}
-          alt={alt}
-          className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-[0_0_40px_rgba(0,0,0,0.5)] border-4 border-[rgb(var(--bg-card-rgb))]"
-        />
-      </div>
+      <img src={src} alt={alt} className="max-w-full max-h-[90vh] object-contain rounded-sm border-2 border-[rgb(var(--gilt-rgb))]/50 bg-[rgb(var(--portrait-rgb))] shadow-[0_0_40px_rgba(0,0,0,0.5)]" />
     </div>
   );
-};
+}
 
-// --- 2. Card de Artefato (Tema Pergaminho com Acordeão) ---
-const SpecificWeaponCard = ({ weapon }: { weapon: Artifact }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const hasImage = !!weapon.image;
-
-  return (
-    <>
-      <div className="border-2 border-amber-900/20 rounded-xl shadow-sm mb-4 overflow-hidden w-full bg-[rgb(var(--bg-card-rgb))] hover:border-red-800/40 transition-colors group">
-        {/* Cabeçalho do Card - Clicável */}
-        <button
-          className="w-full text-left p-5 md:p-6 bg-[rgb(var(--bg-card-rgb))] hover:bg-[rgb(var(--bg-card-rgb))]/80 transition-colors flex justify-between items-center border-b-2 border-transparent group-hover:border-amber-900/10 gap-4"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0">
-            {/* Ícone de Seta (Gira ao abrir) */}
-            <span className={`text-red-800 text-xl md:text-2xl transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 group-hover:text-red-700 transition-colors truncate tracking-wide">
-              {weapon.name}
-            </h3>
-          </div>
-
-          {/* Botão Ver Arte (Fica visível em telas maiores ou quando tem imagem) */}
-          {hasImage && (
-            <div
-              onClick={(e) => {
-                e.stopPropagation(); // Impede que abra/feche a sanfona
-                setIsModalOpen(true);
-              }}
-              className="font-display flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-lg bg-[rgb(var(--bg-inset-rgb))] hover:bg-red-800/10 hover:text-red-800 border border-amber-900/20 text-xs md:text-sm font-bold text-amber-950/70 uppercase tracking-widest transition-all shrink-0 cursor-pointer shadow-sm"
-              title="Visualizar ilustração"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <span className="hidden sm:inline">Ver Arte</span>
-            </div>
-          )}
-        </button>
-
-        {/* Conteúdo Expansível (Descrição e Rodapé) */}
-        <div
-          className={`transition-all duration-500 ease-in-out bg-[rgb(var(--bg-inset-rgb))] ${
-            isOpen ? "max-h-[8000px] opacity-100 border-t-2 border-amber-900/10" : "max-h-0 opacity-0"
-          }`}
-        >
-          <div className="p-5 md:p-8">
-            {/* Descrição */}
-            <div className="text-sm md:text-base leading-relaxed font-serif transition-colors">
-              {formatTextWithBreaks(weapon.description)}
-            </div>
-
-            {/* Rodapé: Origem */}
-            <div className="mt-8 pt-4 border-t-2 border-amber-900/10 text-right">
-              <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 text-amber-950/70 uppercase tracking-widest shadow-sm font-bold inline-block">
-                 {weapon.origin}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {isModalOpen && hasImage && (
-        <ImageModal
-          src={weapon.image!}
-          alt={weapon.name}
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
-    </>
-  );
-};
-
-// --- Página Principal ---
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
 
 export default function ArtefatosPage() {
-  const [weaponSearch, setWeaponSearch] = useState("");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [originFilter, setOriginFilter] = useState("todos");
+  const [selected, setSelected] = useState<Artifact | null>(null);
+  const [zoom, setZoom] = useState(false);
+  const rules = useRulesModal(CHAPTER_IDS);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
-  const filteredSpecificWeapons = useMemo(() => {
-    const term = weaponSearch.toLowerCase();
+  /* Link direto: /equipamentos/artefatos?artefato=nome-do-artefato */
+  useItemLink("artefato", artifacts, selected, setSelected);
 
-    return artifacts.filter(weapon => {
-      return weapon.name.toLowerCase().includes(term) ||
-      weapon.origin.toLowerCase().includes(term) ||
-      weapon.description.toLowerCase().includes(term);
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
-  }, [weaponSearch]);
+  const filtered = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return artifacts
+      .filter(
+        (a) =>
+          (!term || a.name.toLowerCase().includes(term) || a.origin.toLowerCase().includes(term) || a.description.toLowerCase().includes(term)) &&
+          (originFilter === "todos" || getOriginGroup(a.origin) === originFilter)
+      )
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  }, [searchTerm, originFilter]);
+
+  const open = (a: Artifact) => {
+    setZoom(false);
+    setSelected(a);
+    bodyRef.current?.scrollTo({ top: 0 });
+  };
+  const close = () => {
+    setZoom(false);
+    setSelected(null);
+  };
+
+  // Anterior / próximo seguem a ordem da tela
+  const idx = selected ? filtered.findIndex((a) => a.id === selected.id) : -1;
+  const prev = idx > 0 ? filtered[idx - 1] : null;
+  const next = idx >= 0 && idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+  useEffect(() => {
+    if (!selected || zoom) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" && prev) open(prev);
+      if (e.key === "ArrowRight" && next) open(next);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
 
-      {/* Background Effect */}
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
-
-            <Link href="/" className="inline-block group self-start md:self-auto">
-                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                    a-Tormenta
-                </h1>
-            </Link>
-
-            <div className="flex items-center gap-3 self-end md:self-auto">
-              <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-                  <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                    Início
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <Link href="/equipamentos" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                    Equipamentos
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <span className="text-red-800">Artefatos</span>
-              </div>
-              <ThemeToggle />
-            </div>
+      {/* Cabeçalho com o caminho Início / Equipamentos / Artefatos */}
+      <header className="relative z-10 w-full px-4 py-4 sm:p-6 border-b-4 border-double border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
+        <div className="w-full sm:px-4 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+          <Link href="/" className="inline-block group">
+            <span
+              className="block font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125"
+              style={{ textShadow: "0 1px 2px rgba(var(--bg-rgb),0.1)" }}
+            >
+              a-Tormenta
+            </span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Navegação" className="font-display flex items-center flex-wrap gap-x-3 gap-y-1 text-sm font-bold tracking-widest uppercase">
+              <Link href="/" className="text-amber-950/70 hover:text-amber-950 transition-colors">Início</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <Link href="/equipamentos" className="text-amber-950/70 hover:text-amber-950 transition-colors">Equipamentos</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <span className="text-heading" aria-current="page">Artefatos</span>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Artefatos</PageTitle>
 
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-              Artefatos
-            </h1>
-            <div className="flex items-center gap-3 w-full mb-6">
-              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-                <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-                <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-              </svg>
-              <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-            </div>
-        </div>
+        <CatalogToolbar
+          searchId="busca-artefatos"
+          searchLabel="Buscar artefato"
+          placeholder="Buscar por nome, poder ou origem..."
+          searchTerm={searchTerm}
+          onSearch={setSearchTerm}
+          origins={ORIGINS}
+          originFilter={originFilter}
+          onOrigin={setOriginFilter}
+          onOpenRules={rules.openRules}
+        />
 
-        {/* Acordeão de Regras */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras de Artefatos
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir informações sobre as relíquias lendárias.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Artefato Encontrado" : "Artefatos Encontrados"}
+        </ResultsHeading>
 
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6">
-
-              <section className="space-y-4 font-medium">
-                <p>
-                    Um artefato é um item mágico único extremamente poderoso. Normalmente, apenas divindades maiores têm poder para criar estas peças, e elas sempre são forjadas com um propósito específico. Os deuses cuidam para que artefatos caiam nas mãos de seus servos mais poderosos, mas às vezes o destino leva essas peças até aventureiros menores.
-                </p>
-                <p>
-                    Artefatos não são simplesmente “outro tipo de item mágico”. São relíquias fabulosas, lendárias. A busca para recuperar ou destruir um deles pode ser a base para uma campanha inteira. Não há tabelas para geração aleatória de artefatos, nem custo para fabricá-los. Esses itens devem entrar em uma campanha apenas por decisão deliberada do mestre.
-                </p>
-              </section>
-
-            </div>
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhum artefato encontrado com os filtros aplicados.</EmptyResults>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch mb-16">
+            {filtered.map((a) => (
+              <RelicCard key={a.id} artifact={a} onOpen={() => open(a)} />
+            ))}
           </div>
-        </div>
-
-        <section id="specific-weapons-section" className="w-full">
-
-          <div className="mb-6">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2 flex items-center gap-3">
-              <span className="text-red-800 text-3xl">❖</span>
-              Relíquias & Artefatos
-            </h2>
-          </div>
-
-          {/* Busca - ESTILO CAIXA PADRÃO */}
-          <div className="mb-8 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                Buscar Artefato
-            </label>
-            <div className="relative">
-                <input
-                type="text"
-                placeholder="Nome ou descrição..."
-                value={weaponSearch}
-                onChange={(e) => setWeaponSearch(e.target.value)}
-                className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-                />
-                {weaponSearch ? (
-                  <button
-                    onClick={() => setWeaponSearch("")}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                    title="Limpar busca"
-                  >
-                    ✕
-                  </button>
-                ) : (
-                  <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-                )}
-            </div>
-            {weaponSearch && (
-              <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-                Exibindo {filteredSpecificWeapons.length} resultado(s) para "{weaponSearch}".
-              </p>
-            )}
-          </div>
-
-          {/* Lista de Acordeões */}
-          {filteredSpecificWeapons.length > 0 ? (
-            <div className="flex flex-col gap-4 w-full mt-8">
-              {filteredSpecificWeapons.map((weapon) => (
-                <SpecificWeaponCard key={weapon.id} weapon={weapon} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-              <PageGlyph className="text-amber-950/40" />
-              <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                Nenhum artefato encontrado com "{weaponSearch}".
-              </p>
-            </div>
-          )}
-        </section>
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      {/* ================= Modal do artefato ================= */}
+      {selected && (
+        <ModalShell
+          labelledBy="artefato-titulo"
+          onClose={close}
+          wide
+          bodyRef={bodyRef}
+          header={<ModalTitle id="artefato-titulo" name={selected.name} origin={selected.origin} onClose={close} />}
+        >
+          <div className="px-4 py-7 sm:px-6 md:px-10 md:py-9 space-y-10">
+            <section className="flow-root">
+              {selected.image && (
+                <figure className="mx-auto mb-6 w-48 sm:w-56 md:float-right md:ml-8 md:mb-4 md:w-64">
+                  <button
+                    type="button"
+                    onClick={() => setZoom(true)}
+                    aria-label={`Ampliar a arte de ${selected.name}`}
+                    className={`group/art relative block w-full rpg-arch overflow-hidden bg-[rgb(var(--portrait-rgb))] cursor-zoom-in ${FOCUS}`}
+                  >
+                    <img src={selected.image} alt={selected.name} className="w-full h-auto px-3 pt-6 pb-3 mix-blend-multiply transition-transform duration-500 group-hover/art:scale-105" />
+                    <span className="absolute bottom-2 right-2 grid place-items-center w-8 h-8 rounded-full bg-[rgb(var(--bg-inset-rgb))]/90 border border-[rgb(var(--gilt-rgb))]/50 text-amber-950/80">
+                      <ZoomGlyph />
+                    </span>
+                  </button>
+                  <figcaption className="mt-2 text-center text-xs text-amber-950/55">Toque para ampliar</figcaption>
+                </figure>
+              )}
+              <RichText text={selected.description} className={`text-amber-950/90 ${READING_TEXT}`} />
+            </section>
+
+            {/* Navegação entre artefatos da lista atual */}
+            {(prev || next) && (
+              <div className="grid grid-cols-2 gap-3 pt-5 border-t border-[rgb(var(--gilt-rgb))]/25 font-display">
+                <div>
+                  {prev && (
+                    <button type="button" onClick={() => open(prev)} className={`group text-left rounded-sm p-2 -m-2 ${FOCUS}`}>
+                      <span className="block text-xs text-amber-950/55 tracking-wide">‹ Anterior</span>
+                      <span className="block text-sm sm:text-base font-bold text-amber-950/85 group-hover:text-heading transition-colors">{prev.name}</span>
+                    </button>
+                  )}
+                </div>
+                <div className="text-right">
+                  {next && (
+                    <button type="button" onClick={() => open(next)} className={`group text-right rounded-sm p-2 -m-2 ${FOCUS}`}>
+                      <span className="block text-xs text-amber-950/55 tracking-wide">Próximo ›</span>
+                      <span className="block text-sm sm:text-base font-bold text-amber-950/85 group-hover:text-heading transition-colors">{next.name}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <EndFlourish />
+          </div>
+        </ModalShell>
+      )}
+
+      {selected?.image && zoom && <ImageZoom src={selected.image} alt={selected.name} onClose={() => setZoom(false)} />}
+
+      {/* ================= Modal: Regras de Artefatos ================= */}
+      {rules.open && (
+        <RulesModal
+          title="Regras de Artefatos"
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
   );
 }

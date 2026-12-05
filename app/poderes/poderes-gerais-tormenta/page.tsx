@@ -1,264 +1,239 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState } from "react";
+import { Flame, Minus, Plus } from "lucide-react";
 import { powersGeraisTormenta } from "@/data/powers-gerais-tormenta";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import PowerCard from "@/components/PowerCard";
-import ThemeToggle from "@/components/ThemeToggle";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
+import type { Power } from "@/types/power";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
+
+/* Poderes da Tormenta: vermelho rubro, olho aberrante e tentáculos */
+const THEME: ClassTheme = {
+  slug: "poderes-gerais-tormenta",
+  name: "Tormenta",
+  title: "Poderes Gerais da Tormenta",
+  icon: Flame,
+  accent: { dark: "238,72,72", light: "160,18,30" },
+  kicker: "Poderes gerais",
+  motif: (
+  <g strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none">
+    {/* tentáculos orgânicos externos */}
+    <path d="M62 65 C35 48 42 25 23 20 C35 39 17 48 24 63" />
+    <path d="M138 65 C165 48 158 25 177 20 C165 39 183 48 176 63" />
+    <path d="M63 135 C36 151 42 174 22 180 C34 160 17 151 25 137" />
+    <path d="M137 135 C164 151 158 174 178 180 C166 160 183 151 175 137" />
+
+    {/* olho principal */}
+    <path d="M39 100 Q100 38 161 100 Q100 162 39 100Z" strokeWidth="1.8" />
+    <path d="M49 100 Q100 53 151 100 Q100 147 49 100Z" strokeDasharray="3 4" />
+
+    {/* íris e pupila */}
+    <ellipse cx="100" cy="100" rx="23" ry="29" />
+    <path d="M100 77 C88 91 88 109 100 123 C112 109 112 91 100 77Z" strokeWidth="1.6" />
+    <circle cx="100" cy="100" r="5" fill="currentColor" />
+
+    {/* olhos secundários */}
+    <path d="M48 57 Q63 43 78 57 Q63 71 48 57Z" />
+    <ellipse cx="63" cy="57" rx="4" ry="6" />
+    <circle cx="63" cy="57" r="2" fill="currentColor" />
+
+    <path d="M122 57 Q137 43 152 57 Q137 71 122 57Z" />
+    <ellipse cx="137" cy="57" rx="4" ry="6" />
+    <circle cx="137" cy="57" r="2" fill="currentColor" />
+
+    <path d="M48 143 Q63 129 78 143 Q63 157 48 143Z" />
+    <ellipse cx="63" cy="143" rx="4" ry="6" />
+    <circle cx="63" cy="143" r="2" fill="currentColor" />
+
+    <path d="M122 143 Q137 129 152 143 Q137 157 122 143Z" />
+    <ellipse cx="137" cy="143" rx="4" ry="6" />
+    <circle cx="137" cy="143" r="2" fill="currentColor" />
+
+    {/* dentes superiores */}
+    <path d="M66 77 L72 91 L79 81 L85 96 L92 86" />
+    <path d="M108 86 L115 96 L121 81 L128 91 L134 77" />
+
+    {/* dentes inferiores */}
+    <path d="M66 123 L72 109 L79 119 L85 104 L92 114" />
+    <path d="M108 114 L115 104 L121 119 L128 109 L134 123" />
+
+    {/* pequenas pontas aberrantes */}
+    <path d="M100 25 L94 39 L103 34 L108 45" />
+    <path d="M100 175 L106 161 L97 166 L92 155" />
+    <path d="M20 100 L34 94 L29 103 L40 108" />
+    <path d="M180 100 L166 106 L171 97 L160 92" />
+
+    {/* marcas orgânicas */}
+    <circle cx="100" cy="18" r="2" />
+    <circle cx="100" cy="182" r="2" />
+    <circle cx="18" cy="100" r="2" />
+    <circle cx="182" cy="100" r="2" />
+  </g>
+),
+};
+
+/* ------------------------------------------------------------------ */
+/* Regra da página original (texto preservado) + calculadora de Carisma */
+/* ------------------------------------------------------------------ */
+
+const TORMENTA_TEXT =
+  "Estes poderes oferecem habilidades ligadas à tempestade rubra. Quando escolhe um poder da Tormenta, você perde 1 de Carisma. Para cada dois outros poderes da Tormenta, você perde mais 1 de Carisma. Essa perda representa deformidades físicas e o desaparecimento gradual de sua própria identidade. Um personagem reduzido a menos que Car –5 torna-se um NPC sob controle do mestre.";
+
+/* 1 poder: –1; a cada dois outros: –1 a mais (1→1, 2→1, 3→2, 4→2, 5→3…) */
+const charismaLoss = (n: number) => (n <= 0 ? 0 : 1 + Math.floor((n - 1) / 2));
+
+function TormentaNotice() {
+  const [n, setN] = useState(1);
+  const [car, setCar] = useState(2);
+  const loss = charismaLoss(n);
+  const final = car - loss;
+  const lost = final < -5;
+  const fmt = (v: number) => (v < 0 ? `–${Math.abs(v)}` : `${v}`);
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-5">
+      {/* veios rubros */}
+      <span
+        className="absolute inset-0 opacity-25 pointer-events-none"
+        style={{ background: "radial-gradient(circle at 0% 0%, rgba(var(--cls-rgb),0.45), transparent 45%), radial-gradient(circle at 100% 100%, rgba(var(--cls-rgb),0.35), transparent 40%)" }}
+        aria-hidden="true"
       />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function GeraisPodersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersGeraisTormenta.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersGeraisTormenta
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Poderes Gerais - Tormenta</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes Gerais - Tormenta
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
+      <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_19rem] items-start">
+        <div className="flex items-start gap-4">
+          <span className="hidden sm:grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_20px_rgba(var(--cls-rgb),0.45)]">
+            <Flame size={22} strokeWidth={1.5} aria-hidden="true" />
+          </span>
+          <p className="min-w-0 flex-1 text-amber-950/85 text-[1.0625rem] leading-[1.65]">{TORMENTA_TEXT}</p>
         </div>
 
-        {/* Acordeão de Introdução — CONTEÚDO DAS REGRAS INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as informações.
-                </p>
-              </div>
+        {/* calculadora: quanto Carisma a Tormenta leva */}
+        <div className="rounded-sm border border-[rgb(var(--cls-rgb))]/50 bg-[rgb(var(--bg-inset-rgb))] p-4">
+          <span className="block font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Quanto a Tormenta leva</span>
+          {[
+            { label: "Poderes da Tormenta", value: n, set: setN, min: 0, max: 20 },
+            { label: "Carisma original", value: car, set: setCar, min: -5, max: 10 },
+          ].map((f) => (
+            <div key={f.label} className="mt-2 flex items-center justify-between gap-2">
+              <span className="text-sm text-amber-950/80">{f.label}</span>
+              <span className="flex items-center gap-1">
+                <button type="button" onClick={() => f.set(Math.max(f.min, f.value - 1))} aria-label={`Menos: ${f.label}`} className={`grid place-items-center w-6 h-6 rounded-sm border border-[rgb(var(--cls-rgb))]/40 ${FOCUS}`}>
+                  <Minus size={12} />
+                </button>
+                <span className="w-8 text-center font-display font-bold tabular-nums text-amber-950/90">{fmt(f.value)}</span>
+                <button type="button" onClick={() => f.set(Math.min(f.max, f.value + 1))} aria-label={`Mais: ${f.label}`} className={`grid place-items-center w-6 h-6 rounded-sm border border-[rgb(var(--cls-rgb))]/40 ${FOCUS}`}>
+                  <Plus size={12} />
+                </button>
+              </span>
             </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
+          ))}
+          <div className="mt-3 flex items-end justify-between border-t border-[rgb(var(--cls-rgb))]/30 pt-3" aria-live="polite">
+            <span>
+              <span className="block text-xs text-amber-950/60">Perda</span>
+              <span className="font-display text-2xl font-bold text-[rgb(var(--cls-rgb))]">{loss ? `–${loss}` : "0"}</span>
             </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-              <p className="font-medium mb-6">Estes poderes oferecem habilidades ligadas à tempestade rubra. Quando escolhe um poder da Tormenta, você perde 1 de Carisma. Para cada dois outros poderes da Tormenta, você perde mais 1 de Carisma. Essa perda representa deformidades físicas e o desaparecimento gradual de sua própria identidade. Um personagem reduzido a menos que Car –5 torna-se um NPC sob controle do mestre.</p>
-            </div>
+            <span className="text-right">
+              <span className="block text-xs text-amber-950/60">Carisma final</span>
+              <span className="font-display text-2xl font-bold text-heading">Car {fmt(final)}</span>
+            </span>
           </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
+          {lost && (
+            <p className="mt-2 rounded-sm bg-[rgb(var(--cls-rgb))]/20 px-2 py-1 text-center font-display text-xs font-bold text-amber-950/90">
+              Abaixo de Car –5: o personagem se torna um NPC.
             </p>
           )}
         </div>
+      </div>
+    </aside>
+  );
+}
 
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-            ))}
-          </select>
-        </div>
+/* quantos outros poderes da Tormenta o pré-requisito exige */
+const WORDS: Record<string, number> = { outro: 1, um: 1, dois: 2, três: 3, quatro: 4, cinco: 5 };
+const corruptionOf = (p: Power) => {
+  const m = (p.prerequisite ?? "").toLowerCase().match(/(outro|um|dois|três|quatro|cinco)\s+(?:outros?\s+)?poder(?:es)? da tormenta/);
+  return m ? WORDS[m[1]] : 0;
+};
 
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
+const LEVELS = (() => {
+  const map = new Map<number, Power[]>();
+  powersGeraisTormenta.forEach((p) => {
+    const n = corruptionOf(p);
+    map.set(n, [...(map.get(n) ?? []), p]);
+  });
+  return [...map.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([n, list]) => ({ n, list: list.sort((a, b) => a.name.localeCompare(b.name, "pt-BR")) }));
+})();
 
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder da Tormenta encontrado.
-            </p>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+function Corrupcao({ term }: { term: string }) {
+  const levels = LEVELS.map((l) => ({ ...l, list: l.list.filter((p) => !term || norm(`${p.name} ${p.prerequisite ?? ""} ${p.description}`).includes(term)) })).filter(
+    (l) => l.list.length
+  );
+  const max = Math.max(...LEVELS.map((l) => l.n), 1);
+  return (
+    <div className="mb-16">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">Escala da corrupção</h2>
+      <p className="mt-1 mb-6 text-sm italic text-amber-950/65">
+        Os poderes agrupados por quantos outros poderes da Tormenta o pré-requisito exige: quanto mais fundo, mais aberrante.
+      </p>
+      {levels.length === 0 && <p className="py-12 text-center italic text-amber-950/60">Nada encontrado.</p>}
+      <ol className="space-y-4">
+        {levels.map(({ n, list }) => {
+          const a = 0.08 + (n / max) * 0.3;
+          return (
+            <li
+              key={n}
+              className="relative overflow-hidden rounded-sm border p-4 sm:p-5"
+              style={{
+                borderColor: `rgba(var(--cls-rgb),${0.25 + (n / max) * 0.6})`,
+                background: `linear-gradient(90deg, rgba(var(--cls-rgb),${a}), transparent 70%)`,
+              }}
+            >
+              <div className="mb-3 flex flex-wrap items-center gap-3">
+                {/* olhos que se abrem conforme a corrupção cresce */}
+                <span className="flex gap-1" aria-hidden="true">
+                  {Array.from({ length: max + 1 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className="w-3 h-3 rounded-full border border-[rgb(var(--cls-rgb))]"
+                      style={{ background: i <= n ? "rgb(var(--cls-rgb))" : "transparent", opacity: i <= n ? 1 : 0.35 }}
+                    />
+                  ))}
+                </span>
+                <h3 className="font-display text-lg font-bold text-heading tracking-wide">
+                  {n === 0 ? "Sem outros poderes da Tormenta" : `Exige ${n} ${n === 1 ? "outro poder" : "outros poderes"} da Tormenta`}
+                </h3>
+                <span className="font-display text-xs font-bold text-amber-950/50">{list.length}</span>
+              </div>
+              <ul className="flex flex-wrap gap-1.5">
+                {list.map((p) => (
+                  <li key={p.id}>
+                    <a
+                      href={hrefOf(String(p.id))}
+                      className={`block rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--bg-card-rgb))]/80 px-2 py-0.5 font-display text-sm font-bold text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
+                    >
+                      {p.name.trim()}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ol>
     </div>
+  );
+}
+
+export default function PoderesGeraisTormentaPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersGeraisTormenta}
+      notice={<TormentaNotice />}
+      extraTab={{ id: "corrupcao", label: "Escala da corrupção", count: LEVELS.length, render: (term) => <Corrupcao term={term} /> }}
+    />
   );
 }

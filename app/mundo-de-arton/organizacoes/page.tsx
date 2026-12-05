@@ -1,608 +1,466 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { useState, useMemo, useEffect, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { BookOpen, Gem, Lightbulb, Package, ScrollText, Shield, Sparkles, Users, type LucideIcon } from "lucide-react";
 import { Organization, OrgSection } from "@/types/organization";
 import { organizations } from "@/data/organizations";
 import { organizationSources } from "@/data/organization-sources";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  RichText,
+  PageTitle,
+  ResultsHeading,
+  EmptyResults,
+  SearchGlyph,
+  OpenBookGlyph,
+  RpgCard,
+  OriginSeal,
+  EntryModal,
+  useEntryModal,
+  RulesModal,
+  useRulesModal,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-// --- Ícones ---
+/* ------------------------------------------------------------------ */
+/* Utilidades                                                          */
+/* ------------------------------------------------------------------ */
 
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const byName = (a: Organization, b: Organization) => a.name.localeCompare(b.name, "pt-BR");
 
-function BannerGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3v18l3-2.5L12 21l3-2.5L18 21V3z" />
-      <path d="M9 7h6M9 10h6" />
-    </svg>
-  );
-}
-
-function BookGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-function PeopleGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" />
-      <circle cx="17" cy="9" r="2.4" />
-      <path d="M15.5 13.2c2.4.3 4 2.3 4 5.3" />
-    </svg>
-  );
-}
-
-function BulbGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M9 18h6M10 21h4" />
-      <path d="M12 3a6 6 0 0 0-3.2 11l.7 1h5l.7-1A6 6 0 0 0 12 3z" />
-    </svg>
-  );
-}
-
-function CoinGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5.5" />
-    </svg>
-  );
-}
-
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-// --- Utilitários ---
-
-function normalize(str: string): string {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-function escapeHtml(str: string): string {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-// \n, **negrito**, *itálico*, "> citação", "- lista", "### subtítulo"
-const formatText = (text: string) => {
-  if (!text) return null;
-
-  return text.split(/\r\n|\n|\\n/).map((line, index) => {
-    if (line.trim() === "") return <div key={index} className="h-4" />;
-
-    let html: string;
-
-    if (line.startsWith("> ")) {
-      html = `<blockquote class="border-l-4 border-red-800 pl-4 py-3 my-4 text-base italic text-amber-950/85 bg-[rgb(var(--bg-inset-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">${escapeHtml(line.substring(2))}</blockquote>`;
-    } else if (line.startsWith("### ")) {
-      html = `<h4 class="font-display text-lg md:text-xl font-bold text-red-800 mt-6 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">${escapeHtml(line.substring(4))}</h4>`;
-    } else if (line.startsWith("- ")) {
-      html = `<div class="mt-3 flex items-start gap-3"><span class="text-red-800/60 mt-1.5 text-[10px] shrink-0">◆</span><div class="flex-1">${escapeHtml(line.substring(2))}</div></div>`;
-    } else {
-      html = escapeHtml(line);
-    }
-
-    html = html
-      .replace(/\*\*\*(.*?)\*\*\*/g, '<strong class="text-red-800 font-serif italic">$1</strong>')
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-red-800 font-serif">$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em class="font-serif font-medium">$1</em>');
-
-    return (
-      <div
-        key={index}
-        dangerouslySetInnerHTML={{ __html: html }}
-        className="mb-2 last:mb-0 text-base md:text-lg leading-relaxed text-amber-950/85 font-serif font-medium text-left md:text-justify"
-      />
-    );
-  });
+/* O que a organização traz para a mesa, lido dos títulos das seções de regra */
+type Offer = { id: string; label: string; icon: LucideIcon; test: (s: OrgSection) => boolean };
+const OFFERS: Offer[] = [
+  { id: "item-magico", label: "Item mágico", icon: Gem, test: (s) => /item m[áa]gico/i.test(s.title) },
+  { id: "item-geral", label: "Item geral", icon: Package, test: (s) => /item geral/i.test(s.title) },
+  { id: "parceiro", label: "Parceiro", icon: Users, test: (s) => /parceiro/i.test(s.title) },
+  { id: "poder", label: "Poder", icon: Sparkles, test: (s) => /poder/i.test(s.title) },
+  { id: "magia", label: "Magia", icon: ScrollText, test: (s) => /magia/i.test(s.title) && !/item m[áa]gico/i.test(s.title) },
+];
+const offersOf = (o: Organization) => {
+  const sections = o.sections ?? [];
+  return OFFERS.filter((f) => sections.some((s) => s.variant === "regra" && f.test(s)));
 };
 
-// --- Blocos de seção ---
-
-function SectionIcon({ section }: { section: OrgSection }) {
-  const t = normalize(section.title);
-  if (section.variant === "regra") return <CoinGlyph />;
-  if (t.includes("membro")) return <PeopleGlyph />;
-  if (t.includes("como usar") || t.includes("gancho")) return <BulbGlyph />;
-  if (t.includes("lore") || t.includes("descri") || t.includes("historia") || t.includes("origem")) {
-    return <BookGlyph className="w-[18px] h-[18px]" />;
-  }
-  return null;
+/* Ícone de cada tipo de seção (mantém a lógica da página original) */
+function sectionIcon(s: OrgSection): LucideIcon {
+  const t = norm(s.title);
+  if (s.variant === "regra") return OFFERS.find((f) => f.test(s))?.icon ?? Shield;
+  if (t.includes("membro")) return Users;
+  if (t.includes("como usar") || t.includes("gancho")) return Lightbulb;
+  if (t.includes("lore") || t.includes("descri") || t.includes("historia") || t.includes("origem")) return BookOpen;
+  return ScrollText;
 }
 
-const Subsections = ({ section }: { section: OrgSection }) =>
-  section.subsections && section.subsections.length > 0 ? (
-    <div className="mt-6 space-y-6">
-      {section.subsections.map((sub) => (
-        <div key={sub.title}>
-          <h4 className="font-display text-lg md:text-xl font-bold text-red-800 mb-2 tracking-wide uppercase">
-            {sub.title}
-          </h4>
-          {formatText(sub.content)}
+/* Texto com "### subtítulo" além do que o RichText já entende (**, *, >, -) */
+function OrgText({ text, className = "" }: { text?: string; className?: string }) {
+  if (!text) return null;
+  const chunks: { title?: string; body: string[] }[] = [{ body: [] }];
+  text.split(/\r\n|\n|\\n/).forEach((line) => {
+    if (line.startsWith("### ")) chunks.push({ title: line.slice(4), body: [] });
+    else chunks[chunks.length - 1].body.push(line);
+  });
+  return (
+    <div className="space-y-4">
+      {chunks.map((c, i) => (
+        <div key={i}>
+          {c.title && <h5 className="mb-2 font-display text-base sm:text-lg font-bold text-heading tracking-wide">{c.title}</h5>}
+          {c.body.join("\n").trim() && <RichText text={c.body.join("\n")} className={className} />}
         </div>
       ))}
     </div>
-  ) : null;
+  );
+}
 
-const SectionBlock = ({ section, isFirst }: { section: OrgSection; isFirst: boolean }) => {
+const READ = "text-amber-950/90 text-[1.0625rem] leading-[1.7]";
+
+/* ------------------------------------------------------------------ */
+/* Seções do verbete                                                   */
+/* ------------------------------------------------------------------ */
+
+function Subsections({ section }: { section: OrgSection }) {
+  if (!section.subsections?.length) return null;
+  return (
+    <div className="mt-5 space-y-5">
+      {section.subsections.map((sub) => (
+        <div key={sub.title} className="border-l-2 border-[rgb(var(--gilt-rgb))]/40 pl-4">
+          <h5 className="mb-1.5 font-display text-base sm:text-lg font-bold uppercase tracking-wide text-heading">{sub.title}</h5>
+          <OrgText text={sub.content} className={READ} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SectionBlock({ section, id, first }: { section: OrgSection; id: string; first: boolean }) {
   const variant = section.variant ?? "texto";
+  const Icon = sectionIcon(section);
 
   if (variant === "destaque") {
     return (
-      <div className="mb-10 p-5 md:p-8 bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl shadow-inner relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-1 md:w-2 h-full bg-amber-900/20" />
-        <h3 className="font-display text-sm md:text-base font-bold text-amber-900/50 mb-4 uppercase tracking-widest flex items-center gap-2">
-          <SectionIcon section={section} /> {section.title}
+      <section id={id} className="scroll-mt-4 relative rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))]/70 p-4 sm:p-6 shadow-[inset_4px_0_0_rgba(var(--gilt-rgb),0.45)]">
+        <h3 className="mb-3 flex items-center gap-2 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-950/60">
+          <Icon size={16} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" /> {section.title}
         </h3>
-        <div
-          className={
-            isFirst
-              ? "first-letter:text-5xl md:first-letter:text-6xl first-letter:font-bold first-letter:text-red-800 first-letter:mr-2 first-letter:float-left"
-              : ""
-          }
-        >
-          {section.content && formatText(section.content)}
+        <div className={first ? "[&>div>div:first-child>div>p:first-child]:first-letter:float-left [&>div>div:first-child>div>p:first-child]:first-letter:mr-2 [&>div>div:first-child>div>p:first-child]:first-letter:font-display [&>div>div:first-child>div>p:first-child]:first-letter:text-5xl [&>div>div:first-child>div>p:first-child]:first-letter:font-bold [&>div>div:first-child>div>p:first-child]:first-letter:leading-[0.9] [&>div>div:first-child>div>p:first-child]:first-letter:text-heading" : ""}>
+          <OrgText text={section.content} className={READ} />
         </div>
         <Subsections section={section} />
-      </div>
+      </section>
     );
   }
 
   if (variant === "regra") {
     return (
-      <div className="mb-12">
-        <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-4 border-b-2 border-amber-900/20 pb-2 flex items-center gap-2 tracking-wide">
-          <SectionIcon section={section} /> {section.title}
-        </h3>
-        <div className="p-5 md:p-6 bg-[rgb(var(--bg-card-rgb))]/50 rounded-xl border-2 border-amber-900/20 shadow-inner">
-          {section.subtitle && (
-            <p className="font-display text-red-800 font-bold text-lg md:text-xl mb-3 tracking-wide">
-              {section.subtitle}
-            </p>
-          )}
-          {section.content && formatText(section.content)}
-          <Subsections section={section} />
+      <section id={id} className="scroll-mt-4 relative overflow-hidden rounded-sm border border-[rgb(var(--accent-rgb))]/40 bg-[rgb(var(--accent-rgb))]/[0.05] p-4 sm:p-6">
+        <div className="mb-3 flex items-center gap-3">
+          <span className="grid place-items-center shrink-0 w-11 h-11 rounded-full border border-[rgb(var(--accent-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--accent-rgb))] shadow-[0_0_16px_rgba(var(--accent-rgb),0.25)]">
+            <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-display text-[11px] font-bold uppercase tracking-[0.25em] text-[rgb(var(--accent-rgb))]">{section.title}</h3>
+            {section.subtitle && <p className="font-display text-xl sm:text-2xl font-bold leading-tight text-heading">{section.subtitle}</p>}
+          </div>
         </div>
-      </div>
+        <OrgText text={section.content} className={READ} />
+        <Subsections section={section} />
+      </section>
     );
   }
 
   return (
-    <div className="mb-10">
-      <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-4 border-b-2 border-amber-900/20 pb-2 flex items-center gap-2 tracking-wide">
-        <SectionIcon section={section} /> {section.title}
+    <section id={id} className="scroll-mt-4">
+      <h3 className="mb-2 flex items-center gap-2 border-b border-[rgb(var(--gilt-rgb))]/25 pb-1.5 font-display text-lg sm:text-xl font-bold text-heading tracking-wide">
+        <Icon size={18} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" /> {section.title}
       </h3>
-      <div className="p-5 md:p-6 bg-[rgb(var(--bg-card-rgb))] rounded-xl border-2 border-amber-900/20 shadow-sm">
-        {section.subtitle && (
-          <p className="font-display text-red-800 font-bold text-lg mb-3 tracking-wide">{section.subtitle}</p>
-        )}
-        {section.content && formatText(section.content)}
-        <Subsections section={section} />
-      </div>
-    </div>
+      {section.subtitle && <p className="mb-2 font-display text-base font-bold text-heading">{section.subtitle}</p>}
+      <OrgText text={section.content} className={READ} />
+      <Subsections section={section} />
+    </section>
   );
-};
+}
 
-const Badge = ({ children }: { children: ReactNode }) => (
-  <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/60 uppercase tracking-widest font-bold inline-block">
-    {children}
-  </span>
+/* Brasão gerado para quem não tem imagem: escudo com a inicial */
+function OrgCrest({ name, size = "lg" }: { name: string; size?: "lg" | "sm" }) {
+  const big = size === "lg";
+  return (
+    <span className="relative grid place-items-center text-[rgb(var(--gilt-rgb))]" aria-hidden="true">
+      <svg viewBox="0 0 100 120" className={big ? "w-24 sm:w-28 h-auto opacity-60" : "w-12 h-auto opacity-70"} fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M50 6c14 7 28 9 42 7v44c0 30-20 48-42 58C28 105 8 87 8 57V13c14 2 28 0 42-7z" fill="currentColor" fillOpacity="0.08" />
+        <path d="M50 16c11 5 22 7 33 6v35c0 24-16 38-33 46-17-8-33-22-33-46V22c11 1 22-1 33-6z" strokeDasharray="3 3" strokeWidth="1.2" />
+      </svg>
+      <span className={`absolute font-display font-bold text-heading ${big ? "text-4xl sm:text-5xl -mt-2" : "text-xl -mt-1"}`}>{name.charAt(0)}</span>
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Fontes (vira "Ler regras" quando houver texto cadastrado)           */
+/* ------------------------------------------------------------------ */
+
+const SOURCES = organizationSources.filter((s) => s.description || s.sections?.length);
+const CHAPTERS: RuleChapter[] = SOURCES.map((s, i) => ({
+  id: `fonte-${i + 1}`,
+  chip: s.name,
+  title: s.name,
+  content: () => (
+    <div className="space-y-6">
+      {s.description && <p className="italic text-amber-950/75">{s.description}</p>}
+      {s.sections?.map((sec, k) => (
+        <SectionBlock key={`${sec.title}-${k}`} section={sec} id={`fonte-${i + 1}-${k}`} first={false} />
+      ))}
+    </div>
+  ),
+}));
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ------------------------------------------------------------------ */
+/* Dados da página                                                     */
+/* ------------------------------------------------------------------ */
+
+const ALL = [...organizations].sort(byName);
+const ORIGINS = [...new Set(ALL.map((o) => o.origem))].sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+const CATEGORIES = [...new Set(ALL.map((o) => o.categoria).filter((c): c is string => !!c))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+const OFFER_COUNTS = Object.fromEntries(OFFERS.map((f) => [f.id, ALL.filter((o) => offersOf(o).includes(f)).length]));
+const OFFERS_USED = OFFERS.filter((f) => OFFER_COUNTS[f.id] > 0);
+
+const INDEX = new Map(
+  ALL.map((o) => [
+    o,
+    norm(
+      [
+        o.name,
+        o.summary,
+        o.origem,
+        o.categoria ?? "",
+        ...(o.facts ?? []).flatMap((f) => [f.label, f.value]),
+        ...(o.sections ?? []).flatMap((s) => [s.title, s.subtitle ?? "", s.content ?? "", ...(s.subsections ?? []).flatMap((x) => [x.title, x.content])]),
+      ].join(" ")
+    ),
+  ])
 );
 
-// --- Modal ---
-
-const OrgModal = ({ org, onClose }: { org: Organization; onClose: () => void }) => {
-  const sections = org.sections ?? [];
-
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
-
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      className="fixed inset-0 bg-[rgb(var(--void-rgb))]/80 backdrop-blur-sm flex items-center justify-center z-50 p-2 md:p-4"
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-display text-sm font-semibold transition-colors ${FOCUS} ${
+        active
+          ? "border-[rgb(var(--accent-rgb))] bg-[rgb(var(--accent-rgb))]/15 text-amber-950"
+          : "border-[rgb(var(--gilt-rgb))]/35 text-amber-950/75 hover:border-[rgb(var(--gilt-rgb))]/70"
+      }`}
     >
-      <div className="bg-[rgb(var(--bg-inset-rgb))] border-4 border-double border-amber-900/40 rounded-xl shadow-[0_0_60px_rgba(var(--bg-rgb),0.3)] max-w-5xl w-full max-h-[95vh] overflow-y-auto relative custom-scrollbar bg-[url('/noise.png')]">
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 md:top-6 md:right-6 text-amber-900/60 hover:text-red-800 transition-colors z-10 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-full w-10 h-10 flex items-center justify-center text-2xl pb-1 shadow-sm"
-          title="Fechar"
-        >
-          ×
-        </button>
-
-        <div className="p-5 md:p-12 font-serif text-amber-950/85">
-          {/* Cabeçalho */}
-          <div className="mb-8 md:mb-10 text-center border-b-2 border-amber-900/20 pb-6 md:pb-8 mt-4 md:mt-0">
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-amber-700 via-red-800 to-amber-950 mb-4 tracking-wider uppercase">
-              {org.name}
-            </h2>
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="h-[2px] w-8 md:w-12 bg-amber-900/30"></div>
-              <BannerGlyph className="text-red-800/70 w-5 h-5" />
-              <div className="h-[2px] w-8 md:w-12 bg-amber-900/30"></div>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              {org.categoria && <Badge>{org.categoria}</Badge>}
-              <Badge>{org.origem}</Badge>
-            </div>
-          </div>
-
-          {/* Imagem */}
-          {org.image && (
-            <figure className="mb-10">
-              <img src={org.image} alt={org.name} className="max-h-80 mx-auto object-contain rounded-lg" />
-              {org.imageCaption && (
-                <figcaption className="mt-2 text-center text-sm italic text-amber-950/60">
-                  {org.imageCaption}
-                </figcaption>
-              )}
-            </figure>
-          )}
-
-          {/* Informações rápidas */}
-          {org.facts && org.facts.length > 0 && (
-            <dl className="mb-10 p-5 md:p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/20 rounded-xl shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-              {org.facts.map((f) => (
-                <div key={f.label}>
-                  <dt className="font-display text-xs font-bold uppercase tracking-widest text-red-800">{f.label}</dt>
-                  <dd className="text-base font-medium text-amber-950/85">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {/* Seções */}
-          {sections.map((section, i) => (
-            <SectionBlock key={`${section.title}-${i}`} section={section} isFirst={i === 0} />
-          ))}
-
-          <div className="mt-12 flex flex-col items-center justify-center gap-3 opacity-60">
-            <div className="flex items-center justify-center gap-4">
-              <div className="h-[2px] w-12 md:w-20 bg-amber-900/60"></div>
-              <span className="text-red-800/60 text-xl md:text-2xl">❖</span>
-              <div className="h-[2px] w-12 md:w-20 bg-amber-900/60"></div>
-            </div>
-            <p className="font-display text-xs uppercase tracking-widest font-bold">Fonte: {org.origem}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+      {children}
+    </button>
   );
-};
+}
 
-// --- Página ---
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
 
 export default function OrganizacoesPage() {
-  const [selectedOrg, setSelectedOrg] = useState<Organization | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategoria, setSelectedCategoria] = useState("all");
-  const [selectedOrigem, setSelectedOrigem] = useState("all");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [origin, setOrigin] = useState("todos");
+  const [category, setCategory] = useState("todos");
+  const [offer, setOffer] = useState("todos");
+  const rules = useRulesModal(CHAPTER_IDS);
 
-  const categorias = useMemo(
-    () =>
-      Array.from(new Set(organizations.map((o) => o.categoria).filter((c): c is string => !!c))).sort((a, b) =>
-        a.localeCompare(b, "pt-BR")
-      ),
-    []
-  );
+  const filtered = useMemo(() => {
+    const term = norm(searchTerm.trim());
+    return ALL.filter(
+      (o) =>
+        (!term || INDEX.get(o)!.includes(term)) &&
+        (origin === "todos" || o.origem === origin) &&
+        (category === "todos" || o.categoria === category) &&
+        (offer === "todos" || offersOf(o).some((f) => f.id === offer))
+    );
+  }, [searchTerm, origin, category, offer]);
 
-  const origens = useMemo(
-    () =>
-      Array.from(new Set(organizations.map((o) => o.origem))).sort((a, b) =>
-        a.localeCompare(b, "pt-BR", { numeric: true })
-      ),
-    []
-  );
-
-  const searchIndex = useMemo(
-    () =>
-      organizations.map((org) => ({
-        org,
-        text: normalize(
-          [
-            org.name,
-            org.summary,
-            org.origem,
-            org.categoria ?? "",
-            ...(org.facts ?? []).flatMap((f) => [f.label, f.value]),
-            ...(org.sections ?? []).flatMap((s) => [
-              s.title,
-              s.subtitle ?? "",
-              s.content ?? "",
-              ...(s.subsections ?? []).flatMap((sub) => [sub.title, sub.content]),
-            ]),
-          ].join(" ")
-        ),
-      })),
-    []
-  );
-
-  const filteredOrganizations = useMemo(() => {
-    const term = normalize(searchTerm);
-    return searchIndex
-      .filter(({ org, text }) => {
-        const matchesSearch = text.includes(term);
-        const matchesCategoria = selectedCategoria === "all" || org.categoria === selectedCategoria;
-        const matchesOrigem = selectedOrigem === "all" || org.origem === selectedOrigem;
-        return matchesSearch && matchesCategoria && matchesOrigem;
-      })
-      .map(({ org }) => org)
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-  }, [searchIndex, searchTerm, selectedCategoria, selectedOrigem]);
-
-  const visibleSources = organizationSources.filter(
-    (s) => s.description || (s.sections && s.sections.length > 0)
-  );
+  const entry = useEntryModal("organizacao", ALL, filtered);
+  const sel = entry.selected;
+  const selSections = sel?.sections ?? [];
+  const anyFilter = origin !== "todos" || category !== "todos" || offer !== "todos";
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      {/* Cabeçalho: Início / Mundo de Arton / Organizações */}
+      <header className="relative z-10 w-full px-4 py-4 sm:p-6 border-b-4 border-double border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
+        <div className="w-full sm:px-4 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
           <Link href="/" className="inline-block group">
-            <h1
-              className="font-display text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125"
-              style={{ textShadow: "0 1px 2px rgba(var(--bg-rgb),0.1)" }}
-            >
+            <span className="block font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125">
               a-Tormenta
-            </h1>
+            </span>
           </Link>
           <div className="flex items-center gap-3">
-            <div className="font-display flex items-center gap-3 text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/mundo-de-arton" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Mundo de Arton
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Organizações</span>
-            </div>
+            <nav aria-label="Navegação" className="font-display flex items-center flex-wrap justify-center gap-x-3 gap-y-1 text-sm font-bold tracking-widest uppercase">
+              <Link href="/" className="text-amber-950/70 hover:text-amber-950 transition-colors">Início</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <Link href="/mundo-de-arton" className="text-amber-950/70 hover:text-amber-950 transition-colors">Mundo de Arton</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <span className="text-heading" aria-current="page">Organizações</span>
+            </nav>
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <main className="relative z-10 w-full px-6 py-12">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Organizações</PageTitle>
 
-        {/* Título */}
-        <div className="mb-10 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider flex items-center gap-3">
-            <BannerGlyph className="text-red-800 w-9 h-9 shrink-0" /> Organizações
-          </h1>
-          <div className="w-32 h-1 bg-gradient-to-r from-red-800 to-transparent rounded-full mb-6"></div>
-          <p className="text-amber-950/85 text-lg font-medium w-full leading-relaxed">
-            Exércitos, ordens, companhias, cultos e irmandades de Arton, reunidos de diferentes fontes.
-            Use a busca ou filtre por categoria e por fonte.
-          </p>
-        </div>
-
-        {/* Fontes & Como Usar */}
-        {visibleSources.length > 0 && (
-          <div className="mb-12 w-full">
-            <button
-              onClick={() => setIsIntroOpen(!isIntroOpen)}
-              className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-amber-700/80 transition-all group shadow-sm"
-              style={!isIntroOpen ? { borderRadius: "0.75rem" } : undefined}
-            >
-              <div className="flex items-center gap-3">
-                <BookGlyph className="text-red-800/70 shrink-0 mt-1" />
-                <div className="text-left">
-                  <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors tracking-wide">
-                    Fontes & Como Usar
-                  </h2>
-                  <p className="text-sm text-amber-900/70 italic font-bold">
-                    Clique para expandir ou recolher a apresentação original de cada fonte.
-                  </p>
-                </div>
-              </div>
-              <span className={`text-amber-900/40 text-2xl transition-transform duration-300 ${isIntroOpen ? "rotate-180" : ""}`}>
-                ▼
-              </span>
-            </button>
-
-            <div
-              className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${
-                isIntroOpen ? "max-h-[500000px] opacity-100" : "max-h-0 opacity-0 border-transparent"
-              }`}
-            >
-              <div className="p-8 sm:p-10 font-serif text-amber-950/85 flex flex-col gap-10">
-                {visibleSources.map((source) => (
-                  <section key={source.name}>
-                    <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-3 tracking-wide">
-                      {source.name}
-                    </h2>
-                    {source.description && (
-                      <p className="mb-6 italic font-medium text-amber-950/70">{source.description}</p>
-                    )}
-                    {source.sections?.map((section, i) => (
-                      <SectionBlock key={`${section.title}-${i}`} section={section} isFirst={false} />
-                    ))}
-                  </section>
-                ))}
-              </div>
-            </div>
+        {/* Busca + fonte (+ regras, quando houver apresentação de fontes) */}
+        <div className="mb-4 flex flex-col md:flex-row gap-3 w-full">
+          <div className="relative flex-1">
+            <label htmlFor="busca-organizacoes" className="sr-only">Buscar organização</label>
+            <input
+              id="busca-organizacoes"
+              type="text"
+              placeholder="Buscar por nome, lugar, líder ou tema..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-5 pr-12 py-3 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/45 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-colors"
+            />
+            <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-[rgb(var(--gilt-rgb))]/70" />
           </div>
-        )}
-
-        {/* Busca e Filtros */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif flex flex-col md:flex-row gap-6">
-          <div className="flex-1">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Buscar Organização
-            </label>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Busque por nome, lugar, líder ou tema..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-              />
-              {searchTerm ? (
-                <button
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                  title="Limpar busca"
-                >
-                  ✕
-                </button>
-              ) : (
-                <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-              )}
-            </div>
-          </div>
-
-          {categorias.length > 0 && (
-            <div className="md:w-64">
-              <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                Categoria
-              </label>
-              <select
-                value={selectedCategoria}
-                onChange={(e) => setSelectedCategoria(e.target.value)}
-                className="w-full px-5 py-3 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm font-medium"
-              >
-                <option value="all">Todas as categorias</option>
-                {categorias.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <div className="md:w-64">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Fonte
-            </label>
+          <div className="flex gap-3">
+            <label htmlFor="busca-organizacoes-origem" className="sr-only">Filtrar por fonte</label>
             <select
-              value={selectedOrigem}
-              onChange={(e) => setSelectedOrigem(e.target.value)}
-              className="w-full px-5 py-3 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm font-medium"
+              id="busca-organizacoes-origem"
+              value={origin}
+              onChange={(e) => setOrigin(e.target.value)}
+              className="flex-1 md:flex-none md:min-w-52 font-display text-sm font-semibold tracking-wide px-4 py-3 rounded border bg-[rgb(var(--bg-card-rgb))] border-[rgb(var(--gilt-rgb))]/35 text-amber-950/85 hover:border-[rgb(var(--gilt-rgb))]/70 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] transition-colors cursor-pointer"
             >
-              <option value="all">Todas as fontes</option>
-              {origens.map((o) => (
+              <option value="todos">Todas as fontes</option>
+              {ORIGINS.map((o) => (
                 <option key={o} value={o}>
                   {o}
                 </option>
               ))}
             </select>
+            {CHAPTERS.length > 0 && (
+              <button type="button" onClick={rules.openRules} className={`rpg-btn shrink-0 px-4 py-3 text-sm ${FOCUS}`}>
+                <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+                Ler regras
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Grid */}
-        <h2 className="font-display text-2xl font-bold text-red-800 mb-6 border-b-2 border-amber-900/20 pb-2 tracking-wide">
-          {filteredOrganizations.length}{" "}
-          {filteredOrganizations.length === 1 ? "Organização Encontrada" : "Organizações Encontradas"}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-x-6 gap-y-10 w-full mb-16">
-          {filteredOrganizations.map((org) => (
-            <div
-              key={org.id}
-              onClick={() => setSelectedOrg(org)}
-              className="card-grain group relative mt-6 rounded-md bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 hover:border-[rgb(var(--accent-rgb))]/55 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] cursor-pointer flex flex-col"
-            >
-              <CornerOrnament className="absolute -top-px -left-px z-10 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-50 group-hover:opacity-100 transition-opacity" />
-
-              <div className="crest z-20">
-                <span>{org.name.charAt(0)}</span>
+        {/* O que a organização traz + categoria */}
+        {(OFFERS_USED.length > 0 || CATEGORIES.length > 1) && (
+          <div className="mb-8 space-y-2.5 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/50 p-4">
+            {OFFERS_USED.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="w-20 font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Traz</span>
+                <Chip active={offer === "todos"} onClick={() => setOffer("todos")}>Tudo</Chip>
+                {OFFERS_USED.map((f) => (
+                  <Chip key={f.id} active={offer === f.id} onClick={() => setOffer(offer === f.id ? "todos" : f.id)}>
+                    <f.icon size={14} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+                    {f.label}
+                    <span className="text-xs font-normal text-amber-950/50">{OFFER_COUNTS[f.id]}</span>
+                  </Chip>
+                ))}
               </div>
-
-              <div className="relative w-full h-72 rounded-t-md bg-[rgb(var(--portrait-rgb))] border-b border-amber-900/15 overflow-hidden flex items-center justify-center">
-                {org.image ? (
-                  <img
-                    src={org.image}
-                    alt={org.name}
-                    className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500 mix-blend-multiply opacity-95 group-hover:opacity-100"
-                  />
-                ) : (
-                  <BannerGlyph className="text-[rgb(60,55,50)]/35" />
-                )}
+            )}
+            {CATEGORIES.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="w-20 font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Categoria</span>
+                <Chip active={category === "todos"} onClick={() => setCategory("todos")}>Todas</Chip>
+                {CATEGORIES.map((c) => (
+                  <Chip key={c} active={category === c} onClick={() => setCategory(category === c ? "todos" : c)}>
+                    {c}
+                  </Chip>
+                ))}
               </div>
+            )}
+            {anyFilter && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOrigin("todos");
+                  setCategory("todos");
+                  setOffer("todos");
+                }}
+                className={`font-display text-sm font-bold text-amber-950/70 hover:text-amber-950 underline decoration-dotted underline-offset-4 ${FOCUS}`}
+              >
+                Limpar filtros
+              </button>
+            )}
+          </div>
+        )}
 
-              <div className="relative p-5 flex-1 flex flex-col justify-between bg-[rgb(var(--bg-card-rgb))]">
-                <div className="w-full flex flex-col items-center">
-                  <h3 className="font-display text-lg font-bold text-amber-950 group-hover:text-red-800 transition-colors mt-1 mb-3 text-center tracking-wide">
-                    {org.name}
-                  </h3>
-                  <p className="text-amber-950/70 text-sm leading-relaxed line-clamp-3 text-center italic font-medium">
-                    {org.summary}
-                  </p>
-                </div>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {org.categoria && <Badge>{org.categoria}</Badge>}
-                  <Badge>{org.origem}</Badge>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Organização Encontrada" : "Organizações Encontradas"}
+        </ResultsHeading>
 
-        {filteredOrganizations.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center">
-            <BannerGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhuma organização encontrada nos registros.
-            </p>
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhuma organização encontrada nos registros.</EmptyResults>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 sm:gap-x-5 gap-y-4">
+            {filtered.map((o) => {
+              const offers = offersOf(o);
+              return (
+                <RpgCard key={o.id} name={o.name} image={o.image} fallback={<OrgCrest name={o.name} />} onOpen={() => entry.open(o)}>
+                  <div className="mt-2.5 px-1 text-center">
+                    <p className="text-[0.85rem] sm:text-[0.92rem] italic leading-snug text-amber-950/75">{o.summary}</p>
+                    {offers.length > 0 && (
+                      <div className="mt-2 flex flex-wrap justify-center gap-1">
+                        {offers.map((f) => (
+                          <span
+                            key={f.id}
+                            title={`Traz: ${f.label}`}
+                            className="inline-flex items-center gap-1 rounded-sm border border-[rgb(var(--accent-rgb))]/35 bg-[rgb(var(--accent-rgb))]/[0.08] px-1.5 py-0.5 font-display text-[10px] sm:text-[11px] font-bold text-amber-950/80"
+                          >
+                            <f.icon size={11} className="text-[rgb(var(--accent-rgb))]" aria-hidden="true" />
+                            {f.label}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <OriginSeal>{o.categoria ? `${o.categoria} · ${o.origem}` : o.origem}</OriginSeal>
+                </RpgCard>
+              );
+            })}
           </div>
         )}
       </main>
 
-      {selectedOrg && <OrgModal org={selectedOrg} onClose={() => setSelectedOrg(null)} />}
+      {/* ================= Verbete ================= */}
+      {sel && (
+        <EntryModal id="organizacao-titulo" entry={entry} origin={sel.categoria ? `${sel.categoria} · ${sel.origem}` : sel.origem} wide>
+          {/* atalhos para as seções */}
+          {selSections.length > 2 && (
+            <nav aria-label="Seções" className="-mt-1 flex flex-wrap gap-1.5">
+              {selSections.map((s, i) => {
+                const Icon = sectionIcon(s);
+                return (
+                  <button
+                    key={`${s.title}-${i}`}
+                    type="button"
+                    onClick={() => document.getElementById(`org-sec-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-[rgb(var(--gilt-rgb))]/35 px-2.5 py-0.5 font-display text-xs font-bold text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))] transition-colors ${FOCUS}`}
+                  >
+                    <Icon size={12} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+                    {s.variant === "regra" && s.subtitle ? s.subtitle : s.title}
+                  </button>
+                );
+              })}
+            </nav>
+          )}
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+          {/* resumo + imagem/brasão */}
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+            <div className="shrink-0 grid place-items-center w-32 sm:w-40">
+              {sel.image ? (
+                <figure>
+                  <img src={sel.image} alt={sel.name} className="max-h-48 mx-auto object-contain" />
+                  {sel.imageCaption && <figcaption className="mt-1 text-center text-xs italic text-amber-950/60">{sel.imageCaption}</figcaption>}
+                </figure>
+              ) : (
+                <OrgCrest name={sel.name} />
+              )}
+            </div>
+            <div className="min-w-0 flex-1 space-y-3">
+              <p className="font-display text-lg sm:text-xl italic leading-snug text-amber-950/85">{sel.summary}</p>
+              {sel.facts && sel.facts.length > 0 && (
+                <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/60 p-3">
+                  {sel.facts.map((f) => (
+                    <div key={f.label}>
+                      <dt className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">{f.label}</dt>
+                      <dd className="text-[1rem] text-amber-950/90">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </div>
+
+          {selSections.map((s, i) => (
+            <SectionBlock key={`${s.title}-${i}`} section={s} id={`org-sec-${i}`} first={i === 0} />
+          ))}
+        </EntryModal>
+      )}
+
+      {rules.open && (
+        <RulesModal
+          title="Fontes das Organizações"
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
   );
 }

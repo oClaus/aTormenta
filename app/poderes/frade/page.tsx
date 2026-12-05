@@ -1,298 +1,155 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { BookOpenText } from "lucide-react";
 import { powersFrade } from "@/data/powers-frade";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
+const isSanctum = (name: string) => /^sacr[áa]rio /i.test(name.trim());
+const isSanctumTweak = (name: string) => !isSanctum(name) && /sacr[áa]rio/i.test(name);
+const isSermon = (name: string) => /^serm[ãa]o /i.test(name.trim());
+
+/* Identidade do Frade: sépia de manuscrito, livro aberto com pena e o círculo do sacrário */
+const THEME: ClassTheme = {
+  slug: "frade",
+  name: "Frade",
+  title: "Poderes do Frade",
+  icon: BookOpenText,
+  accent: { dark: "214,166,120", light: "116,70,30" },
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      {/* círculo consagrado */}
+      <circle cx="100" cy="100" r="94" strokeDasharray="5 4" />
+      <circle cx="100" cy="100" r="86" />
+      {Array.from({ length: 12 }).map((_, i) => (
+        <path key={i} d="M100 10v8" transform={`rotate(${i * 30} 100 100)`} />
+      ))}
+      {/* livro aberto */}
+      <path d="M100 74c-14-10-32-12-50-8v66c18-4 36-2 50 8 14-10 32-12 50-8V66c-18-4-36-2-50 8z" />
+      <path d="M100 74v66" />
+      <path d="M60 82c12-2 24 0 32 5M60 94c12-2 24 0 32 5M60 106c12-2 24 0 32 5M60 118c12-2 24 0 32 5" strokeDasharray="2 2" />
+      <path d="M140 82c-12-2-24 0-32 5M140 94c-12-2-24 0-32 5M140 106c-12-2-24 0-32 5" strokeDasharray="2 2" />
+      {/* pena */}
+      <path d="M150 40c-16 8-28 22-34 40 14-4 26-14 34-40zM116 80l-6 14" />
+      <path d="M126 64l10-4M122 72l9-2" />
+    </g>
+  ),
+  facts: [
+    { label: "PV", value: "12 + Constituição" },
+    { label: "PM", value: "6 PM por nível" },
+  ],
+  classLink: "/classes?classe=frade",
+  badges: [
+    { label: "Sacrário", test: (p) => isSanctum(p.name) },
+    { label: "Sermão", test: (p) => isSermon(p.name) },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* Sacrários (texto preservado; os destaques em negrito são do original) */
+/* ------------------------------------------------------------------ */
+
+const SANCTUM_INTRO = "Alguns poderes de frade são sacrários — uma área consagrada pelo poder divino. Esses poderes compartilham das seguintes regras:";
+/* cada regra em pedaços: [1, texto] fica em destaque */
+const SANCTUM_RULES: [number, string][][] = [
+  [[0, "Criar um sacrário gasta uma "], [1, "ação padrão e 3 PM"], [0, "."]],
+  [[0, "Um sacrário ocupa uma esfera de "], [1, "3m de raio em alcance curto"], [0, "."]],
+  [[0, "Um sacrário "], [1, "dura até o fim da cena"], [0, ", a menos que sua descrição diga o contrário."]],
+  [[0, "Você pode ter um número de sacrários ativos simultâneos igual à sua "], [1, "Sabedoria"], [0, "."]],
+  [[0, "Um sacrário não pode ser criado em uma área afetada por outro sacrário ou onde haja um símbolo visível de uma divindade diferente da sua."]],
+  [[0, "Para ser afetada, uma criatura precisa estar "], [1, "inteiramente dentro da área"], [0, " do sacrário."]],
+];
+
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "pt-BR");
+const SANCTUMS = powersFrade.filter((p) => isSanctum(p.name)).sort(byName);
+const TWEAKS = powersFrade.filter((p) => isSanctumTweak(p.name)).sort(byName);
+
+function Chip({ id, label }: { id: string; label: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
+    <a
+      href={hrefOf(id)}
+      className={`rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--cls-rgb))]/10 px-2 py-0.5 font-display text-sm font-bold text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
     >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
+      {label}
+    </a>
+  );
+}
+
+/* diagrama do sacrário: esfera de 3m de raio em alcance curto */
+function SanctumDiagram() {
+  return (
+    <svg viewBox="0 0 160 160" className="w-36 h-36 sm:w-40 sm:h-40 text-[rgb(var(--cls-rgb))]" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="80" cy="80" r="70" fill="currentColor" fillOpacity="0.08" strokeWidth="1.2" />
+      <circle cx="80" cy="80" r="70" strokeWidth="1" strokeDasharray="3 5" className="origin-center animate-[spin_40s_linear_infinite] motion-reduce:animate-none" style={{ transformBox: "fill-box" }} />
+      <circle cx="80" cy="80" r="56" strokeWidth="0.6" strokeDasharray="1 4" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <path key={i} d="M80 14v6" strokeWidth="1.2" transform={`rotate(${i * 45} 80 80)`} />
+      ))}
+      {/* raio */}
+      <path d="M80 80h70" strokeWidth="1" />
+      <path d="M146 76l4 4-4 4" strokeWidth="1" />
+      <text x="114" y="74" textAnchor="middle" fontSize="11" fill="currentColor" stroke="none" className="font-display font-bold">
+        3m
+      </text>
+      {/* cálice no centro */}
+      <path d="M70 66h20c0 10-4 16-10 16s-10-6-10-16zM80 82v10M73 94h14" strokeWidth="1.4" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+function SanctumNotice() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function FradePowersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersFrade.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  }, []);
-
-  const filteredPowers = powersFrade
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800 whitespace-nowrap">Frade</span>
-            </div>
-            <ThemeToggle />
-          </div>
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-5">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div className="shrink-0">
+          <SanctumDiagram />
         </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes de Frade
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-          <p className="text-amber-950/85 text-lg font-medium max-w-3xl leading-relaxed">
-            Acervo de poderes e habilidades exclusivas da classe Frade.
-          </p>
-        </div>
-
-        {/* Acordeão de Regras — CONTEÚDO INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras da Classe
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir as regras de funcionamento dos Sacrários.
-                </p>
+        <div className="min-w-0 flex-1 text-amber-950/90 text-[1.0625rem] leading-[1.6]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Sacrários</h2>
+          <p className="mt-0.5 text-amber-950/80">{SANCTUM_INTRO}</p>
+          <ul className="mt-2 space-y-1.5">
+            {SANCTUM_RULES.map((parts, i) => (
+              <li key={i} className="flex gap-2.5">
+                <span className="text-[rgb(var(--cls-rgb))] text-[10px] mt-[0.7em]" aria-hidden="true">◆</span>
+                <span>
+                  {parts.map(([strong, t], k) =>
+                    strong ? (
+                      <strong key={k} className="font-bold text-[rgb(var(--cls-rgb))]">
+                        {t}
+                      </strong>
+                    ) : (
+                      <span key={k}>{t}</span>
+                    )
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 space-y-2 border-t border-[rgb(var(--gilt-rgb))]/20 pt-3">
+            {SANCTUMS.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55 mr-1">Sacrários</span>
+                {SANCTUMS.map((p) => (
+                  <Chip key={p.id} id={String(p.id)} label={p.name.replace(/^sacr[áa]rio\s*/i, "").trim()} />
+                ))}
               </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6">
-              <section>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">Sacrários</h3>
-                <p className="font-medium mb-6">
-                  Alguns poderes de frade são sacrários — uma área consagrada pelo poder divino. Esses poderes compartilham das seguintes regras:
-                </p>
-                <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Criar um sacrário gasta uma <strong className="text-red-800">ação padrão e 3 PM</strong>.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Um sacrário ocupa uma esfera de <strong className="text-red-800">3m de raio em alcance curto</strong>.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Um sacrário <strong className="text-red-800">dura até o fim da cena</strong>, a menos que sua descrição diga o contrário.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Você pode ter um número de sacrários ativos simultâneos igual à sua <strong className="text-red-800">Sabedoria</strong>.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Um sacrário não pode ser criado em uma área afetada por outro sacrário ou onde haja um símbolo visível de uma divindade diferente da sua.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Para ser afetada, uma criatura precisa estar <strong className="text-red-800">inteiramente dentro da área</strong> do sacrário.</span>
-                  </li>
-                </ul>
-              </section>
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] font-serif w-full">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
+            )}
+            {TWEAKS.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55 mr-1">Aprimorar</span>
+                {TWEAKS.map((p) => (
+                  <Chip key={p.id} id={String(p.id)} label={p.name.trim()} />
+                ))}
+              </div>
             )}
           </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
         </div>
-
-        {/* Filtro de Origem */}
-          <div className="mb-8 flex flex-wrap items-center gap-3">
-            <select
-              value={originFilter}
-              onChange={(e) => setOriginFilter(e.target.value)}
-              className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-            >
-              <option value="todos">Todas as Origens</option>
-              {availableOrigins.map((origin) => (
-                <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Contador — estilo igual ao da página de Parceiros */}
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-            <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-          </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch mb-16">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder encontrado com o termo aplicado.
-            </p>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
-    </div>
+      </div>
+    </aside>
   );
+}
+
+export default function FradePoderesPage() {
+  return <ClassPowersPage theme={THEME} powers={powersFrade} notice={<SanctumNotice />} />;
 }

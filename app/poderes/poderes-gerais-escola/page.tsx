@@ -1,274 +1,204 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { Check, Footprints, GraduationCap } from "lucide-react";
 import { powersGeraisEscola } from "@/data/powers-gerais-escola-de-combate";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import { powersGerais } from "@/data/powers-gerais";
+import { powersGeraisDestino } from "@/data/powers-gerais-destino";
+import { powersGeraisConcedido } from "@/data/powers-gerais-concedido";
+import { powersGeraisMagia } from "@/data/powers-gerais-magia";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
+import type { Power } from "@/types/power";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
+
+/* Escolas de combate: azul-aço, pegadas de um kata em espiral */
+const THEME: ClassTheme = {
+  slug: "poderes-gerais-escola",
+  name: "Escolas de Combate",
+  title: "Poderes Gerais de Escolas de Combate",
+  icon: Footprints,
+  accent: { dark: "132,172,226", light: "36,76,138" },
+  kicker: "Poderes gerais",
+  motif: (
+  <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" fill="none">
+    {/* círculo ornamental externo */}
+    <circle cx="100" cy="100" r="92" strokeDasharray="2 5" />
+
+    {/* limite externo da arena */}
+    <rect x="32" y="32" width="136" height="136" rx="3" />
+
+    {/* estrutura do ringue */}
+    <rect x="48" y="48" width="104" height="104" />
+
+    {/* cordas do ringue */}
+    <rect x="54" y="54" width="92" height="92" strokeDasharray="3 3" />
+
+    {/* postes nos quatro cantos */}
+    {[
+      [48, 48],
+      [152, 48],
+      [48, 152],
+      [152, 152],
+    ].map(([x, y], i) => (
+      <g key={i}>
+        <circle cx={x} cy={y} r="5" strokeWidth="1.4" />
+        <circle cx={x} cy={y} r="1.5" />
+      </g>
+    ))}
+
+    {/* diagonais de sustentação */}
+    <path d="M48 48L54 54 M152 48L146 54 M48 152L54 146 M152 152L146 146" />
+
+    {/* marcação central do tatame */}
+    <circle cx="100" cy="100" r="27" />
+    <circle cx="100" cy="100" r="19" strokeDasharray="2 4" />
+
+    {/* símbolo de impacto no centro */}
+    <path
+      d="M100 78L106 93L122 87L113 100L126 108L110 110L112 126L100 115L88 126L90 110L74 108L87 100L78 87L94 93Z"
+      strokeWidth="1.2"
+    />
+
+    {/* marcações do chão */}
+    <path d="M100 32V42 M100 158V168 M32 100H42 M158 100H168" />
+  </g>
+),
+};
+
+/* ------------------------------------------------------------------ */
+/* Regras das escolas (texto preservado)                               */
+/* ------------------------------------------------------------------ */
+
+const SCHOOL_TEXT = [
+  "Apresentadas pela primeira vez no Manual do Combate de Tormenta RPG a atualizadas para Tormenta20, as escolas de combate podem ser encaradas como uma evolução dos estilos: representam uma maneira mais específica e até mais eficiente de lutar, mas demandam pré-requisitos mais complexos, por isso é muito difícil que o mesmo personagem conheça mais de uma escola de combate.",
+  "Em termos de regras, escolas de combate são consideradas poderes de combate. Entretanto, não é possível usar mais de uma escola ao mesmo tempo (um personagem que conheça mais de uma escola deve declarar, no início de seu turno, qual escola usará até seu próximo turno).",
+];
+
+function SchoolNotice() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-5">
+      <div className="flex items-start gap-4">
+        <span className="hidden sm:grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_18px_rgba(var(--cls-rgb),0.3)]">
+          <GraduationCap size={22} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 text-amber-950/90 text-[1.0625rem] leading-[1.6]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Escolas de combate</h2>
+          {SCHOOL_TEXT.map((t) => (
+            <p key={t} className="mt-1.5 text-amber-950/80">
+              {t}
+            </p>
+          ))}
+          <a href="#caminhos" className={`mt-3 inline-block font-display text-sm font-bold text-[rgb(var(--cls-rgb))] hover:underline ${FOCUS}`}>
+            Ver o caminho de cada escola ›
+          </a>
+        </div>
+      </div>
+    </aside>
   );
 }
 
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Caminhos: o pré-requisito de cada escola virou uma trilha de treino */
+/* ------------------------------------------------------------------ */
 
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function GeraisRacaPowersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersGeraisEscola.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersGeraisEscola
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
+/* poderes gerais que podem aparecer nos pré-requisitos, com a página de cada um */
+const SOURCES: { slug: string; list: Power[] }[] = [
+  { slug: "poderes-gerais", list: powersGerais },
+  { slug: "poderes-gerais-destino", list: powersGeraisDestino },
+  { slug: "poderes-gerais-magia", list: powersGeraisMagia },
+  { slug: "poderes-gerais-concedidos", list: powersGeraisConcedido },
+];
+const baseName = (n: string) => norm(n.replace(/\s*\([^()]*\)\s*$/, "").trim());
+const LOOKUP = new Map<string, string>();
+SOURCES.forEach(({ slug, list }) =>
+  list.forEach((p) => {
+    const key = baseName(p.name);
+    if (!LOOKUP.has(key)) LOOKUP.set(key, `/poderes/${slug}#${encodeURIComponent(String(p.id))}`);
   })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+);
 
+type Step = { text: string; href?: string; kind: "poder" | "pericia" };
+const stepsOf = (p: Power): Step[] =>
+  (p.prerequisite ?? "")
+    .replace(/\.\s*$/, "")
+    .split(/,\s*/)
+    .filter(Boolean)
+    .map((text) => {
+      if (/^(treinado|proficiente)/i.test(text)) return { text, kind: "pericia" as const };
+      /* "Estilo Desarmado (ou Briga)" → procura pelo nome principal */
+      const main = text.replace(/\s*\(.*\)\s*$/, "");
+      return { text, href: LOOKUP.get(norm(main)), kind: "poder" as const };
+    });
+
+const SCHOOLS = powersGeraisEscola.slice().sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+function Caminhos({ term }: { term: string }) {
+  const list = SCHOOLS.filter((s) => !term || norm(`${s.name} ${s.prerequisite ?? ""} ${s.description}`).includes(term));
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800 whitespace-nowrap">Raça</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes Gerais - Escola de Combate
-          </h1>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-          <p className="text-amber-950/85 text-lg font-medium max-w-3xl leading-relaxed">
-            Acervo de formas novas de lutar.
-          </p>
-        </div>
-
-        {/* Acordeão de Regras — CONTEÚDO INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras de Escola de Combate
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir as definições sobre aquisição de Escola de Combate
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-6">
-              <section>
-                <p className="font-medium">
-                  Apresentadas pela primeira vez no Manual do Combate de Tormenta RPG a atualizadas para Tormenta20, as escolas de combate podem ser encaradas como uma evolução dos estilos: representam uma maneira mais específica e até mais eficiente de lutar, mas demandam pré-requisitos mais complexos, por isso é muito difícil que o mesmo personagem conheça mais de uma escola de combate.
-                </p>
-                <p className="font-medium">
-                  Em termos de regras, escolas de combate são consideradas poderes de combate. Entretanto, não é possível usar mais de uma escola ao mesmo tempo (um personagem que conheça mais de uma escola deve declarar, no início de seu turno, qual escola usará até seu próximo turno).
-                </p>
-              </section>
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] font-serif w-full">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch mb-16">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder de raça encontrado com o termo aplicado.
-            </p>
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2026 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+    <div className="mb-16">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">Caminhos de treino</h2>
+      <p className="mt-1 mb-6 text-sm italic text-amber-950/65">
+        O pré-requisito de cada escola como uma trilha: os poderes levam à página onde estão, e a escola fica no fim do caminho.
+      </p>
+      {list.length === 0 && <p className="py-12 text-center italic text-amber-950/60">Nada encontrado.</p>}
+      <ul className="grid gap-5 lg:grid-cols-2">
+        {list.map((s) => {
+          const steps = stepsOf(s);
+          return (
+            <li key={s.id} className="card-grain relative rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] p-4 sm:p-5">
+              <ol className="relative space-y-2 pl-7">
+                <span className="absolute left-[0.6rem] top-2 bottom-12 w-px border-l border-dashed border-[rgb(var(--cls-rgb))]/50" aria-hidden="true" />
+                {steps.map((st, i) => (
+                  <li key={i} className="relative flex items-center gap-2">
+                    <span
+                      className="absolute -left-7 grid place-items-center w-5 h-5 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))]"
+                      aria-hidden="true"
+                    >
+                      {st.kind === "pericia" ? <Check size={11} strokeWidth={3} /> : <Footprints size={11} />}
+                    </span>
+                    {st.href ? (
+                      <a
+                        href={st.href}
+                        className={`rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--cls-rgb))]/10 px-2 py-0.5 font-display text-sm font-bold text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
+                      >
+                        {st.text}
+                      </a>
+                    ) : (
+                      <span className={st.kind === "pericia" ? "text-sm italic text-amber-950/70" : "font-display text-sm font-bold text-amber-950/85"}>{st.text}</span>
+                    )}
+                  </li>
+                ))}
+                {/* a escola, no fim da trilha */}
+                <li className="relative pt-2">
+                  <span
+                    className="absolute -left-7 top-3 grid place-items-center w-6 h-6 -ml-0.5 rounded-full border border-[rgb(var(--cls-rgb))] bg-[rgb(var(--cls-rgb))] text-[rgb(var(--bg-rgb))]"
+                    aria-hidden="true"
+                  >
+                    <GraduationCap size={13} />
+                  </span>
+                  <a href={hrefOf(String(s.id))} className={`group block rounded-sm ${FOCUS}`}>
+                    <span className="block font-display text-[10px] font-bold uppercase tracking-[0.3em] text-amber-950/55">Escola</span>
+                    <span className="block font-display text-xl font-bold text-heading tracking-wide group-hover:underline underline-offset-4">{s.name.trim()}</span>
+                  </a>
+                </li>
+              </ol>
+            </li>
+          );
+        })}
+      </ul>
     </div>
+  );
+}
+
+export default function PoderesGeraisEscolaPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersGeraisEscola}
+      notice={<SchoolNotice />}
+      extraTab={{ id: "caminhos", label: "Caminhos de treino", count: SCHOOLS.length, render: (term) => <Caminhos term={term} /> }}
+    />
   );
 }

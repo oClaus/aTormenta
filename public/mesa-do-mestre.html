@@ -214,6 +214,96 @@ header.site{position:relative;z-index:6;display:flex;justify-content:space-betwe
 .wzb{max-height:62vh;overflow:auto;padding-right:6px}.wzb .cbo.wzt{width:auto;display:inline-flex;margin:0}
 .cmd.wz label{display:block;font-size:.8rem;color:var(--mut);margin-top:8px}.cmd.wz input:not([type=checkbox]):not([type=range]),.cmd.wz select,.cmd.wz textarea{width:100%}.cmd.wz label.chk{display:flex;gap:6px;align-items:center}
 .cbo>span:first-child{display:flex;flex-direction:column;gap:1px;text-align:left}
+
+/* ===== Páginas do texto: lista lateral com categorias e arquivo ===== */
+.txw{display:grid;grid-template-columns:15.5rem minmax(0,1fr);gap:18px;align-items:start}
+.txnav{position:sticky;top:72px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 96px);border:1px solid var(--bd);border-radius:4px;background:var(--in);padding:10px}
+.txhd{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}.txhd b{font:700 .78rem Cinzel,Cambria,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}.txhd small{color:var(--mut)}
+.txq{font-size:.95rem;padding:5px 8px}
+.txlist{flex:1;min-height:0;overflow:auto;margin:0 -4px;padding:0 4px}
+.txi{display:flex;align-items:baseline;justify-content:space-between;gap:6px;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;color:var(--ink);font:inherit;font-size:.95rem;line-height:1.3;padding:5px 8px;cursor:pointer;border-radius:0 3px 3px 0}
+.txi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.txi small{flex-shrink:0;color:var(--mut);font-size:.72rem}
+.txi:hover{background:rgba(var(--ink-rgb),.06)}
+.txi.on{border-left-color:var(--g);background:rgba(var(--gilt-rgb,185,168,232),.16);font-weight:600}
+.txi.main{font-weight:600}.txi.arq{color:var(--mut)}
+.txg{margin-top:6px}
+.txgh{display:flex;align-items:center;gap:2px}
+.txgt{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mut);font:700 .68rem Cinzel,Cambria,serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 4px;cursor:pointer;text-align:left}
+.txgt:disabled{cursor:default}.txgt .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.txgt small{font:600 .72rem 'Crimson Pro',serif;letter-spacing:0;color:var(--mut)}
+.txgt .car{display:inline-block;width:.8em;transition:transform .15s;color:var(--g)}.txg.open>.txgh .txgt .car{transform:rotate(90deg)}
+.txgt:not(:disabled):hover{color:var(--ink)}
+.txa{background:none;border:0;color:var(--mut);cursor:pointer;font-size:.85rem;padding:2px 4px;border-radius:3px;opacity:0;transition:opacity .15s}.txgh:hover .txa,.txa:focus-visible,.txgh input~.txa{opacity:1}.txa:hover{color:var(--ink);background:rgba(var(--ink-rgb),.08)}
+.txgi{flex:1;min-width:0;font-size:.9rem;padding:3px 6px}
+.txgl{padding-left:10px;border-left:1px solid var(--bd2);margin-left:6px}
+.txe{margin:4px 8px;color:var(--mut);font-size:.85rem;font-style:italic}
+.arqg{margin-top:12px;padding-top:8px;border-top:1px dashed var(--bd)}
+.txs2{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.txsug{background:rgba(var(--gilt-rgb,185,168,232),.08);border:1px dashed rgba(var(--gilt-rgb,185,168,232),.55);color:var(--ink);border-radius:3px;padding:6px 8px;font:inherit;font-size:.85rem;line-height:1.3;text-align:left;cursor:pointer}.txsug:hover{border-style:solid}
+.txft{display:flex;gap:6px;padding-top:8px;border-top:1px solid var(--bd2)}.txft .b{flex:1}
+.txm{min-width:0}
+.txtog{display:none}
+.txtt{display:flex;flex-direction:column;min-width:0}.txtt h3{margin:0;color:var(--red);font-size:1.05rem;overflow-wrap:anywhere}.txtt small{color:var(--mut);font-size:.82rem}
+.txc .bar{margin-top:0;align-items:center}.txmv{width:auto;max-width:12rem;font-size:.85rem;padding:3px 6px}
+.txn select{width:auto;max-width:14rem}
+@media(max-width:900px){
+  .txw{grid-template-columns:1fr}
+  .txnav{position:static;max-height:none;display:none}.txnav.open{display:flex}
+  .txlist{max-height:55vh}
+  .txtog{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:0;background:var(--in);border:1px solid var(--bd);border-radius:4px;color:var(--ink);font:700 .8rem Cinzel,Cambria,serif;letter-spacing:.06em;padding:9px 12px;cursor:pointer;text-align:left}
+  .txtog span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txtog small{font:600 .78rem 'Crimson Pro',serif;letter-spacing:0;color:var(--mut)}
+  .txa{opacity:1}
+}
+
+/* ===== Padrão a-Tormenta (Grimório): ouro velho nas molduras, vermelho nos títulos ===== */
+:root,[data-t=dark]{--gilt-rgb:201,169,110;--heading:#ef6a60;--blood:#7f1d1d;--blood-hi:#b92d28;--parch:#f8ecd6}
+[data-t=light]{--gilt-rgb:138,102,42;--heading:#991b1b}
+:root,[data-t=dark],[data-t=light]{--gl:rgb(var(--gilt-rgb));--g:var(--gl);--red:var(--heading);--bd:rgba(var(--gilt-rgb),.3);--bd2:rgba(var(--gilt-rgb),.16)}
+.crumb .sep{color:var(--gl);opacity:.6}.crumb .cur{color:var(--heading)}
+.hnav{border-bottom:4px double rgba(var(--gilt-rgb),.4);border-top-color:rgba(var(--gilt-rgb),.2)}
+.hnav button:hover{border-color:rgba(var(--gilt-rgb),.5)}
+.hnav button.on{border-color:var(--gl);background:linear-gradient(180deg,rgba(var(--gilt-rgb),.18),rgba(var(--gilt-rgb),.04));color:rgb(var(--ink-rgb))}
+#stat{color:var(--gl)}#tg{color:var(--gl);border-color:rgba(var(--gilt-rgb),.45)}
+.foot{border-top:4px double rgba(var(--gilt-rgb),.4)}.foot::before{content:'❖';display:block;color:rgba(var(--gilt-rgb),.5);font-size:1.5rem;margin-bottom:10px}
+.pane{border:1px solid rgba(var(--gilt-rgb),.5);outline:0;border-radius:3px;box-shadow:inset 0 0 0 3px var(--p),inset 0 0 0 4px rgba(var(--gilt-rgb),.2),0 10px 30px rgba(0,0,0,.28);background:var(--p)}
+.pane::before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:
+ linear-gradient(var(--gl),var(--gl)) top left/14px 2px no-repeat,linear-gradient(var(--gl),var(--gl)) top left/2px 14px no-repeat,
+ linear-gradient(var(--gl),var(--gl)) top right/14px 2px no-repeat,linear-gradient(var(--gl),var(--gl)) top right/2px 14px no-repeat,
+ linear-gradient(var(--gl),var(--gl)) bottom left/14px 2px no-repeat,linear-gradient(var(--gl),var(--gl)) bottom left/2px 14px no-repeat,
+ linear-gradient(var(--gl),var(--gl)) bottom right/14px 2px no-repeat,linear-gradient(var(--gl),var(--gl)) bottom right/2px 14px no-repeat;opacity:.8}
+h2{color:var(--heading)}h3{color:var(--gl)}.hd h1{color:var(--heading)}
+.pane>h2,#main>h2{display:flex;align-items:center;gap:10px;font-size:1.2rem}
+.pane>h2::before,#main>h2::before{content:'◆';font-size:.6rem;color:var(--gl)}
+.pane>h2::after,#main>h2::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(var(--gilt-rgb),.55),transparent)}
+.b,button.b{background:linear-gradient(180deg,var(--blood-hi),var(--blood));color:var(--parch);border:1px solid rgba(var(--gilt-rgb),.8);border-radius:3px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18);text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.b:hover{border-color:var(--gl);background-image:linear-gradient(180deg,var(--blood-hi),var(--blood));filter:brightness(1.12)}
+.b.alt{background:linear-gradient(180deg,rgba(var(--gilt-rgb),.14),rgba(var(--gilt-rgb),.03));color:var(--ink);border-color:rgba(var(--gilt-rgb),.45);box-shadow:none;text-shadow:none}
+.b.alt:hover{border-color:var(--gl);filter:none;background-image:linear-gradient(180deg,rgba(var(--gilt-rgb),.22),rgba(var(--gilt-rgb),.06))}
+.b:disabled,.b[disabled]{opacity:.45;cursor:default;filter:none}
+.b.dng{background:linear-gradient(180deg,#9b2c2c,#5c1515);border-color:#d98a8a}
+input,select,textarea{border-color:rgba(var(--gilt-rgb),.3);border-radius:3px}
+input:focus,select:focus,textarea:focus{border-color:var(--gl);outline:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible{outline-color:var(--gl)}
+.chip{border-color:rgba(var(--gilt-rgb),.35);border-radius:3px;background:rgba(var(--ink-rgb),.05)}
+.card{border:1px solid rgba(var(--gilt-rgb),.4);border-radius:3px;background:var(--p2);box-shadow:inset 0 0 0 3px var(--p2),inset 0 0 0 4px rgba(var(--gilt-rgb),.14),0 2px 8px rgba(0,0,0,.25)}
+.card:hover{border-color:var(--gl);box-shadow:inset 0 0 0 3px var(--p2),inset 0 0 0 4px rgba(var(--gilt-rgb),.3),0 10px 30px rgba(0,0,0,.3)}
+.card b{color:var(--heading)}
+.ph,.gav{border-color:rgba(var(--gilt-rgb),.45)}
+.tabs{border-bottom:1px solid rgba(var(--gilt-rgb),.35);gap:2px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:rgba(var(--ink-rgb),.7);padding:9px 12px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:linear-gradient(0deg,rgba(var(--gilt-rgb),.16),transparent);color:var(--ink);border-bottom-color:var(--gl)}
+.ed{border-color:rgba(var(--gilt-rgb),.3);border-radius:3px}
+.m{color:var(--gl);border-bottom-color:var(--gl)}
+.md,.cmd,.qb,.pm{border-color:rgba(var(--gilt-rgb),.55);border-radius:4px}
+#side{border-left:3px double rgba(var(--gilt-rgb),.6)}
+.tscroll{border-color:rgba(var(--gilt-rgb),.3)}.tscroll th{background:rgba(var(--gilt-rgb),.22);color:var(--ink);font-family:Cinzel,Cambria,serif;font-size:.78rem;letter-spacing:.06em}
+tr.hit td{background:rgba(var(--gilt-rgb),.35);color:var(--ink)}
+.le,.cbp,.cmc,.cbcard,.cbst,.fsg>div,.stc,.up,.gc{border-color:rgba(var(--gilt-rgb),.3)}
+.cbcard.act,.cbr.on,.cbo.on{border-color:var(--gl);box-shadow:0 0 0 1px var(--gl)}
+.lgd,.cbsub{color:var(--gl)}
+.cbfl{border-top:4px double rgba(var(--gilt-rgb),.4)}
+.wzp.on{background:var(--blood-hi);border-color:var(--gl)}
+#ft{border-color:rgba(var(--gilt-rgb),.6)}
 </style></head><body>
 <div class="amb" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke-width="1"><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="120" stroke-dasharray="2 6"/><rect x="120" y="120" width="160" height="160" transform="rotate(45 200 200)"/></svg><div class="ember e1"></div><div class="ember e2"></div><div class="ember e3"></div></div>
 <header class="site"><a href="/" class="brand">a-Tormenta</a><div class="hr"><nav class="crumb" id="crumb" aria-label="Você está em"></nav><button id="tg" class="tt" aria-label="Alternar tema"></button></div></header>
@@ -1100,39 +1190,122 @@ function wizHtml(){
 
 })();
 
-// ===== Abas dentro do texto da aventura (sessões, salas, lugares...) =====
+// ===== Páginas do texto da aventura: categorias nomeadas + arquivo (substitui as abas soltas) =====
 (()=>{
 const E=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const ACT={},MODE={};          // aba ativa por aventura e modo do campo de nome (criar ou renomear)
-let pend=null;                  // gravação pendente do editor atual
+const ACT={},MODE={},FLT={},ARQ={},NAV={};   // página ativa, formulário aberto, filtro, arquivo aberto e menu do celular, por aventura
+let pend=null;                                // gravação pendente do editor atual
 const flush=()=>{if(pend){pend();pend=null}};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+/* "4C COPA - O Livro" → "4C COPA" (prefixo antes de " - ", " – ", " : " ou " | ") */
+const prefixOf=n=>{const p=String(n||'').split(/\s+[-–—:|]\s+/);return p.length>1&&p[0].trim().length>1?p[0].trim():''};
+const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').toLowerCase();
+
 window.txtTab=function(tb,a){
-  a.tp=a.tp||[];const pages=a.tp,cur=ACT[a.id]&&pages.find(p=>p.id===ACT[a.id])?ACT[a.id]:'';
-  const pg=cur?pages.find(p=>p.id===cur):null,ix=pg?pages.indexOf(pg):-1,mode=MODE[a.id]||'';
+  a.tp=a.tp||[];a.tc=a.tc||[];
+  const pages=a.tp,cats=a.tc;
+  pages.forEach(p=>{if(p.cat&&!cats.some(c=>c.id===p.cat))p.cat=''});           // categoria apagada em outro lugar
+  const cur=ACT[a.id]&&pages.find(p=>p.id===ACT[a.id])?ACT[a.id]:'';
+  const pg=cur?pages.find(p=>p.id===cur):null,mode=MODE[a.id]||'',flt=(FLT[a.id]||'').trim().toLowerCase();
   const nameMain=a.textName||'Principal';
-  tb.innerHTML=`<div class="txs" role="tablist" aria-label="Abas do texto">
-    <button class="tsb${!cur?' on':''}" role="tab" aria-selected="${!cur}" data-tp="">${E(nameMain)}</button>${pages.map(p=>`<button class="tsb${p.id===cur?' on':''}" role="tab" aria-selected="${p.id===cur}" data-tp="${p.id}">${E(p.name||'Sem nome')}</button>`).join('')}<button class="tsb add" data-tpa title="Criar uma nova aba de texto">+ Nova aba</button></div>
-  ${mode?`<div class="txn"><input id="tpn" maxlength="60" placeholder="${mode==='add'?'Nome da nova aba (ex.: Sessão 1, Sala do Trono, Porto de Valkaria)':'Novo nome da aba'}" value="${mode==='ren'?E(pg?pg.name:nameMain):''}"><button class="b xs" id="tpok">${mode==='add'?'Criar aba':'Salvar nome'}</button><button class="b alt xs" id="tpx">Cancelar</button></div>`:''}
-  <div class="txc"><span class="hint" style="margin:0">${pages.length?`Aba atual: <b>${E(pg?pg.name:nameMain)}</b>`:'Dica: use “+ Nova aba” para separar o texto por sessão, sala ou lugar.'}</span><span class="bar"><button class="b alt xs" data-tpr>Renomear</button>${pg?`<button class="b alt xs" data-tpm="-1" ${ix===0?'disabled':''} title="Mover para a esquerda">◀</button><button class="b alt xs" data-tpm="1" ${ix===pages.length-1?'disabled':''} title="Mover para a direita">▶</button><button class="b alt xs" data-tpd title="Apagar esta aba">🗑</button>`:''}</span></div>
-  <p class="hint">Digite <b>;</b> para inserir foto, arquivo ou citar um NPC, inimigo, jogador, item ou outra aventura. Selecione um trecho para formatar (negrito, itálico, títulos, cores). Clique em uma foto para mostrá-la em tela cheia, escondendo o resto. Tudo é salvo automaticamente.</p>
-  <div class="ed" id="ed" contenteditable="true">${pg?(pg.text||''):(a.text||'')}</div>`;
+  const live=pages.filter(p=>!p.arch),arch=pages.filter(p=>p.arch);
+  const inCat=id=>live.filter(p=>(p.cat||'')===id);
+  if(pg&&pg.arch)ARQ[a.id]=true;
+  const curCat=pg&&!pg.arch?(pg.cat||''):null;
+
+  /* Dentro da categoria "4C COPA", a página "4C COPA - O Livro" aparece só como "O Livro" */
+  const short=(p,cn)=>{const n=p.name||'Sem nome';if(!cn)return n;const k=prefixOf(n);return k&&k.toLowerCase()===cn.toLowerCase()?n.slice(n.indexOf(k)+k.length).replace(/^\s*[-–—:|]\s*/,''):n};
+  const item=(p,extra='',cn='')=>`<button class="txi${p.id===cur?' on':''}${p.arch?' arq':''}" data-tp="${p.id}" title="${E(p.name||'Sem nome')}"><span>${E(short(p,cn))}</span>${extra}</button>`;
+  const group=(id,name,list,isCat)=>{
+    const c=isCat?cats.find(x=>x.id===id):null,open=flt||!c||!c.closed||curCat===id;
+    const ren=mode==='renc:'+id;
+    return `<div class="txg${open?' open':''}">
+      <div class="txgh">${ren?`<input class="txgi" id="tcn" maxlength="40" value="${E(name)}" aria-label="Nome da categoria"><button class="txa" data-tcok="${id}" title="Salvar">✔</button><button class="txa" data-tcx title="Cancelar">✕</button>`
+        :`<button class="txgt" ${isCat?`data-tcg="${id}"`:'disabled'} aria-expanded="${open}"><span class="car">${isCat?'▸':'•'}</span><span class="nm">${E(name)}</span><small>${list.length}</small></button>${isCat?`<button class="txa" data-tcr="${id}" title="Renomear categoria">✎</button><button class="txa" data-tcd="${id}" title="Apagar categoria (as páginas ficam sem categoria)">🗑</button>`:''}`}</div>
+      ${open?`<div class="txgl">${list.length?list.map(p=>item(p,'',isCat?name:'')).join(''):'<p class="txe">Nenhuma página aqui ainda.</p>'}</div>`:''}
+    </div>`};
+
+  /* Sugestão: páginas soltas com o mesmo prefixo ("4C COPA - …") viram uma categoria com um clique */
+  const sug=[];if(!flt){const cnt={};inCat('').forEach(p=>{const k=prefixOf(p.name);if(k)(cnt[k]=cnt[k]||[]).push(p)});
+    Object.entries(cnt).filter(([k,l])=>l.length>=3&&!cats.some(c=>c.name.toLowerCase()===k.toLowerCase())).sort((x,y)=>y[1].length-x[1].length).slice(0,2).forEach(([k,l])=>sug.push([k,l.length]))}
+
+  let nav;
+  if(flt){
+    const hits=pages.filter(p=>(p.name||'').toLowerCase().includes(flt)||strip(p.text).includes(flt));
+    nav=`<div class="txg open"><div class="txgl">${hits.length?hits.map(p=>{const c=cats.find(x=>x.id===p.cat);return item(p,`<small>${p.arch?'Arquivo':c?E(c.name):''}</small>`)}).join(''):'<p class="txe">Nenhuma página encontrada.</p>'}</div></div>`;
+  }else{
+    nav=(cats.length?cats.map(c=>group(c.id,c.name,inCat(c.id),true)).join('')+(inCat('').length?group('','Sem categoria',inCat(''),false):'')
+        :`<div class="txg open"><div class="txgl">${live.map(p=>item(p)).join('')}</div></div>`)
+      +(sug.length?`<div class="txs2">${sug.map(([k,n])=>`<button class="txsug" data-sug="${E(k)}">Agrupar ${n} páginas “${E(k)}” numa categoria</button>`).join('')}</div>`:'')
+      +(arch.length?`<div class="txg arqg${ARQ[a.id]?' open':''}"><div class="txgh"><button class="txgt" data-arq aria-expanded="${!!ARQ[a.id]}"><span class="car">▸</span><span class="nm">🗄 Arquivo</span><small>${arch.length}</small></button></div>${ARQ[a.id]?`<div class="txgl">${arch.map(p=>item(p)).join('')}</div>`:''}</div>`:'');
+  }
+
+  const catOpts=sel=>`<option value="">Sem categoria</option>${cats.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${E(c.name)}</option>`).join('')}`;
+  const form=mode==='addp'?`<div class="txn"><input id="tpn" maxlength="60" placeholder="Nome da nova página (ex.: Sessão 1, Sala do Trono, Porto de Valkaria)"><select id="tpc" aria-label="Categoria">${catOpts(curCat||'')}</select><button class="b xs" id="tpok">Criar página</button><button class="b alt xs" id="tpx">Cancelar</button></div>`
+    :mode==='addc'?`<div class="txn"><input id="tpn" maxlength="40" placeholder="Nome da categoria (ex.: Sessões, Locais, 4C COPA)"><button class="b xs" id="tpok">Criar categoria</button><button class="b alt xs" id="tpx">Cancelar</button></div>`
+    :mode==='renp'?`<div class="txn"><input id="tpn" maxlength="60" placeholder="Novo nome da página" value="${E(pg?pg.name:nameMain)}"><button class="b xs" id="tpok">Salvar nome</button><button class="b alt xs" id="tpx">Cancelar</button></div>`:'';
+
+  /* Página atual: irmãs na mesma categoria (para ▲ ▼) */
+  const sib=pg?pages.filter(p=>!!p.arch===!!pg.arch&&(p.cat||'')===(pg.cat||'')):[],si=pg?sib.indexOf(pg):-1;
+  const curName=pg?(pg.name||'Sem nome'):nameMain;
+  const where=pg?(pg.arch?'Arquivo':(cats.find(c=>c.id===pg.cat)?.name||(cats.length?'Sem categoria':''))):'';
+
+  tb.innerHTML=`<div class="txw">
+  <button class="txtog" data-nav aria-expanded="${!!NAV[a.id]}">☰ <span>${E(curName)}</span><small>${pages.length+1} páginas</small></button>
+  <aside class="txnav${NAV[a.id]?' open':''}" aria-label="Páginas do texto">
+    <div class="txhd"><b>Páginas</b><small>${pages.length+1}</small></div>
+    <input class="txq" id="txq" type="search" placeholder="Filtrar páginas e texto…" value="${E(FLT[a.id]||'')}" aria-label="Filtrar páginas">
+    <button class="txi main${!cur?' on':''}" data-tp=""><span>★ ${E(nameMain)}</span></button>
+    <div class="txlist">${nav}</div>
+    <div class="txft"><button class="b xs" data-tpa>+ Página</button><button class="b alt xs" data-tca>+ Categoria</button></div>
+  </aside>
+  <section class="txm">
+    ${form}
+    <div class="txc"><div class="txtt"><h3>${E(curName)}</h3>${where?`<small>${E(where)}</small>`:''}</div>
+      <span class="bar"><button class="b alt xs" data-tpr>Renomear</button>${pg?`${!pg.arch&&cats.length?`<select class="txmv" data-tpmv aria-label="Mover para a categoria">${catOpts(pg.cat||'')}</select>`:''}<button class="b alt xs" data-tpm="-1" ${si<=0?'disabled':''} title="Subir">▲</button><button class="b alt xs" data-tpm="1" ${si<0||si>=sib.length-1?'disabled':''} title="Descer">▼</button><button class="b alt xs" data-tpar title="${pg.arch?'Tirar do arquivo':'Guardar no arquivo: sai da lista, mas continua salva'}">${pg.arch?'↩ Desarquivar':'🗄 Arquivar'}</button><button class="b alt xs" data-tpd title="Apagar esta página">🗑</button>`:''}</span></div>
+    <p class="hint">Digite <b>;</b> para inserir foto, arquivo ou citar um NPC, inimigo, jogador, item ou outra aventura. Selecione um trecho para formatar (negrito, itálico, títulos, cores). Clique em uma foto para mostrá-la em tela cheia, escondendo o resto. Tudo é salvo automaticamente.</p>
+    <div class="ed" id="ed" contenteditable="true">${pg?(pg.text||''):(a.text||'')}</div>
+  </section></div>`;
+
   const ed=tb.querySelector('#ed');
   ed.querySelectorAll('a.m').forEach(x=>{if(x.dataset.tre)return;const o=R[x.dataset.id];o?x.textContent=o.name:x.style.textDecoration='line-through'});
   let tm;const save=()=>{const h=ed.innerHTML;if(pg)pg.text=h;else a.text=h;put(a)};
   ed.oninput=()=>{clearTimeout(tm);pend=save;tm=setTimeout(()=>{if(pend===save){pend=null;save()}},400)};
   ed.onkeydown=e=>{if(e.key==';'){e.preventDefault();menu(ed)}};ed.onclick=e=>{if(e.target.tagName=='IMG')showImg(e.target.src)};
-  const go=id=>{clearTimeout(tm);flush();ACT[a.id]=id;MODE[a.id]='';txtTab(tb,a)};
-  tb.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>go(b.dataset.tp));
-  tb.querySelector('[data-tpa]').onclick=()=>{clearTimeout(tm);flush();MODE[a.id]='add';txtTab(tb,a);const i=tb.querySelector('#tpn');if(i)i.focus()};
-  tb.querySelector('[data-tpr]').onclick=()=>{clearTimeout(tm);flush();MODE[a.id]='ren';txtTab(tb,a);const i=tb.querySelector('#tpn');if(i){i.focus();i.select()}};
-  const ok=tb.querySelector('#tpok'),nm=tb.querySelector('#tpn');
+
+  const re=(fn)=>{clearTimeout(tm);flush();fn&&fn();txtTab(tb,a)};
+  const $$=s=>tb.querySelectorAll(s),$1=s=>tb.querySelector(s);
+  $$('[data-tp]').forEach(b=>b.onclick=()=>re(()=>{ACT[a.id]=b.dataset.tp;MODE[a.id]='';NAV[a.id]=false}));
+  $1('[data-nav]').onclick=()=>re(()=>{NAV[a.id]=!NAV[a.id]});
+  $1('[data-tpa]').onclick=()=>{re(()=>{MODE[a.id]='addp';NAV[a.id]=false});$1('#tpn')?.focus()};
+  $1('[data-tca]').onclick=()=>{re(()=>{MODE[a.id]='addc';NAV[a.id]=false});$1('#tpn')?.focus()};
+  $1('[data-tpr]').onclick=()=>{re(()=>{MODE[a.id]='renp'});const i=$1('#tpn');if(i){i.focus();i.select()}};
+  const q=$1('#txq');q.oninput=()=>{const p=q.selectionStart;FLT[a.id]=q.value;re();const n=$1('#txq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
+  q.onkeydown=e=>{if(e.key==='Escape'&&q.value){e.preventDefault();FLT[a.id]='';re();$1('#txq').focus()}};
+  $$('[data-tcg]').forEach(b=>b.onclick=()=>re(()=>{const c=cats.find(x=>x.id===b.dataset.tcg);if(c){c.closed=!c.closed;put(a)}}));
+  const ab=$1('[data-arq]');if(ab)ab.onclick=()=>re(()=>{ARQ[a.id]=!ARQ[a.id]});
+  $$('[data-sug]').forEach(b=>b.onclick=()=>re(()=>{const k=b.dataset.sug,c={id:uid(),name:k};cats.push(c);pages.forEach(p=>{if(!p.arch&&!p.cat&&prefixOf(p.name)===k)p.cat=c.id});put(a)}));
+  /* Categorias: renomear e apagar */
+  $$('[data-tcr]').forEach(b=>b.onclick=()=>{re(()=>{MODE[a.id]='renc:'+b.dataset.tcr});const i=$1('#tcn');if(i){i.focus();i.select()}});
+  const cok=$1('[data-tcok]');if(cok){const i=$1('#tcn'),done=()=>{const v=i.value.trim();if(!v){i.focus();return}re(()=>{const c=cats.find(x=>x.id===cok.dataset.tcok);if(c)c.name=v;MODE[a.id]='';put(a)})};
+    cok.onclick=done;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}else if(e.key==='Escape')re(()=>{MODE[a.id]=''})};$1('[data-tcx]').onclick=()=>re(()=>{MODE[a.id]=''})}
+  $$('[data-tcd]').forEach(b=>b.onclick=()=>{const c=cats.find(x=>x.id===b.dataset.tcd);if(!c)return;const n=pages.filter(p=>p.cat===c.id).length;
+    if(!confirm(`Apagar a categoria “${c.name}”?${n?` As ${n} páginas dela não são apagadas: ficam em “Sem categoria”.`:''}`))return;
+    re(()=>{a.tc=cats.filter(x=>x.id!==c.id);pages.forEach(p=>{if(p.cat===c.id)p.cat=''});put(a)})});
+  /* Formulários: nova página, nova categoria, renomear página */
+  const ok=$1('#tpok'),nm=$1('#tpn');
   if(ok){const done=()=>{const v=nm.value.trim();if(!v){nm.focus();return}
-      if(mode==='add'){const p={id:crypto.randomUUID(),name:v,text:''};pages.push(p);ACT[a.id]=p.id}else if(pg)pg.name=v;else a.textName=v;
-      MODE[a.id]='';put(a);txtTab(tb,a)};
-    ok.onclick=done;nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}else if(e.key==='Escape'){MODE[a.id]='';txtTab(tb,a)}};
-    tb.querySelector('#tpx').onclick=()=>{MODE[a.id]='';txtTab(tb,a)}}
-  tb.querySelectorAll('[data-tpm]').forEach(b=>b.onclick=()=>{const d=+b.dataset.tpm,j=ix+d;if(j<0||j>=pages.length)return;clearTimeout(tm);flush();[pages[ix],pages[j]]=[pages[j],pages[ix]];put(a);txtTab(tb,a)});
-  const del=tb.querySelector('[data-tpd]');if(del)del.onclick=()=>{if(!confirm('Apagar a aba “'+pg.name+'” e todo o texto dela? Isso não pode ser desfeito.'))return;clearTimeout(tm);pend=null;a.tp=pages.filter(p=>p.id!==pg.id);ACT[a.id]='';put(a);txtTab(tb,a)};
+      re(()=>{if(mode==='addp'){const p={id:uid(),name:v,text:'',cat:$1('#tpc')?.value||''};if(!p.cat)delete p.cat;pages.push(p);ACT[a.id]=p.id;const c=cats.find(x=>x.id===p.cat);if(c)c.closed=false}
+        else if(mode==='addc')cats.push({id:uid(),name:v});
+        else if(pg)pg.name=v;else a.textName=v;
+        MODE[a.id]='';put(a)})};
+    ok.onclick=done;nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done()}else if(e.key==='Escape')re(()=>{MODE[a.id]=''})};
+    $1('#tpx').onclick=()=>re(()=>{MODE[a.id]=''})}
+  /* Página atual: mover de categoria, ordenar, arquivar, apagar */
+  const mv=$1('[data-tpmv]');if(mv)mv.onchange=()=>re(()=>{if(mv.value)pg.cat=mv.value;else delete pg.cat;const c=cats.find(x=>x.id===mv.value);if(c)c.closed=false;put(a)});
+  $$('[data-tpm]').forEach(b=>b.onclick=()=>{const j=si+(+b.dataset.tpm);if(j<0||j>=sib.length)return;re(()=>{const x=pages.indexOf(sib[si]),y=pages.indexOf(sib[j]);[pages[x],pages[y]]=[pages[y],pages[x]];put(a)})});
+  const ar=$1('[data-tpar]');if(ar)ar.onclick=()=>re(()=>{if(pg.arch){delete pg.arch}else{pg.arch=true}put(a)});
+  const del=$1('[data-tpd]');if(del)del.onclick=()=>{if(!confirm('Apagar a página “'+(pg.name||'Sem nome')+'” e todo o texto dela? Isso não pode ser desfeito.\n\nSe só quer tirá-la da lista, use “Arquivar”.'))return;clearTimeout(tm);pend=null;a.tp=pages.filter(p=>p.id!==pg.id);ACT[a.id]='';put(a);txtTab(tb,a)};
 };
 })();
 

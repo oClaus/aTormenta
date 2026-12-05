@@ -1,91 +1,29 @@
 "use client";
 
-import { useState, useMemo, useEffect, type ReactNode } from "react";
 import Link from "next/link";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Check, Flame, Puzzle, Skull, Zap } from "lucide-react";
 import { fontesDePoder, emanacoes, partesModulares } from "@/data/chefes-finais";
-import { PowerSource, Emanation, ModularPart } from "@/types/chefe-final";
 import ThemeToggle from "@/components/ThemeToggle";
+import { FOCUS, PageTitle, ResultsHeading, EmptyResults, SearchGlyph, OpenBookGlyph, RulesModal, useRulesModal, SiteFooter, type RuleChapter } from "@/components/Grimorio";
 
-// --- Ícones ---
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-function Corners() {
-  return (
-    <>
-      <CornerOrnament className="absolute -top-px -left-px opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      <CornerOrnament className="absolute -top-px -right-px rotate-90 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      <CornerOrnament className="absolute -bottom-px -right-px rotate-180 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      <CornerOrnament className="absolute -bottom-px -left-px -rotate-90 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-    </>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-function SkullIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M12 3C7.6 3 5 6 5 9.5c0 2.3 1.1 3.8 2.5 4.8V18h9v-3.7c1.4-1 2.5-2.5 2.5-4.8C19 6 16.4 3 12 3z" />
-      <circle cx="9.3" cy="10" r="1.3" />
-      <circle cx="14.7" cy="10" r="1.3" />
-      <path d="M10 18v3M14 18v3M12 13.5v1.5" />
-    </svg>
-  );
-}
-
-// --- Utilitários ---
-
-function normalize(str: string): string {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-function getPreviewText(text: string, maxLength = 150): string {
-  const plain = text.replace(/\s+/g, " ").trim();
-  return plain.length <= maxLength ? plain : plain.slice(0, maxLength).trim() + "…";
-}
-
-// --- Blocos reutilizáveis de texto ---
+/* ------------------------------------------------------------------ */
+/* Peças de texto das regras (mesma estrutura da página original)      */
+/* ------------------------------------------------------------------ */
 
 const SubHeading = ({ children }: { children: ReactNode }) => (
-  <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
-    {children}
-  </h3>
+  <h3 className="mb-3 border-b border-[rgb(var(--gilt-rgb))]/25 pb-1 font-display text-xl md:text-2xl font-bold tracking-wide text-heading">{children}</h3>
 );
 
 const BulletList = ({ items }: { items: [string, string][] }) => (
   <ul className="space-y-4">
     {items.map(([label, text]) => (
       <li key={label} className="flex items-start gap-3">
-        <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
-        <span className="font-medium">
-          <strong className="font-display text-red-800">{label}.</strong> {text}
+        <span className="mt-2 shrink-0 text-[10px] text-[rgb(var(--gilt-rgb))]">◆</span>
+        <span>
+          <strong className="font-display text-heading">{label}.</strong> {text}
         </span>
       </li>
     ))}
@@ -96,346 +34,28 @@ const PlainList = ({ items }: { items: string[] }) => (
   <ul className="space-y-3">
     {items.map((text) => (
       <li key={text} className="flex items-start gap-3">
-        <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
-        <span className="font-medium">{text}</span>
+        <span className="mt-2 shrink-0 text-[10px] text-[rgb(var(--gilt-rgb))]">◆</span>
+        <span>{text}</span>
       </li>
     ))}
   </ul>
 );
 
-const RuleAccordion = ({
-  icon,
-  title,
-  children,
-  defaultOpen = false,
-}: {
-  icon: ReactNode;
-  title: string;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}) => {
-  const [open, setOpen] = useState(defaultOpen);
+/* ------------------------------------------------------------------ */
+/* Regras (texto preservado da página original)                        */
+/* ------------------------------------------------------------------ */
 
-  return (
-    <div className="mb-6 w-full">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-        style={!open ? { borderRadius: "0.75rem" } : undefined}
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-red-800/70 shrink-0">{icon}</span>
-          <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide text-left">
-            {title}
-          </h2>
-        </div>
-        <span className={`text-red-800 text-2xl shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
-          ▼
-        </span>
-      </button>
+const INTRO =
+  "Este capítulo apresenta regras para transformar qualquer criatura de Tormenta20 em um chefe final, um adversário especialmente preparado para uma batalha decisiva em sua campanha. Não se trata apenas de tornar um monstro mais poderoso; nesse caso, o mestre poderia simplesmente escolher uma criatura de ND mais alto (e ainda pode fazê-lo, se preferir). O chefe final, no entanto, proporciona um confronto diferente e marcante, com ataques vastos e inesperados, capazes de desafiar o grupo inteiro. Mesmo em níveis baixos, você poderá oferecer aos jogadores um combate final épico, um encerramento digno para a jornada. Conforme o próprio nome sugere, reserve o chefe final para a última batalha da aventura. Evite utilizá-lo em encontros normais, a fim de preservar seu impacto no momento apropriado. Ainda assim, é possível empregar chefes em combates marcantes, embora não finais. Eles também podem ser adequados para campanhas baseadas em exploração e investigação, em que combates são escassos, mas extremamente importantes e dramáticos.";
 
-      <div
-        className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${
-          open ? "max-h-[20000px] opacity-100" : "max-h-0 opacity-0 border-transparent"
-        }`}
-      >
-        <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg leading-relaxed flex flex-col gap-6">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-};
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "criando",
+    chip: "Criando",
+    title: "Criando um Chefe Final",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-// --- Modal genérico ---
-
-const DetailModal = ({
-  onClose,
-  eyebrow,
-  title,
-  children,
-}: {
-  onClose: () => void;
-  eyebrow?: ReactNode;
-  title: string;
-  children: ReactNode;
-}) => {
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border-2 border-amber-900/30 bg-[rgb(var(--bg-card-rgb))] shadow-2xl p-6 md:p-10"
-      >
-        <CornerOrnament className="absolute -top-px -left-px opacity-70 pointer-events-none" />
-        <CornerOrnament className="absolute -top-px -right-px rotate-90 opacity-70 pointer-events-none" />
-        <CornerOrnament className="absolute -bottom-px -right-px rotate-180 opacity-70 pointer-events-none" />
-        <CornerOrnament className="absolute -bottom-px -left-px -rotate-90 opacity-70 pointer-events-none" />
-
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-red-800 hover:scale-110 transition-transform text-xl font-bold w-9 h-9 flex items-center justify-center rounded-full hover:bg-[rgb(var(--bg-inset-rgb))]"
-          title="Fechar"
-        >
-          ✕
-        </button>
-
-        {eyebrow}
-
-        <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 pr-10">{title}</h3>
-
-        <div className="text-amber-950/85 text-base md:text-lg leading-relaxed font-serif font-medium">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// --- Componentes (fontes de poder, emanações e partes) em uma lista única ---
-
-type Entry =
-  | { kind: "fonte"; data: PowerSource }
-  | { kind: "emanacao"; data: Emanation }
-  | { kind: "parte"; data: ModularPart };
-
-type EntryKind = Entry["kind"];
-
-const KIND_ORDER: EntryKind[] = ["fonte", "emanacao", "parte"];
-
-const KIND_LABEL: Record<EntryKind, string> = {
-  fonte: "Fonte de Poder",
-  emanacao: "Emanação",
-  parte: "Parte Modular",
-};
-
-const KIND_ARCHETYPE: Record<EntryKind, string> = {
-  fonte: "Mestre da Fonte",
-  emanacao: "Mestre da Fonte",
-  parte: "Vilão Modular",
-};
-
-const KIND_STYLE: Record<EntryKind, string> = {
-  fonte: "border-amber-700/50 text-amber-800",
-  emanacao: "border-indigo-700/40 text-indigo-800",
-  parte: "border-red-800/40 text-red-800",
-};
-
-const entryName = (e: Entry) => e.data.name;
-
-function entryPreview(e: Entry): string {
-  if (e.kind === "fonte") return getPreviewText(e.data.text);
-  return getPreviewText(e.data.description);
-}
-
-function entrySearchText(e: Entry): string {
-  let parts: string[];
-  if (e.kind === "fonte") {
-    parts = [e.data.name, e.data.text];
-  } else if (e.kind === "emanacao") {
-    parts = [e.data.name, e.data.description, e.data.note ?? "", e.data.benefits, ...e.data.stages];
-  } else {
-    parts = [e.data.name, e.data.description, ...e.data.abilities.flatMap((a) => [a.name, a.action ?? "", a.text])];
-  }
-  return normalize([...parts, KIND_LABEL[e.kind], KIND_ARCHETYPE[e.kind]].join(" "));
-}
-
-const Badge = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <span
-    className={`font-display text-[10px] px-2 py-1 rounded border bg-[rgb(var(--bg-inset-rgb))] uppercase tracking-widest font-bold inline-block ${className}`}
-  >
-    {children}
-  </span>
-);
-
-const LabelBadge = ({ children }: { children: ReactNode }) => (
-  <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 text-amber-950/70 uppercase tracking-widest shadow-sm font-bold inline-block mb-2">
-    {children}
-  </span>
-);
-
-const EntryCard = ({ entry, onOpen }: { entry: Entry; onOpen: (e: Entry) => void }) => (
-  <div
-    onClick={() => onOpen(entry)}
-    className="card-grain group relative rounded-xl border-2 border-amber-900/20 shadow-sm overflow-hidden bg-[rgb(var(--bg-card-rgb))] hover:border-red-800/40 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.15)] hover:-translate-y-1 transition-all duration-300 cursor-pointer p-5 md:p-6"
-  >
-    <Corners />
-    <div className="mb-3">
-      <Badge className={KIND_STYLE[entry.kind]}>{KIND_LABEL[entry.kind]}</Badge>
-    </div>
-    <h3 className="font-display text-lg font-bold text-red-800 tracking-wide group-hover:text-red-700 transition-colors mb-2">
-      {entryName(entry)}
-    </h3>
-    <p className="text-amber-950/70 text-sm leading-relaxed">{entryPreview(entry)}</p>
-    {entry.kind === "parte" && (
-      <p className="mt-3 text-xs italic text-amber-950/50">
-        {entry.data.abilities.length} habilidade{entry.data.abilities.length !== 1 ? "s" : ""}
-      </p>
-    )}
-    {entry.kind === "emanacao" && <p className="mt-3 text-xs italic text-amber-950/50">3 estágios</p>}
-  </div>
-);
-
-const EntryModalBody = ({ entry }: { entry: Entry }) => {
-  if (entry.kind === "fonte") {
-    return <p>{entry.data.text}</p>;
-  }
-
-  if (entry.kind === "emanacao") {
-    const e = entry.data;
-    return (
-      <div className="flex flex-col gap-6">
-        <p>{e.description}</p>
-        {e.note && (
-          <blockquote className="border-l-4 border-red-800 pl-4 py-3 text-base italic bg-[rgb(var(--bg-inset-rgb))]/50 rounded-r-xl shadow-sm">
-            {e.note}
-          </blockquote>
-        )}
-        <div>
-          <LabelBadge>Benefícios</LabelBadge>
-          <p>{e.benefits}</p>
-        </div>
-        {e.stages.map((stage, i) => (
-          <div key={i}>
-            <LabelBadge>Estágio {i + 1}</LabelBadge>
-            <p>{stage}</p>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  const p = entry.data;
-  return (
-    <div className="flex flex-col gap-6">
-      <p>{p.description}</p>
-      <div className="flex flex-col gap-4">
-        {p.abilities.map((a) => (
-          <div
-            key={a.name}
-            className="rounded-lg border-2 border-amber-900/15 bg-[rgb(var(--bg-inset-rgb))] p-4"
-          >
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <h4 className="font-display text-base font-bold text-red-800">{a.name}</h4>
-              <Badge className="border-amber-900/20 text-amber-950/60">{a.action ?? "Passiva"}</Badge>
-            </div>
-            <p className="text-base">{a.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// --- Página Principal ---
-
-export default function ChefesFinaisPage() {
-  const [search, setSearch] = useState("");
-  const [selectedKind, setSelectedKind] = useState<string>("all");
-  const [openEntry, setOpenEntry] = useState<Entry | null>(null);
-
-  const entries = useMemo<{ entry: Entry; text: string }[]>(() => {
-    const all: Entry[] = [
-      ...fontesDePoder.map((data) => ({ kind: "fonte" as const, data })),
-      ...emanacoes.map((data) => ({ kind: "emanacao" as const, data })),
-      ...partesModulares.map((data) => ({ kind: "parte" as const, data })),
-    ];
-    return all.map((entry) => ({ entry, text: entrySearchText(entry) }));
-  }, []);
-
-  const filtered = useMemo(() => {
-    const term = normalize(search);
-    return entries
-      .filter(({ entry, text }) => text.includes(term) && (selectedKind === "all" || entry.kind === selectedKind))
-      .map(({ entry }) => entry)
-      .sort((a, b) => {
-        const diff = KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind);
-        return diff !== 0 ? diff : entryName(a).localeCompare(entryName(b), "pt-BR");
-      });
-  }, [entries, search, selectedKind]);
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1
-              className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125"
-              style={{ textShadow: "0 0 28px rgba(127,29,29,0.3)" }}
-            >
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/mundo-de-arton" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Mundo de Arton
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Chefes Finais</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <div className="flex items-center gap-4 mb-3">
-            <SkullIcon className="w-9 h-9 opacity-80" />
-            <h1
-              className="font-display text-4xl sm:text-5xl font-bold text-red-800 drop-shadow-sm tracking-wider"
-              style={{ textShadow: "0 0 28px rgba(127,29,29,0.3)" }}
-            >
-              Chefes Finais
-            </h1>
-          </div>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-          </div>
-          <p className="text-amber-950/85 text-lg font-medium leading-relaxed">
-            Este capítulo apresenta regras para transformar qualquer criatura de Tormenta20 em um chefe
-            final, um adversário especialmente preparado para uma batalha decisiva em sua campanha. Não
-            se trata apenas de tornar um monstro mais poderoso; nesse caso, o mestre poderia simplesmente
-            escolher uma criatura de ND mais alto (e ainda pode fazê-lo, se preferir). O chefe final, no
-            entanto, proporciona um confronto diferente e marcante, com ataques vastos e inesperados,
-            capazes de desafiar o grupo inteiro. Mesmo em níveis baixos, você poderá oferecer aos
-            jogadores um combate final épico, um encerramento digno para a jornada. Conforme o próprio
-            nome sugere, reserve o chefe final para a última batalha da aventura. Evite utilizá-lo em
-            encontros normais, a fim de preservar seu impacto no momento apropriado. Ainda assim, é
-            possível empregar chefes em combates marcantes, embora não finais. Eles também podem ser
-            adequados para campanhas baseadas em exploração e investigação, em que combates são escassos,
-            mas extremamente importantes e dramáticos.
-          </p>
-        </div>
-
-        {/* Criando um Chefe Final */}
-        <RuleAccordion icon={<SkullIcon className="w-5 h-5" />} title="Criando um Chefe Final" defaultOpen>
           <p className="font-medium">
             Mais do que uma criatura poderosa, um chefe final é um desafio especial, que exige dos
             jogadores pensamento estratégico, uso inteligente de recursos e boas ideias. Cada chefe final
@@ -464,10 +84,17 @@ export default function ChefesFinaisPage() {
               ]}
             />
           </div>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  },
+  {
+    id: "mestre-da-fonte",
+    chip: "Mestre da Fonte",
+    title: "Mestre da Fonte",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Mestre da Fonte */}
-        <RuleAccordion icon={<SkullIcon className="w-5 h-5" />} title="Mestre da Fonte">
           <p className="font-medium">
             Um celestial conectado magicamente a Odisseia, emanando um vórtice descontrolado de energia
             positiva. Um ente enlouquecido por uma maldição, que propaga ondas de trevas pela floresta. O
@@ -562,10 +189,17 @@ export default function ChefesFinaisPage() {
           <p className="font-medium italic text-amber-950/70">
             As fontes de poder e as emanações estão na seção Componentes, mais abaixo.
           </p>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  },
+  {
+    id: "vilao-modular",
+    chip: "Vilão Modular",
+    title: "Vilão Modular",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Vilão Modular */}
-        <RuleAccordion icon={<SkullIcon className="w-5 h-5" />} title="Vilão Modular">
           <p className="font-medium">
             Um inventor kliren trajando uma armadura avançada, repleta de mecanismos e acessórios
             automatizados acoplados. Um vampiro cercado por espíritos vinculados ao seu corpo, cada um
@@ -630,7 +264,7 @@ export default function ChefesFinaisPage() {
               todas as partes tenham agido. Em cada um desses turnos adicionais, o chefe pode usar uma
               parte que ainda não tenha usado na rodada.
             </p>
-            <blockquote className="border-l-4 border-red-800 pl-4 py-3 text-base italic text-amber-950/85 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">
+            <blockquote className="border-l-4 border-[rgb(var(--gilt-rgb))] pl-4 py-3 text-base italic text-amber-950/85 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">
               Uma mantícora modular com três partes está enfrentando os personagens. A iniciativa dela é
               27. Em seu turno, ela age normalmente, mas pode usar apenas suas próprias habilidades. Na
               contagem de iniciativa 22, ela tem um turno adicional, em que pode usar as habilidades de
@@ -644,109 +278,715 @@ export default function ChefesFinaisPage() {
           <p className="font-medium italic text-amber-950/70">
             As partes do vilão modular estão na seção Componentes, mais abaixo.
           </p>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  }
+];
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 
-        {/* Componentes */}
-        <div className="mb-6 flex items-center gap-3 mt-14">
-          <span className="text-red-800 text-2xl">❖</span>
-          <h2 className="font-display text-3xl font-bold text-red-800 uppercase tracking-wide">Componentes</h2>
+/* ------------------------------------------------------------------ */
+/* Patamares e valores com barra (a/b/c/d)                             */
+/* ------------------------------------------------------------------ */
+
+const PATAMARES = ["Iniciante", "Veterano", "Campeão", "Lenda"] as const;
+const CDS = [15, 25, 30, 35];
+const RDS = [0, 5, 10, 20];
+const ND_OPTIONS = ["1/4", "1/2", ...Array.from({ length: 20 }, (_, i) => String(i + 1))];
+const ndValue = (nd: string) => (nd.includes("/") ? 1 / Number(nd.split("/")[1]) : Number(nd));
+const patamarOf = (nd: number) => (nd <= 4 ? 0 : nd <= 10 ? 1 : nd <= 16 ? 2 : 3);
+const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n === 0.5 ? "1/2" : n === 0.25 ? "1/4" : n.toFixed(1));
+
+function Mark({ text, term }: { text: string; term: string }) {
+  if (!term) return <>{text}</>;
+  const i = norm(text).indexOf(term);
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="rounded-sm bg-[rgb(var(--accent-rgb))]/25 px-0.5 text-inherit">{text.slice(i, i + term.length)}</mark>
+      {text.slice(i + term.length)}
+    </>
+  );
+}
+
+/** Mostra o texto como está, destacando o valor do patamar escolhido em cada grupo "a/b/c/d". */
+const SLASH4 = /\d+(?:d\d+)?%?(?:\/\d+(?:d\d+)?%?){3}/g;
+function TierText({ text, tier, term }: { text: string; tier: number; term: string }) {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(SLASH4)) {
+    const at = m.index ?? 0;
+    if (at > last) out.push(<Mark key={`t${at}`} text={text.slice(last, at)} term={term} />);
+    const vals = m[0].split("/");
+    out.push(
+      <span key={`s${at}`} className="whitespace-nowrap" title={`${PATAMARES[tier]}: ${vals[tier]}`}>
+        {vals.map((v, i) => (
+          <span key={i}>
+            {i > 0 && <span className="text-amber-950/35">/</span>}
+            <span
+              className={
+                i === tier
+                  ? "rounded-sm bg-[rgb(var(--accent-rgb))]/18 px-1 font-bold text-heading ring-1 ring-[rgb(var(--accent-rgb))]/45"
+                  : "text-amber-950/45"
+              }
+            >
+              {v}
+            </span>
+          </span>
+        ))}
+      </span>
+    );
+    last = at + m[0].length;
+  }
+  if (last < text.length) out.push(<Mark key="end" text={text.slice(last)} term={term} />);
+  return <>{out}</>;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motivos visuais                                                     */
+/* ------------------------------------------------------------------ */
+
+/** Vórtice: a fonte de poder irradiando a emanação. */
+function VortexMotif({ className = "" }: { className?: string }) {
+  const rays = Array.from({ length: 12 }, (_, i) => {
+    const a = (i / 12) * Math.PI * 2;
+    return { x1: (50 + Math.cos(a) * 16).toFixed(2), y1: (50 + Math.sin(a) * 16).toFixed(2), x2: (50 + Math.cos(a) * 46).toFixed(2), y2: (50 + Math.sin(a) * 46).toFixed(2) };
+  });
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      {[44, 32, 21].map((r, i) => (
+        <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="currentColor" strokeWidth={i === 2 ? 1.6 : 0.8} strokeDasharray={i === 0 ? "2 5" : i === 1 ? "6 4" : undefined} opacity={0.45 + i * 0.2} />
+      ))}
+      {rays.map((r, i) => (
+        <line key={i} {...r} stroke="currentColor" strokeWidth="0.6" opacity="0.35" />
+      ))}
+      <circle cx="50" cy="50" r="9" fill="currentColor" opacity="0.85" />
+    </svg>
+  );
+}
+
+/** Anel segmentado: o chefe protegido por suas partes. */
+function ModularMotif({ className = "" }: { className?: string }) {
+  const segs = Array.from({ length: 5 }, (_, i) => {
+    const a0 = (i / 5) * Math.PI * 2 + 0.12;
+    const a1 = ((i + 1) / 5) * Math.PI * 2 - 0.12;
+    const p = (a: number, r: number) => `${(50 + Math.cos(a) * r).toFixed(2)} ${(50 + Math.sin(a) * r).toFixed(2)}`;
+    return `M ${p(a0, 44)} A 44 44 0 0 1 ${p(a1, 44)} L ${p(a1, 30)} A 30 30 0 0 0 ${p(a0, 30)} Z`;
+  });
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      {segs.map((d, i) => (
+        <path key={i} d={d} fill="currentColor" opacity={i < 3 ? 0.55 : 0.2} />
+      ))}
+      <circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="50" cy="50" r="8" fill="currentColor" opacity="0.85" />
+    </svg>
+  );
+}
+
+const ACTION_TONE: Record<string, string> = {
+  Padrão: "border-red-700/45 text-red-800 dark:text-red-300 bg-red-700/[0.07]",
+  Movimento: "border-sky-700/45 text-sky-800 dark:text-sky-300 bg-sky-700/[0.07]",
+  Completa: "border-violet-700/45 text-violet-800 dark:text-violet-300 bg-violet-700/[0.07]",
+  Reação: "border-amber-600/55 text-amber-800 dark:text-amber-300 bg-amber-600/[0.08]",
+};
+
+function ChooseButton({ on, onClick, label, disabled }: { on: boolean; onClick: () => void; label: string; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      disabled={disabled}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-bold uppercase tracking-widest transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${FOCUS} ${
+        on ? "border-[rgb(var(--accent-rgb))] bg-[rgb(var(--accent-rgb))] text-white" : "border-[rgb(var(--gilt-rgb))]/45 text-amber-950/70 hover:border-[rgb(var(--gilt-rgb))]"
+      }`}
+    >
+      {on && <Check size={13} aria-hidden="true" />}
+      {on ? "Escolhida" : label}
+    </button>
+  );
+}
+
+const cardCls = (on: boolean) =>
+  `card-grain relative rounded-sm border bg-[rgb(var(--bg-card-rgb))] p-4 sm:p-5 scroll-mt-28 transition-shadow ${
+    on ? "border-[rgb(var(--accent-rgb))] shadow-[0_0_0_1px_rgb(var(--accent-rgb)),0_0_26px_-8px_rgba(var(--accent-rgb),0.7)]" : "border-[rgb(var(--gilt-rgb))]/30"
+  }`;
+
+function SectionBanner({ motif, title, count, children }: { motif: ReactNode; title: string; count: number; children?: ReactNode }) {
+  return (
+    <div className="mb-5 flex items-center gap-3">
+      <span className="grid place-items-center w-11 h-11 shrink-0 text-[rgb(var(--accent-rgb))]">{motif}</span>
+      <div className="min-w-0 flex-1">
+        <h2 className="font-display text-xl sm:text-2xl font-bold text-heading tracking-wide">
+          {title} <span className="text-sm font-normal text-amber-950/50">{count}</span>
+        </h2>
+        <div className="mt-1 h-px w-full bg-gradient-to-r from-[rgb(var(--gilt-rgb))]/50 via-[rgb(var(--gilt-rgb))]/15 to-transparent" />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
+
+type Tab = "fonte" | "modular" | "forja";
+const ALL_IDS: Record<string, Tab> = Object.fromEntries([
+  ...fontesDePoder.map((f) => [f.id, "fonte" as Tab]),
+  ...emanacoes.map((e) => [e.id, "fonte" as Tab]),
+  ...partesModulares.map((p) => [p.id, "modular" as Tab]),
+]);
+
+export default function ChefesFinaisPage() {
+  const [tab, setTab] = useState<Tab>("fonte");
+  const [search, setSearch] = useState("");
+  const [tier, setTier] = useState(0);
+  const [fonte, setFonte] = useState<string | null>(null);
+  const [emanacao, setEmanacao] = useState<string | null>(null);
+  const [parts, setParts] = useState<string[]>([]);
+  const [arch, setArch] = useState<"fonte" | "modular">("fonte");
+  const [nd, setNd] = useState("5");
+  const [pv, setPv] = useState("");
+  const [pm, setPm] = useState("");
+  const [init, setInit] = useState("");
+  const rules = useRulesModal(CHAPTER_IDS);
+  const term = norm(search.trim());
+
+  // link direto para um componente (#id)
+  useEffect(() => {
+    const go = () => {
+      const id = window.location.hash.replace("#", "");
+      const t = ALL_IDS[id];
+      if (!t) return;
+      setTab(t);
+      setSearch("");
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+
+  const fontes = useMemo(() => fontesDePoder.filter((f) => !term || norm(`${f.name} ${f.text}`).includes(term)), [term]);
+  const emans = useMemo(
+    () => emanacoes.filter((e) => !term || norm([e.name, e.description, e.note ?? "", e.benefits, ...e.stages].join(" ")).includes(term)),
+    [term]
+  );
+  const partes = useMemo(
+    () => partesModulares.filter((p) => !term || norm([p.name, p.description, ...p.abilities.flatMap((a) => [a.name, a.action ?? "", a.text])].join(" ")).includes(term)),
+    [term]
+  );
+
+  const toggleParte = (id: string) => setParts((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 5 ? cur : [...cur, id]));
+  const changeNd = (v: string) => {
+    setNd(v);
+    setTier(patamarOf(ndValue(v)));
+  };
+
+  const tabs = [
+    { id: "fonte" as const, label: "Mestre da Fonte", count: fontesDePoder.length + emanacoes.length, icon: Flame },
+    { id: "modular" as const, label: "Vilão Modular", count: partesModulares.length, icon: Puzzle },
+    { id: "forja" as const, label: "Forja do Chefe", count: null, icon: Skull },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
+
+      {/* Cabeçalho: Início / Mundo de Arton / Chefes Finais */}
+      <header className="relative z-10 w-full px-4 py-4 sm:p-6 border-b-4 border-double border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
+        <div className="w-full sm:px-4 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+          <Link href="/" className="inline-block group">
+            <span className="block font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125">
+              a-Tormenta
+            </span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Navegação" className="font-display flex items-center flex-wrap justify-center gap-x-3 gap-y-1 text-sm font-bold tracking-widest uppercase">
+              <Link href="/" className="text-amber-950/70 hover:text-amber-950 transition-colors">Início</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <Link href="/mundo-de-arton" className="text-amber-950/70 hover:text-amber-950 transition-colors">Mundo de Arton</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <span className="text-heading" aria-current="page">Chefes Finais</span>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
-        <p className="text-amber-950/85 text-lg font-medium leading-relaxed mb-8">
-          Fontes de poder e emanações são usadas pelo mestre da fonte; as partes são usadas pelo vilão
-          modular. Clique em um card para ver todos os detalhes.
-        </p>
+      </header>
 
-        <div className="mb-8 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] flex flex-col md:flex-row gap-6">
-          <div className="flex-1">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Buscar Componente
-            </label>
-            <div className="relative">
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Chefes Finais</PageTitle>
+
+        {/* Abas */}
+        <div role="tablist" aria-label="Seções" className="mb-6 flex gap-1 overflow-x-auto border-b border-[rgb(var(--gilt-rgb))]/30">
+          {tabs.map((t) => {
+            const on = tab === t.id;
+            const picked = t.id === "fonte" ? Number(!!fonte) + Number(!!emanacao) : t.id === "modular" ? parts.length : 0;
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={on}
+                onClick={() => {
+                  setTab(t.id);
+                  setSearch("");
+                }}
+                className={`-mb-px flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 font-display text-base font-bold tracking-wide transition-colors ${FOCUS} ${
+                  on ? "border-[rgb(var(--gilt-rgb))] text-heading bg-gradient-to-t from-[rgb(var(--gilt-rgb))]/12 to-transparent" : "border-transparent text-amber-950/60 hover:text-amber-950"
+                }`}
+              >
+                <t.icon size={16} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+                {t.label}
+                {t.count !== null && <span className="text-xs font-normal text-amber-950/50">{t.count}</span>}
+                {picked > 0 && (
+                  <span className="grid place-items-center min-w-5 h-5 rounded-full bg-[rgb(var(--accent-rgb))] px-1 text-[11px] font-bold text-white">{picked}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Busca + regras */}
+        {tab !== "forja" && (
+          <div className="mb-4 flex flex-col md:flex-row gap-3 w-full">
+            <div className="relative flex-1">
+              <label htmlFor="busca-chefes" className="sr-only">Buscar componente</label>
               <input
+                id="busca-chefes"
                 type="text"
                 placeholder="Busque por nome, habilidade ou efeito..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
+                className="w-full pl-5 pr-12 py-3 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/45 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-colors"
               />
-              {search ? (
-                <button
-                  onClick={() => setSearch("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                  title="Limpar busca"
-                >
-                  ✕
-                </button>
-              ) : (
-                <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-              )}
+              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-[rgb(var(--gilt-rgb))]/70" />
             </div>
+            <button type="button" onClick={rules.openRules} className={`rpg-btn shrink-0 px-4 py-3 text-sm ${FOCUS}`}>
+              <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+              Ler regras
+            </button>
           </div>
-          <div className="md:w-64">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Tipo
-            </label>
-            <select
-              value={selectedKind}
-              onChange={(e) => setSelectedKind(e.target.value)}
-              className="w-full px-5 py-3 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm font-medium"
-            >
-              <option value="all">Todos os tipos</option>
-              <option value="fonte">Fontes de Poder</option>
-              <option value="emanacao">Emanações</option>
-              <option value="parte">Partes do Vilão Modular</option>
-            </select>
-          </div>
+        )}
+
+        {/* Patamar: escolhe qual valor de "a/b/c/d" fica em destaque */}
+        <div className="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label="Patamar do chefe">
+          <span className="mr-1 font-display text-xs font-bold uppercase tracking-widest text-amber-950/55">Patamar</span>
+          {PATAMARES.map((p, i) => {
+            const on = tier === i;
+            return (
+              <button
+                key={p}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setTier(i)}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-display text-sm font-semibold transition-colors ${FOCUS} ${
+                  on ? "border-[rgb(var(--accent-rgb))] bg-[rgb(var(--accent-rgb))]/15 text-amber-950" : "border-[rgb(var(--gilt-rgb))]/35 text-amber-950/75 hover:border-[rgb(var(--gilt-rgb))]/70"
+                }`}
+              >
+                {p}
+                <span className="text-xs font-normal text-amber-950/55">CD {CDS[i]}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mb-6 flex items-center gap-3">
-          <span className="text-red-800 text-2xl">❖</span>
-          <h3 className="font-display text-xl font-bold text-red-800 uppercase tracking-wide">
-            {filtered.length} {filtered.length === 1 ? "Componente Encontrado" : "Componentes Encontrados"}
-          </h3>
-        </div>
+        {tab === "fonte" && (
+          <>
+            <SectionBanner motif={<VortexMotif className="w-11 h-11" />} title="Fontes de Poder" count={fontes.length} />
+            {fontes.length === 0 ? (
+              <EmptyResults>Nenhuma fonte de poder encontrada.</EmptyResults>
+            ) : (
+              <div className="mb-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {fontes.map((f) => {
+                  const on = fonte === f.id;
+                  return (
+                    <article key={f.id} id={f.id} className={cardCls(on)}>
+                      <header className="mb-2 flex items-start justify-between gap-3">
+                        <h3 className="font-display text-lg font-bold text-heading tracking-wide">
+                          <Mark text={f.name} term={term} />
+                        </h3>
+                        <ChooseButton on={on} onClick={() => setFonte(on ? null : f.id)} label="Escolher" />
+                      </header>
+                      <p className="text-[1rem] leading-[1.65] text-amber-950/85">
+                        <TierText text={f.text} tier={tier} term={term} />
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
 
-        {filtered.length === 0 ? (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-            <PageGlyph className="text-amber-950/40" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum componente encontrado.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {filtered.map((entry) => (
-              <EntryCard key={`${entry.kind}-${entry.data.id}`} entry={entry} onOpen={setOpenEntry} />
-            ))}
-          </div>
+            <SectionBanner motif={<Zap size={30} strokeWidth={1.6} />} title="Emanações" count={emans.length} />
+            {emans.length === 0 ? (
+              <EmptyResults>Nenhuma emanação encontrada.</EmptyResults>
+            ) : (
+              <div className="grid gap-5 lg:grid-cols-2">
+                {emans.map((e) => {
+                  const on = emanacao === e.id;
+                  return (
+                    <article key={e.id} id={e.id} className={cardCls(on)}>
+                      <header className="mb-2 flex items-start justify-between gap-3">
+                        <h3 className="font-display text-xl font-bold text-heading tracking-wide">
+                          <Mark text={e.name} term={term} />
+                        </h3>
+                        <ChooseButton on={on} onClick={() => setEmanacao(on ? null : e.id)} label="Escolher" />
+                      </header>
+                      <p className="text-[1rem] leading-[1.65] text-amber-950/85 italic">
+                        <TierText text={e.description} tier={tier} term={term} />
+                      </p>
+                      {e.note && (
+                        <p className="mt-2 text-[0.95rem] leading-[1.6] text-amber-950/70">
+                          <TierText text={e.note} tier={tier} term={term} />
+                        </p>
+                      )}
+
+                      {/* trilha: três estágios até o chefe */}
+                      <ol className="relative mt-5 space-y-4 border-l-2 border-dashed border-[rgb(var(--gilt-rgb))]/45 pl-6 ml-3">
+                        {e.stages.map((s, i) => (
+                          <li key={i} className="relative">
+                            <span className="absolute -left-[2.15rem] top-0 grid place-items-center w-7 h-7 rotate-45 rounded-sm border border-[rgb(var(--gilt-rgb))]/70 bg-[rgb(var(--bg-inset-rgb))]">
+                              <span className="-rotate-45 font-display text-sm font-bold text-heading">{i + 1}</span>
+                            </span>
+                            <span className="block font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Estágio {i + 1}</span>
+                            <p className="text-[1rem] leading-[1.65] text-amber-950/85">
+                              <TierText text={s} tier={tier} term={term} />
+                            </p>
+                          </li>
+                        ))}
+                        <li className="relative">
+                          <span className="absolute -left-[2.3rem] -top-0.5 grid place-items-center w-8 h-8 rounded-full border-2 border-[rgb(var(--accent-rgb))] bg-[rgb(var(--bg-card-rgb))] text-[rgb(var(--accent-rgb))]">
+                            <Skull size={15} aria-hidden="true" />
+                          </span>
+                          <span className="block font-display text-[11px] font-bold uppercase tracking-widest text-[rgb(var(--accent-rgb))]">Confronto Final · Benefícios</span>
+                          <p className="text-[1rem] leading-[1.65] text-amber-950/90">
+                            <TierText text={e.benefits} tier={tier} term={term} />
+                          </p>
+                        </li>
+                      </ol>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+
+        {tab === "modular" && (
+          <>
+            <SectionBanner motif={<ModularMotif className="w-11 h-11" />} title="Partes" count={partes.length}>
+              <span className={`shrink-0 font-display text-sm font-bold ${parts.length >= 3 ? "text-heading" : "text-amber-950/55"}`} aria-live="polite">
+                {parts.length}/5 escolhidas
+              </span>
+            </SectionBanner>
+            {partes.length === 0 ? (
+              <EmptyResults>Nenhuma parte encontrada.</EmptyResults>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {partes.map((p) => {
+                  const on = parts.includes(p.id);
+                  return (
+                    <article key={p.id} id={p.id} className={cardCls(on)}>
+                      <header className="mb-2 flex items-start justify-between gap-3">
+                        <h3 className="font-display text-lg font-bold text-heading tracking-wide">
+                          <Mark text={p.name} term={term} />
+                        </h3>
+                        <ChooseButton on={on} onClick={() => toggleParte(p.id)} label="Acoplar" disabled={!on && parts.length >= 5} />
+                      </header>
+                      <p className="text-[0.95rem] leading-[1.6] text-amber-950/75 italic">
+                        <TierText text={p.description} tier={tier} term={term} />
+                      </p>
+                      <ul className="mt-3 space-y-3 border-t border-[rgb(var(--gilt-rgb))]/20 pt-3">
+                        {p.abilities.map((a) => (
+                          <li key={a.name}>
+                            <div className="mb-0.5 flex flex-wrap items-center gap-2">
+                              <span className="font-display font-bold text-heading">
+                                <Mark text={a.name} term={term} />
+                              </span>
+                              <span
+                                className={`rounded-sm border px-1.5 py-px font-display text-[10px] font-bold uppercase tracking-widest ${
+                                  a.action ? ACTION_TONE[a.action] ?? "border-[rgb(var(--gilt-rgb))]/45 text-amber-950/70" : "border-amber-900/20 text-amber-950/55"
+                                }`}
+                              >
+                                {a.action ?? "Passiva"}
+                              </span>
+                            </div>
+                            <p className="text-[1rem] leading-[1.6] text-amber-950/85">
+                              <TierText text={a.text} tier={tier} term={term} />
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+
+        {tab === "forja" && (
+          <Forja
+            arch={arch}
+            setArch={setArch}
+            nd={nd}
+            changeNd={changeNd}
+            pv={pv}
+            setPv={setPv}
+            pm={pm}
+            setPm={setPm}
+            init={init}
+            setInit={setInit}
+            tier={tier}
+            fonte={fonte}
+            emanacao={emanacao}
+            parts={parts}
+            goTo={(t) => setTab(t)}
+            openRules={rules.openRules}
+          />
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
-
-      {openEntry && (
-        <DetailModal
-          onClose={() => setOpenEntry(null)}
-          title={entryName(openEntry)}
-          eyebrow={
-            <div className="flex flex-wrap items-center gap-2 mb-6">
-              <Badge className={KIND_STYLE[openEntry.kind]}>{KIND_LABEL[openEntry.kind]}</Badge>
-              <Badge className="border-amber-900/20 text-amber-950/60">{KIND_ARCHETYPE[openEntry.kind]}</Badge>
-            </div>
-          }
-        >
-          <EntryModalBody entry={openEntry} />
-        </DetailModal>
+      {rules.open && (
+        <RulesModal
+          title="Regras de Chefes Finais"
+          intro={<p>{INTRO}</p>}
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
       )}
+
+      <SiteFooter />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Forja: aplica os ajustes de chefe final a uma criatura              */
+/* ------------------------------------------------------------------ */
+
+function Stat({ label, value, sub, strong }: { label: string; value: ReactNode; sub?: ReactNode; strong?: boolean }) {
+  return (
+    <div className={`rounded-sm border px-4 py-3 ${strong ? "border-[rgb(var(--accent-rgb))]/55 bg-[rgb(var(--accent-rgb))]/[0.07]" : "border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))]/60"}`}>
+      <span className="block font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">{label}</span>
+      <span className="block font-display text-2xl font-bold text-heading">{value}</span>
+      {sub && <span className="block text-sm leading-snug text-amber-950/65">{sub}</span>}
+    </div>
+  );
+}
+
+function NumField({ id, label, value, set, placeholder }: { id: string; label: string; value: string; set: (v: string) => void; placeholder?: string }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block font-display text-xs font-bold uppercase tracking-widest text-amber-950/60">{label}</label>
+      <input
+        id={id}
+        type="number"
+        inputMode="numeric"
+        min={0}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => set(e.target.value)}
+        className="w-full px-3 py-2.5 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/40 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50"
+      />
+    </div>
+  );
+}
+
+function Forja(p: {
+  arch: "fonte" | "modular";
+  setArch: (a: "fonte" | "modular") => void;
+  nd: string;
+  changeNd: (v: string) => void;
+  pv: string;
+  setPv: (v: string) => void;
+  pm: string;
+  setPm: (v: string) => void;
+  init: string;
+  setInit: (v: string) => void;
+  tier: number;
+  fonte: string | null;
+  emanacao: string | null;
+  parts: string[];
+  goTo: (t: Tab) => void;
+  openRules: () => void;
+}) {
+  const ndN = ndValue(p.nd);
+  const pvN = Number(p.pv) || 0;
+  const pmN = Number(p.pm) || 0;
+  const initN = p.init === "" ? null : Number(p.init);
+  const modular = p.arch === "modular";
+  const nParts = p.parts.length;
+  const extraNd = modular ? Math.max(0, nParts - 3) : 0;
+  const xpNd = (ndN < 1 ? 2 : ndN + 2) + extraNd;
+  const rd = RDS[p.tier];
+  const fonteObj = fontesDePoder.find((f) => f.id === p.fonte);
+  const emanObj = emanacoes.find((e) => e.id === p.emanacao);
+  const partObjs = p.parts.map((id) => partesModulares.find((x) => x.id === id)!).filter(Boolean);
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      {/* criatura base */}
+      <section className="card-grain rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] p-5 h-fit">
+        <h2 className="mb-4 font-display text-xl font-bold text-heading tracking-wide">Criatura base</h2>
+
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded border border-[rgb(var(--gilt-rgb))]/35 p-1" role="group" aria-label="Arquétipo">
+          {(
+            [
+              ["fonte", "Mestre da Fonte", Flame],
+              ["modular", "Vilão Modular", Puzzle],
+            ] as const
+          ).map(([id, label, Icon]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={p.arch === id}
+              onClick={() => p.setArch(id)}
+              className={`flex items-center justify-center gap-1.5 rounded-sm px-2 py-2 font-display text-sm font-bold transition-colors ${FOCUS} ${
+                p.arch === id ? "bg-[rgb(var(--accent-rgb))]/15 text-heading" : "text-amber-950/60 hover:text-amber-950"
+              }`}
+            >
+              <Icon size={15} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label htmlFor="forja-nd" className="mb-1 block font-display text-xs font-bold uppercase tracking-widest text-amber-950/60">ND</label>
+            <select
+              id="forja-nd"
+              value={p.nd}
+              onChange={(e) => p.changeNd(e.target.value)}
+              className="w-full px-3 py-2.5 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] cursor-pointer"
+            >
+              {ND_OPTIONS.map((o) => (
+                <option key={o} value={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+          <NumField id="forja-pv" label="PV" value={p.pv} set={p.setPv} placeholder="ex.: 180" />
+          <NumField id="forja-pm" label="PM" value={p.pm} set={p.setPm} placeholder="0 se não tiver" />
+          {modular && <NumField id="forja-init" label="Iniciativa" value={p.init} set={p.setInit} placeholder="ex.: 27" />}
+        </div>
+        <p className="mt-4 text-sm leading-snug text-amber-950/60">
+          O patamar acompanha o ND ({PATAMARES[p.tier]}); você pode trocá-lo nos botões acima. Os ajustes seguem o capítulo{" "}
+          <button type="button" onClick={p.openRules} className={`font-bold text-heading underline decoration-dotted underline-offset-4 ${FOCUS}`}>Criando um Chefe Final</button>.
+        </p>
+      </section>
+
+      {/* resultado */}
+      <section className="min-w-0">
+        <ResultsHeading>Ficha de chefe final</ResultsHeading>
+        <div className="grid gap-3 grid-cols-2 xl:grid-cols-3">
+          <Stat
+            strong
+            label="Pontos de vida"
+            value={pvN ? (modular ? pvN : pvN * 2) : "—"}
+            sub={modular ? "Vilão modular: não dobra" : pvN ? `${pvN} × 2` : "Informe os PV"}
+          />
+          <Stat label="Pontos de mana" value={pmN ? fmt(pmN + 2 * ndN) : "—"} sub={pmN ? `${pmN} + 2 × ND ${p.nd}` : "Só se a criatura tiver PM"} />
+          <Stat label="Redução de dano" value={rd ? rd : "—"} sub={rd ? PATAMARES[p.tier] : "Só a partir de veterano"} />
+          <Stat strong label="ND (XP e tesouro)" value={fmt(xpNd)} sub={ndN < 1 ? "ND menor que 1 vira 2" : extraNd ? `ND ${p.nd} + 2 + ${extraNd} (partes extras)` : `ND ${p.nd} + 2`} />
+          <Stat label="CD dos testes" value={CDS[p.tier]} sub={modular ? "Contra as partes" : "Fonte de poder e emanação"} />
+          <Stat label="Habilidade" value={<span className="text-lg">Maior que a Morte</span>} sub="p. 11" />
+        </div>
+
+        {/* arquétipo */}
+        <div className="mt-6 card-grain rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] p-5">
+          {!modular ? (
+            <>
+              <h3 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-heading">
+                <VortexMotif className="w-7 h-7 text-[rgb(var(--accent-rgb))]" /> Mestre da Fonte
+              </h3>
+              <dl className="grid gap-3 sm:grid-cols-2">
+                {(
+                  [
+                    ["Fonte de Poder", fonteObj?.name, fonteObj?.id],
+                    ["Emanação", emanObj?.name, emanObj?.id],
+                  ] as const
+                ).map(([label, name, id]) => (
+                  <div key={label} className="rounded-sm border border-dashed border-[rgb(var(--gilt-rgb))]/40 px-4 py-3">
+                    <dt className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">{label}</dt>
+                    <dd className="font-display text-lg font-bold">
+                      {name ? (
+                        <a href={`#${id}`} className={`text-heading hover:underline ${FOCUS}`}>{name}</a>
+                      ) : (
+                        <button type="button" onClick={() => p.goTo("fonte")} className={`text-amber-950/55 underline decoration-dotted underline-offset-4 hover:text-amber-950 ${FOCUS}`}>
+                          Escolher
+                        </button>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ol className="mt-4 flex flex-wrap items-center gap-2 font-display text-sm font-bold">
+                {["Estágio 1", "Estágio 2", "Estágio 3", "Confronto Final"].map((s, i) => (
+                  <li key={s} className="flex items-center gap-2">
+                    {i > 0 && <span className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true">→</span>}
+                    <span className={`rounded-full border px-3 py-1 ${i === 3 ? "border-[rgb(var(--accent-rgb))] text-heading" : "border-[rgb(var(--gilt-rgb))]/40 text-amber-950/75"}`}>{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            <>
+              <h3 className="mb-3 flex items-center gap-2 font-display text-lg font-bold text-heading">
+                <ModularMotif className="w-7 h-7 text-[rgb(var(--accent-rgb))]" /> Vilão Modular
+                <span className={`ml-auto text-sm ${nParts >= 3 ? "text-heading" : "text-amber-950/55"}`}>{nParts}/5 partes</span>
+              </h3>
+              {nParts < 3 && (
+                <p className="mb-3 text-sm text-amber-950/70">
+                  Um vilão modular tem de três a cinco partes.{" "}
+                  <button type="button" onClick={() => p.goTo("modular")} className={`font-bold text-heading underline decoration-dotted underline-offset-4 ${FOCUS}`}>
+                    Acoplar partes
+                  </button>
+                </p>
+              )}
+              {nParts > 0 && (
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[22rem] text-left">
+                    <thead>
+                      <tr className="border-b border-[rgb(var(--gilt-rgb))]/35 font-display text-[11px] uppercase tracking-widest text-amber-950/55">
+                        <th className="py-2 pr-3">Turno</th>
+                        <th className="py-2 pr-3">Iniciativa</th>
+                        <th className="py-2 pr-3">Parte</th>
+                        <th className="py-2">PV</th>
+                      </tr>
+                    </thead>
+                    <tbody className="font-display">
+                      <tr className="border-b border-[rgb(var(--gilt-rgb))]/15">
+                        <td className="py-2 pr-3 font-bold text-heading">Chefe</td>
+                        <td className="py-2 pr-3">{initN ?? "—"}</td>
+                        <td className="py-2 pr-3 text-amber-950/70">Habilidades próprias</td>
+                        <td className="py-2">{pvN || "—"}</td>
+                      </tr>
+                      {partObjs.map((part, i) => (
+                        <tr key={part.id} className="border-b border-[rgb(var(--gilt-rgb))]/15">
+                          <td className="py-2 pr-3 font-bold text-heading">Extra {i + 1}</td>
+                          <td className="py-2 pr-3">{initN !== null ? initN - 5 * (i + 1) : `–${5 * (i + 1)}`}</td>
+                          <td className="py-2 pr-3">
+                            <a href={`#${part.id}`} className={`hover:underline ${FOCUS}`}>{part.name}</a>
+                          </td>
+                          <td className="py-2">{pvN ? Math.floor(pvN * 0.4) : "40%"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="mt-3 text-sm text-amber-950/60">
+                    A ordem das partes nos turnos extras é livre; cada uma age uma vez por rodada enquanto não for desabilitada.
+                  </p>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

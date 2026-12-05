@@ -1,364 +1,531 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState, useMemo, useEffect } from "react";
 import { origins } from "@/data/origins";
+import { Origin } from "@/types/origin";
 import { formatOrigin, getOriginGroup } from "@/types/power";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  Corners,
+  RichText,
+  PageTitle,
+  CatalogToolbar,
+  ResultsHeading,
+  EmptyResults,
+  RulesModal,
+  useRulesModal,
+  SiteHeader,
+  SiteFooter,
+  EntryModal,
+  useEntryModal,
+  entryTrigger,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+/* ------------------------------------------------------------------ */
+/* Dados derivados                                                     */
+/* ------------------------------------------------------------------ */
+
+type Kind = "escolha" | "fixo";
+
+/* "Anão de Armas (Doherimm)" → nome "Anão de Armas", regiões ["Doherimm"] */
+const splitName = (name: string) => {
+  const m = name.trim().match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  return m ? { base: m[1], regions: m[2].split(",").map((r) => r.trim()) } : { base: name.trim(), regions: [] as string[] };
+};
+
+/* Origens com poder único seguem a regra de escolher dois benefícios; as demais dão um benefício fixo */
+const kindOf = (o: Origin): Kind => (o.uniquePower?.name ? "escolha" : "fixo");
+
+/* " Cura, Religião, Vontade (perícias);" → { label: "Perícias", items: ["Cura", "Religião", "Vontade"] } */
+type BenefitLine = { label: "Perícias" | "Poderes"; items: string[] } | { label: null; text: string };
+const parseBenefit = (line: string): BenefitLine => {
+  const m = line.trim().match(/^(.*)\((perícias|poderes)\)[;.]?$/);
+  if (!m) return { label: null, text: line.trim() };
+  const skills = m[2] === "perícias";
+  let items = m[1].trim().replace(/[;,.]$/, "").split(",").map((p) => p.trim()).filter(Boolean);
+  // "Atletismo, Furtividade e Sobrevivência" → três perícias
+  if (skills) items = items.flatMap((p) => p.split(/\s+e\s+/)).map((p) => p.trim());
+  return { label: skills ? "Perícias" : "Poderes", items };
+};
+
+const SOURCES = Array.from(new Set(origins.map((o) => getOriginGroup(o.source)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+const REGIONS = Array.from(new Set(origins.flatMap((o) => splitName(o.name).regions))).sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+/* ------------------------------------------------------------------ */
+/* Glifos                                                              */
+/* ------------------------------------------------------------------ */
+
+/* Trouxa de viajante: o passado do personagem */
+function BundleGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M3 21 17 7" />
+      <path d="M15.5 8.5c-2-.5-3.5-2-3.5-3.5 0-1.7 1.8-3 4-3s4 1.3 4 3c0 2-1.5 3.5-4.5 3.5z" />
+      <path d="M13 4.5c1 .8 2 1 3 1" />
     </svg>
   );
 }
 
-function PageGlyph({ className = "" }: { className?: string }) {
+function PinGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" />
+      <circle cx="12" cy="10" r="2.3" />
     </svg>
   );
 }
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+function StarGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M12 2.5 14.6 9l6.9.5-5.3 4.4 1.7 6.7L12 17l-5.9 3.6 1.7-6.7L2.5 9.5 9.4 9z" />
     </svg>
   );
 }
+
+function FilterGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Regras de Origem (texto preservado)                                 */
+/* ------------------------------------------------------------------ */
+
+function RuleItem({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <li className="flex items-start gap-2.5">
+      <span className="text-[rgb(var(--gilt-rgb))] text-[10px] mt-[0.65em] shrink-0" aria-hidden="true">◆</span>
+      <span>
+        <strong className="text-heading font-semibold">{label}</strong> {children}
+      </span>
+    </li>
+  );
+}
+
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "itens-de-origem",
+    chip: "Itens",
+    title: "Itens de Origem",
+    content: () => <p>Você começa com todos os itens descritos na linha “Itens” de sua origem sem pagar por eles.</p>,
+  },
+  {
+    id: "beneficios-de-origem",
+    chip: "Benefícios",
+    title: "Benefícios de Origem",
+    content: () => (
+      <>
+        <p>
+          Cada origem possui uma lista de benefícios que inclui perícias e poderes gerais. Você escolhe dois benefícios da lista — duas perícias, dois poderes ou uma perícia e um poder. Se preferir regras mais rápidas, escolha apenas perícias.
+        </p>
+        <ul className="space-y-4">
+          <RuleItem label="Perícias:">
+            Atuar como batedor aguçou os sentidos do meio-elfo Gorack Misuk. Uma infância na estrada tornou Aivy Karter capaz de cuidar de si mesma nos ermos. Fugir da milícia pelas ruas de Malpetrim fez de Sima, a Astuta, uma pessoa furtiva. Você se torna treinado na perícia escolhida, representando aprendizado adquirido em sua vida pregressa.
+          </RuleItem>
+          <RuleItem label="Poderes:">
+            A vida de apresentações em Valkaria fez da barda Kiim Nomi uma estrela nata. Trabalhar em navios durante a juventude garantiu ao bucaneiro Don Doido contatos com quem conseguir transporte marítimo. Anos servindo no exército de Deheon ensinaram o paladino Rhogar a manejar sua espada. Você recebe o poder escolhido, mas ainda precisa cumprir seus pré-requisitos.
+          </RuleItem>
+          <RuleItem label="Poder Único:">
+            Cada origem tem um poder exclusivo, descrito após os outros benefícios. Ele pode ser escolhido como um de seus dois benefícios. Apenas personagens com essa origem podem escolher esse poder.
+          </RuleItem>
+        </ul>
+        <p className="italic rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))]/50 px-4 py-3 shadow-[inset_3px_0_0_rgb(var(--blood-hi-rgb))]">
+          O humano clérigo Pivas, que cresceu isolado nas florestas de Tollon, escolhe a origem eremita. Ele começa com os seguintes itens: uma barraca e uma maleta de medicamentos. Pivas então pode escolher dois benefícios: ele escolhe a perícia Religião e o poder único Busca Interior.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "origens-regionais",
+    chip: "Regionais",
+    title: "Origens Regionais (Atlas de Arton)",
+    content: () => (
+      <>
+        <p>
+          Origens regionais são relacionadas a um reino ou região de Arton. Você pode escolher uma delas (no lugar de sua origem comum) se for nativo desse local ou tiver passado os seus anos formativos lá.
+        </p>
+        <p>
+          Diferente das origens do livro básico, que representam conceitos amplos, origens regionais fornecem um benefício único, característico do local ao qual pertencem. Se o benefício incluir treinamento em uma perícia na qual você já seja treinado, você pode ser treinado em outra perícia de classe. Para os demais efeitos, use as mesmas regras de origens. Efeitos de origens contam como efeitos de habilidades para fins de acúmulo.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "personagens-puristas",
+    chip: "Puristas",
+    title: "Personagens Puristas",
+    content: () => (
+      <>
+        <p>É possível jogar com um purista? A resposta para essa pergunta é simples:</p>
+        <p className="italic font-display text-xl text-heading">Não!</p>
+        <p>
+          Puristas não são uma opção para personagens, pois representam uma cultura de ódio, sendo vilões absolutos. Seu propósito no jogo é servir como alerta das consequências de regimes totalitários — além, é claro, de fornecer ao grupo inimigos nos quais bater sem remorso. A única maneira de jogar com um nativo da Supremacia Purista é escolher a origem Desertor da Supremacia.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "duplo-feerico",
+    chip: "Duplo Feérico",
+    title: "Duplo Feérico - Encontrando-se Consigo Mesmo",
+    content: () => (
+      <>
+        <p>
+          Quando um duplo encontra sua versão original, tem extrema dificuldade em lidar com o fato de ser uma cópia. Quando isso ocorre, deve passar em um teste de Vontade (CD seu próprio Car). Se falhar, o duplo entra em um frenesi homicida até o fim da cena, tendo como único propósito matar sua versão original.
+        </p>
+        <p>
+          Caso uma das duas criaturas morra nesse encontro, a versão sobrevivente herda todas as lembranças do morto, incluindo uma de suas perícias treinadas, mas perde permanentemente 1 ponto de Carisma — já que, para o bem ou para o mal, perdeu uma parte de si para sempre.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "por-um-punhado-de-tibares",
+    chip: "Procurado",
+    title: "Por um Punhado de Tibares",
+    content: () => (
+      <p>
+        Personagens com a origem Procurado: Vivo ou Morto são caçados por pistoleiros e todo tipo de mercenários. Uma vez por aventura, a critério do mestre, você e seu grupo são atacados por caçadores de recompensa (um encontro de ND igual ou inferior ao do grupo). Cruéis e dispostos a qualquer coisa por uma recompensa, esses caçadores tendem a atacar nos momentos mais inconvenientes…
+      </p>
+    ),
+  },
+];
+
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ------------------------------------------------------------------ */
+/* Filtros                                                             */
+/* ------------------------------------------------------------------ */
+
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[0.95rem] transition-colors ${FOCUS} ${
+        active
+          ? "border-[rgb(var(--gilt-rgb))] bg-[rgb(var(--gilt-rgb))]/20 text-amber-950 font-semibold"
+          : "border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-inset-rgb))]/60 text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))]/60 hover:text-amber-950"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Carta da origem                                                     */
+/* ------------------------------------------------------------------ */
+
+/* Corpo da origem: usado na carta e no verbete expandido */
+function OriginDetails({ origin, big = false }: { origin: Origin; big?: boolean }) {
+  const kind = kindOf(origin);
+  const unique = origin.uniquePower?.name?.trim();
+  const lines = (origin.benefits ?? []).map(parseBenefit);
+  const text = big ? "text-[1.0625rem] sm:text-[1.125rem] leading-[1.7]" : "text-[1rem] leading-[1.6]";
+
+  return (
+    <>
+      <RichText text={origin.description} className={`text-amber-950/80 ${text}`} />
+
+      {/* Itens */}
+      {origin.items?.length > 0 && (
+        <div className="mt-3">
+          <p className="font-display text-[11px] font-bold uppercase tracking-widest text-heading mb-1.5">Itens</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {origin.items.map((item, i) => (
+              <li key={i} className="rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))]/70 px-2 py-0.5 text-[0.9rem] text-amber-950/85">
+                {item.trim()}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Benefícios */}
+      {lines.length > 0 && (
+        <div className="mt-3">
+          <p className="font-display text-[11px] font-bold uppercase tracking-widest text-heading mb-1.5">
+            {kind === "escolha" ? "Benefícios (escolha dois)" : "Benefício"}
+          </p>
+          {kind === "escolha" ? (
+            <div className="space-y-1.5">
+              {lines.map((l, i) =>
+                l.label ? (
+                  <div key={i} className="flex items-baseline gap-2">
+                    <span className="shrink-0 w-[4.5rem] font-display text-xs font-bold text-amber-950/60">{l.label}</span>
+                    <span className="flex flex-wrap gap-1">
+                      {l.items.map((it) => {
+                        const isUnique = !!unique && it === unique;
+                        return (
+                          <span
+                            key={it}
+                            className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[0.9rem] ${
+                              isUnique
+                                ? "border-[rgb(var(--gilt-rgb))] bg-[rgb(var(--gilt-rgb))]/15 text-amber-950 font-semibold"
+                                : "border-[rgb(var(--gilt-rgb))]/25 text-amber-950/85"
+                            }`}
+                          >
+                            {isUnique && <StarGlyph className="w-3 h-3 text-[rgb(var(--gilt-rgb))]" />}
+                            {it}
+                          </span>
+                        );
+                      })}
+                    </span>
+                  </div>
+                ) : (
+                  <p key={i} className={`text-amber-950/90 ${text}`}>{l.text}</p>
+                )
+              )}
+            </div>
+          ) : (
+            <div className="rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))]/60 px-3 py-2.5 shadow-[inset_3px_0_0_rgb(var(--gilt-rgb))] space-y-2">
+              {origin.benefits.map((b, i) => (
+                <RichText key={i} text={b.trim()} className={`text-amber-950/90 ${big ? text : "text-[1.0625rem] leading-[1.6]"}`} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Poder único */}
+      {unique && (
+        <div className="mt-3 rounded-sm border border-[rgb(var(--gilt-rgb))]/45 bg-[rgb(var(--gilt-rgb))]/[0.07] px-3 py-2.5">
+          <p className="flex items-center gap-1.5 font-display text-sm font-bold text-heading">
+            <StarGlyph className="w-3.5 h-3.5 text-[rgb(var(--gilt-rgb))]" />
+            Poder único: {unique}
+          </p>
+          <RichText text={origin.uniquePower.description} className={`mt-1 text-amber-950/90 ${text}`} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function RegionSeals({ regions }: { regions: string[] }) {
+  if (regions.length === 0) return null;
+  return (
+    <p className="mt-1.5 flex flex-wrap gap-1.5">
+      {regions.map((r) => (
+        <span key={r} className="inline-flex items-center gap-1 rounded-sm border border-[rgb(var(--accent-rgb))]/40 px-1.5 py-0.5 font-display text-[11px] font-bold tracking-wide text-[rgb(var(--accent-rgb))]">
+          <PinGlyph />
+          {r}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/* Carta inteira clicável: abre o verbete com link próprio */
+function OriginCard({ origin, onOpen }: { origin: Origin; onOpen: () => void }) {
+  const { base, regions } = splitName(origin.name);
+
+  return (
+    <article
+      {...entryTrigger(onOpen, `Abrir origem ${origin.name}`)}
+      className={`rpg-frame card-grain group relative rounded-sm bg-[rgb(var(--bg-card-rgb))] px-4 sm:px-5 pt-4 pb-3 cursor-pointer transition-transform hover:-translate-y-0.5 ${FOCUS}`}
+    >
+      <Corners className="opacity-40 group-hover:opacity-90 transition-opacity" />
+      <div className="relative z-[2]">
+        <header className="mb-2">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide leading-snug flex items-start gap-2">
+            <BundleGlyph className="text-[rgb(var(--gilt-rgb))] w-4 h-4 shrink-0 mt-1" />
+            {base}
+          </h3>
+          <RegionSeals regions={regions} />
+        </header>
+
+        <OriginDetails origin={origin} />
+
+        <footer className="mt-3 pt-2 border-t border-[rgb(var(--gilt-rgb))]/15 flex items-center justify-between gap-2">
+          <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/50">{formatOrigin(origin.source)}</span>
+          <span className="font-display text-xs font-bold text-[rgb(var(--gilt-rgb))] opacity-60 group-hover:opacity-100 transition-opacity whitespace-nowrap">Expandir ›</span>
+        </footer>
+      </div>
+    </article>
+  );
+}
+
+/* Quantas colunas cabem: 1 no celular, 2 no tablet/desktop, 3 em telas largas */
+function useColumnCount() {
+  const [count, setCount] = useState(1);
+  useEffect(() => {
+    const md = window.matchMedia("(min-width: 768px)");
+    const xl = window.matchMedia("(min-width: 1280px)");
+    const update = () => setCount(xl.matches ? 3 : md.matches ? 2 : 1);
+    update();
+    md.addEventListener("change", update);
+    xl.addEventListener("change", update);
+    return () => {
+      md.removeEventListener("change", update);
+      xl.removeEventListener("change", update);
+    };
+  }, []);
+  return count;
+}
+
+/* Mosaico que mantém a ordem alfabética da esquerda para a direita */
+function Masonry<T>({ items, render }: { items: T[]; render: (item: T) => React.ReactNode }) {
+  const count = useColumnCount();
+  const columns: T[][] = Array.from({ length: count }, () => []);
+  items.forEach((item, i) => columns[i % count].push(item));
+  return (
+    <div className="flex items-start gap-5 mb-16">
+      {columns.map((col, c) => (
+        <div key={c} className="flex-1 min-w-0 space-y-5">
+          {col.map(render)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
 
 export default function OrigemPage() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [sourceFilter, setSourceFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [sourceFilter, setSourceFilter] = useState("todos");
+  const [kind, setKind] = useState<Kind | "todas">("todas");
+  const [region, setRegion] = useState("todas");
+  const rules = useRulesModal(CHAPTER_IDS);
 
-  const availableSources = useMemo(() => {
-  const sources = new Set<string>();
-  origins.forEach((origin) => sources.add(getOriginGroup(origin.source)));
-  return Array.from(sources).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  }, []);
+  const counts = useMemo(
+    () => ({ escolha: origins.filter((o) => kindOf(o) === "escolha").length, fixo: origins.filter((o) => kindOf(o) === "fixo").length }),
+    []
+  );
 
-  const filteredOrigins = origins
-  .filter((origin) => {
-    const matchesSearch =
-      origin.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      origin.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      origin.source.toLowerCase().includes(searchTerm.toLowerCase());
+  const filtered = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return origins
+      .filter(
+        (o) =>
+          (!term ||
+            o.name.toLowerCase().includes(term) ||
+            o.description.toLowerCase().includes(term) ||
+            o.source.toLowerCase().includes(term) ||
+            o.benefits?.some((b) => b.toLowerCase().includes(term)) ||
+            o.items?.some((i) => i.toLowerCase().includes(term)) ||
+            (o.uniquePower?.name ?? "").toLowerCase().includes(term) ||
+            (o.uniquePower?.description ?? "").toLowerCase().includes(term)) &&
+          (sourceFilter === "todos" || getOriginGroup(o.source) === sourceFilter) &&
+          (kind === "todas" || kindOf(o) === kind) &&
+          (region === "todas" || splitName(o.name).regions.includes(region))
+      )
+      .sort((a, b) => splitName(a.name).base.localeCompare(splitName(b.name).base, "pt-BR"));
+  }, [searchTerm, sourceFilter, kind, region]);
 
-    const matchesSource =
-      sourceFilter === "todos" || getOriginGroup(origin.source) === sourceFilter;
-
-    return matchesSearch && matchesSource;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  /* Verbete aberto: /origem?origem=acolito abre direto */
+  const entry = useEntryModal("origem", origins, filtered);
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
 
-      {/* Background Effect */}
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
+      <SiteHeader current="Origens" themeToggle={<ThemeToggle />} />
 
-            <Link href="/" className="inline-block group self-start md:self-auto">
-                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                    a-Tormenta
-                </h1>
-            </Link>
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Origens</PageTitle>
 
-            <div className="flex items-center gap-3 self-end md:self-auto">
-              <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-                  <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                    Início
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <span className="text-red-800">Origens</span>
-              </div>
-              <ThemeToggle />
-            </div>
-        </div>
-      </header>
+        <CatalogToolbar
+          searchId="busca-origens"
+          searchLabel="Buscar origem"
+          placeholder="Buscar por nome, perícia, poder ou item..."
+          searchTerm={searchTerm}
+          onSearch={setSearchTerm}
+          origins={SOURCES}
+          originFilter={sourceFilter}
+          onOrigin={setSourceFilter}
+          onOpenRules={rules.openRules}
+        />
 
-      {/* Main Content */}
-      <div className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Origens
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-          </div>
-        </div>
-
-        {/* Acordeão de Introdução */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras de Origem
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as informações básicas.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
+        {/* Tipo de origem e região */}
+        <div className="mb-8 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/50 px-4 py-3.5 md:px-5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
+          <div role="group" aria-label="Tipo de origem" className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="flex items-center gap-2 font-display text-sm font-bold text-[rgb(var(--gilt-rgb))] tracking-wide">
+              <FilterGlyph className="w-4 h-4" />
+              Tipo
             </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              <section>
-                <p className="font-medium mb-4">
-                  Enquanto sua raça diz como você nasceu e sua classe diz o que se tornou, sua origem revela sua ocupação antes de ser aventureiro. É o que você fazia até ganhar seu primeiro nível em uma classe.
-                </p>
-                <p className="font-medium">
-                  Cada origem apresentada a seguir é intencionalmente vaga e breve, apenas uma ideia por onde começar. Você pode usá-la como está, para jogar rapidamente, ou então colorir com quantos detalhes quiser!
-                </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Itens de Origem
-                </h3>
-                <p className="font-medium">
-                  Você começa com todos os itens descritos na linha “Itens” de sua origem sem pagar por eles.
-                </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Benefícios de Origem
-                </h3>
-                <p className="font-medium mb-6">
-                  Cada origem possui uma lista de benefícios que inclui perícias e poderes gerais. Você escolhe dois benefícios da lista — duas perícias, dois poderes ou uma perícia e um poder. Se preferir regras mais rápidas, escolha apenas perícias.
-                </p>
-
-                <ul className="space-y-4 mb-8">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-wide text-sm">Perícias:</strong> Atuar como batedor aguçou os sentidos do meio-elfo Gorack Misuk. Uma infância na estrada tornou Aivy Karter capaz de cuidar de si mesma nos ermos. Fugir da milícia pelas ruas de Malpetrim fez de Sima, a Astuta, uma pessoa furtiva. Você se torna treinado na perícia escolhida, representando aprendizado adquirido em sua vida pregressa.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-wide text-sm">Poderes:</strong> A vida de apresentações em Valkaria fez da barda Kiim Nomi uma estrela nata. Trabalhar em navios durante a juventude garantiu ao bucaneiro Don Doido contatos com quem conseguir transporte marítimo. Anos servindo no exército de Deheon ensinaram o paladino Rhogar a manejar sua espada. Você recebe o poder escolhido, mas ainda precisa cumprir seus pré-requisitos.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-wide text-sm">Poder Único:</strong> Cada origem tem um poder exclusivo, descrito após os outros benefícios. Ele pode ser escolhido como um de seus dois benefícios. Apenas personagens com essa origem podem escolher esse poder.
-                    </span>
-                  </li>
-                </ul>
-
-                <div className="mt-6 p-4 md:p-6 bg-[rgb(var(--bg-card-rgb))]/50 rounded-xl border border-amber-900/20 shadow-sm border-l-4 border-l-red-800">
-                  <p className="italic text-amber-950/85">
-                    O humano clérigo Pivas, que cresceu isolado nas florestas de Tollon, escolhe a origem eremita. Ele começa com os seguintes itens: uma barraca e uma maleta de medicamentos. Pivas então pode escolher dois benefícios: ele escolhe a perícia Religião e o poder único Busca Interior.
-                  </p>
-                </div>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Origens Regionais (Atlas de Arton)
-                </h3>
-                <p className="font-medium mb-6">
-                  Origens regionais são relacionadas a um reino ou região de Arton. Você pode escolher uma delas (no lugar de sua origem comum) se for nativo desse local ou tiver passado os seus anos formativos lá.
-                </p>
-                <p className="font-medium mb-6">
-                  Diferente das origens do livro básico, que representam conceitos amplos, origens regionais fornecem um benefício único, característico do local ao qual pertencem. Se o benefício incluir treinamento em uma perícia na qual você já seja treinado, você pode ser treinado em outra perícia de classe. Para os demais efeitos, use as mesmas regras de origens. Efeitos de origens contam como efeitos de habilidades para fins de acúmulo.
-                </p>
-
-                <h3 className="font-display text-1xl font-bold text-red-800 mb-4 tracking-wide  border-amber-900/10 pb-2">
-                  Personagens Puristas
-                </h3>
-                <p className="font-medium"> É possível jogar com um purista? A resposta para essa pergunta é simples:</p>
-                <p className="italic text-amber-950/85"> Não!</p>
-                <p className="font-medium mb-6"> Puristas não são uma opção para personagens, pois representam uma cultura de ódio, sendo vilões absolutos. Seu propósito no jogo é servir como alerta das consequências de regimes totalitários — além, é claro, de fornecer ao grupo inimigos nos quais bater sem remorso. A única maneira de jogar com um nativo da Supremacia Purista é escolher a origem Desertor da Supremacia.</p>
-
-                <h3 className="font-display text-1xl font-bold text-red-800 mb-4 tracking-wide  border-amber-900/10 pb-2">
-                  Duplo Feérico - Encontrando-se Consigo Mesmo
-                </h3>
-                <p className="font-medium"> Quando um duplo encontra sua versão original, tem extrema dificuldade em lidar com o fato de ser uma cópia. Quando isso ocorre, deve passar em um teste de Vontade (CD seu próprio Car). Se falhar, o duplo entra em um frenesi homicida até o fim da cena, tendo como único propósito matar sua versão original.</p>
-                <p className="font-medium mb-6"> Caso uma das duas criaturas morra nesse encontro, a versão sobrevivente herda todas as lembranças do morto, incluindo uma de suas perícias treinadas, mas perde permanentemente 1 ponto de Carisma — já que, para o bem ou para o mal, perdeu uma parte de si para sempre.</p>
-
-                <h3 className="font-display text-1xl font-bold text-red-800 mb-4 tracking-wide  border-amber-900/10 pb-2">
-                  Por um Punhado de Tibares</h3>
-                  <p className="font-medium"> Personagens com a origem Procurado: Vivo ou Morto são caçados por pistoleiros e todo tipo de mercenários. Uma vez por aventura, a critério do mestre, você e seu grupo são atacados por caçadores de recompensa (um encontro de ND igual ou inferior ao do grupo). Cruéis e dispostos a qualquer coisa por uma recompensa, esses caçadores tendem a atacar nos momentos mais inconvenientes…</p>
-              </section>
-
+            <div className="flex flex-wrap gap-1.5">
+              <Chip active={kind === "todas"} onClick={() => setKind("todas")}>Todas</Chip>
+              <Chip active={kind === "escolha"} onClick={() => setKind("escolha")}>
+                <StarGlyph className="w-3 h-3 text-[rgb(var(--gilt-rgb))]" />
+                Com poder único
+                <span className="text-xs text-amber-950/50">{counts.escolha}</span>
+              </Chip>
+              <Chip active={kind === "fixo"} onClick={() => setKind("fixo")}>
+                Benefício fixo
+                <span className="text-xs text-amber-950/50">{counts.fixo}</span>
+              </Chip>
             </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <label htmlFor="filtro-regiao" className="flex items-center gap-1.5 font-display text-sm font-bold text-[rgb(var(--gilt-rgb))] tracking-wide whitespace-nowrap">
+              <PinGlyph className="w-4 h-4" />
+              Região
+            </label>
+            <select
+              id="filtro-regiao"
+              value={region}
+              onChange={(e) => setRegion(e.target.value)}
+              className="flex-1 lg:flex-none lg:min-w-56 font-display text-sm font-semibold tracking-wide px-3 py-2 rounded border bg-[rgb(var(--bg-card-rgb))] border-[rgb(var(--gilt-rgb))]/35 text-amber-950/85 hover:border-[rgb(var(--gilt-rgb))]/70 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] transition-colors cursor-pointer"
+            >
+              <option value="todas">Todas as regiões</option>
+              {REGIONS.map((r) => (
+                <option key={r} value={r}>{r}</option>
+              ))}
+            </select>
           </div>
         </div>
 
-        {/* Busca - ESTILO CAIXA */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                Buscar Origem
-            </label>
-            <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Buscar por nome, descrição ou fonte..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-                />
-                <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-            </div>
-        </div>
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Origem Encontrada" : "Origens Encontradas"}
+        </ResultsHeading>
 
-        {/* Filtro de Fonte */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={sourceFilter}
-            onChange={(e) => setSourceFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Fontes</option>
-            {availableSources.map((source) => (
-              <option key={source} value={source}>{formatOrigin(source)}</option>
-            ))}
-          </select>
-        </div>
-
-        <h2 className="font-display text-2xl font-bold text-red-800 mb-6 border-b-2 border-amber-900/20 pb-2 tracking-wide">
-          {filteredOrigins.length} Origens Encontradas
-        </h2>
-
-        {/* Grid de Origens */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
-            {filteredOrigins.map((origin) => (
-            <div
-                key={origin.id}
-                className="card-grain group relative rounded-xl bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 p-5 md:p-6 hover:border-[rgb(var(--accent-rgb))]/55 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] transition-all duration-300 flex flex-col h-full hover:-translate-y-1"
-            >
-                <CornerOrnament className="absolute -top-px -left-px z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                {/* Nome da Origem */}
-                <h3 className="font-display text-xl font-bold text-red-800 mb-3 group-hover:text-red-700 transition-colors tracking-wide border-b-2 border-amber-900/10 pb-2 break-words">
-                  {origin.name}
-                </h3>
-
-                {/* Descrição */}
-                <div className="mb-4">
-                  <p className="text-amber-950/85 text-sm md:text-base leading-relaxed font-medium">
-                    {origin.description}
-                  </p>
-                </div>
-
-                {/* Bloco de Informações Dinâmicas (Itens, Benefícios, Poder Único) */}
-                <div className="flex flex-col flex-1 gap-4">
-
-                  {/* Itens */}
-                  {origin.items && origin.items.length > 0 && (
-                    <div className="pt-3 border-t border-amber-900/10">
-                      <p className="font-display text-xs font-bold text-red-800 mb-2 uppercase tracking-widest">Itens</p>
-                      <div className="flex flex-wrap gap-2">
-                          {origin.items.map((item, index) => (
-                          <span
-                              key={index}
-                              className="text-xs px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/80 font-bold shadow-sm"
-                          >
-                              {item}
-                          </span>
-                          ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Benefícios */}
-                  {origin.benefits && origin.benefits.length > 0 && (
-                    <div className="pt-3 border-t border-amber-900/10">
-                      <p className="font-display text-xs font-bold text-red-800 mb-2 uppercase tracking-widest">Benefícios</p>
-                      <ul className="text-sm md:text-base text-amber-950/85 font-medium space-y-1">
-                          {origin.benefits.map((benefit, index) => (
-                          <li key={index} className="flex items-start gap-2">
-                              <span className="text-[10px] text-red-800/60 mt-1">◆</span>
-                              <span>{benefit}</span>
-                          </li>
-                          ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Poder Único - CORRIGIDO AQUI PARA NÃO APARECER QUANDO NÃO TIVER NOME */}
-                  {origin.uniquePower && origin.uniquePower.name && (
-                    <div className="pt-3 border-t border-amber-900/10 mt-auto">
-                      <p className="font-display text-xs font-bold text-red-800 mb-1 uppercase tracking-widest">
-                          Poder Único: {origin.uniquePower.name}
-                      </p>
-                      <p className="text-sm text-amber-950/75 leading-relaxed font-medium">
-                          {origin.uniquePower.description}
-                      </p>
-                    </div>
-                  )}
-
-                </div>
-
-                {/* Rodapé (Fonte) */}
-                <div className="mt-4 pt-4 border-t-2 border-amber-900/20 group-hover:border-red-800/30 transition-colors flex items-center justify-end">
-                  <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/70 uppercase tracking-widest shadow-sm font-bold">
-                    {formatOrigin(origin.source)}
-                  </span>
-                </div>
-
-            </div>
-            ))}
-        </div>
-
-        {/* Empty State */}
-        {filteredOrigins.length === 0 && (
-            <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-              <PageGlyph className="text-amber-950/40" />
-              <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                Nenhuma origem encontrada.
-              </p>
-            </div>
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhuma origem encontrada.</EmptyResults>
+        ) : (
+          <Masonry items={filtered} render={(o: Origin) => <OriginCard key={o.id} origin={o} onOpen={() => entry.open(o)} />} />
         )}
-      </div>
+      </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      {/* ================= Verbete expandido ================= */}
+      {entry.selected && (
+        <EntryModal id="origem-titulo" entry={entry} origin={formatOrigin(entry.selected.source)}>
+          <RegionSeals regions={splitName(entry.selected.name).regions} />
+          <section className="font-serif">
+            <OriginDetails origin={entry.selected} big />
+          </section>
+        </EntryModal>
+      )}
+
+      {/* ================= Modal: Regras de Origem ================= */}
+      {rules.open && (
+        <RulesModal
+          title="Regras de Origem"
+          intro={
+            <div className="space-y-3">
+              <p>Enquanto sua raça diz como você nasceu e sua classe diz o que se tornou, sua origem revela sua ocupação antes de ser aventureiro. É o que você fazia até ganhar seu primeiro nível em uma classe.</p>
+              <p>Cada origem apresentada a seguir é intencionalmente vaga e breve, apenas uma ideia por onde começar. Você pode usá-la como está, para jogar rapidamente, ou então colorir com quantos detalhes quiser!</p>
+            </div>
+          }
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
   );
 }

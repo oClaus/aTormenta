@@ -1,365 +1,530 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import Link from "next/link";
+import { useState, useMemo, useEffect, type ReactNode } from "react";
 import { skills } from "@/data/pericias";
-import { Skill, SkillFunction, formatSkillStatus } from "@/types/skill";
+import { Skill, SkillFunction } from "@/types/skill";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  Corners,
+  PageTitle,
+  ResultsHeading,
+  EmptyResults,
+  SearchGlyph,
+  OpenBookGlyph,
+  RulesModal,
+  useRulesModal,
+  SiteHeader,
+  SiteFooter,
+  slugify,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+/* ------------------------------------------------------------------ */
+/* Dados derivados (o texto das perícias não é alterado)              */
+/* ------------------------------------------------------------------ */
+
+const ATTR_ORDER = ["For", "Des", "Con", "Int", "Sab", "Car"];
+const ATTR_NAME: Record<string, string> = { For: "Força", Des: "Destreza", Con: "Constituição", Int: "Inteligência", Sab: "Sabedoria", Car: "Carisma" };
+
+const nameOf = (s: Skill) => s.name.trim();
+const anchorOf = (s: Skill) => `pericia-${slugify(nameOf(s))}`;
+
+const SORTED = [...skills].sort((a, b) => nameOf(a).localeCompare(nameOf(b), "pt-BR"));
+const ATTRS = ATTR_ORDER.filter((a) => skills.some((s) => s.attribute.trim() === a));
+const ATTR_COUNT = Object.fromEntries(ATTRS.map((a) => [a, skills.filter((s) => s.attribute.trim() === a).length]));
+
+/* "Amortecer Queda (CD 15, Apenas Treinado)" → título "Amortecer Queda" e etiquetas "CD 15", "Apenas Treinado" */
+const splitTitle = (title: string) => {
+  const m = title.trim().match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  return m ? { base: m[1], tags: m[2].split(/\s*,\s*/).filter(Boolean) } : { base: title.trim(), tags: [] as string[] };
+};
+
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const matchesSkill = (s: Skill, term: string) =>
+  !term ||
+  norm(s.name).includes(term) ||
+  norm(s.description).includes(term) ||
+  s.functions.some((f) => norm(f.title).includes(term) || norm(f.description).includes(term) || norm(f.footer ?? "").includes(term));
+
+/* ------------------------------------------------------------------ */
+/* Destaque do termo buscado (ignora acentos)                          */
+/* ------------------------------------------------------------------ */
+
+function Highlight({ text, term }: { text: string; term: string }) {
+  if (!term) return <>{text}</>;
+  /* normaliza letra a letra para manter as posições iguais às do texto original */
+  const n = Array.from(text, (c) => norm(c).charAt(0) || c).join("");
+  const parts: ReactNode[] = [];
+  let i = 0;
+  let k = 0;
+  while (true) {
+    const j = n.indexOf(term, i);
+    if (j < 0) break;
+    if (j > i) parts.push(text.slice(i, j));
+    parts.push(
+      <mark key={k++} className="rounded-sm bg-[rgb(var(--gilt-rgb))]/35 text-inherit px-0.5">
+        {text.slice(j, j + term.length)}
+      </mark>
+    );
+    i = j + term.length;
+  }
+  parts.push(text.slice(i));
+  return <>{parts}</>;
+}
+
+/* ------------------------------------------------------------------ */
+/* Regras de Perícias (texto preservado)                               */
+/* ------------------------------------------------------------------ */
+
+const INTRO = "Perícias medem suas capacidades mundanas. São usadas para realizar todo tipo de façanha, de saltar sobre um desfiladeiro a acertar um monstro com sua espada e decifrar um pergaminho antigo.";
+
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "escolhendo-pericias",
+    chip: "Escolhendo",
+    title: "Escolhendo Perícias",
+    content: () => (
+      <>
+        <p>Ao escolher sua classe, você recebe um número de perícias treinadas (ou seja, nas quais é mais competente). Você também recebe um número de perícias treinadas igual à sua Inteligência. Perícias ganhas por Inteligência não precisam pertencer à lista de sua classe. Você pode ganhar novas perícias treinadas com o poder Treinamento em Perícia ou aumentando sua Inteligência (exceto aumentos temporários).</p>
+      </>
+    ),
+  },
+  {
+    id: "usando-pericias",
+    chip: "Usando",
+    title: "Usando Perícias",
+    content: () => (
+      <>
+        <p>A descrição de cada perícia explica o que você pode fazer com ela, junto com exemplos de usos e suas respectivas regras. Testes de perícia seguem a mecânica básica do jogo.</p>
+      </>
+    ),
+  },
+  {
+    id: "valor-de-pericia",
+    chip: "Valor",
+    title: "Valor de Perícia",
+    content: () => (
+      <>
+        <p>Quando faz um teste de perícia, você soma seu valor de perícia ao resultado do 1d20. Esse número é uma medida de sua competência com a perícia em questão. Ele é igual à metade do seu nível (arredondado para baixo) + o atributo-chave da perícia (veja a seguir). Nas perícias treinadas, você recebe um bônus de +2. No 7º nível, esse bônus aumenta para +4. No 15º nível, aumenta para +6. Por exemplo, um personagem de 3º nível com Força 4 terá um valor de +5 nas perícias baseadas em Força, no caso, Atletismo e Luta (+1 da metade do nível, +4 da Força). Se for treinado numa dessas perícias, seu valor com ela será +7 (+1 da metade do nível, +4 de Força, +2 do treinamento).</p>
+        <div className="rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))]/50 px-4 py-3 shadow-[inset_3px_0_0_rgb(var(--blood-hi-rgb))]">
+          <p className="font-semibold italic text-amber-950">Valor de Perícia = Metade do Nível + Atributo-chave + Bônus de Treinamento (se for treinado)*</p>
+          <p className="mt-2 text-[0.95rem] text-amber-950/70">*O bônus de treinamento é +2 do 1º ao 6º níveis, +4 do 7º ao 14º níveis e +6 do 15º nível em diante.</p>
+        </div>
+      </>
+    ),
+  },
+  {
+    id: "atributo-chave",
+    chip: "Atributo-chave",
+    title: "Atributo-Chave",
+    content: () => (
+      <>
+        <p>O atributo usado com a perícia. Por exemplo, Diplomacia envolve lábia e capacidade de argumentação, por isso seu atributo-chave é Carisma. Já Conhecimento envolve estudo e memória, por isso seu atributo-chave é Inteligência. O atributo-chave afeta seu valor de perícia (veja acima).</p>
+      </>
+    ),
+  },
+  {
+    id: "treinamento-e-testes",
+    chip: "Treinamento",
+    title: "Treinamento e testes",
+    content: () => (
+      <>
+        <p>Algumas perícias só podem ser usadas quando você é treinado nelas. Por exemplo, se você não é treinado em Ladinagem, não tem o conhecimento necessário para desarmar uma armadilha, independentemente de seu nível ou Destreza. Quando a palavra “treinada” aparece após o nome da perícia, você só poderá usá-la se for treinado nela. Além disso, algumas perícias possuem usos específicos que exigem treinamento.</p>
+      </>
+    ),
+  },
+  {
+    id: "penalidade-de-armadura",
+    chip: "Armadura",
+    title: "Penalidade de Armadura",
+    content: () => (
+      <>
+        <p>Algumas perícias exigem liberdade de movimento. Quando a palavra “armadura” aparece após o nome da perícia, você sofrerá uma penalidade nos testes dela se estiver usando armadura ou escudo.</p>
+      </>
+    ),
+  },
+];
+
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ------------------------------------------------------------------ */
+/* Peças visuais                                                       */
+/* ------------------------------------------------------------------ */
+
+function AttrSeal({ attr, size = "md" }: { attr: string; size?: "sm" | "md" }) {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
+    <span
+      title={ATTR_NAME[attr] ?? attr}
+      className={`grid place-items-center shrink-0 rounded-full border border-[rgb(var(--gilt-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] font-display font-bold text-[rgb(var(--gilt-rgb))] uppercase ${
+        size === "sm" ? "w-8 h-8 text-[10px] tracking-wide" : "w-12 h-12 text-xs tracking-wider"
+      }`}
+    >
+      {attr}
+    </span>
+  );
+}
+
+function TrainedGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z" />
     </svg>
   );
 }
 
-function PageGlyph({ className = "" }: { className?: string }) {
+function ArmorGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
     </svg>
   );
 }
 
-// Componente auxiliar para o item da lista expansível (Acordeão - Estilo Pergaminho)
-const SkillAccordionItem = ({ skill, isSearching }: { skill: Skill; isSearching: boolean }) => {
-  // Mudamos o estado inicial para true, assim todas nascem abertas
-  const [isOpen, setIsOpen] = useState(true);
+function Tag({ tone, children }: { tone: "gilt" | "blood" | "plain"; children: ReactNode }) {
+  const cls =
+    tone === "gilt"
+      ? "border-[rgb(var(--gilt-rgb))]/55 bg-[rgb(var(--gilt-rgb))]/10 text-[rgb(var(--gilt-rgb))]"
+      : tone === "blood"
+      ? "border-[rgb(var(--heading-rgb))]/45 text-heading"
+      : "border-[rgb(var(--gilt-rgb))]/30 text-amber-950/75";
+  return <span className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 font-display text-[11px] font-bold tracking-wide whitespace-nowrap ${cls}`}>{children}</span>;
+}
 
-  // Efeito que garante que a aba vai abrir caso o jogador digite algo na busca
-  useEffect(() => {
-    if (isSearching) {
-      setIsOpen(true);
-    }
-  }, [isSearching]);
-
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <div className="border-2 border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))] overflow-hidden shadow-sm transition-all duration-300 hover:border-red-800/50 hover:shadow-[0_4px_20px_rgba(153,27,27,0.15)] scroll-mt-24">
-      {/* Cabeçalho da Perícia (Clicável) */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex justify-between items-center p-5 md:p-6 bg-[rgb(var(--bg-card-rgb))] hover:bg-[rgb(var(--bg-card-rgb))]/80 transition-colors focus:outline-none group"
-      >
-        <div className="text-left">
-          <h2 className="font-display text-xl md:text-2xl font-bold text-red-800 transition-colors drop-shadow-sm tracking-wide">
-            {skill.name}
-          </h2>
-          <p className="font-display text-[10px] md:text-xs text-amber-950/60 mt-1 uppercase tracking-widest font-bold">
-            {formatSkillStatus(skill)}
-          </p>
-        </div>
-        <span className={`text-2xl text-red-800 transform transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}>
-          ▼
-        </span>
-      </button>
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[0.95rem] transition-colors ${FOCUS} ${
+        active
+          ? "border-[rgb(var(--gilt-rgb))] bg-[rgb(var(--gilt-rgb))]/20 text-amber-950 font-semibold"
+          : "border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-inset-rgb))]/60 text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))]/60 hover:text-amber-950"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
 
-      {/* Conteúdo da Perícia (Expansível) */}
-      <div
-        className={`grid transition-all duration-500 ease-in-out ${
-          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="p-5 md:p-8 bg-[rgb(var(--bg-inset-rgb))] border-t-2 border-amber-900/20 space-y-6 md:space-y-8">
-            {/* Descrição Geral */}
-            <p className="text-amber-950/85 leading-relaxed font-medium text-base md:text-lg">
-              {skill.description}
-            </p>
-
-            {/* Funções da Perícia */}
-            <div className="space-y-4">
-              {skill.functions.map((func: SkillFunction, index: number) => (
-                <div key={index} className="bg-[rgb(var(--bg-card-rgb))]/50 p-5 md:p-6 rounded-xl border border-amber-900/20 shadow-sm hover:border-red-800/30 transition-colors">
-                  <h4 className="font-display text-lg font-bold text-red-800 mb-2 flex items-start gap-2 tracking-wide uppercase">
-                    <span className="text-[10px] text-red-800/60 mt-1.5">◆</span>
-                    {func.title}.
-                  </h4>
-                  <p className="text-amber-950/85 leading-relaxed text-sm md:text-base font-medium md:pl-5">
-                    {func.description}
-                  </p>
-
-                  {/* Renderização condicional da Tabela */}
-                  {func.table && (
-                    <div className="mt-4 mb-4 overflow-hidden rounded-lg border border-amber-900/20 md:ml-5 bg-[rgb(var(--bg-inset-rgb))] shadow-sm">
-                      <table className="w-full text-left border-collapse">
-                        <thead>
-                          <tr>
-                            {func.table.headers.map((header, idx) => (
-                              <th key={idx} className="font-display p-2 md:p-3 font-bold uppercase tracking-widest text-sm text-center text-red-800 border-b-2 border-amber-900/20">
-                                {header}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {func.table.rows.map((row, rowIdx) => (
-                            <tr key={rowIdx} className="text-amber-950/85 text-sm md:text-base even:bg-[rgb(var(--bg-card-rgb))]/40 odd:bg-transparent">
-                              {row.map((cell, cellIdx) => (
-                                <td key={cellIdx} className="p-2 md:p-3 text-center font-medium border-t border-amber-900/10">
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-
-                  {/* Renderização condicional do Rodapé (Texto pós-tabela) */}
-                  {func.footer && (
-                    <p className="text-amber-950/85 leading-relaxed text-sm md:text-base font-medium md:pl-5 mt-4">
-                      {func.footer}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+/* Uma forma de usar a perícia, no estilo do livro: "Título. Texto…" */
+function SkillUse({ use, term, anchor }: { use: SkillFunction; term: string; anchor: string }) {
+  const { base, tags } = splitTitle(use.title);
+  return (
+    <div id={anchor} className="scroll-mt-24 rounded-sm border border-[rgb(var(--gilt-rgb))]/20 bg-[rgb(var(--bg-inset-rgb))]/55 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-1">
+        <h4 className="font-display text-base sm:text-lg font-bold text-heading tracking-wide leading-snug">
+          <Highlight text={base} term={term} />
+        </h4>
+        {tags.map((t) => (
+          <Tag key={t} tone={/treinad/i.test(t) ? "blood" : "plain"}>
+            <Highlight text={t} term={term} />
+          </Tag>
+        ))}
       </div>
+      <p className="text-amber-950/90 text-[1.0625rem] leading-[1.65]">
+        <Highlight text={use.description} term={term} />
+      </p>
+      {use.table && (
+        <div className="mt-3 overflow-x-auto rounded-sm border border-[rgb(var(--gilt-rgb))]/30">
+          <table className="w-full text-left border-collapse text-[0.95rem]">
+            <thead>
+              <tr className="bg-[rgb(var(--bg-card-rgb))] border-b border-[rgb(var(--gilt-rgb))]/40">
+                {use.table.headers.map((h, i) => (
+                  <th key={i} scope="col" className="px-3 py-2 font-display text-xs font-bold uppercase tracking-widest text-amber-950/75">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {use.table.rows.map((row, r) => (
+                <tr key={r} className={`border-b border-[rgb(var(--gilt-rgb))]/10 last:border-b-0 ${r % 2 ? "bg-[rgb(var(--bg-card-rgb))]/40" : ""}`}>
+                  {row.map((cell, c) => (
+                    <td key={c} className={`px-3 py-1.5 align-top text-amber-950/90 ${c === 0 ? "font-semibold whitespace-nowrap" : ""}`}>
+                      <Highlight text={cell} term={term} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {use.footer && (
+        <p className="mt-3 text-amber-950/90 text-[1.0625rem] leading-[1.65]">
+          <Highlight text={use.footer} term={term} />
+        </p>
+      )}
     </div>
   );
-};
+}
+
+/* Verbete completo da perícia */
+function SkillEntry({ skill, term }: { skill: Skill; term: string }) {
+  const id = anchorOf(skill);
+  const attr = skill.attribute.trim();
+  return (
+    <article id={id} className="rpg-frame card-grain group relative rounded-sm bg-[rgb(var(--bg-card-rgb))] px-4 sm:px-6 pt-5 pb-5 scroll-mt-24">
+      <Corners className="opacity-40 group-hover:opacity-90 transition-opacity" />
+      <div className="relative z-[2]">
+        <header className="flex items-start gap-3 sm:gap-4 mb-3">
+          <AttrSeal attr={attr} />
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide leading-tight">
+              <a href={`#${id}`} className={`hover:underline decoration-[rgb(var(--gilt-rgb))]/50 underline-offset-4 rounded-sm ${FOCUS}`}>
+                <Highlight text={nameOf(skill)} term={term} />
+              </a>
+            </h2>
+            <p className="mt-1.5 flex flex-wrap gap-1.5">
+              <Tag tone="plain">{ATTR_NAME[attr] ?? attr}</Tag>
+              {skill.trainedOnly && (
+                <Tag tone="blood">
+                  <TrainedGlyph className="w-3 h-3" />
+                  Somente treinada
+                </Tag>
+              )}
+              {skill.armorPenalty && (
+                <Tag tone="gilt">
+                  <ArmorGlyph className="w-3 h-3" />
+                  Penalidade de armadura
+                </Tag>
+              )}
+            </p>
+          </div>
+        </header>
+
+        <p className="text-amber-950/85 text-[1.0625rem] sm:text-lg leading-[1.7]">
+          <Highlight text={skill.description} term={term} />
+        </p>
+
+        {skill.functions.length > 1 && (
+          <nav aria-label={`Usos de ${nameOf(skill)}`} className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/50 mr-1">Usos</span>
+            {skill.functions.map((f, i) => (
+              <a
+                key={i}
+                href={`#${id}-uso-${i}`}
+                className={`rounded-sm border border-[rgb(var(--gilt-rgb))]/25 px-2 py-0.5 text-[0.9rem] text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))]/70 hover:text-amber-950 transition-colors ${FOCUS}`}
+              >
+                {splitTitle(f.title).base}
+              </a>
+            ))}
+          </nav>
+        )}
+
+        {skill.functions.length > 0 && (
+          <div className="mt-4 space-y-3">
+            {skill.functions.map((f, i) => (
+              <SkillUse key={i} use={f} term={term} anchor={`${id}-uso-${i}`} />
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
 
 export default function PericiasPage() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [isRulesOpen, setIsRulesOpen] = useState(false);
+  const [attrs, setAttrs] = useState<string[]>([]);
+  const [onlyTrained, setOnlyTrained] = useState(false);
+  const [onlyArmor, setOnlyArmor] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const [indexOpen, setIndexOpen] = useState(false);
+  const rules = useRulesModal(CHAPTER_IDS);
 
-  // Lógica de Busca e Filtro
-  const filteredSkills = useMemo(() => {
-    const lowerCaseSearch = searchTerm.toLowerCase();
+  const term = norm(searchTerm.trim());
 
-    if (!lowerCaseSearch) {
-      return skills.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    }
+  const filtered = useMemo(
+    () =>
+      SORTED.filter(
+        (s) =>
+          matchesSkill(s, term) &&
+          (attrs.length === 0 || attrs.includes(s.attribute.trim())) &&
+          (!onlyTrained || s.trainedOnly) &&
+          (!onlyArmor || s.armorPenalty)
+      ),
+    [term, attrs, onlyTrained, onlyArmor]
+  );
 
-    return skills
-      .filter((skill) => {
-        // 1. Busca por Nome da Perícia
-        if (skill.name.toLowerCase().includes(lowerCaseSearch)) {
-          return true;
-        }
+  const filtersOn = attrs.length > 0 || onlyTrained || onlyArmor;
 
-        // 2. Busca por Conteúdo das Funções
-        const functionMatch = skill.functions.some((func) =>
-          func.title.toLowerCase().includes(lowerCaseSearch) ||
-          func.description.toLowerCase().includes(lowerCaseSearch)
+  /* Índice lateral: destaca a perícia que está na tela */
+  useEffect(() => {
+    const els = filtered.map((s) => document.getElementById(anchorOf(s))).filter((e): e is HTMLElement => !!e);
+    if (!els.length) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis[0]) setActive(vis[0].target.id);
+      },
+      { rootMargin: "-15% 0px -70% 0px" }
+    );
+    els.forEach((e) => obs.observe(e));
+    return () => obs.disconnect();
+  }, [filtered]);
+
+  /* Link com âncora (/pericias#pericia-furtividade) rola até a perícia ao abrir */
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.replace("#", ""));
+    if (!hash || CHAPTER_IDS.includes(hash)) return;
+    const t = window.setTimeout(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }), 300);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  const toggleAttr = (a: string) => setAttrs((p) => (p.includes(a) ? p.filter((x) => x !== a) : [...p, a]));
+
+  const IndexList = ({ onPick }: { onPick?: () => void }) => (
+    <ol className="space-y-0.5">
+      {filtered.map((s) => {
+        const id = anchorOf(s);
+        return (
+          <li key={s.id}>
+            <a
+              href={`#${id}`}
+              onClick={onPick}
+              className={`flex items-center gap-2 border-l-2 pl-2.5 pr-1 py-1 text-[0.95rem] leading-snug transition-colors ${FOCUS} ${
+                active === id ? "border-[rgb(var(--gilt-rgb))] text-heading font-semibold" : "border-transparent text-amber-950/75 hover:text-amber-950"
+              }`}
+            >
+              <span className="flex-1 min-w-0 truncate">{nameOf(s)}</span>
+              {s.trainedOnly && <TrainedGlyph className="w-3 h-3 shrink-0 text-heading/80" />}
+              {s.armorPenalty && <ArmorGlyph className="w-3 h-3 shrink-0 text-[rgb(var(--gilt-rgb))]" />}
+              <span className="w-7 shrink-0 text-right font-display text-[10px] font-bold uppercase text-amber-950/50">{s.attribute.trim()}</span>
+            </a>
+          </li>
         );
-
-        return functionMatch;
-      })
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-  }, [searchTerm]);
+      })}
+    </ol>
+  );
 
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
 
-      {/* Background Effect */}
       <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
 
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
+      <SiteHeader current="Perícias" themeToggle={<ThemeToggle />} />
 
-            <Link href="/" className="inline-block group self-start md:self-auto">
-                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                    a-Tormenta
-                </h1>
-            </Link>
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Perícias</PageTitle>
 
-            <div className="flex items-center gap-3 self-end md:self-auto">
-              <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-                  <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                    Início
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <span className="text-red-800">Perícias</span>
-              </div>
-              <ThemeToggle />
-            </div>
-        </div>
-      </header>
-
-      {/* Conteúdo Principal */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Perícias
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-          </div>
-        </div>
-
-        {/* Acordeão de Regras */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsRulesOpen(!isRulesOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras de Perícias
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as regras básicas.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isRulesOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isRulesOpen ? 'max-h-[5000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              <p className="font-medium text-lg leading-relaxed">
-                Perícias medem suas capacidades mundanas. São usadas para realizar todo tipo de façanha, de saltar sobre um desfiladeiro a acertar um monstro com sua espada e decifrar um pergaminho antigo.
-              </p>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Escolhendo Perícias
-                  </h2>
-                  <p className="font-medium">
-                  Ao escolher sua classe, você recebe um número de perícias treinadas (ou seja, nas quais é mais competente). Você também recebe um número de perícias treinadas igual à sua Inteligência. Perícias ganhas por Inteligência não precisam pertencer à lista de sua classe. Você pode ganhar novas perícias treinadas com o poder Treinamento em Perícia ou aumentando sua Inteligência (exceto aumentos temporários).
-                  </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Usando Perícias
-                  </h2>
-                  <p className="font-medium">
-                  A descrição de cada perícia explica o que você pode fazer com ela, junto com exemplos de usos e suas respectivas regras. Testes de perícia seguem a mecânica básica do jogo.
-                  </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Valor de Perícia
-                  </h2>
-                  <p className="font-medium mb-6">
-                  Quando faz um teste de perícia, você soma seu valor de perícia ao resultado do 1d20. Esse número é uma medida de sua competência com a perícia em questão. Ele é igual à metade do seu nível (arredondado para baixo) + o atributo-chave da perícia (veja a seguir). Nas perícias treinadas, você recebe um bônus de +2. No 7º nível, esse bônus aumenta para +4. No 15º nível, aumenta para +6. Por exemplo, um personagem de 3º nível com Força 4 terá um valor de +5 nas perícias baseadas em Força, no caso, Atletismo e Luta (+1 da metade do nível, +4 da Força). Se for treinado numa dessas perícias, seu valor com ela será +7 (+1 da metade do nível, +4 de Força, +2 do treinamento).
-                  </p>
-
-                  {/* Caixa de destaque padronizada */}
-                  <div className="p-6 bg-[rgb(var(--bg-card-rgb))]/50 rounded-xl border border-amber-900/20 shadow-sm border-l-4 border-l-red-800">
-                      <p className="text-amber-950 font-bold italic mb-3 text-lg">Valor de Perícia = Metade do Nível + Atributo-chave + Bônus de Treinamento (se for treinado)*</p>
-                      <p className="text-amber-950/70 text-sm font-medium">*O bônus de treinamento é +2 do 1º ao 6º níveis, +4 do 7º ao 14º níveis e +6 do 15º nível em diante.</p>
-                  </div>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Atributo-Chave
-                  </h2>
-                  <p className="font-medium">
-                  O atributo usado com a perícia. Por exemplo, Diplomacia envolve lábia e capacidade de argumentação, por isso seu atributo-chave é Carisma. Já Conhecimento envolve estudo e memória, por isso seu atributo-chave é Inteligência. O atributo-chave afeta seu valor de perícia (veja acima).
-                  </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Treinamento e testes
-                  </h2>
-                  <p className="font-medium">
-                  Algumas perícias só podem ser usadas quando você é treinado nelas. Por exemplo, se você não é treinado em Ladinagem, não tem o conhecimento necessário para desarmar uma armadilha, independentemente de seu nível ou Destreza. Quando a palavra “treinada” aparece após o nome da perícia, você só poderá usá-la se for treinado nela. Além disso, algumas perícias possuem usos específicos que exigem treinamento.
-                  </p>
-              </section>
-
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                  <h2 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Penalidade de Armadura
-                  </h2>
-                  <p className="font-medium">
-                  Algumas perícias exigem liberdade de movimento. Quando a palavra “armadura” aparece após o nome da perícia, você sofrerá uma penalidade nos testes dela se estiver usando armadura ou escudo.
-                  </p>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Busca - ESTILO CAIXA */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-                Buscar Perícia
-            </label>
-            <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Buscar por nome da perícia ou função..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-                />
-                {searchTerm ? (
-                  <button
-                    onClick={() => setSearchTerm("")}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                    title="Limpar busca"
-                  >
-                    ✕
-                  </button>
-                ) : (
-                  <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-                )}
-            </div>
-            {searchTerm && (
-              <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-                Exibindo {filteredSkills.length} resultado(s) para "{searchTerm}".
-              </p>
-            )}
-        </div>
-
-        {/* Lista de Perícias (Acordeão) */}
-        <div className="space-y-6">
-            {filteredSkills.map((skill) => (
-            <SkillAccordionItem
-              key={skill.id}
-              skill={skill}
-              isSearching={searchTerm.length > 0}
+        {/* Busca e regras */}
+        <div className="mb-4 flex flex-col md:flex-row gap-3 w-full">
+          <div className="relative flex-1">
+            <label htmlFor="busca-pericias" className="sr-only">Buscar perícia</label>
+            <input
+              id="busca-pericias"
+              type="search"
+              placeholder="Buscar por perícia, uso ou qualquer palavra (ex.: fintar, CD 20, queda)..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-5 pr-12 py-3 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/45 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-colors"
             />
-            ))}
+            <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-[rgb(var(--gilt-rgb))]/70 pointer-events-none" />
+          </div>
+          <button type="button" onClick={rules.openRules} className={`rpg-btn shrink-0 px-4 py-3 text-sm ${FOCUS}`}>
+            <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+            Ler regras
+          </button>
         </div>
 
-        {/* Empty State */}
-        {filteredSkills.length === 0 && (
-            <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-              <PageGlyph className="text-amber-950/40" />
-              <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                Nenhuma perícia encontrada com o termo buscado.
-              </p>
-            </div>
-        )}
+        {/* Filtros */}
+        <div className="mb-8 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/50 px-4 py-3.5 md:px-5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
+          <div role="group" aria-label="Atributo-chave" className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 font-display text-sm font-bold text-[rgb(var(--gilt-rgb))] tracking-wide">Atributo</span>
+            {ATTRS.map((a) => (
+              <Chip key={a} active={attrs.includes(a)} onClick={() => toggleAttr(a)}>
+                {ATTR_NAME[a]}
+                <span className="text-xs text-amber-950/50">{ATTR_COUNT[a]}</span>
+              </Chip>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Chip active={onlyTrained} onClick={() => setOnlyTrained((v) => !v)}>
+              <TrainedGlyph className="w-3.5 h-3.5 text-heading" />
+              Somente treinada
+            </Chip>
+            <Chip active={onlyArmor} onClick={() => setOnlyArmor((v) => !v)}>
+              <ArmorGlyph className="w-3.5 h-3.5 text-[rgb(var(--gilt-rgb))]" />
+              Penalidade de armadura
+            </Chip>
+            {filtersOn && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAttrs([]);
+                  setOnlyTrained(false);
+                  setOnlyArmor(false);
+                }}
+                className={`ml-1 font-display text-sm font-bold text-amber-950/70 hover:text-amber-950 underline decoration-dotted underline-offset-4 ${FOCUS}`}
+              >
+                Limpar
+              </button>
+            )}
+          </div>
+        </div>
 
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Perícia Encontrada" : "Perícias Encontradas"}
+        </ResultsHeading>
+
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhuma perícia encontrada com os filtros aplicados.</EmptyResults>
+        ) : (
+          <div className="lg:grid lg:grid-cols-[15rem_1fr] lg:gap-8 mb-16">
+            {/* Índice: fixo no computador, recolhível no celular */}
+            <aside className="mb-5 lg:mb-0">
+              <div className="lg:sticky lg:top-6 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/50">
+                <button
+                  type="button"
+                  aria-expanded={indexOpen}
+                  onClick={() => setIndexOpen((o) => !o)}
+                  className={`lg:hidden w-full flex items-center justify-between gap-3 px-4 py-3 font-display text-sm font-bold tracking-wide ${FOCUS}`}
+                >
+                  <span>Índice de perícias</span>
+                  <span className={`text-xs transition-transform ${indexOpen ? "rotate-180" : ""}`} aria-hidden="true">▼</span>
+                </button>
+                <p className="hidden lg:block px-4 pt-3 pb-1 font-display text-xs font-bold uppercase tracking-widest text-[rgb(var(--gilt-rgb))]">Índice</p>
+                <div className={`${indexOpen ? "block" : "hidden"} lg:block px-2 pb-3 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto border-t lg:border-t-0 border-[rgb(var(--gilt-rgb))]/20 pt-2 lg:pt-0`}>
+                  <IndexList onPick={() => setIndexOpen(false)} />
+                  <p className="mt-3 px-2.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-amber-950/55">
+                    <span className="inline-flex items-center gap-1"><TrainedGlyph className="w-3 h-3 text-heading/80" /> só treinada</span>
+                    <span className="inline-flex items-center gap-1"><ArmorGlyph className="w-3 h-3 text-[rgb(var(--gilt-rgb))]" /> armadura</span>
+                  </p>
+                </div>
+              </div>
+            </aside>
+
+            {/* Verbetes completos */}
+            <div className="min-w-0 space-y-6">
+              {filtered.map((s) => (
+                <SkillEntry key={s.id} skill={s} term={term} />
+              ))}
+            </div>
+          </div>
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+      {/* ================= Modal: Regras de Perícias ================= */}
+      {rules.open && (
+        <RulesModal
+          title="Regras de Perícias"
+          intro={<p>{INTRO}</p>}
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
   );
 }

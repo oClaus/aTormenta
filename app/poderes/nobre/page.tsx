@@ -1,269 +1,213 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { Crown } from "lucide-react";
 import { powersNobre } from "@/data/powers-nobre";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
+import type { Power } from "@/types/power";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const hrefOf = (id: string) => `#${encodeURIComponent(id)}`;
+const levelOf = (p: Power) => Number(p.prerequisite?.match(/(\d+)º nível/)?.[1] ?? 0) || null;
+
+/* Identidade do Nobre: púrpura tíria, coroa, louros e flor-de-lis */
+const THEME: ClassTheme = {
+  slug: "nobre",
+  name: "Nobre",
+  title: "Poderes do Nobre",
+  icon: Crown,
+  accent: { dark: "200,118,226", light: "110,30,140" },
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      {/* coroa de louros */}
+      {[1, -1].map((s) => (
+        <g key={s} transform={s === -1 ? "translate(200 0) scale(-1 1)" : undefined}>
+          <path d="M100 176C58 168 30 132 32 88" />
+          {Array.from({ length: 7 }).map((_, i) => {
+            const t = 0.12 + i * 0.12;
+            const a = Math.PI * (0.55 + t * 0.45);
+            const x = (100 + 70 * Math.cos(a)).toFixed(1);
+            const y = (100 + 70 * Math.sin(a) * 1.05).toFixed(1);
+            return <ellipse key={i} cx={x} cy={y} rx="9" ry="4" transform={`rotate(${(a * 180) / Math.PI + 70} ${x} ${y})`} />;
+          })}
+        </g>
+      ))}
+      {/* coroa */}
+      <path d="M62 96l12 34h52l12-34-22 16-16-30-16 30z" />
+      <path d="M74 140h52M76 130h48" />
+      <circle cx="62" cy="92" r="4" />
+      <circle cx="100" cy="76" r="4" />
+      <circle cx="138" cy="92" r="4" />
+      {/* flor-de-lis */}
+      <path d="M100 30c-6 8-6 16 0 22 6-6 6-14 0-22zM100 52c-8-6-16-4-18 2 6 0 12 2 18-2zM100 52c8-6 16-4 18 2-6 0-12 2-18-2zM94 54h12" />
+    </g>
+  ),
+  facts: [
+    { label: "PV", value: "16 + Constituição" },
+    { label: "PM", value: "4 PM por nível" },
+  ],
+  classLink: "/classes?classe=nobre",
+};
+
+/* ------------------------------------------------------------------ */
+/* Linhagens: poderes que destravam outros, lidos dos pré-requisitos   */
+/* ------------------------------------------------------------------ */
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/* filhos[q] = poderes que exigem q */
+const children = new Map<Power, Power[]>();
+const hasParent = new Set<Power>();
+powersNobre.forEach((p) => {
+  const pre = p.prerequisite ?? "";
+  powersNobre.forEach((q) => {
+    if (q === p) return;
+    if (new RegExp(`(^|[\\s,])${escapeRe(q.name.trim())}(?=$|[\\s,.])`, "i").test(pre)) {
+      children.set(q, [...(children.get(q) ?? []), p]);
+      hasParent.add(p);
+    }
+  });
+});
+
+const byName = (a: Power, b: Power) => a.name.localeCompare(b.name, "pt-BR");
+const ROOTS = powersNobre.filter((p) => children.has(p) && !hasParent.has(p)).sort(byName);
+const countTree = (p: Power): number => 1 + (children.get(p) ?? []).reduce((n, c) => n + countTree(c), 0);
+const treeText = (p: Power): string => [p.name, p.prerequisite ?? "", p.description, ...(children.get(p) ?? []).map(treeText)].join(" ");
+
+/* degraus: poderes que pedem um nível de nobre */
+const STEPS = (() => {
+  const map = new Map<number, Power[]>();
+  powersNobre.forEach((p) => {
+    const l = levelOf(p);
+    if (l) map.set(l, [...(map.get(l) ?? []), p]);
+  });
+  return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([level, list]) => ({ level, list: list.sort(byName) }));
+})();
+
+function Crest({ p, root = false }: { p: Power; root?: boolean }) {
+  const lvl = levelOf(p);
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
+    <a
+      href={hrefOf(String(p.id))}
+      className={`group relative inline-flex flex-col items-center text-center rounded-sm ${FOCUS}`}
     >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
+      {/* escudete */}
+      <span
+        className={`grid place-items-center border text-[rgb(var(--cls-rgb))] transition-colors group-hover:bg-[rgb(var(--cls-rgb))]/25 ${
+          root ? "w-14 h-16 bg-[rgb(var(--cls-rgb))]/20 border-[rgb(var(--cls-rgb))]" : "w-11 h-13 bg-[rgb(var(--cls-rgb))]/10 border-[rgb(var(--cls-rgb))]/60"
+        }`}
+        style={{ clipPath: "polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%)", height: root ? 64 : 52 }}
+        aria-hidden="true"
+      >
+        <Crown size={root ? 22 : 16} strokeWidth={1.6} className="-mt-2" />
+      </span>
+      <span className={`mt-1.5 max-w-[11rem] font-display font-bold leading-snug text-heading group-hover:underline underline-offset-4 ${root ? "text-base" : "text-sm"}`}>
+        {p.name.trim()}
+      </span>
+      {lvl && <span className="font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/55">{lvl}º nível</span>}
+    </a>
   );
 }
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+/* ramo da árvore: o nó e, abaixo, seus herdeiros ligados por traços */
+function Branch({ p, root = false }: { p: Power; root?: boolean }) {
+  const kids = (children.get(p) ?? []).slice().sort(byName);
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function NobrePodersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersNobre.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersNobre
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Poderes de Nobre</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes de Nobre
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-        </div>
-
-        {/* Acordeão de Introdução — CONTEÚDO INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as informações.
-                </p>
+    <div className="flex flex-col items-center">
+      <Crest p={p} root={root} />
+      {kids.length > 0 && (
+        <>
+          <span className="h-4 w-px bg-[rgb(var(--cls-rgb))]/50" aria-hidden="true" />
+          <div className="flex justify-center">
+            {kids.map((k, i) => (
+              <div key={k.id} className="relative flex flex-col items-center px-2 sm:px-3">
+                {/* meia-linha para cada lado, formando a barra que une os irmãos */}
+                {i > 0 && <span className="absolute left-0 right-1/2 top-0 h-px bg-[rgb(var(--cls-rgb))]/50" aria-hidden="true" />}
+                {i < kids.length - 1 && <span className="absolute left-1/2 right-0 top-0 h-px bg-[rgb(var(--cls-rgb))]/50" aria-hidden="true" />}
+                <span className="h-4 w-px bg-[rgb(var(--cls-rgb))]/50" aria-hidden="true" />
+                <Branch p={k} />
               </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              {/* O Acordeão está vazio no original, mas a estrutura já está pronta com nossas fontes e cores para quando você quiser preencher! */}
-              <p className="italic text-amber-950/60 text-center">
-                (As regras específicas do Nobre podem ser adicionadas aqui)
-              </p>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
             ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder de nobre encontrado.
-            </p>
           </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+        </>
+      )}
     </div>
+  );
+}
+
+function Corte({ term }: { term: string }) {
+  const roots = ROOTS.filter((r) => !term || norm(treeText(r)).includes(term));
+  const steps = STEPS.map((s) => ({ ...s, list: s.list.filter((p) => !term || norm(`${p.name} ${p.prerequisite ?? ""} ${p.description}`).includes(term)) })).filter(
+    (s) => s.list.length
+  );
+  if (!roots.length && !steps.length) return <p className="py-16 text-center italic text-amber-950/60">Nada encontrado.</p>;
+
+  return (
+    <div className="mb-16 space-y-12">
+      {roots.length > 0 && (
+        <section>
+          <h2 className="flex items-center gap-3 font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">
+            Linhagens
+            <span className="h-px flex-1 bg-gradient-to-r from-[rgba(var(--cls-rgb),0.5)] to-transparent" aria-hidden="true" />
+          </h2>
+          <p className="mt-1 mb-5 text-sm italic text-amber-950/65">Poderes que destravam outros, montados a partir dos pré-requisitos: do patriarca aos herdeiros.</p>
+          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {roots.map((r) => (
+              <li
+                key={r.id}
+                className="card-grain flex flex-col items-center rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] px-4 pb-5 pt-3"
+              >
+                <span className="mb-3 self-stretch border-b border-[rgb(var(--gilt-rgb))]/20 pb-2 text-center font-display text-[11px] font-bold uppercase tracking-[0.3em] text-amber-950/55">
+                  Casa de {r.name.trim()} · {countTree(r)}
+                </span>
+                <Branch p={r} root />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {steps.length > 0 && (
+        <section>
+          <h2 className="flex items-center gap-3 font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">
+            Degraus da corte
+            <span className="h-px flex-1 bg-gradient-to-r from-[rgba(var(--cls-rgb),0.5)] to-transparent" aria-hidden="true" />
+          </h2>
+          <p className="mt-1 mb-5 text-sm italic text-amber-950/65">Poderes que pedem um nível mínimo, do mais baixo ao mais alto.</p>
+          <ol className="relative space-y-3 pl-8">
+            <span className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-[rgba(var(--cls-rgb),0.25)] to-[rgba(var(--cls-rgb),0.8)]" aria-hidden="true" />
+            {steps.map((s) => (
+              <li key={s.level} className="relative">
+                <span className="absolute -left-8 top-1 grid place-items-center w-6 h-6 rounded-full border border-[rgb(var(--cls-rgb))] bg-[rgb(var(--bg-card-rgb))] font-display text-[10px] font-bold text-[rgb(var(--cls-rgb))]">
+                  {s.level}
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="w-20 whitespace-nowrap font-display text-xs font-bold uppercase tracking-widest text-amber-950/55">{s.level}º nível</span>
+                  {s.list.map((p) => (
+                    <a
+                      key={p.id}
+                      href={hrefOf(String(p.id))}
+                      className={`rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--cls-rgb))]/10 px-2 py-0.5 font-display text-sm font-bold text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
+                    >
+                      {p.name.trim()}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export default function NobrePoderesPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersNobre}
+      extraTab={{ id: "corte", label: "Linhagens e degraus", count: ROOTS.length, render: (term) => <Corte term={term} /> }}
+    />
   );
 }

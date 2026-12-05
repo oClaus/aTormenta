@@ -1,308 +1,208 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { Droplet, Droplets, Ghost, Moon, PawPrint, Skull, User, type LucideIcon } from "lucide-react";
 import { powersVampiro } from "@/data/powers-vampiro";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS } from "@/components/Grimorio";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/* Identidade do Vampiro: carmesim, lua crescente, asas de morcego e gotas de sangue */
+const THEME: ClassTheme = {
+  slug: "vampiro",
+  name: "Vampiro",
+  title: "Poderes do Vampiro",
+  icon: Droplets,
+  accent: { dark: "226,72,92", light: "146,14,38" },
+  motif: (
+    <g strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round">
+      {/* lua crescente */}
+      <path d="M128 28a66 66 0 1 0 44 112 56 56 0 1 1-44-112z" />
+      <circle cx="100" cy="100" r="94" strokeDasharray="1 6" strokeWidth="1.6" />
+      {/* morcego */}
+      <path d="M100 92c-4-6-10-8-16-6-6-10-20-14-34-10 8 4 12 10 12 16-8-2-16 0-22 6 10 0 18 4 22 10 6-4 14-4 20 0 4-6 10-8 18-8 8 0 14 2 18 8 6-4 14-4 20 0 4-6 12-10 22-10-6-6-14-8-22-6 0-6 4-12 12-16-14-4-28 0-34 10-6-2-12 0-16 6z" />
+      <path d="M96 92l2-6 2 4 2-4 2 6" />
+      {/* gotas */}
+      <path d="M70 140c0 5 4 8 7 8s7-3 7-8-7-12-7-12-7 7-7 12zM118 152c0 4 3 6 5 6s5-2 5-6-5-9-5-9-5 5-5 9zM96 168c0 3 2 5 4 5s4-2 4-5-4-7-4-7-4 4-4 7z" />
+    </g>
+  ),
+  facts: [{ label: "Tipo", value: "Morto-vivo" }],
+  kicker: "Poderes de raça",
+  classLink: "/racas?raca=vampiro",
+  linkLabel: "Ver a raça Vampiro",
+};
+
+/* ------------------------------------------------------------------ */
+/* Dieta de Sangue (texto preservado)                                  */
+/* ------------------------------------------------------------------ */
+
+const DIET_INTRO = [
+  "Para sobreviver, um vampiro precisa consumir sangue de uma criatura viva, preferencialmente um ser inteligente. Isso torna a vida de vampiros heroicos particularmente desafiadora, ainda que muitos encontrem formas de saciar sua fome de formas mais “humanas”.",
+  "Um vampiro precisa de “doses” de sangue para se manter saudável. Uma “dose” é o equivalente a 1 litro de sangue, ou drenar 2d6 pontos de vida de um ser vivo. Fazer isso demora alguns minutos (o equivalente a ingerir uma refeição). A origem do sangue determina seus efeitos sobre o vampiro.",
+];
+const DIET_LIMIT = "Uma criatura pode perder uma quantidade de doses por semana conforme seu tamanho, sem consequências negativas: 1 dose para seres Pequenos, 2 para Médio ou Grande e 5 para Enorme ou Colossal. Cada vez que esse limite é ultrapassado na mesma semana, ela sofre um efeito: fica fatigada, exausta, inconsciente e então morre, mesmo se for imune a efeitos de cansaço. Cada condição só pode ser curada com sete dias de descanso extremos (ela fica acamada o dia todo) e cuidados prolongados diários.";
+const DIET_SIRE = "Alguns vampiros também drenam sangue como forma de criar outros vampiros. Se tal vampiro drenar sangue suficiente de um humanoide ou monstro para matá-lo, a vítima se erguerá como um vampiro na próxima noite e deverá vencer um teste de Vontade oposto contra o vampiro ou ficará sob o controle dele até que ele a liberte ou seja destruído. Essa habilidade representa alguns dos aspectos mais vilanescos dos vampiros, sendo mais apropriada para NPCs.";
+
+const SOURCES: { label: string; text: string; icon: LucideIcon }[] = [
+  { label: "Animal:", text: "Relativamente abundante, o sangue de animais é consumido por vampiros que não podem ou não querem se alimentar de seres inteligentes. Entretanto, ele é menos nutritivo; um vampiro que se alimenta dessa forma fica fraco e só pode remover essa condição ingerindo sangue de outros tipos de criaturas.", icon: PawPrint },
+  { label: "Espírito:", text: "mais valioso dos alimentos, esse sangue carrega parte do poder místico da criatura. Quando o vampiro se alimenta de um espírito, pelas próximas 24h seu total de PM aumenta em +2 por patamar do espírito e ele recebe +2 na CD de suas habilidades mágicas.", icon: Ghost },
+  { label: "Humanoide:", text: "O alimento tradicional de vampiros. Não fornece benefícios nem penalidades adicionais.", icon: User },
+  { label: "Monstro:", text: "O sangue de monstros carrega uma fração de sua selvageria. Quando se alimenta dessa forma, o vampiro entra em um estado de excitação feral por um dia. Ele recebe +1 em Força mas sofre –2 em testes de perícias baseadas em Carisma (exceto Intimidação).", icon: Skull },
+];
+
+
+/* resumo visual do parágrafo de limite (o texto completo fica logo abaixo) */
+const LIMITS = [
+  { size: "Pequeno", doses: 1 },
+  { size: "Médio ou Grande", doses: 2 },
+  { size: "Enorme ou Colossal", doses: 5 },
+];
+const STAGES = ["fatigada", "exausta", "inconsciente", "morre"];
+
+function DietNotice() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function VampiroPodersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersVampiro.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-}, []);
-
-  const filteredPowers = powersVampiro
-    .filter((power) => {
-    const matchesSearch =
-      power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesOrigin =
-      originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-    return matchesSearch && matchesOrigin;
-  })
-  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Poderes de Vampiro</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes de Vampiro
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-        </div>
-
-        {/* Acordeão de Introdução (Sede de Sangue) — CONTEÚDO INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir as regras de Dieta de Sangue.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[3000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              <section>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Dieta de Sangue</h3>
-                <p className="font-medium mb-4">
-                  Para sobreviver, um vampiro precisa consumir sangue de uma criatura viva, preferencialmente um ser inteligente. Isso torna a vida de vampiros heroicos particularmente desafiadora, ainda que muitos encontrem formas de saciar sua fome de formas mais “humanas”.
-                </p>
-                <p className="font-medium mb-8">
-                  Um vampiro precisa de “doses” de sangue para se manter saudável. Uma “dose” é o equivalente a 1 litro de sangue, ou drenar 2d6 pontos de vida de um ser vivo. Fazer isso demora alguns minutos (o equivalente a ingerir uma refeição). A origem do sangue determina seus efeitos sobre o vampiro.
-                </p>
-
-                <ul className="space-y-6 mb-8 pl-2 md:pl-4 border-l-4 border-amber-900/20">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-widest text-sm">Animal:</strong> Relativamente abundante, o sangue de animais é consumido por vampiros que não podem ou não querem se alimentar de seres inteligentes. Entretanto, ele é menos nutritivo; um vampiro que se alimenta dessa forma fica fraco e só pode remover essa condição ingerindo sangue de outros tipos de criaturas.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-widest text-sm">Espírito:</strong> mais valioso dos alimentos, esse sangue carrega parte do poder místico da criatura. Quando o vampiro se alimenta de um espírito, pelas próximas 24h seu total de PM aumenta em +2 por patamar do espírito e ele recebe +2 na CD de suas habilidades mágicas.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-widest text-sm">Humanoide:</strong> O alimento tradicional de vampiros. Não fornece benefícios nem penalidades adicionais.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">
-                      <strong className="text-red-800 uppercase tracking-widest text-sm">Monstro:</strong> O sangue de monstros carrega uma fração de sua selvageria. Quando se alimenta dessa forma, o vampiro entra em um estado de excitação feral por um dia. Ele recebe +1 em Força mas sofre –2 em testes de perícias baseadas em Carisma (exceto Intimidação).
-                    </span>
-                  </li>
-                </ul>
-
-                <p className="font-medium mb-8">
-                  Uma criatura pode perder uma quantidade de doses por semana conforme seu tamanho, sem consequências negativas: 1 dose para seres Pequenos, 2 para Médio ou Grande e 5 para Enorme ou Colossal. Cada vez que esse limite é ultrapassado na mesma semana, ela sofre um efeito: fica fatigada, exausta, inconsciente e então morre, mesmo se for imune a efeitos de cansaço. Cada condição só pode ser curada com sete dias de descanso extremos (ela fica acamada o dia todo) e cuidados prolongados diários.
-                </p>
-                <p className="font-medium mb-8">
-                  Alguns vampiros também drenam sangue como forma de criar outros vampiros. Se tal vampiro drenar sangue suficiente de um humanoide ou monstro para matá-lo, a vítima se erguerá como um vampiro na próxima noite e deverá vencer um teste de Vontade oposto contra o vampiro ou ficará sob o controle dele até que ele a liberte ou seja destruído. Essa habilidade representa alguns dos aspectos mais vilanescos dos vampiros, sendo mais apropriada para NPCs.
-                </p>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-5">
+      {/* sangue escorrendo do topo */}
+      <svg viewBox="0 0 400 18" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-4 w-full text-[rgb(var(--cls-rgb))]" aria-hidden="true">
+        <path
+          d="M0 0h400v4c-6 0-8 3-9 8-1 4-5 4-6 0-1-5-4-8-12-8H300c-5 0-7 2-8 6s-4 4-5 0-3-6-9-6H170c-6 0-8 4-9 10s-5 6-6 0-3-10-9-10H70c-5 0-7 2-8 5s-4 3-5 0-3-5-8-5H0z"
+          fill="currentColor"
+          opacity="0.5"
+        />
+      </svg>
+      <div className="flex items-start gap-4 pt-2">
+        <span className="hidden sm:grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_18px_rgba(var(--cls-rgb),0.35)]">
+          <Droplet size={22} strokeWidth={1.6} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 text-amber-950/90 text-[1.0625rem] leading-[1.6]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Dieta de Sangue</h2>
+          <p className="mt-0.5 text-amber-950/80">{DIET_INTRO[0]}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[rgb(var(--gilt-rgb))]/20 pt-3">
+            {SOURCES.map(({ label, icon: Icon }) => (
+              <a
+                key={label}
+                href="#dieta-de-sangue"
+                className={`inline-flex items-center gap-1.5 rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--cls-rgb))]/10 px-2 py-0.5 font-display text-sm font-bold text-amber-950/90 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
               >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
+                <Icon size={14} className="text-[rgb(var(--cls-rgb))]" aria-hidden="true" />
+                {label.replace(/:$/, "")}
+              </a>
             ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch mb-16">
-          {filteredPowers.map((power) => (
-            <PowerCard key={power.id} power={power} />
-          ))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder encontrado nos registros.
-            </p>
+            <a href="#dieta-de-sangue" className={`ml-1 font-display text-sm font-bold text-[rgb(var(--cls-rgb))] hover:underline ${FOCUS}`}>
+              Ler a Dieta de Sangue ›
+            </a>
           </div>
-        )}
-      </main>
+        </div>
+      </div>
+    </aside>
+  );
+}
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+function Dieta({ term }: { term: string }) {
+  const has = (t: string) => !term || norm(t).includes(term);
+  const intro = DIET_INTRO.filter(has);
+  const sources = SOURCES.filter((s) => has(`${s.label} ${s.text}`));
+  const showLimit = has(DIET_LIMIT);
+  const showSire = has(DIET_SIRE);
+
+  if (!intro.length && !sources.length && !showLimit && !showSire) {
+    return <p className="py-16 text-center italic text-amber-950/60">Nada encontrado.</p>;
+  }
+
+  return (
+    <div className="mb-16 space-y-10">
+      <section>
+        <h2 className="mb-3 flex items-center gap-3 font-display text-2xl sm:text-3xl font-bold text-heading tracking-wide">
+          Dieta de Sangue
+          <span className="h-px flex-1 bg-gradient-to-r from-[rgba(var(--cls-rgb),0.5)] to-transparent" aria-hidden="true" />
+        </h2>
+        {intro.map((t) => (
+          <p key={t} className="mb-3 max-w-[90ch] text-amber-950/85 text-[1.0625rem] leading-[1.7]">
+            {t}
+          </p>
+        ))}
+      </section>
+
+      {sources.length > 0 && (
+        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {sources.map(({ label, text, icon: Icon }) => (
+            <li key={label} className="card-grain relative flex flex-col rounded-sm border border-[rgb(var(--cls-rgb))]/35 bg-[rgb(var(--bg-card-rgb))] px-4 pb-4 pt-12 mt-8">
+              {/* gota */}
+              <span
+                className="absolute left-1/2 -top-8 -translate-x-1/2 grid place-items-center w-16 h-16 bg-[rgb(var(--cls-rgb))]/15 border border-[rgb(var(--cls-rgb))]/60 text-[rgb(var(--cls-rgb))] shadow-[0_0_20px_rgba(var(--cls-rgb),0.3)]"
+                style={{ borderRadius: "50% 0 50% 50%", transform: "translateX(-50%) rotate(-45deg)" }}
+              >
+                <Icon size={26} strokeWidth={1.5} style={{ transform: "rotate(45deg)" }} aria-hidden="true" />
+              </span>
+              <h3 className="text-center font-display text-xl font-bold text-heading tracking-wide">{label.replace(/:$/, "")}</h3>
+              <p className="mt-2 text-amber-950/85 text-[1rem] leading-[1.6]">{text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {showLimit && (
+        <section className="rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))] p-4 sm:p-6">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
+            <div>
+              <h3 className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Doses por semana, sem consequências</h3>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {LIMITS.map((l) => (
+                  <li key={l.size} className="flex items-center gap-2 rounded-sm border border-[rgb(var(--cls-rgb))]/35 bg-[rgb(var(--bg-card-rgb))] px-2.5 py-1.5">
+                    <span className="flex gap-0.5 text-[rgb(var(--cls-rgb))]" aria-hidden="true">
+                      {Array.from({ length: l.doses }).map((_, i) => (
+                        <Droplet key={i} size={12} fill="currentColor" />
+                      ))}
+                    </span>
+                    <span className="font-display text-sm font-bold text-amber-950/90">{l.size}</span>
+                    <span className="text-sm text-amber-950/60">{l.doses}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">A cada vez que o limite é ultrapassado</h3>
+              <ol className="mt-2 flex flex-wrap items-center gap-1.5">
+                {STAGES.map((s, i) => (
+                  <li key={s} className="flex items-center gap-1.5">
+                    <span
+                      className="rounded-sm border px-2 py-1 font-display text-sm font-bold"
+                      style={{
+                        borderColor: `rgba(var(--cls-rgb),${0.25 + i * 0.2})`,
+                        background: `rgba(var(--cls-rgb),${0.05 + i * 0.08})`,
+                      }}
+                    >
+                      {s}
+                    </span>
+                    {i < STAGES.length - 1 && <span className="text-[rgb(var(--cls-rgb))]/60" aria-hidden="true">›</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <p className="mt-4 border-t border-[rgb(var(--gilt-rgb))]/20 pt-4 text-amber-950/85 text-[1.0625rem] leading-[1.7]">{DIET_LIMIT}</p>
+        </section>
+      )}
+
+      {showSire && (
+        <section className="relative flex items-start gap-4 rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--cls-rgb))]/[0.06] p-4 sm:p-5 shadow-[inset_4px_0_0_rgb(var(--cls-rgb))]">
+          <span className="grid place-items-center shrink-0 w-11 h-11 rounded-full border border-[rgb(var(--cls-rgb))]/60 text-[rgb(var(--cls-rgb))]">
+            <Moon size={20} strokeWidth={1.6} aria-hidden="true" />
+          </span>
+          <p className="text-amber-950/85 text-[1.0625rem] leading-[1.7]">{DIET_SIRE}</p>
+        </section>
+      )}
     </div>
+  );
+}
+
+export default function VampiroPoderesPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersVampiro}
+      notice={<DietNotice />}
+      extraTab={{ id: "dieta-de-sangue", label: "Dieta de Sangue", count: SOURCES.length, render: (term) => <Dieta term={term} /> }}
+    />
   );
 }

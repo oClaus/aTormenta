@@ -1,301 +1,143 @@
 "use client";
 
-import { useState, useMemo } from "react";
 import Link from "next/link";
+import { Axe, Bird, Dog, Eye, Feather, Flame, Megaphone, PawPrint, Shield, Squirrel, Turtle, Wind, type LucideIcon } from "lucide-react";
 import { powersBarbaro } from "@/data/powers-barbaro";
-import { formatOrigin, getOriginGroup } from "@/types/power";
-import ThemeToggle from "@/components/ThemeToggle";
-import PowerCard from "@/components/PowerCard";
+import ClassPowersPage, { type ClassTheme } from "@/components/ClassPowers";
+import { FOCUS, EmptyResults } from "@/components/Grimorio";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
+/* Identidade do Bárbaro: brasa e sangue, marcas de garra e um anel tribal ao fundo */
+const THEME: ClassTheme = {
+  slug: "barbaro",
+  name: "Bárbaro",
+  title: "Poderes do Bárbaro",
+  icon: Axe,
+  accent: { dark: "236,112,58", light: "168,56,18" },
+  motif: (
+    <g strokeWidth="1.2" strokeLinecap="round">
+      {/* anel tribal em zigue-zague */}
+      <circle cx="100" cy="100" r="94" />
+      <path d="M100 16l8 10 10-7 4 12 12-3-1 12 12 2-5 11 11 6-8 9 9 8-11 5 5 11-12 1 1 12-12-3-4 12-10-7-8 10-8-10-10 7-4-12-12 3 1-12-12-1 5-11-11-5 9-8-8-9 11-6-5-11 12-2-1-12 12 3 4-12 10 7z" strokeWidth="0.9" />
+      <circle cx="100" cy="100" r="58" strokeDasharray="3 5" />
+      {/* três marcas de garra */}
+      <path d="M70 60c10 22 16 50 14 82M96 52c8 26 12 56 8 92M122 58c6 24 8 50 2 80" strokeWidth="5" />
+    </g>
+  ),
+  facts: [
+    { label: "PV", value: "24 + Constituição" },
+    { label: "PM", value: "3 PM por nível" },
+  ],
+  classLink: "/classes?classe=barbaro",
+  badges: [{ label: "Brado", test: (p) => /^brado/i.test(p.name.trim()) }],
+};
+
+/* ------------------------------------------------------------------ */
+/* Poderes de brado (texto preservado)                                 */
+/* ------------------------------------------------------------------ */
+
+function BradoNotice() {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      width="26"
-      height="26"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <path
-        d="M3 29V12C3 6.48 7.48 2 13 2H29"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M3 21c5 0 8 3 8 8"
-        stroke="rgb(var(--accent-rgb))"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
+    <aside className="relative overflow-hidden rounded-sm border border-[rgb(var(--cls-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/70 px-4 sm:px-6 py-4 shadow-[inset_4px_0_0_rgb(var(--cls-rgb))]">
+      <div className="flex items-start gap-4">
+        <span className="grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--cls-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))] text-[rgb(var(--cls-rgb))] shadow-[0_0_18px_rgba(var(--cls-rgb),0.3)]">
+          <Megaphone size={24} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+        <div className="min-w-0 text-amber-950/90 text-[1.0625rem] leading-[1.6]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide">Poderes de Brado</h2>
+          <p className="mt-0.5 text-amber-950/75">{"Poderes de brado compartilham as seguintes regras:"}</p>
+          <ul className="mt-2 space-y-1.5">
+            <li className="flex gap-2.5"><span className="text-[rgb(var(--cls-rgb))] text-[10px] mt-[0.7em]" aria-hidden="true">◆</span><span>{"Emitir um brado gasta uma ação de movimento e 1 PM, a menos que a descrição diga o contrário."}</span></li>
+            <li className="flex gap-2.5"><span className="text-[rgb(var(--cls-rgb))] text-[10px] mt-[0.7em]" aria-hidden="true">◆</span><span>{"Brados têm alcance curto."}</span></li>
+          </ul>
+          <p className="mt-2 italic text-amber-950/65 text-[0.98rem]">{"A critério do mestre, habilidades raciais baseadas em gritos, como o Rugido Imponente do moreau do leão, podem ser consideradas poderes de brado para um bárbaro."}</p>
+        </div>
+      </div>
+    </aside>
   );
 }
 
-function SearchGlyph({ className = "" }: { className?: string }) {
+/* ------------------------------------------------------------------ */
+/* Animais totêmicos (texto preservado; o nome sem os dois-pontos)     */
+/* ------------------------------------------------------------------ */
+
+type Totem = { name: string; icon: LucideIcon; text: string; spell: string };
+
+const TOTEMS: Totem[] = [
+  { name: "Coruja", icon: Bird, text: "A sábia coruja guia seus discípulos. Você pode lançar Orientação.", spell: "Orientação" },
+  { name: "Corvo", icon: Feather, text: "Um seguidor do corvo enxerga além do véu. Você pode lançar Visão Mística.", spell: "Visão Mística" },
+  { name: "Falcão", icon: Eye, text: "Sempre atento, o falcão permite que você lance Detectar Ameaças.", spell: "Detectar Ameaças" },
+  { name: "Grifo", icon: Wind, text: "O mais veloz dos animais, o grifo permite que você lance Primor Atlético.", spell: "Primor Atlético" },
+  { name: "Lobo", icon: Dog, text: "O lobo é feroz e letal. Você pode lançar Concentração de Combate.", spell: "Concentração de Combate" },
+  { name: "Raposa", icon: Squirrel, text: "A sagaz raposa nunca está onde se espera. Você pode lançar Imagem Espelhada.", spell: "Imagem Espelhada" },
+  { name: "Tartaruga", icon: Turtle, text: "A tartaruga protege os seus. Você pode lançar Armadura Arcana.", spell: "Armadura Arcana" },
+  { name: "Urso", icon: PawPrint, text: "O vigoroso urso permite que você lance Vitalidade Fantasma e possa usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um druida de seu nível.", spell: "Vitalidade Fantasma" },
+  { name: "Dragão", icon: Flame, text: "Dragões não são animais, mas algumas tribos bárbaras veneram dragões e os adotam como seu totem. Isso os torna uma opção para animal totêmico. Implacável, o dragão permite que seus bárbaros lancem Arma Mágica. (Dragão Brasil - 200)", spell: "Arma Mágica" },
+  { name: "Texugo", icon: Shield, text: "O corajoso texugo permite que você lance Arma Espiritual. A arma se manifesta como um texugo espectral que causa dano de perfuração com sua mordida. (Dragão Brasil - 208)", spell: "Arma Espiritual" },
+];
+
+const TOTEM_INTRO = "A seguir está uma lista de animais venerados por tribos bárbaras de Arton.";
+
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/* mesmo formato de link da página de Magias (/magias#nome-da-magia) */
+const spellHash = (name: string) => norm(name).replace(/\s+/g, "-");
+
+/* Totem entalhado: cabeça do animal no topo de um poste, com a magia que ele concede */
+function TotemCard({ t }: { t: Totem }) {
+  const Icon = t.icon;
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-export default function BarbaroPodersPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [originFilter, setOriginFilter] = useState<string>("todos");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const availableOrigins = useMemo(() => {
-  const origins = new Set<string>();
-  powersBarbaro.forEach((power) => origins.add(getOriginGroup(power.origin))); // troque powersX pelo array da página
-  return Array.from(origins).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  }, []);
-
-  const filteredPowers = powersBarbaro
-   .filter((power) => {
-     const matchesSearch =
-       power.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-       power.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-       power.origin.toLowerCase().includes(searchTerm.toLowerCase());
-
-     const matchesOrigin =
-       originFilter === "todos" || getOriginGroup(power.origin) === originFilter;
-
-     return matchesSearch && matchesOrigin;
-   })
-   .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0 font-serif">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 1px 2px rgba(var(--bg-rgb),0.1)' }}>
-              a-Tormenta
-            </h1>
+    <article className="group relative flex flex-col items-center text-center">
+      {/* cabeça do totem */}
+      <span className="relative z-[1] grid place-items-center w-20 h-20 transition-transform duration-300 group-hover:-translate-y-1">
+        <span
+          className="absolute inset-0 border border-[rgb(var(--cls-rgb))]/70 shadow-[0_6px_18px_rgba(0,0,0,0.35)] group-hover:shadow-[0_0_24px_rgba(var(--cls-rgb),0.45)] transition-shadow"
+          style={{ clipPath: "polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%)", background: "radial-gradient(circle at 40% 30%, rgba(var(--cls-rgb),0.35), rgb(var(--bg-inset-rgb)) 72%)" }}
+          aria-hidden="true"
+        />
+        <Icon size={32} strokeWidth={1.5} className="relative text-[rgb(var(--cls-rgb))]" aria-hidden="true" />
+      </span>
+      {/* poste */}
+      <div className="card-grain relative -mt-4 w-full flex-1 rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] px-4 pt-7 pb-4 shadow-[0_2px_10px_rgba(0,0,0,0.2)] transition-colors group-hover:border-[rgb(var(--cls-rgb))]/55">
+        {/* entalhes laterais */}
+        <span className="absolute left-1.5 inset-y-4 w-px bg-[repeating-linear-gradient(to_bottom,rgba(var(--cls-rgb),0.45)_0_6px,transparent_6px_12px)]" aria-hidden="true" />
+        <span className="absolute right-1.5 inset-y-4 w-px bg-[repeating-linear-gradient(to_bottom,rgba(var(--cls-rgb),0.45)_0_6px,transparent_6px_12px)]" aria-hidden="true" />
+        <h3 className="font-display text-xl font-bold text-heading tracking-wide">{t.name}</h3>
+        <span className="my-2 mx-auto block h-px w-14 bg-gradient-to-r from-transparent via-[rgb(var(--cls-rgb))]/60 to-transparent" aria-hidden="true" />
+        <p className="text-amber-950/90 text-[1rem] leading-[1.55]">{t.text}</p>
+        {t.spell && (
+          <Link
+            href={`/magias#${spellHash(t.spell)}`}
+            className={`mt-3 inline-flex items-center gap-1.5 rounded-sm border border-[rgb(var(--cls-rgb))]/45 bg-[rgb(var(--cls-rgb))]/10 px-2 py-0.5 font-display text-xs font-bold text-amber-950/85 hover:bg-[rgb(var(--cls-rgb))]/20 transition-colors ${FOCUS}`}
+          >
+            Ler a magia {t.spell} ›
           </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/poderes" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Poderes
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Poderes de Bárbaro</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Poderes de Bárbaro
-          </h1>
-          <div className="flex items-center gap-3 w-full">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent"></div>
-          </div>
-        </div>
-
-        {/* Acordeão de Introdução — CONTEÚDO DAS REGRAS INALTERADO */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir ou recolher as informações.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[3000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              {/* Seção de Informação (Animais Totêmicos) */}
-              <section>
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/20 pb-2">Animais Totêmicos</h3>
-                <p className="font-medium mb-6">A seguir está uma lista de animais venerados por tribos bárbaras de Arton.</p>
-                <div className="space-y-4 pl-4 md:pl-5 border-l-4 border-amber-900/30 text-base md:text-lg text-left">
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Coruja:</span><span className="font-medium"> A sábia coruja guia seus discípulos. Você pode lançar Orientação.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Corvo:</span><span className="font-medium"> Um seguidor do corvo enxerga além do véu. Você pode lançar Visão Mística.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Falcão: </span><span className="font-medium">Sempre atento, o falcão permite que você lance Detectar Ameaças.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Grifo: </span><span className="font-medium">O mais veloz dos animais, o grifo permite que você lance Primor Atlético.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Lobo: </span><span className="font-medium">O lobo é feroz e letal. Você pode lançar Concentração de Combate.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Raposa: </span><span className="font-medium">A sagaz raposa nunca está onde se espera. Você pode lançar Imagem Espelhada.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Tartaruga: </span><span className="font-medium">A tartaruga protege os seus. Você pode lançar Armadura Arcana.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Urso: </span><span className="font-medium">O vigoroso urso permite que você lance Vitalidade Fantasma e possa usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um druida de seu nível.</span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Dragão: </span><span className="font-medium">Dragões não são animais, mas algumas tribos bárbaras veneram dragões e os adotam como seu totem. Isso os torna uma opção para animal totêmico. Implacável, o dragão permite que seus bárbaros lancem Arma Mágica. (Dragão Brasil - 200) </span></p>
-                  <p><span className="text-red-800 font-bold uppercase tracking-wide text-sm">Texugo: </span><span className="font-medium">O corajoso texugo permite que você lance Arma Espiritual. A arma se manifesta como um texugo espectral que causa dano de perfuração com sua mordida. (Dragão Brasil - 208) </span></p>
-                </div>
-              </section>
-
-              {/* Seção de Informação (Poderes de Brado) */}
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h3 className="font-display text-2xl font-bold text-red-800 mb-4 tracking-wide">Poderes de Brado</h3>
-                <p className="font-medium mb-6">Poderes de brado compartilham as seguintes regras:</p>
-
-                <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-2">
-                    <span className="text-[10px] text-red-800/60 mt-1.5">◆</span>
-                    <span className="font-medium">Emitir um brado gasta uma ação de movimento e 1 PM, a menos que a descrição diga o contrário.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-[10px] text-red-800/60 mt-1.5">◆</span>
-                    <span className="font-medium">Brados têm alcance curto.</span>
-                  </li>
-                </ul>
-                <p className="font-medium italic text-amber-950/70">
-                  A critério do mestre, habilidades raciais baseadas em gritos, como o Rugido Imponente do moreau do leão, podem ser consideradas poderes de brado para um bárbaro.
-                </p>
-              </section>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Busca */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] w-full font-serif">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Poder
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome, descrição ou origem..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredPowers.length} resultado(s) para "{searchTerm}".
-            </p>
-          )}
-        </div>
-        {/* Filtro de Origem */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <select
-            value={originFilter}
-            onChange={(e) => setOriginFilter(e.target.value)}
-            className="font-display text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border-2 bg-[rgb(var(--bg-card-rgb))] border-amber-900/20 text-amber-950/70 hover:border-red-800/40 focus:outline-none focus:border-red-800/50 transition-all cursor-pointer"
-          >
-            <option value="todos">Todas as Origens</option>
-            {availableOrigins.map((origin) => (
-              <option key={origin} value={origin}>{formatOrigin(origin)}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* Contador — estilo igual ao da página de Parceiros */}
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-          <span className="text-red-800 text-3xl">❖</span> {filteredPowers.length} Poderes Encontrados
-        </h2>
-
-        {/* Grid de Poderes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-6 gap-y-10 items-stretch">
-          {filteredPowers.map((power) => (
-  <PowerCard key={power.id} power={power} />
-))}
-        </div>
-
-        {/* Empty State */}
-        {filteredPowers.length === 0 && (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8">
-            <PageGlyph className="text-amber-950/40 mb-4" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum poder bárbaro encontrado.
-            </p>
-          </div>
         )}
-      </main>
+      </div>
+    </article>
+  );
+}
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center font-serif shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+function Totens({ term }: { term: string }) {
+  const shown = TOTEMS.filter((t) => !term || norm(t.name).includes(term) || norm(t.text).includes(term));
+  if (!shown.length) return <EmptyResults>Nenhum animal totêmico encontrado.</EmptyResults>;
+  return (
+    <div className="mb-16">
+      {!term && <p className="mb-8 text-amber-950/80 text-[1.0625rem] italic">{TOTEM_INTRO}</p>}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-4 gap-y-8">
+        {shown.map((t) => (
+          <TotemCard key={t.name} t={t} />
+        ))}
+      </div>
     </div>
+  );
+}
+
+export default function BarbaroPoderesPage() {
+  return (
+    <ClassPowersPage
+      theme={THEME}
+      powers={powersBarbaro}
+      notice={<BradoNotice />}
+      extraTab={{ id: "totens", label: "Animais Totêmicos", count: TOTEMS.length, render: (term) => <Totens term={term} /> }}
+    />
   );
 }

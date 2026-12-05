@@ -1,157 +1,32 @@
 "use client";
 
-import { useState, useMemo, useEffect, type ReactNode } from "react";
 import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Castle, Church, Crown, Dices, Eye, Sparkles, Swords, type LucideIcon } from "lucide-react";
 import { dominioConstrucoes } from "@/data/dominio-construcoes";
 import { DomainConstruction, PericiaConstrucao } from "@/types/dominio-construcoes";
 import { dominioEventos } from "@/data/dominio-eventos";
-import { DomainEvent } from "@/types/dominio-eventos";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  PageTitle,
+  ResultsHeading,
+  EmptyResults,
+  SearchGlyph,
+  OpenBookGlyph,
+  RulesModal,
+  useRulesModal,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-// --- Ícones ---
+const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Tabela de referência no estilo "Tabela 8-X" do livro                */
+/* ------------------------------------------------------------------ */
 
-function Corners() {
-  return (
-    <>
-      <CornerOrnament className="absolute -top-px -left-px opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      <CornerOrnament className="absolute -top-px -right-px rotate-90 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      <CornerOrnament className="absolute -bottom-px -right-px rotate-180 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-      <CornerOrnament className="absolute -bottom-px -left-px -rotate-90 opacity-40 group-hover:opacity-100 transition-opacity pointer-events-none" />
-    </>
-  );
-}
-
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
-
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
-
-function CastleIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M4 21V10M20 21V10M4 10V6h3v2h2V6h3v2h2V6h3v4" />
-      <path d="M4 21h16" />
-      <path d="M10 21v-5h4v5" />
-    </svg>
-  );
-}
-
-function GavelGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M14 4l6 6" />
-      <path d="M9.5 8.5l6 6" />
-      <path d="M4 21l7-7" />
-      <path d="M11.5 4.5l3.5 3.5" />
-      <path d="M4.5 15l4.5 4.5" />
-      <path d="M2 21h10" />
-    </svg>
-  );
-}
-
-function ScalesIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M12 3v17" />
-      <path d="M6 7h12" />
-      <path d="M6 7l-3.2 6.2a3.2 3.2 0 0 0 6.4 0L6 7z" />
-      <path d="M18 7l-3.2 6.2a3.2 3.2 0 0 0 6.4 0L18 7z" />
-      <path d="M8 20h8" />
-      <circle cx="12" cy="4.4" r="1.3" fill="rgb(var(--accent-rgb))" stroke="none" />
-    </svg>
-  );
-}
-
-// Busca sem acento e sem exigir o texto exato
-function normalize(str: string): string {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-function getPreviewText(text: string, maxLength = 150): string {
-  const plain = text.replace(/\s+/g, " ").trim();
-  if (plain.length <= maxLength) return plain;
-  return plain.slice(0, maxLength).trim() + "…";
-}
-
-// --- Acordeão genérico para as seções de regras ---
-
-const RuleAccordion = ({
-  icon,
-  title,
-  subtitle,
-  children,
-  defaultOpen = false,
-}: {
-  icon: ReactNode;
-  title: string;
-  subtitle?: string;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}) => {
-  const [open, setOpen] = useState(defaultOpen);
-
-  return (
-    <div className="mb-6 w-full">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-        style={!open ? { borderRadius: "0.75rem" } : undefined}
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-red-800/70 shrink-0">{icon}</span>
-          <div className="text-left">
-            <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-              {title}
-            </h2>
-            {subtitle && <p className="text-sm text-amber-950/70 italic font-bold">{subtitle}</p>}
-          </div>
-        </div>
-        <span className={`text-red-800 text-2xl shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
-          ▼
-        </span>
-      </button>
-
-      <div
-        className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${
-          open ? "max-h-[20000px] opacity-100" : "max-h-0 opacity-0 border-transparent"
-        }`}
-      >
-        <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg leading-relaxed flex flex-col gap-6">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// --- Tabela de referência, no estilo "Tabela 8-X" do livro ---
-
-const RuleTable = ({
+function RuleTable({
   tableNumber,
   title,
   headers,
@@ -163,255 +38,58 @@ const RuleTable = ({
   headers: string[];
   rows: (string | number)[][];
   footnote?: string;
-}) => (
-  <div className="mb-12 w-full rounded-xl border-2 border-amber-900/30 bg-[rgb(var(--bg-card-rgb))] shadow-sm overflow-hidden">
-    <div className="text-center py-4 px-4 border-b-2 border-double border-amber-900/30 bg-[rgb(var(--bg-inset-rgb))]">
-      <h3 className="font-display text-base md:text-xl font-bold text-red-800 uppercase tracking-wide flex items-center justify-center gap-3">
-        <span>❖</span> {tableNumber}: {title} <span>❖</span>
-      </h3>
-    </div>
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base">
-        <thead>
-          <tr className="bg-red-800">
-            {headers.map((h, i) => (
-              <th
-                key={i}
-                className="font-display text-xs uppercase tracking-widest font-bold text-left px-4 py-3 text-amber-50 whitespace-nowrap"
-              >
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i} className={i % 2 === 0 ? "bg-[rgb(var(--bg-card-rgb))]" : "bg-[rgb(var(--bg-inset-rgb))]"}>
-              {row.map((cell, j) => (
-                <td key={j} className="px-4 py-2.5 text-amber-950/85 font-medium whitespace-nowrap">
-                  {cell}
-                </td>
+}) {
+  return (
+    <div className="not-prose my-2 overflow-hidden rounded-sm border border-[rgb(var(--gilt-rgb))]/35 bg-[rgb(var(--bg-card-rgb))]">
+      <div className="border-b border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))] px-4 py-2.5 text-center">
+        <h4 className="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-heading">
+          {tableNumber}: {title}
+        </h4>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-[0.95rem]">
+          <thead>
+            <tr className="border-b border-[rgb(var(--gilt-rgb))]/30">
+              {headers.map((h, i) => (
+                <th key={i} className="px-3 py-2 text-left font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/60 whitespace-nowrap">
+                  {h}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    {footnote && (
-      <div className="px-4 py-3 text-xs italic text-amber-950/60 border-t border-amber-900/10 font-serif">
-        {footnote}
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={i} className={i % 2 ? "bg-[rgb(var(--bg-inset-rgb))]/50" : ""}>
+                {row.map((cell, j) => (
+                  <td key={j} className={`px-3 py-2 whitespace-nowrap ${j === 0 ? "font-display font-bold text-amber-950" : "text-amber-950/85"}`}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    )}
-  </div>
-);
-
-// --- Modal genérico de detalhe ---
-
-const DetailModal = ({
-  onClose,
-  eyebrow,
-  title,
-  children,
-}: {
-  onClose: () => void;
-  eyebrow?: ReactNode;
-  title: string;
-  children: ReactNode;
-}) => {
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border-2 border-amber-900/30 bg-[rgb(var(--bg-card-rgb))] shadow-2xl p-6 md:p-10"
-      >
-        <CornerOrnament className="absolute -top-px -left-px opacity-70 pointer-events-none" />
-        <CornerOrnament className="absolute -top-px -right-px rotate-90 opacity-70 pointer-events-none" />
-        <CornerOrnament className="absolute -bottom-px -right-px rotate-180 opacity-70 pointer-events-none" />
-        <CornerOrnament className="absolute -bottom-px -left-px -rotate-90 opacity-70 pointer-events-none" />
-
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 text-red-800 hover:scale-110 transition-transform text-xl font-bold w-9 h-9 flex items-center justify-center rounded-full hover:bg-[rgb(var(--bg-inset-rgb))]"
-          title="Fechar"
-        >
-          ✕
-        </button>
-
-        {eyebrow}
-
-        <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 pr-10">{title}</h3>
-
-        <div className="text-amber-950/85 text-base md:text-lg leading-relaxed font-serif font-medium">
-          {children}
-        </div>
-      </div>
+      {footnote && <p className="border-t border-[rgb(var(--gilt-rgb))]/20 px-4 py-2 text-xs italic text-amber-950/60">{footnote}</p>}
     </div>
   );
-};
+}
 
-// --- Card de Construção (grade) ---
+/* ------------------------------------------------------------------ */
+/* Regras (texto preservado da página original)                        */
+/* ------------------------------------------------------------------ */
 
-const ConstructionCard = ({
-  item,
-  onOpen,
-}: {
-  item: DomainConstruction;
-  onOpen: (c: DomainConstruction) => void;
-}) => (
-  <div
-    onClick={() => onOpen(item)}
-    className="card-grain group relative rounded-xl border-2 border-amber-900/20 shadow-sm overflow-hidden bg-[rgb(var(--bg-card-rgb))] hover:border-red-800/40 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.15)] hover:-translate-y-1 transition-all duration-300 cursor-pointer p-5 md:p-6"
-  >
-    <Corners />
-    <div className="flex justify-between items-start gap-3 mb-2">
-      <h3 className="font-display text-lg font-bold text-red-800 tracking-wide group-hover:text-red-700 transition-colors">
-        {item.name}
-      </h3>
-      <span className="shrink-0 w-12 h-12 rounded-full border-2 border-amber-900/20 bg-[rgb(var(--bg-inset-rgb))] flex items-center justify-center font-display text-xs font-bold text-amber-950/80">
-        {item.cost} LO
-      </span>
-    </div>
-    <span className="inline-block font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/60 uppercase tracking-widest font-bold mb-3">
-      {item.pericia}
-    </span>
-    <p className="text-amber-950/70 text-sm leading-relaxed">{item.benefit}</p>
-    {item.prerequisite && (
-      <p className="mt-3 text-xs italic text-amber-950/50">Requer: {item.prerequisite}</p>
-    )}
-  </div>
-);
+const INTRO =
+  "Em Ghanor, aventureiros podem ascender a posições de poder e autoridade. Um herói que defenda uma aldeia do ataque de bandidos pode assumir a responsabilidade de protegê-la contra ameaças futuras, tornando-se senhor dessa terra. De forma similar, um aventureiro que realize um serviço para um rei pode ser recompensado com um título de nobreza e a autoridade sobre um feudo. Seja qual for o caminho, mais cedo ou mais tarde muitos heróis trocam acampamentos nos ermos por quartos em palácios e explorações de masmorras por bailes da corte. Esses aventureiros descobrem que suas novas vidas como regentes são mais luxuosas... Mas não menos perigosas.";
 
-// --- Card de Evento (grade) ---
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "regente",
+    chip: "Regente",
+    title: "Tornando-se Regente",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-const EventCard = ({ item, onOpen }: { item: DomainEvent; onOpen: (e: DomainEvent) => void }) => (
-  <div
-    onClick={() => onOpen(item)}
-    className="card-grain group relative rounded-xl border-2 border-amber-900/20 shadow-sm overflow-hidden bg-[rgb(var(--bg-card-rgb))] hover:border-red-800/40 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.15)] hover:-translate-y-1 transition-all duration-300 cursor-pointer p-5 md:p-6"
-  >
-    <Corners />
-    <div className="flex justify-between items-start gap-3 mb-3">
-      <h3 className="font-display text-lg font-bold text-red-800 tracking-wide group-hover:text-red-700 transition-colors">
-        {item.name}
-      </h3>
-      <span className="shrink-0 min-w-12 h-12 px-2 rounded-full border-2 border-amber-900/20 bg-[rgb(var(--bg-inset-rgb))] flex items-center justify-center font-display text-[11px] font-bold text-amber-950/80">
-        {item.diceRange}
-      </span>
-    </div>
-    <p className="text-amber-950/70 text-sm leading-relaxed">{getPreviewText(item.description)}</p>
-  </div>
-);
-
-// --- Página Principal ---
-
-export default function DominioPage() {
-  const [constructionSearch, setConstructionSearch] = useState("");
-  const [selectedPericia, setSelectedPericia] = useState<string>("all");
-  const [eventSearch, setEventSearch] = useState("");
-  const [modalConstruction, setModalConstruction] = useState<DomainConstruction | null>(null);
-  const [modalEvent, setModalEvent] = useState<DomainEvent | null>(null);
-
-  const pericias: PericiaConstrucao[] = ["Nobreza", "Guerra", "Enganação", "Religião", "Misticismo"];
-
-  const filteredConstructions = useMemo(() => {
-    const term = normalize(constructionSearch);
-    return dominioConstrucoes
-      .filter((c) => {
-        const matchesSearch =
-          normalize(c.name).includes(term) ||
-          normalize(c.benefit).includes(term) ||
-          normalize(c.description).includes(term);
-        const matchesPericia = selectedPericia === "all" || c.pericia === selectedPericia;
-        return matchesSearch && matchesPericia;
-      })
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-  }, [constructionSearch, selectedPericia]);
-
-  const filteredEvents = useMemo(() => {
-    const term = normalize(eventSearch);
-    return dominioEventos.filter(
-      (e) => normalize(e.name).includes(term) || normalize(e.description).includes(term)
-    );
-  }, [eventSearch]);
-
-  return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
-
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
-
-      {/* Header */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
-          <Link href="/" className="inline-block group self-start md:self-auto">
-            <h1
-              className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125"
-              style={{ textShadow: "0 0 28px rgba(127,29,29,0.3)" }}
-            >
-              a-Tormenta
-            </h1>
-          </Link>
-
-          <div className="flex items-center gap-3 self-end md:self-auto">
-            <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-              <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                Início
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <Link href="/mundo-de-arton" className="text-amber-950/70 hover:text-red-800 transition-colors">
-                Mundo de Arton
-              </Link>
-              <span className="text-amber-900/40">/</span>
-              <span className="text-red-800">Domínio</span>
-            </div>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      <main className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
-
-        {/* Título */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-          <div className="flex items-center gap-4 mb-3">
-            <CastleIcon className="w-9 h-9 opacity-80" />
-            <h1
-              className="font-display text-4xl sm:text-5xl font-bold text-red-800 drop-shadow-sm tracking-wider"
-              style={{ textShadow: "0 0 28px rgba(127,29,29,0.3)" }}
-            >
-              Domínio
-            </h1>
-          </div>
-          <div className="flex items-center gap-3 w-full mb-6">
-            <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-              <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-              <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-            </svg>
-            <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-          </div>
-          <p className="text-amber-950/85 text-lg font-medium leading-relaxed">
-            Em Ghanor, aventureiros podem ascender a posições de poder e autoridade. Um herói que
-            defenda uma aldeia do ataque de bandidos pode assumir a responsabilidade de protegê-la
-            contra ameaças futuras, tornando-se senhor dessa terra. De forma similar, um aventureiro
-            que realize um serviço para um rei pode ser recompensado com um título de nobreza e a
-            autoridade sobre um feudo. Seja qual for o caminho, mais cedo ou mais tarde muitos heróis
-            trocam acampamentos nos ermos por quartos em palácios e explorações de masmorras por
-            bailes da corte. Esses aventureiros descobrem que suas novas vidas como regentes são mais
-            luxuosas... Mas não menos perigosas.
-          </p>
-        </div>
-
-        {/* Tornando-se Regente */}
-        <RuleAccordion icon={<CastleIcon className="w-5 h-5" />} title="Tornando-se Regente" defaultOpen>
           <p className="font-medium">
             Um regente é o senhor de um domínio, responsável pela proteção de uma terra e do povo que
             lá habita, com autoridade sobre ambos. Há duas formas de se tornar um regente: criar um
@@ -420,7 +98,7 @@ export default function DominioPage() {
             o envolvimento do mestre.
           </p>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Criando um Domínio
             </h3>
             <p className="font-medium">
@@ -432,7 +110,7 @@ export default function DominioPage() {
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Conquistando um Domínio
             </h3>
             <p className="font-medium">
@@ -441,10 +119,17 @@ export default function DominioPage() {
               terras. As estatísticas de um domínio existente são definidas pelo mestre.
             </p>
           </div>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  },
+  {
+    id: "caracteristicas",
+    chip: "Características",
+    title: "Características de um Domínio",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Características de um Domínio */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Características de um Domínio">
           <p className="font-medium">
             Um domínio é uma divisão política de terras, governada por um regente. Um domínio
             geralmente possui de 30 a 100 km de largura — o que significa que um viajante a pé leva de
@@ -465,17 +150,24 @@ export default function DominioPage() {
               ["Unidades Militares", "Também chamadas de tropas, são usadas para proteger o domínio de ataques e para acompanhar o regente em aventuras."],
             ].map(([label, text]) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+                <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
                 <span className="font-medium">
-                  <strong className="font-display text-red-800">{label}.</strong> {text}
+                  <strong className="font-display text-heading">{label}.</strong> {text}
                 </span>
               </li>
             ))}
           </ul>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  },
+  {
+    id: "niveis",
+    chip: "Níveis e terrenos",
+    title: "Níveis de Domínio",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Níveis de Domínio */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Níveis de Domínio">
           <p className="font-medium">
             O nível de um domínio define quanto você ganha com impostos e seu máximo de construções, e
             opera em uma escala de 1 a 7. Você pode subir o nível do domínio com a ação governar.
@@ -488,9 +180,9 @@ export default function DominioPage() {
               ["Níveis 6 e 7", "Terras densamente povoadas, com guildas e indústrias prósperas. Todos os tipos de pessoas podem ser encontrados, incluindo alquimistas, escribas e outros tipos mais refinados. Nobres e heróis famosos moram aqui e as pessoas estão acostumadas a interagir com eles. As notícias chegam através de emissários reais ou mesmo através de magos com bolas de cristal — embora mascates e bardos ainda sejam a melhor fonte de fofocas e rumores. A população varia de 50 a 100 mil pessoas."],
             ].map(([label, text]) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+                <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
                 <span className="font-medium">
-                  <strong className="font-display text-red-800">{label}.</strong> {text}
+                  <strong className="font-display text-heading">{label}.</strong> {text}
                 </span>
               </li>
             ))}
@@ -500,9 +192,8 @@ export default function DominioPage() {
             requisito para certas construções. A tabela a seguir traz os tipos de terrenos e os
             limites de cada um.
           </p>
-        </RuleAccordion>
-
-        <RuleTable
+        
+<RuleTable
           tableNumber="Tabela 8-9"
           title="Terrenos"
           headers={["Terreno", "Nível Máximo", "Potencial Mágico"]}
@@ -520,8 +211,16 @@ export default function DominioPage() {
           footnote="*Como um cemitério de dragões, um bosque de fadas..."
         />
 
-        {/* Corte e Conselheiros */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Corte e Conselheiros">
+      </div>
+    ),
+  },
+  {
+    id: "corte",
+    chip: "Corte",
+    title: "Corte e Conselheiros",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
+
           <p className="font-medium">
             O lugar de onde você governa seu domínio. Existem quatro categorias de corte, que definem
             quão bem ela funciona (e quão bem você vive). Categorias baixas impõem penalidades em
@@ -537,15 +236,15 @@ export default function DominioPage() {
               ["Rica", "Mais do que uma única sede, a corte é uma rede de prédios espalhados pelo domínio, com um exército de servos e sua própria burocracia. O povo trata os membros da corte como figuras de autoridade e interage com o regente apenas em situações urgentes. Manutenção: 5 LO. Fornece três conselheiros e uma ação de domínio extra por turno."],
             ].map(([label, text]) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+                <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
                 <span className="font-medium">
-                  <strong className="font-display text-red-800">{label}.</strong> {text}
+                  <strong className="font-display text-heading">{label}.</strong> {text}
                 </span>
               </li>
             ))}
           </ul>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Conselheiros
             </h3>
             <p className="font-medium mb-4">
@@ -569,17 +268,24 @@ export default function DominioPage() {
               ].map(([role, skill]) => (
                 <span
                   key={role}
-                  className="font-display text-xs px-3 py-1.5 rounded-full bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 text-amber-950/80 font-bold"
+                  className="font-display text-xs px-3 py-1.5 rounded-full bg-[rgb(var(--bg-card-rgb))] border border-[rgb(var(--gilt-rgb))]/30 text-amber-950/80 font-bold"
                 >
-                  {role} <span className="text-red-800/70">({skill})</span>
+                  {role} <span className="text-[rgb(var(--gilt-rgb))]">({skill})</span>
                 </span>
               ))}
             </div>
           </div>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  },
+  {
+    id: "popularidade",
+    chip: "Popularidade",
+    title: "Popularidade e Fortificação",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Popularidade e Fortificação */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Popularidade e Fortificação">
           <p className="font-medium">
             Existem cinco categorias de popularidade. De acordo com a categoria, você pode receber um
             modificador em testes de ações de domínio.
@@ -593,15 +299,15 @@ export default function DominioPage() {
               ["Odiado", "O povo considera-o um tolo, um tirano ou ambos. Caminhar pelas ruas não é uma boa ideia, mas se fizer isso, as pessoas irão xingá-lo e arremessar ovos podres em você. –5 em ações de domínio. Se a popularidade baixar para menos do que odiado, uma revolta ocorre."],
             ].map(([label, text]) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+                <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
                 <span className="font-medium">
-                  <strong className="font-display text-red-800">{label}.</strong> {text}
+                  <strong className="font-display text-heading">{label}.</strong> {text}
                 </span>
               </li>
             ))}
           </ul>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Fortificação
             </h3>
             <p className="font-medium">
@@ -611,98 +317,38 @@ export default function DominioPage() {
               como um bônus nos testes de Guerra do regente feitos para defender o domínio de ataques.
             </p>
           </div>
-        </RuleAccordion>
-
-        {/* Construções */}
-        <div className="mb-6 flex items-center gap-3 mt-14">
-          <span className="text-red-800 text-2xl">❖</span>
-          <h2 className="font-display text-3xl font-bold text-red-800 uppercase tracking-wide">
-            Construções
-          </h2>
-        </div>
-        <p className="text-amber-950/85 text-lg font-medium leading-relaxed mb-8">
+        
+      </div>
+    ),
+  },
+  {
+    id: "construcoes",
+    chip: "Construções",
+    title: "Construções",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
+<p className="text-amber-950/85 text-lg font-medium leading-relaxed mb-8">
           Para adquirir uma construção, veja a seção &quot;Turnos de Domínio&quot;. Você só pode
           erguer construções cujos pré-requisitos cumpra, e pode ter um número máximo de construções
           igual a três vezes o nível de seu domínio. A perícia necessária para cada construção, assim
           como seu custo, estão indicados abaixo. Os efeitos da construção se aplicam imediatamente.
         </p>
+      </div>
+    ),
+  },
+  {
+    id: "unidades",
+    chip: "Unidades",
+    title: "Unidades Militares",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        <div className="mb-8 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)] flex flex-col md:flex-row gap-6">
-          <div className="flex-1">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Buscar Construção
-            </label>
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Busque por nome ou efeito..."
-                value={constructionSearch}
-                onChange={(e) => setConstructionSearch(e.target.value)}
-                className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-              />
-              {constructionSearch ? (
-                <button
-                  onClick={() => setConstructionSearch("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                  title="Limpar busca"
-                >
-                  ✕
-                </button>
-              ) : (
-                <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-              )}
-            </div>
-          </div>
-          <div className="md:w-56">
-            <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Perícia
-            </label>
-            <select
-              value={selectedPericia}
-              onChange={(e) => setSelectedPericia(e.target.value)}
-              className="w-full px-5 py-3 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm font-medium"
-            >
-              <option value="all">Todas as perícias</option>
-              {pericias.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="mb-6 flex items-center gap-3">
-          <span className="text-red-800 text-2xl">❖</span>
-          <h3 className="font-display text-xl font-bold text-red-800 uppercase tracking-wide">
-            {filteredConstructions.length} Construç{filteredConstructions.length !== 1 ? "ões" : "ão"} Encontrada
-            {filteredConstructions.length !== 1 ? "s" : ""}
-          </h3>
-        </div>
-
-        {filteredConstructions.length === 0 ? (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-            <PageGlyph className="text-amber-950/40" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhuma construção encontrada.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start mb-14">
-            {filteredConstructions.map((c) => (
-              <ConstructionCard key={c.id} item={c} onOpen={setModalConstruction} />
-            ))}
-          </div>
-        )}
-
-        {/* Unidades Militares */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Unidades Militares">
           <p className="font-medium">
             Unidades militares são tropas sob comando de um regente. Cada unidade representa dez
             combatentes (por exemplo, 10 arqueiros, 10 cavaleiros etc.).
           </p>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Adquirindo Unidades
             </h3>
             <p className="font-medium">
@@ -713,7 +359,7 @@ export default function DominioPage() {
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Usando Unidades
             </h3>
             <p className="font-medium">
@@ -727,7 +373,7 @@ export default function DominioPage() {
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Unidades em Aventuras
             </h3>
             <p className="font-medium">
@@ -739,9 +385,8 @@ export default function DominioPage() {
               próxima aventura.
             </p>
           </div>
-        </RuleAccordion>
-
-        <RuleTable
+        
+<RuleTable
           tableNumber="Tabela 8-11"
           title="Unidades Militares"
           headers={["Tropa", "Construção", "Custo", "Manutenção", "Poder", "Desl.", "Defesa", "Dano"]}
@@ -757,24 +402,16 @@ export default function DominioPage() {
           footnote="¹Veja a ação convocar camponeses. ²Pode causar dano a criaturas em alcance médio. ³Se causarem dano na mesma rodada em que ficarem adjacentes ao alvo, causam +1d8 pontos de dano."
         />
 
-        <RuleTable
-          tableNumber="Tabela 8-12"
-          title="Impostos"
-          headers={["Nível", "Descrição", "Baixos (LO)", "Médios (LO)", "Altos (LO)"]}
-          rows={[
-            ["0", "Ermos", "–", "–", "–"],
-            ["1", "Aldeia", "1", "1d3", "1d3+1"],
-            ["2", "Vilarejo", "1d3", "1d3+1", "2d4"],
-            ["3", "Vila pequena ou feudo", "1d4", "2d4", "2d6"],
-            ["4", "Vila grande ou baronato", "1d6", "2d4+1", "2d6+2"],
-            ["5", "Cidade pequena ou condado", "1d8", "2d6", "2d8+2"],
-            ["6", "Cidade grande ou ducado", "1d10", "2d6+1", "2d10+2"],
-            ["7", "Metrópole ou reino pequeno", "1d12", "2d8+1", "2d12+2"],
-          ]}
-        />
+      </div>
+    ),
+  },
+  {
+    id: "turnos",
+    chip: "Turnos",
+    title: "Turnos de Domínio",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Turnos de Domínio */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Turnos de Domínio">
           <p className="font-medium">
             Domínios não são estáticos. Com o passar do tempo, reinos fazem alianças e entram em
             guerra, prosperam e decaem. Esses eventos grandiosos ocorrem nos turnos de domínio. Um
@@ -785,7 +422,7 @@ export default function DominioPage() {
             seguintes etapas.
           </p>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Etapa Um: Eventos
             </h3>
             <p className="font-medium">
@@ -796,7 +433,7 @@ export default function DominioPage() {
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Etapa Dois: Impostos
             </h3>
             <p className="font-medium">
@@ -811,7 +448,7 @@ export default function DominioPage() {
             </p>
           </div>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Etapa Três: Ações
             </h3>
             <p className="font-medium mb-4">
@@ -872,9 +509,9 @@ export default function DominioPage() {
               ].map((acao) => (
                 <div
                   key={acao.name}
-                  className="rounded-lg border-2 border-amber-900/15 bg-[rgb(var(--bg-card-rgb))] p-4"
+                  className="rounded-lg border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))] p-4"
                 >
-                  <h4 className="font-display text-base font-bold text-red-800 mb-2">{acao.name}</h4>
+                  <h4 className="font-display text-base font-bold text-heading mb-2">{acao.name}</h4>
                   <p className="text-xs text-amber-950/60 mb-1">
                     <strong className="text-amber-950/80">Perícia:</strong> {acao.pericia}
                   </p>
@@ -886,10 +523,33 @@ export default function DominioPage() {
               ))}
             </div>
           </div>
-        </RuleAccordion>
+        
+<RuleTable
+          tableNumber="Tabela 8-12"
+          title="Impostos"
+          headers={["Nível", "Descrição", "Baixos (LO)", "Médios (LO)", "Altos (LO)"]}
+          rows={[
+            ["0", "Ermos", "–", "–", "–"],
+            ["1", "Aldeia", "1", "1d3", "1d3+1"],
+            ["2", "Vilarejo", "1d3", "1d3+1", "2d4"],
+            ["3", "Vila pequena ou feudo", "1d4", "2d4", "2d6"],
+            ["4", "Vila grande ou baronato", "1d6", "2d4+1", "2d6+2"],
+            ["5", "Cidade pequena ou condado", "1d8", "2d6", "2d8+2"],
+            ["6", "Cidade grande ou ducado", "1d10", "2d6+1", "2d10+2"],
+            ["7", "Metrópole ou reino pequeno", "1d12", "2d8+1", "2d12+2"],
+          ]}
+        />
 
-        {/* Domínios Místicos */}
-        <RuleAccordion icon={<PageGlyph className="w-5 h-5" />} title="Domínios Místicos">
+      </div>
+    ),
+  },
+  {
+    id: "misticos",
+    chip: "Domínios místicos",
+    title: "Domínios Místicos",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
+
           <p className="font-medium">
             Um domínio comum representa vilas, cidades e castelos, com suas fazendas, mercados e
             oficinas. Mas esse não é o único tipo de domínio existente nos reinos. Torres de magos,
@@ -912,15 +572,15 @@ export default function DominioPage() {
               ["Potencial Mágico", "O nível máximo de um domínio místico é determinado pelo terreno onde ele se encontra."],
             ].map(([label, text]) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+                <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
                 <span className="font-medium">
-                  <strong className="font-display text-red-800">{label}.</strong> {text}
+                  <strong className="font-display text-heading">{label}.</strong> {text}
                 </span>
               </li>
             ))}
           </ul>
           <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-3 tracking-wide border-b-2 border-amber-900/10 pb-1">
+            <h3 className="font-display text-xl md:text-2xl font-bold text-heading mb-3 tracking-wide border-b border-[rgb(var(--gilt-rgb))]/25 pb-1">
               Misturando Domínios
             </h3>
             <p className="font-medium">
@@ -938,16 +598,17 @@ export default function DominioPage() {
               diminuem o potencial mágico da terra.
             </p>
           </div>
-        </RuleAccordion>
-
-        {/* Eventos Aleatórios */}
-        <div className="mb-6 flex items-center gap-3 mt-14">
-          <span className="text-red-800 text-2xl">❖</span>
-          <h2 className="font-display text-3xl font-bold text-red-800 uppercase tracking-wide">
-            Eventos Aleatórios
-          </h2>
-        </div>
-        <p className="text-amber-950/85 text-lg font-medium leading-relaxed mb-8">
+        
+      </div>
+    ),
+  },
+  {
+    id: "eventos",
+    chip: "Eventos",
+    title: "Eventos Aleatórios",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
+<p className="text-amber-950/85 text-lg font-medium leading-relaxed mb-8">
           Há duas maneiras de resolver eventos aleatórios. A mais simples, aconselhada para campanhas
           em que domínios são mais pano de fundo do que palco principal, é com um teste de perícia,
           quando isso é possível (indicado no próprio evento) — a CD do teste é 25 + o nível do
@@ -955,66 +616,32 @@ export default function DominioPage() {
           ocorre automaticamente. A outra maneira, mais detalhada, envolve transformar os eventos em
           cenas — ou mesmo aventuras completas — jogadas como parte da sessão.
         </p>
-
-        <RuleTable
+<RuleTable
           tableNumber="Tabela 8-13"
           title="Eventos"
           headers={["d%", "Evento"]}
           rows={dominioEventos.map((e) => [e.diceRange, e.name])}
         />
 
-        <div className="mb-8 relative max-w-md">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-            Buscar Evento
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Busque por nome ou efeito..."
-              value={eventSearch}
-              onChange={(e) => setEventSearch(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {eventSearch ? (
-              <button
-                onClick={() => setEventSearch("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-            )}
-          </div>
-        </div>
+      </div>
+    ),
+  },
+  {
+    id: "batalhas",
+    chip: "Batalhas",
+    title: "Batalhas",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {filteredEvents.length === 0 ? (
-          <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-            <ScalesIcon className="opacity-40" />
-            <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-              Nenhum evento encontrado.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start mb-14">
-            {filteredEvents.map((e) => (
-              <EventCard key={e.id} item={e} onOpen={setModalEvent} />
-            ))}
-          </div>
-        )}
-
-        {/* Batalhas */}
-        <RuleAccordion icon={<GavelGlyph className="w-5 h-5" />} title="Batalhas">
           <p className="font-medium">
             Batalhas envolvendo domínios são resolvidas com um teste oposto de Guerra entre o regente e
             o líder inimigo. O teste possui os modificadores a seguir.
           </p>
           <ul className="space-y-4">
             <li className="flex items-start gap-3">
-              <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+              <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
               <span className="font-medium">
-                <strong className="font-display text-red-800">Poder.</strong> Some o Poder das unidades
+                <strong className="font-display text-heading">Poder.</strong> Some o Poder das unidades
                 de cada exército. Outros personagens (que não o comandante do exército) podem ajudar na
                 batalha, fornecendo Poder de acordo com seu patamar: 1 para iniciante; 2 para veterano,
                 5 para campeão e 10 para lenda. O comandante do exército com maior Poder recebe um
@@ -1022,14 +649,14 @@ export default function DominioPage() {
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+              <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
               <span className="font-medium">
-                <strong className="font-display text-red-800">Fortificação.</strong> O regente soma a
+                <strong className="font-display text-heading">Fortificação.</strong> O regente soma a
                 Fortificação do domínio em seu teste de Guerra.
               </span>
             </li>
           </ul>
-          <blockquote className="border-l-4 border-red-800 pl-4 py-3 my-2 text-base italic text-amber-950/85 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">
+          <blockquote className="border-l-4 border-[rgb(var(--gilt-rgb))] pl-4 py-3 my-2 text-base italic text-amber-950/85 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r-xl font-serif font-medium shadow-sm">
             Exemplo: um domínio com duas unidades de milícia (Poder total igual a 2) e uma paliçada
             (Fortificação 2) é atacado por saqueadores com Poder 5. Como o Poder dos atacantes é três
             pontos maior que o Poder do defensor, os atacantes recebem +3 no teste de Guerra. Porém, o
@@ -1049,31 +676,41 @@ export default function DominioPage() {
               ["Regente perde por 10+", "Invasores massacram o povo. O domínio perde 2d4+1 unidades, 4d6 LO, uma construção aleatória e um nível."],
             ].map(([label, text]) => (
               <li key={label} className="flex items-start gap-3">
-                <span className="text-[10px] text-red-800/60 mt-2 shrink-0">◆</span>
+                <span className="text-[10px] text-[rgb(var(--gilt-rgb))] mt-2 shrink-0">◆</span>
                 <span className="font-medium">
-                  <strong className="font-display text-red-800">{label}.</strong> {text}
+                  <strong className="font-display text-heading">{label}.</strong> {text}
                 </span>
               </li>
             ))}
           </ul>
-        </RuleAccordion>
+        
+      </div>
+    ),
+  },
+  {
+    id: "revoltas",
+    chip: "Revoltas",
+    title: "Revoltas",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
 
-        {/* Revoltas */}
-        <RuleAccordion icon={<GavelGlyph className="w-5 h-5" />} title="Revoltas">
           <p className="font-medium">
             Se a qualquer momento a popularidade do regente baixar para menos do que odiado, ela fica
             nessa categoria e uma revolta se inicia. Enquanto a revolta durar, os impostos do domínio
             são reduzidos a 0 LO e uma construção aleatória é destruída no final de cada turno. A
             revolta termina se a popularidade aumentar para impopular ou maior.
           </p>
-        </RuleAccordion>
-
-        {/* Domínios e o Grupo — callout */}
-        <div className="mt-14 mb-10 p-6 md:p-8 rounded-xl border-2 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))] shadow-sm relative">
-          <h3 className="font-display text-xl md:text-2xl font-bold text-red-800 mb-4 text-center uppercase tracking-wide">
-            ❖ Domínios e o Grupo ❖
-          </h3>
-          <p className="font-medium text-amber-950/85 leading-relaxed text-center md:text-justify">
+        
+      </div>
+    ),
+  },
+  {
+    id: "grupo",
+    chip: "O grupo",
+    title: "Domínios e o Grupo",
+    content: () => (
+      <div className="space-y-5 text-[1.0625rem] leading-[1.7] text-amber-950/90">
+<p className="font-medium text-amber-950/85 leading-relaxed text-center md:text-justify">
             Por padrão, apenas o regente pode realizar ações de domínio e se beneficiar das
             construções. Porém, de acordo com o mestre, outros personagens podem auxiliar o regente,
             seja fazendo suas próprias ações de domínio, seja fazendo testes de ajuda para fornecer
@@ -1083,57 +720,332 @@ export default function DominioPage() {
             opção, é possível considerar que o domínio pertence a todos os personagens, em vez de
             apenas a um, e que o grupo o governa como um conselho.
           </p>
+      </div>
+    ),
+  }
+];
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
+
+/* ------------------------------------------------------------------ */
+/* Construções                                                         */
+/* ------------------------------------------------------------------ */
+
+const PERICIAS: PericiaConstrucao[] = ["Nobreza", "Guerra", "Enganação", "Religião", "Misticismo"];
+const PERICIA_ICON: Record<PericiaConstrucao, LucideIcon> = {
+  Nobreza: Crown,
+  Guerra: Swords,
+  Enganação: Eye,
+  Religião: Church,
+  Misticismo: Sparkles,
+};
+const PERICIA_COUNT = Object.fromEntries(PERICIAS.map((p) => [p, dominioConstrucoes.filter((c) => c.pericia === p).length])) as Record<PericiaConstrucao, number>;
+
+function ConstructionCard({ c, term }: { c: DomainConstruction; term: string }) {
+  const Icon = PERICIA_ICON[c.pericia];
+  const divergent = /\[DIVERG/i.test(c.benefit);
+  return (
+    <article className="card-grain relative flex h-full flex-col rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] p-4">
+      <header className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display text-lg font-bold leading-snug text-heading tracking-wide">
+            <Mark text={c.name} term={term} />
+          </h3>
+          <p className="mt-1 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-[rgb(var(--gilt-rgb))]/35 bg-[rgb(var(--bg-inset-rgb))]/70 px-1.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/75">
+              <Icon size={11} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" /> {c.pericia}
+            </span>
+            {c.prerequisite && (
+              <span className="rounded-sm border border-[rgb(var(--accent-rgb))]/35 bg-[rgb(var(--accent-rgb))]/[0.08] px-1.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/80">
+                Requer: {c.prerequisite}
+              </span>
+            )}
+          </p>
         </div>
+        {/* selo de custo em lingotes */}
+        <span className="grid place-items-center shrink-0 w-12 h-12 rounded-full border border-[rgb(var(--gilt-rgb))]/55 bg-[rgb(var(--bg-inset-rgb))] text-center leading-none shadow-[inset_0_0_0_3px_rgb(var(--bg-card-rgb))]">
+          <span>
+            <span className="block font-display text-base font-bold text-amber-950">{c.cost}</span>
+            <span className="block font-display text-[9px] font-bold tracking-widest text-amber-950/55">LO</span>
+          </span>
+        </span>
+      </header>
+      <p className={`mt-3 rounded-sm px-2.5 py-1.5 text-[0.95rem] font-semibold leading-snug ${divergent ? "bg-amber-500/10 text-amber-950/90" : "bg-[rgb(var(--gilt-rgb))]/10 text-amber-950/90"}`}>
+        <Mark text={c.benefit} term={term} />
+      </p>
+      <p className="mt-2.5 text-[1rem] leading-[1.6] text-amber-950/85">
+        <Mark text={c.description} term={term} />
+      </p>
+    </article>
+  );
+}
+
+function Mark({ text, term }: { text: string; term: string }) {
+  if (!term) return <>{text}</>;
+  const i = norm(text).indexOf(term);
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="rounded-sm bg-[rgb(var(--accent-rgb))]/25 px-0.5 text-inherit">{text.slice(i, i + term.length)}</mark>
+      {text.slice(i + term.length)}
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Eventos: lista na ordem do d% e um rolador                          */
+/* ------------------------------------------------------------------ */
+
+const rangeOf = (r: string) => {
+  const [a, b] = r.split("-").map((n) => Number(n));
+  return [a, b ?? a] as const;
+};
+const EVENTS = dominioEventos.slice().sort((x, y) => rangeOf(x.diceRange)[0] - rangeOf(y.diceRange)[0]);
+const eventFor = (roll: number) => EVENTS.find((e) => {
+  const [a, b] = rangeOf(e.diceRange);
+  return roll >= a && roll <= b;
+});
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
+
+export default function DominioPage() {
+  const [tab, setTab] = useState<"construcoes" | "eventos">("construcoes");
+  const [search, setSearch] = useState("");
+  const [pericia, setPericia] = useState<PericiaConstrucao | "todas">("todas");
+  const [order, setOrder] = useState<"nome" | "custo">("nome");
+  const [roll, setRoll] = useState<number | null>(null);
+  const rules = useRulesModal(CHAPTER_IDS);
+  const term = norm(search.trim());
+
+  const constructions = useMemo(
+    () =>
+      dominioConstrucoes
+        .filter((c) => (pericia === "todas" || c.pericia === pericia) && (!term || norm(`${c.name} ${c.benefit} ${c.description} ${c.prerequisite ?? ""}`).includes(term)))
+        .sort((a, b) => (order === "custo" ? a.cost - b.cost : 0) || a.name.localeCompare(b.name, "pt-BR")),
+    [pericia, term, order]
+  );
+  const events = useMemo(() => EVENTS.filter((e) => !term || norm(`${e.name} ${e.description} ${e.diceRange}`).includes(term)), [term]);
+  const rolled = roll !== null ? eventFor(roll) : undefined;
+
+  const doRoll = () => {
+    const n = Math.floor(Math.random() * 100) + 1;
+    setRoll(n);
+    setSearch("");
+    const ev = eventFor(n);
+    if (ev) setTimeout(() => document.getElementById(`evento-${ev.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  };
+
+  return (
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
+
+      {/* Cabeçalho: Início / Mundo de Arton / Domínio */}
+      <header className="relative z-10 w-full px-4 py-4 sm:p-6 border-b-4 border-double border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm font-serif">
+        <div className="w-full sm:px-4 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4">
+          <Link href="/" className="inline-block group">
+            <span className="block font-display text-3xl sm:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125">
+              a-Tormenta
+            </span>
+          </Link>
+          <div className="flex items-center gap-3">
+            <nav aria-label="Navegação" className="font-display flex items-center flex-wrap justify-center gap-x-3 gap-y-1 text-sm font-bold tracking-widest uppercase">
+              <Link href="/" className="text-amber-950/70 hover:text-amber-950 transition-colors">Início</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <Link href="/mundo-de-arton" className="text-amber-950/70 hover:text-amber-950 transition-colors">Mundo de Arton</Link>
+              <span className="text-[rgb(var(--gilt-rgb))]/60" aria-hidden="true">/</span>
+              <span className="text-heading" aria-current="page">Domínio</span>
+            </nav>
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Domínio</PageTitle>
+
+        {/* Abas: construções e eventos */}
+        <div role="tablist" aria-label="Seções" className="mb-6 flex gap-1 overflow-x-auto border-b border-[rgb(var(--gilt-rgb))]/30">
+          {(
+            [
+              { id: "construcoes", label: "Construções", count: dominioConstrucoes.length, icon: Castle },
+              { id: "eventos", label: "Eventos", count: dominioEventos.length, icon: Dices },
+            ] as const
+          ).map((t) => {
+            const on = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={on}
+                onClick={() => {
+                  setTab(t.id);
+                  setSearch("");
+                }}
+                className={`-mb-px flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 font-display text-base font-bold tracking-wide transition-colors ${FOCUS} ${
+                  on ? "border-[rgb(var(--gilt-rgb))] text-heading bg-gradient-to-t from-[rgb(var(--gilt-rgb))]/12 to-transparent" : "border-transparent text-amber-950/60 hover:text-amber-950"
+                }`}
+              >
+                <t.icon size={16} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+                {t.label}
+                <span className="text-xs font-normal text-amber-950/50">{t.count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Busca + ordem + regras */}
+        <div className="mb-4 flex flex-col md:flex-row gap-3 w-full">
+          <div className="relative flex-1">
+            <label htmlFor="busca-dominio" className="sr-only">{tab === "construcoes" ? "Buscar construção" : "Buscar evento"}</label>
+            <input
+              id="busca-dominio"
+              type="text"
+              placeholder={tab === "construcoes" ? "Buscar construção por nome, efeito ou pré-requisito..." : "Buscar evento por nome ou efeito..."}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-5 pr-12 py-3 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/35 rounded text-base text-amber-950/90 placeholder-amber-900/45 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-colors"
+            />
+            <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-[rgb(var(--gilt-rgb))]/70" />
+          </div>
+          <div className="flex gap-3">
+            {tab === "construcoes" ? (
+              <>
+                <label htmlFor="ordem-dominio" className="sr-only">Ordenar</label>
+                <select
+                  id="ordem-dominio"
+                  value={order}
+                  onChange={(e) => setOrder(e.target.value as "nome" | "custo")}
+                  className="flex-1 md:flex-none font-display text-sm font-semibold tracking-wide px-4 py-3 rounded border bg-[rgb(var(--bg-card-rgb))] border-[rgb(var(--gilt-rgb))]/35 text-amber-950/85 focus:outline-none focus:border-[rgb(var(--gilt-rgb))] cursor-pointer"
+                >
+                  <option value="nome">Ordem alfabética</option>
+                  <option value="custo">Menor custo</option>
+                </select>
+              </>
+            ) : (
+              <button type="button" onClick={doRoll} className={`rpg-btn flex-1 md:flex-none shrink-0 px-4 py-3 text-sm ${FOCUS}`}>
+                <Dices size={16} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+                Rolar d%
+              </button>
+            )}
+            <button type="button" onClick={rules.openRules} className={`rpg-btn shrink-0 px-4 py-3 text-sm ${FOCUS}`}>
+              <OpenBookGlyph className="text-[rgb(var(--gilt-rgb))]" />
+              Ler regras
+            </button>
+          </div>
+        </div>
+
+        {tab === "construcoes" ? (
+          <>
+            {/* Perícia */}
+            <div className="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label="Perícia">
+              {(["todas", ...PERICIAS] as const).map((p) => {
+                const on = pericia === p;
+                const Icon = p === "todas" ? Castle : PERICIA_ICON[p];
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setPericia(p)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-display text-sm font-semibold transition-colors ${FOCUS} ${
+                      on ? "border-[rgb(var(--accent-rgb))] bg-[rgb(var(--accent-rgb))]/15 text-amber-950" : "border-[rgb(var(--gilt-rgb))]/35 text-amber-950/75 hover:border-[rgb(var(--gilt-rgb))]/70"
+                    }`}
+                  >
+                    <Icon size={15} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" />
+                    {p === "todas" ? "Todas" : p}
+                    <span className="text-xs font-normal text-amber-950/50">{p === "todas" ? dominioConstrucoes.length : PERICIA_COUNT[p]}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <ResultsHeading>
+              {constructions.length} {constructions.length === 1 ? "Construção Encontrada" : "Construções Encontradas"}
+            </ResultsHeading>
+            {constructions.length === 0 ? (
+              <EmptyResults>Nenhuma construção encontrada.</EmptyResults>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {constructions.map((c) => (
+                  <ConstructionCard key={c.id} c={c} term={term} />
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            {/* resultado do rolador */}
+            {roll !== null && (
+              <div className="mb-6 flex flex-wrap items-center gap-4 rounded-sm border border-[rgb(var(--accent-rgb))]/45 bg-[rgb(var(--accent-rgb))]/[0.07] px-4 py-3" aria-live="polite">
+                <span className="grid place-items-center w-14 h-14 rotate-45 rounded-sm border-2 border-[rgb(var(--accent-rgb))] bg-[rgb(var(--bg-card-rgb))]">
+                  <span className="-rotate-45 font-display text-xl font-bold text-heading">{roll}</span>
+                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="block font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/55">Resultado do d%</span>
+                  <span className="font-display text-xl font-bold text-heading">{rolled?.name ?? "—"}</span>
+                </div>
+                <button type="button" onClick={() => setRoll(null)} className={`font-display text-sm font-bold text-amber-950/70 underline decoration-dotted underline-offset-4 hover:text-amber-950 ${FOCUS}`}>
+                  Limpar
+                </button>
+              </div>
+            )}
+
+            <ResultsHeading>
+              {events.length} {events.length === 1 ? "Evento" : "Eventos"} · Tabela 8-13
+            </ResultsHeading>
+            {events.length === 0 ? (
+              <EmptyResults>Nenhum evento encontrado.</EmptyResults>
+            ) : (
+              <ol className="grid gap-4 md:grid-cols-2">
+                {events.map((e) => {
+                  const hit = rolled?.id === e.id;
+                  const [a, b] = rangeOf(e.diceRange);
+                  return (
+                    <li
+                      key={e.id}
+                      id={`evento-${e.id}`}
+                      className={`card-grain relative flex gap-4 rounded-sm border bg-[rgb(var(--bg-card-rgb))] p-4 transition-shadow scroll-mt-24 ${
+                        hit ? "border-[rgb(var(--accent-rgb))] shadow-[0_0_0_1px_rgb(var(--accent-rgb)),0_0_28px_-6px_rgba(var(--accent-rgb),0.7)]" : "border-[rgb(var(--gilt-rgb))]/30"
+                      }`}
+                    >
+                      {/* faixa do d% e chance */}
+                      <div className="flex shrink-0 flex-col items-center gap-1.5">
+                        <span className="grid place-items-center min-w-14 h-11 rounded-sm border border-[rgb(var(--gilt-rgb))]/50 bg-[rgb(var(--bg-inset-rgb))] px-1.5 font-display text-sm font-bold text-amber-950">
+                          {e.diceRange}
+                        </span>
+                        <span className="font-display text-[10px] font-bold uppercase tracking-widest text-amber-950/50">{b - a + 1}%</span>
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-lg font-bold text-heading tracking-wide">
+                          <Mark text={e.name} term={term} />
+                        </h3>
+                        <p className="mt-1 text-[1rem] leading-[1.6] text-amber-950/85">
+                          <Mark text={e.description} term={term} />
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </>
+        )}
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
-
-      {modalConstruction && (
-        <DetailModal
-          onClose={() => setModalConstruction(null)}
-          title={modalConstruction.name}
-          eyebrow={
-            <div className="flex flex-wrap items-center gap-2 mb-6">
-              <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/60 uppercase tracking-widest font-bold">
-                {modalConstruction.pericia}
-              </span>
-              <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/60 uppercase tracking-widest font-bold">
-                {modalConstruction.cost} LO
-              </span>
-              {modalConstruction.prerequisite && (
-                <span className="font-display text-[10px] px-2 py-1 rounded bg-red-800/10 border border-red-800/30 text-red-800 uppercase tracking-widest font-bold">
-                  Requer: {modalConstruction.prerequisite}
-                </span>
-              )}
-            </div>
-          }
-        >
-          {modalConstruction.description}
-        </DetailModal>
+      {rules.open && (
+        <RulesModal
+          title="Regras de Domínio"
+          intro={<p>{INTRO}</p>}
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
       )}
 
-      {modalEvent && (
-        <DetailModal
-          onClose={() => setModalEvent(null)}
-          title={modalEvent.name}
-          eyebrow={
-            <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/60 uppercase tracking-widest font-bold inline-block mb-6">
-              d% {modalEvent.diceRange}
-            </span>
-          }
-        >
-          {modalEvent.description}
-        </DetailModal>
-      )}
+      <SiteFooter />
     </div>
   );
 }

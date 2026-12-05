@@ -1,335 +1,472 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState, useMemo, useEffect } from "react";
 import { mounts } from "@/data/mounts";
 import { Mount } from "@/types/mount";
+import { getOriginGroup } from "@/types/power";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  FOCUS,
+  Corners,
+  RichText,
+  EntryModal,
+  useEntryModal,
+  entryTrigger,
+  ENTRY_IN_MODAL,
+  PageTitle,
+  CatalogToolbar,
+  ResultsHeading,
+  EmptyResults,
+  RulesModal,
+  useRulesModal,
+  SiteHeader,
+  SiteFooter,
+  type RuleChapter,
+} from "@/components/Grimorio";
 
-function SearchGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="6.5" />
-      <path d="M19 19l-4.5-4.5" />
-    </svg>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* Constantes                                                          */
+/* ------------------------------------------------------------------ */
 
-function PageGlyph({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
-      <path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
-      <path d="M15 3v4h4" />
-      <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
-    </svg>
-  );
-}
+type Tier = "iniciante" | "veterano" | "mestre";
+type Move = "Voo" | "Natação" | "Escalada" | "Escavação";
 
-function CornerOrnament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true" className={className}>
-      <path d="M3 29V12C3 6.48 7.48 2 13 2H29" stroke="rgb(var(--accent-rgb))" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M3 21c5 0 8 3 8 8" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeLinecap="round" opacity="0.55" />
-      <circle cx="3" cy="2" r="4" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" opacity="0.5" />
-      <circle cx="3" cy="2" r="2.2" fill="rgb(var(--accent-rgb))" />
-    </svg>
-  );
-}
+const TIERS: { id: Tier; label: string; pips: number }[] = [
+  { id: "iniciante", label: "Iniciante", pips: 1 },
+  { id: "veterano", label: "Veterano", pips: 2 },
+  { id: "mestre", label: "Mestre", pips: 3 },
+];
 
-// --- Componentes Auxiliares ---
+const ORIGINS = Array.from(new Set(mounts.map((m) => getOriginGroup(m.origin)))).sort((a, b) => a.localeCompare(b, "pt-BR"));
 
-// Componente Card de Montaria (Estilo Pergaminho)
-const PartnerCard = ({ mount }: { mount: Mount }) => {
-  return (
-    <div className="card-grain group relative p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border border-amber-900/20 hover:border-[rgb(var(--accent-rgb))]/55 hover:shadow-[0_8px_30px_rgba(var(--accent-rgb),0.18)] flex flex-col transition-all duration-300 hover:-translate-y-1 h-full">
-      <CornerOrnament className="absolute -top-px -left-px z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -top-px -right-px z-10 rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -right-px z-10 rotate-180 opacity-0 group-hover:opacity-100 transition-opacity" />
-      <CornerOrnament className="absolute -bottom-px -left-px z-10 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
+/* Tamanhos na ordem do livro (só os que existem nos dados) */
+const SIZE_ORDER = ["Minúsculo", "Pequeno", "Médio / Pequeno", "Médio", "Grande", "Enorme", "Colossal"];
+const SIZES = Array.from(new Set(mounts.map((m) => m.size.trim()))).sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
 
-      {/* Header */}
-      <div className="mb-4 pb-3 border-b-2 border-amber-900/10">
-        <div className="flex justify-between items-start gap-2">
-            <h3 className="font-display text-xl font-bold text-red-800 group-hover:text-red-700 transition-colors tracking-wide break-words">{mount.name}</h3>
-            <span className="font-display px-2 py-0.5 rounded text-[10px] uppercase tracking-widest border border-amber-900/20 shadow-sm font-bold bg-[rgb(var(--bg-inset-rgb))] text-amber-950/70 whitespace-nowrap">
-            {mount.size}
-            </span>
-        </div>
-        <p className="text-sm text-amber-950/70 italic font-serif mt-2 font-medium">{mount.description}</p>
-      </div>
-
-      {/* Benefícios */}
-      <div className="text-sm text-amber-950/85 space-y-4 flex-grow">
-        <div className="bg-[rgb(var(--bg-inset-rgb))]/50 p-3 rounded-lg border border-amber-900/10 shadow-sm">
-          <p className="font-display font-bold text-red-800 uppercase text-[10px] tracking-widest mb-1 flex items-center gap-1">
-             <span className="text-red-800/50">❖</span> Iniciante
-          </p>
-          <p className="font-medium leading-relaxed">{mount.benefits.iniciante}</p>
-        </div>
-        <div className="bg-[rgb(var(--bg-inset-rgb))]/50 p-3 rounded-lg border border-amber-900/10 shadow-sm">
-          <p className="font-display font-bold text-red-800 uppercase text-[10px] tracking-widest mb-1 flex items-center gap-1">
-             <span className="text-red-800/50">❖</span> Veterano
-          </p>
-          <p className="font-medium leading-relaxed">{mount.benefits.veterano}</p>
-        </div>
-        <div className="bg-[rgb(var(--bg-inset-rgb))]/50 p-3 rounded-lg border border-amber-900/10 shadow-sm">
-          <p className="font-display font-bold text-red-800 uppercase text-[10px] tracking-widest mb-1 flex items-center gap-1">
-             <span className="text-red-800/50">❖</span> Mestre
-          </p>
-          <p className="font-medium leading-relaxed">{mount.benefits.mestre}</p>
-        </div>
-
-        {/* Campo Extra Opcional */}
-        {mount.extra && (
-          <div className="mt-4 p-3 bg-red-800/5 rounded-lg border border-red-800/10 shadow-sm">
-            <p className="text-sm text-red-900/80 italic font-medium leading-relaxed">{mount.extra}</p>
-          </div>
-        )}
-      </div>
-
-      {/* Origem */}
-      <div className="mt-6 pt-4 border-t-2 border-amber-900/10 text-right">
-        <span className="font-display text-[10px] px-2 py-1 rounded bg-[rgb(var(--bg-inset-rgb))] border border-amber-900/20 text-amber-950/70 uppercase tracking-widest shadow-sm font-bold">
-            {mount.origin}
-        </span>
-      </div>
-    </div>
-  );
+/* Deslocamentos especiais citados nos benefícios ("deslocamento de voo", "(normal e de voo)" etc.) */
+const MOVE_TEST: Record<Move, RegExp> = {
+  Voo: /\bvoo\b/i,
+  Natação: /nata[çc][ãa]o/i,
+  Escalada: /escalada/i,
+  Escavação: /escava[çc][ãa]o/i,
+};
+const MOVES: Move[] = ["Voo", "Natação", "Escalada", "Escavação"];
+const movesOf = (m: Mount): Move[] => {
+  const text = `${m.benefits.iniciante} ${m.benefits.veterano} ${m.benefits.mestre}`;
+  return MOVES.filter((mv) => MOVE_TEST[mv].test(text));
 };
 
+/* Só os deslocamentos que mais de uma montaria tem viram filtro */
+const MOVE_FILTERS = MOVES.filter((mv) => mounts.filter((m) => movesOf(m).includes(mv)).length > 1);
 
-// --- Página Principal ---
+/* ------------------------------------------------------------------ */
+/* Glifos                                                              */
+/* ------------------------------------------------------------------ */
 
-export default function MontariasPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [isIntroOpen, setIsIntroOpen] = useState(false);
-
-  const filteredmounts = useMemo(() => {
-    let filtered = mounts;
-    const lowerCaseSearch = searchTerm.toLowerCase();
-
-    // Filtrar por Busca (Nome, Descrição, Benefícios)
-    if (lowerCaseSearch) {
-      filtered = filtered.filter(mount =>
-        mount.name.toLowerCase().includes(lowerCaseSearch) ||
-        mount.description.toLowerCase().includes(lowerCaseSearch) ||
-        mount.benefits.iniciante.toLowerCase().includes(lowerCaseSearch) ||
-        mount.benefits.veterano.toLowerCase().includes(lowerCaseSearch) ||
-        mount.origin.toLowerCase().includes(lowerCaseSearch) ||
-        mount.benefits.mestre.toLowerCase().includes(lowerCaseSearch)
-      );
-    }
-
-    // Ordenação Alfabética
-    return filtered.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-  }, [searchTerm]);
-
+/* Ferradura */
+function HorseshoeGlyph({ className = "" }: { className?: string }) {
   return (
-    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M7 21H4.5L4 13a8 8 0 0 1 16 0l-.5 8H17l.4-8a5.4 5.4 0 0 0-10.8 0z" />
+      <path d="M5.2 17h1.6M17.2 17h1.6M5 11.5h1.7M17.3 11.5H19" />
+    </svg>
+  );
+}
 
-      {/* Background Effect */}
-      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
+function MoveGlyph({ move, className = "" }: { move: Move; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      {move === "Voo" && <path d="M2 13c3-1 5.5-4 6.5-8 1 3 2.5 5 3.5 6 1-1 2.5-3 3.5-6 1 4 3.5 7 6.5 8-4 0-7 2-10 6-3-4-6-6-10-6z" />}
+      {move === "Natação" && <path d="M2 9c2-1.5 4-1.5 5 0s3 1.5 5 0 4-1.5 5 0 3 1.5 5 0M2 15c2-1.5 4-1.5 5 0s3 1.5 5 0 4-1.5 5 0 3 1.5 5 0" />}
+      {move === "Escalada" && <path d="M4 20l5-8 3 3 4-9 4 14M14 5l2 1" />}
+      {move === "Escavação" && <path d="M4 20h16M7 20l3-6h4l3 6M12 3v8M9 8l3 3 3-3" />}
+    </svg>
+  );
+}
 
-      {/* Header Responsivo */}
-      <header className="relative z-10 w-full p-6 border-b-4 border-double border-amber-900/40 bg-[rgb(var(--bg-card-rgb))]/90 backdrop-blur-md shadow-sm mb-8 md:mb-12 sticky top-0">
-        <div className="w-full px-4 flex flex-col md:flex-row justify-between items-center gap-4 max-w-screen-2xl mx-auto">
+function GemGlyph({ size = 9 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 12 12" width={size} height={size} aria-hidden="true" className="shrink-0">
+      <path d="M6 0.6 11.4 6 6 11.4 0.6 6z" fill="rgba(var(--gilt-rgb),0.85)" stroke="rgb(var(--gilt-rgb))" strokeWidth="0.8" />
+    </svg>
+  );
+}
 
-            <Link href="/" className="inline-block group self-start md:self-auto">
-                <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-b from-red-700 via-red-800 to-red-950 drop-shadow-sm transition-all group-hover:brightness-125" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-                    a-Tormenta
-                </h1>
-            </Link>
+function FilterGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M4 5h16l-6 7.5V19l-4 1.5v-8z" />
+    </svg>
+  );
+}
 
-            <div className="flex items-center gap-3 self-end md:self-auto">
-              <div className="font-display flex items-center gap-2 flex-wrap text-xs sm:text-sm font-bold tracking-widest uppercase">
-                  <Link href="/" className="text-amber-950/70 hover:text-red-800 transition-colors whitespace-nowrap">
-                    Início
-                  </Link>
-                  <span className="text-amber-900/40">/</span>
-                  <span className="text-red-800">Montarias</span>
-              </div>
-              <ThemeToggle />
-            </div>
-        </div>
-      </header>
+/* Selo do patamar: 1, 2 ou 3 pontos dourados */
+function TierSeal({ pips }: { pips: number }) {
+  return (
+    <span className="relative z-[1] grid place-items-center shrink-0 w-7 h-7 rounded-full border border-[rgb(var(--gilt-rgb))]/60 bg-[rgb(var(--bg-inset-rgb))]" aria-hidden="true">
+      <span className="flex gap-[3px]">
+        {Array.from({ length: pips }, (_, i) => (
+          <span key={i} className="w-[4px] h-[4px] rounded-full bg-[rgb(var(--gilt-rgb))]" />
+        ))}
+      </span>
+    </span>
+  );
+}
 
-      {/* Main Content */}
-      <div className="relative z-10 w-full px-6 py-12 max-w-screen-2xl mx-auto">
+/* ------------------------------------------------------------------ */
+/* Regras de Montarias (texto preservado)                              */
+/* ------------------------------------------------------------------ */
 
-        {/* Título Principal */}
-        <div className="mb-10 md:mb-12 w-full flex flex-col items-start">
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-red-800 mb-3 drop-shadow-sm tracking-wider" style={{ textShadow: '0 0 28px rgba(127,29,29,0.3)' }}>
-            Montarias
-            </h1>
-            <div className="flex items-center gap-3 w-full mb-6">
-              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" className="opacity-60 shrink-0">
-                <path d="M1 7c4-6 8-6 10 0s6 6 10 0" />
-                <circle cx="11" cy="7" r="1.4" fill="rgb(var(--accent-rgb))" stroke="none" />
-              </svg>
-              <div className="h-px max-w-36 flex-1 bg-gradient-to-r from-[rgba(var(--accent-rgb),0.55)] to-transparent" />
-            </div>
-        </div>
-
-        {/* Acordeão de Regras */}
-        <div className="mb-12 w-full">
-          <button
-            onClick={() => setIsIntroOpen(!isIntroOpen)}
-            className="w-full flex items-center justify-between p-6 bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 rounded-t-xl hover:border-red-800/40 transition-all group shadow-sm"
-          >
-            <div className="flex items-center gap-3">
-              <PageGlyph className="text-red-800/70 shrink-0 mt-1" />
-              <div className="text-left">
-                <h2 className="font-display text-xl font-bold text-amber-950 group-hover:text-red-800 transition-colors uppercase tracking-wide">
-                  Regras de Montarias
-                </h2>
-                <p className="text-sm text-amber-950/70 italic font-bold">
-                  Clique para expandir as regras de combate montado e parceiros vulneráveis.
-                </p>
-              </div>
-            </div>
-            <span className={`text-red-800 text-2xl transition-transform duration-300 ${isIntroOpen ? 'rotate-180' : ''}`}>
-              ▼
-            </span>
-          </button>
-
-          <div className={`overflow-hidden transition-all duration-500 ease-in-out border-x-2 border-b-2 border-amber-900/30 rounded-b-xl bg-[rgb(var(--bg-inset-rgb))] ${isIntroOpen ? 'max-h-[8000px] opacity-100' : 'max-h-0 opacity-0 border-transparent'}`}>
-            <div className="p-5 md:p-10 font-serif text-amber-950/85 text-base md:text-lg text-left md:text-justify leading-relaxed flex flex-col gap-8">
-
-              <section>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">Combate Montado</h3>
-                <p className="font-medium text-lg mb-6 italic border-l-4 border-amber-900/30 pl-4 py-2 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r">
+const CHAPTERS: RuleChapter[] = [
+  {
+    id: "combate-montado",
+    chip: "Combate montado",
+    title: "Combate Montado",
+    content: () => (
+      <>
+        <p className="italic border-l-2 border-[rgb(var(--gilt-rgb))]/50 pl-4">
                     Montarias são um tipo específico de parceiro. Elas usam as seguintes regras especiais:
                 </p>
 
                 <ul className="space-y-4">
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Para usar um parceiro montaria você precisa montar nele. Para passá-lo para outro aliado, precisa desmontar antes. Ambas são ações de movimento.</span>
+                  <li className="flex items-start gap-2.5"><span className="text-[rgb(var(--gilt-rgb))] text-[10px] mt-[0.65em] shrink-0" aria-hidden="true">◆</span><span>Para usar um parceiro montaria você precisa montar nele. Para passá-lo para outro aliado, precisa desmontar antes. Ambas são ações de movimento.</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Uma vez montado, você precisa gastar uma ação de movimento e fazer um teste de Cavalgar (CD 10) por turno para guiar a montaria. Se passar, recebe os benefícios dela. Se falhar, perde a ação de movimento. Se falhar por 5 ou mais, cai da montaria e sofre 1d6 pontos de dano. Se for treinado em Cavalgar, você recebe os bônus da montaria automaticamente, sem precisar gastar a ação ou fazer o teste.</span>
+                  <li className="flex items-start gap-2.5"><span className="text-[rgb(var(--gilt-rgb))] text-[10px] mt-[0.65em] shrink-0" aria-hidden="true">◆</span><span>Uma vez montado, você precisa gastar uma ação de movimento e fazer um teste de Cavalgar (CD 10) por turno para guiar a montaria. Se passar, recebe os benefícios dela. Se falhar, perde a ação de movimento. Se falhar por 5 ou mais, cai da montaria e sofre 1d6 pontos de dano. Se for treinado em Cavalgar, você recebe os bônus da montaria automaticamente, sem precisar gastar a ação ou fazer o teste.</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Se você sofrer dano, deve fazer um teste de Cavalgar (CD igual ao dano). Se falhar, cai da montaria e sofre 1d6 pontos de dano. Se possuir o poder Ginete, você não precisa fazer esse teste.</span>
+                  <li className="flex items-start gap-2.5"><span className="text-[rgb(var(--gilt-rgb))] text-[10px] mt-[0.65em] shrink-0" aria-hidden="true">◆</span><span>Se você sofrer dano, deve fazer um teste de Cavalgar (CD igual ao dano). Se falhar, cai da montaria e sofre 1d6 pontos de dano. Se possuir o poder Ginete, você não precisa fazer esse teste.</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">Cada parceiro montaria possui uma categoria de tamanho (indicada ao lado do nome do parceiro). Um personagem só pode montar uma montaria maior do que ele mesmo, e enquanto estiver montado usa o tamanho da montaria para efeitos do espaço que ocupa e para modificador de Furtividade.</span>
+                  <li className="flex items-start gap-2.5"><span className="text-[rgb(var(--gilt-rgb))] text-[10px] mt-[0.65em] shrink-0" aria-hidden="true">◆</span><span>Cada parceiro montaria possui uma categoria de tamanho (indicada ao lado do nome do parceiro). Um personagem só pode montar uma montaria maior do que ele mesmo, e enquanto estiver montado usa o tamanho da montaria para efeitos do espaço que ocupa e para modificador de Furtividade.</span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-[10px] text-red-800/60 mt-2">◆</span>
-                    <span className="font-medium">O balanço da montaria em movimento torna mais difícil atacar à distância (–2 em testes de ataque) e conta como condição ruim para lançar magias. Se possuir o poder Ginete, você não sofre nenhuma dessas penalidades.</span>
+                  <li className="flex items-start gap-2.5"><span className="text-[rgb(var(--gilt-rgb))] text-[10px] mt-[0.65em] shrink-0" aria-hidden="true">◆</span><span>O balanço da montaria em movimento torna mais difícil atacar à distância (–2 em testes de ataque) e conta como condição ruim para lançar magias. Se possuir o poder Ginete, você não sofre nenhuma dessas penalidades.</span>
                   </li>
                 </ul>
 
-                <p className="font-medium mt-6 pt-6 border-t-2 border-amber-900/10">Montarias podem ser compradas ou recebidas por habilidades. No primeiro caso, são sempre parceiros <strong className="text-red-800">iniciantes</strong>. No segundo, seu poder é definido pela habilidade em questão. Note que embora alguns animais sejam facilmente comprados, como cavalos e trobos, outros são raros. Encontrar um grifo à venda é quase impossível!</p>
-              </section>
+                <p>Montarias podem ser compradas ou recebidas por habilidades. No primeiro caso, são sempre parceiros <strong className="text-heading font-semibold">iniciantes</strong>. No segundo, seu poder é definido pela habilidade em questão. Note que embora alguns animais sejam facilmente comprados, como cavalos e trobos, outros são raros. Encontrar um grifo à venda é quase impossível!</p>
+      </>
+    ),
+  },
+  {
+    id: "montaria-especial-dragao",
+    chip: "Dragão",
+    title: "Montaria Especial: Dragão",
+    content: () => (
+      <>
+        <p>Dragões, mesmo os jovens, são criaturas orgulhosas e de personalidade forte. Assim, para se tornar o cavaleiro de um dragão, um personagem precisa primeiro conquistar sua amizade e, sobretudo, seu respeito! Isso significa que um dragão montaria não pode simplesmente ser escolhido como opção de uma habilidade (como o poder Parceiro). Conquistar um dragão deve fazer parte da história e ser a recompensa por ações do personagem durante o jogo. Os detalhes exatos de como isso ocorre dependem de cada campanha, mas, em geral, envolvem encontrar um dragão e conquistar seu respeito por meio de um favor, demonstração de poder ou qualquer ato que mostre ao dragão que você é digno de ser seu cavaleiro.</p>
+                <p>Um dragão jovem conta como dois parceiros para efeitos do limite de parceiros que você pode ter. Isso significa que um personagem de nível 4 ou menor dificilmente poderá ter um dragão jovem como parceiro, a menos que consiga aumentar seu limite de parceiros ou escolha o poder Coração de Dragão.</p>
+      </>
+    ),
+  },
+  {
+    id: "treinando-montarias-selvagens",
+    chip: "Treinando selvagens",
+    title: "Treinando Montarias Selvagens",
+    content: () => (
+      <>
+        <p>As duas formas mais comuns para um personagem obter uma montaria é por meio de uma habilidade, como Companheiro Animal e Montaria Sagrada, ou usando tibares para comprar um cavalo, trobo ou outra das montarias comumente disponíveis nos mercados de Arton. Entretanto, existe outra maneira: treinar uma criatura selvagem.</p>
+                <p>O primeiro passo para treinar uma criatura é domá-la. Para isso, você precisa capturar a criatura (por meio de uma armadilha, magia etc.) ou derrotá-la em combate. Após isso, deve fazer um teste de Adestramento (CD 15 + ND da criatura). Se passar, você doma a criatura e pode começar a treiná-la. Se falhar, a criatura é muito selvagem para ser treinada.</p>
+                <p>Uma vez que a criatura seja domada, é hora de começar seu treinamento. Isso é um teste estendido de Adestramento (CD 15 + ND da criatura), no qual é necessário um total de sucessos igual a 3 + ND da criatura antes de 3 falhas. Cada teste representa um dia de trabalho e você recebe um bônus cumulativo de +1 para cada sucesso consecutivo. Se passar no teste estendido, transforma a criatura em um parceiro montaria iniciante. Se falhar, precisa começar o treinamento do início.</p>
+                <p>Treinar uma criatura selvagem exige tempo e dedicação. O treinador se torna responsável pela criatura e deve cuidar de sua alimentação, saúde e segurança. Além disso, precisa passar tempo suficiente a seu lado para que ela se acostume com sua presença. Por isso, durante o período de treinamento, você sofre uma penalidade de –2 em testes de perícia e sua recuperação de PM por descanso diminui em um nível.</p>
+                <p>A critério do mestre, estas regras também podem ser usadas para treinar outros tipos de parceiros irracionais (como um animal perseguidor ou vigilante).</p>
+      </>
+    ),
+  },
+  {
+    id: "montarias-para-cavaleiros-e-paladinos",
+    chip: "Cavaleiros e paladinos",
+    title: "Montarias para Cavaleiros e Paladinos",
+    content: () => (
+      <>
+        <p>A critério do mestre, quando um personagem recebe uma montaria específica (como o cavalo de guerra concedido por Caminho do Cavaleiro), pode escolher outro tipo de montaria. Se permitir essa opção, o mestre pode limitar os tipos de montarias disponíveis para cada habilidade ou pedir que o personagem cumpra algum requisito adicional para receber a montaria, como viajar até uma região específica ou encontrar um filhote e treiná-lo desde jovem.</p>
+      </>
+    ),
+  },
+  {
+    id: "variante-parceiros-vulneraveis",
+    chip: "Parceiros vulneráveis",
+    title: "Variante: Parceiros Vulneráveis",
+    content: () => (
+      <>
+        <p className="italic border-l-2 border-[rgb(var(--blood-hi-rgb))]/70 pl-4">Com esta variante, parceiros podem se ferir e morrer. Sempre que um personagem sofre dano, deve rolar um dado para cada parceiro. Com um resultado “1”, o parceiro fica ferido. Por si só, isso não tem efeito em jogo. Porém, caso o jogador role um novo 1 para um parceiro que já esteja ferido, esse parceiro morre. O dado rolado depende do poder do parceiro: d4 para iniciantes, d6 para veteranos e d8 para mestres. Esta variante coloca sobre o jogador a decisão de continuar ou não usando um parceiro ferido — o personagem abre mão da ajuda para não arriscar o amigo? Recomendamos esta variante apenas para parceiros circunstanciais, não aqueles recebidos por habilidades de classe.</p>
+      </>
+    ),
+  },
+];
 
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h1 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Montaria Especial: Dragão
-                </h1>
-                <p className="font-medium border-amber-900/10">Dragões, mesmo os jovens, são criaturas orgulhosas e de personalidade forte. Assim, para se tornar o cavaleiro de um dragão, um personagem precisa primeiro conquistar sua amizade e, sobretudo, seu respeito! Isso significa que um dragão montaria não pode simplesmente ser escolhido como opção de uma habilidade (como o poder Parceiro). Conquistar um dragão deve fazer parte da história e ser a recompensa por ações do personagem durante o jogo. Os detalhes exatos de como isso ocorre dependem de cada campanha, mas, em geral, envolvem encontrar um dragão e conquistar seu respeito por meio de um favor, demonstração de poder ou qualquer ato que mostre ao dragão que você é digno de ser seu cavaleiro.</p>
-                <p className="font-medium border-amber-900/10">Um dragão jovem conta como dois parceiros para efeitos do limite de parceiros que você pode ter. Isso significa que um personagem de nível 4 ou menor dificilmente poderá ter um dragão jovem como parceiro, a menos que consiga aumentar seu limite de parceiros ou escolha o poder Coração de Dragão.</p>
-              </section>
+const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h1 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Treinando Montarias Selvagens
-                </h1>
-                <p className="font-medium border-amber-900/10">As duas formas mais comuns para um personagem obter uma montaria é por meio de uma habilidade, como Companheiro Animal e Montaria Sagrada, ou usando tibares para comprar um cavalo, trobo ou outra das montarias comumente disponíveis nos mercados de Arton. Entretanto, existe outra maneira: treinar uma criatura selvagem.</p>
-                <p className="font-medium border-amber-900/10">O primeiro passo para treinar uma criatura é domá-la. Para isso, você precisa capturar a criatura (por meio de uma armadilha, magia etc.) ou derrotá-la em combate. Após isso, deve fazer um teste de Adestramento (CD 15 + ND da criatura). Se passar, você doma a criatura e pode começar a treiná-la. Se falhar, a criatura é muito selvagem para ser treinada.</p>
-                <p className="font-medium border-amber-900/10">Uma vez que a criatura seja domada, é hora de começar seu treinamento. Isso é um teste estendido de Adestramento (CD 15 + ND da criatura), no qual é necessário um total de sucessos igual a 3 + ND da criatura antes de 3 falhas. Cada teste representa um dia de trabalho e você recebe um bônus cumulativo de +1 para cada sucesso consecutivo. Se passar no teste estendido, transforma a criatura em um parceiro montaria iniciante. Se falhar, precisa começar o treinamento do início.</p>
-                <p className="font-medium border-amber-900/10">Treinar uma criatura selvagem exige tempo e dedicação. O treinador se torna responsável pela criatura e deve cuidar de sua alimentação, saúde e segurança. Além disso, precisa passar tempo suficiente a seu lado para que ela se acostume com sua presença. Por isso, durante o período de treinamento, você sofre uma penalidade de –2 em testes de perícia e sua recuperação de PM por descanso diminui em um nível.</p>
-                <p className="font-medium border-amber-900/10">A critério do mestre, estas regras também podem ser usadas para treinar outros tipos de parceiros irracionais (como um animal perseguidor ou vigilante).</p>
-              </section>
+/* ------------------------------------------------------------------ */
+/* Filtros                                                             */
+/* ------------------------------------------------------------------ */
 
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h1 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Montarias para Cavaleiros e Paladinos
-                </h1>
-                <p className="font-medium border-amber-900/10">A critério do mestre, quando um personagem recebe uma montaria específica (como o cavalo de guerra concedido por Caminho do Cavaleiro), pode escolher outro tipo de montaria. Se permitir essa opção, o mestre pode limitar os tipos de montarias disponíveis para cada habilidade ou pedir que o personagem cumpra algum requisito adicional para receber a montaria, como viajar até uma região específica ou encontrar um filhote e treiná-lo desde jovem.</p>
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[0.95rem] transition-colors ${FOCUS} ${
+        active
+          ? "border-[rgb(var(--gilt-rgb))] bg-[rgb(var(--gilt-rgb))]/20 text-amber-950 font-semibold"
+          : "border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-inset-rgb))]/60 text-amber-950/80 hover:border-[rgb(var(--gilt-rgb))]/60 hover:text-amber-950"
+      }`}
+    >
+      {children}
+    </button>
+  );
+}
 
-              </section>
+function FilterRow({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div role="group" aria-label={title} className="md:grid md:grid-cols-[8rem_1fr] md:items-baseline gap-3">
+      <p className="font-display text-sm font-bold text-[rgb(var(--gilt-rgb))] tracking-wide mb-2 md:mb-0" aria-hidden="true">
+        {title}
+      </p>
+      <div className="flex flex-wrap gap-1.5">{children}</div>
+    </div>
+  );
+}
 
-              <section className="border-t-2 border-amber-900/20 pt-8">
-                <h1 className="font-display text-2xl md:text-3xl font-bold text-red-800 mb-4 tracking-wide border-b-2 border-amber-900/10 pb-2">
-                  Variante: Parceiros Vulneráveis
-                </h1>
-                <p className="font-medium italic border-l-4 border-red-800 pl-4 py-2 bg-[rgb(var(--bg-card-rgb))]/50 rounded-r">Com esta variante, parceiros podem se ferir e morrer. Sempre que um personagem sofre dano, deve rolar um dado para cada parceiro. Com um resultado “1”, o parceiro fica ferido. Por si só, isso não tem efeito em jogo. Porém, caso o jogador role um novo 1 para um parceiro que já esteja ferido, esse parceiro morre. O dado rolado depende do poder do parceiro: d4 para iniciantes, d6 para veteranos e d8 para mestres. Esta variante coloca sobre o jogador a decisão de continuar ou não usando um parceiro ferido — o personagem abre mão da ajuda para não arriscar o amigo? Recomendamos esta variante apenas para parceiros circunstanciais, não aqueles recebidos por habilidades de classe.</p>
-              </section>
+/* ------------------------------------------------------------------ */
+/* Carta da montaria                                                   */
+/* ------------------------------------------------------------------ */
 
-            </div>
+function MountCard({ mount, tier }: { mount: Mount; tier: Tier | "todos" }) {
+  const moves = movesOf(mount);
+  const shown = tier === "todos" ? TIERS : TIERS.filter((t) => t.id === tier);
+  return (
+    <article className="rpg-frame card-grain group relative rounded-sm bg-[rgb(var(--bg-card-rgb))] px-4 sm:px-5 pt-4 pb-3">
+      <Corners className="opacity-40 group-hover:opacity-90 transition-opacity" />
+
+      <div className="relative z-[2]">
+        <header className="mb-2">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-heading tracking-wide leading-snug flex items-start gap-2">
+              <HorseshoeGlyph className="text-[rgb(var(--gilt-rgb))] w-4 h-4 shrink-0 mt-1" />
+              {mount.name.trim()}
+            </h3>
+            <span className="shrink-0 mt-0.5 inline-flex items-center gap-1.5 rounded-sm border border-[rgb(var(--gilt-rgb))]/40 bg-[rgb(var(--bg-inset-rgb))]/70 px-2 py-0.5 font-display text-xs font-bold text-[rgb(var(--gilt-rgb))] whitespace-nowrap">
+              <GemGlyph size={8} />
+              {mount.size.trim()}
+            </span>
           </div>
-        </div>
-
-        {/* Barra de Busca - ESTILO CAIXA PADRÃO */}
-        <div className="mb-12 p-6 rounded-xl bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/30 shadow-[inset_0_2px_10px_rgba(0,0,0,0.05)]">
-          <label className="font-display block text-sm font-bold text-amber-950/70 mb-3 uppercase tracking-widest">
-              Buscar Montaria
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Buscar por nome ou descrição da montaria..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-5 py-3 pr-12 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-amber-950/85 placeholder-amber-900/40 focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm"
-            />
-            {searchTerm ? (
-              <button
-                onClick={() => setSearchTerm("")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-red-800 font-bold hover:scale-110 transition-transform text-lg"
-                title="Limpar busca"
-              >
-                ✕
-              </button>
-            ) : (
-              <SearchGlyph className="absolute right-4 top-1/2 -translate-y-1/2 text-amber-900/40 pointer-events-none" />
-            )}
-          </div>
-          {searchTerm && (
-            <p className="text-xs font-medium text-amber-950/70 mt-3 italic tracking-wide">
-              Exibindo {filteredmounts.length} resultado(s) para "{searchTerm}".
+          {moves.length > 0 && (
+            <p className="mt-1.5 flex flex-wrap gap-1.5">
+              {moves.map((mv) => (
+                <span key={mv} className="inline-flex items-center gap-1 rounded-sm border border-[rgb(var(--accent-rgb))]/40 px-1.5 py-0.5 font-display text-[11px] font-bold tracking-wide text-[rgb(var(--accent-rgb))]">
+                  <MoveGlyph move={mv} />
+                  {mv}
+                </span>
+              ))}
             </p>
           )}
-        </div>
+        </header>
 
-        {/* Grid de Montarias */}
-        <div className="mb-16">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-amber-950 mb-6 border-b-2 border-amber-900/10 pb-2 tracking-wide flex items-center gap-3">
-                <span className="text-red-800 text-3xl">❖</span> {filteredmounts.length} Montarias Encontradas
-            </h2>
+        <RichText text={mount.description} className="italic text-amber-950/75 text-[1rem] leading-[1.6]" />
 
-            {filteredmounts.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-                {filteredmounts.map((mount) => (
-                    <PartnerCard key={mount.id} mount={mount} />
-                ))}
-                </div>
-            ) : (
-                <div className="text-center py-20 border-2 border-dashed border-amber-900/30 rounded-xl bg-[rgb(var(--bg-card-rgb))]/50 flex flex-col items-center justify-center mt-8 gap-3">
-                  <PageGlyph className="text-amber-950/40" />
-                  <p className="font-display text-amber-950/70 text-lg italic tracking-wide">
-                    Nenhuma montaria encontrada com o termo de busca aplicado.
-                  </p>
-                </div>
-            )}
-        </div>
+        {/* Escada de patamares: iniciante → veterano → mestre */}
+        <ol className="relative mt-4 space-y-3">
+          {shown.length > 1 && <span className="absolute left-[13px] top-4 bottom-4 w-px bg-[rgb(var(--gilt-rgb))]/30" aria-hidden="true" />}
+          {shown.map((t) => (
+            <li key={t.id} className="relative flex items-start gap-3">
+              <TierSeal pips={t.pips} />
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-[11px] font-bold uppercase tracking-widest text-heading leading-7">{t.label}</p>
+                <RichText text={mount.benefits[t.id]} className="text-amber-950/90 text-[1.0625rem] leading-[1.6]" />
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        {mount.extra && (
+          <div className="mt-4 rounded-sm border border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-inset-rgb))]/60 px-3 py-2.5 shadow-[inset_3px_0_0_rgb(var(--gilt-rgb))]">
+            <RichText text={String(mount.extra)} className="text-amber-950/85 text-[1rem] leading-[1.6]" />
+          </div>
+        )}
+
+        <footer className="mt-3 pt-2 border-t border-[rgb(var(--gilt-rgb))]/15">
+          <span className="font-display text-[11px] font-bold uppercase tracking-widest text-amber-950/50">{mount.origin}</span>
+        </footer>
       </div>
+    </article>
+  );
+}
 
-      {/* Footer */}
-      <footer className="relative z-10 mt-20 p-8 border-t-4 border-double border-amber-900/40 bg-[rgb(var(--void-rgb))] text-center shadow-[0_-4px_20px_rgba(0,0,0,0.15)] flex flex-col items-center justify-center">
-        <span className="text-red-900/40 text-2xl mb-3">❖</span>
-        <p className="font-display mb-2 text-white/60 text-sm md:text-base tracking-widest uppercase font-bold">
-          Compêndio Tormenta RPG © 2025 • Feito por um fã para fãs
-        </p>
-        <p className="text-white/40 text-xs md:text-sm tracking-wide">
-          Tormenta 20 pertence a Jambo Editora. Todos os direitos são reservados a editora.
-        </p>
-      </footer>
+/* Quantas colunas cabem: 1 no celular, 2 no tablet/desktop, 3 em telas largas */
+function useColumnCount() {
+  const [count, setCount] = useState(1);
+  useEffect(() => {
+    const md = window.matchMedia("(min-width: 768px)");
+    const xl = window.matchMedia("(min-width: 1280px)");
+    const update = () => setCount(xl.matches ? 3 : md.matches ? 2 : 1);
+    update();
+    md.addEventListener("change", update);
+    xl.addEventListener("change", update);
+    return () => {
+      md.removeEventListener("change", update);
+      xl.removeEventListener("change", update);
+    };
+  }, []);
+  return count;
+}
+
+/* Mosaico que mantém a ordem alfabética da esquerda para a direita */
+function Masonry<T>({ items, render }: { items: T[]; render: (item: T) => React.ReactNode }) {
+  const count = useColumnCount();
+  const columns: T[][] = Array.from({ length: count }, () => []);
+  items.forEach((item, i) => columns[i % count].push(item));
+  return (
+    <div className="flex items-start gap-5 mb-16">
+      {columns.map((col, c) => (
+        <div key={c} className="flex-1 min-w-0 space-y-5">
+          {col.map(render)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Página                                                              */
+/* ------------------------------------------------------------------ */
+
+export default function MontariasPage() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [originFilter, setOriginFilter] = useState("todos");
+  const [sizes, setSizes] = useState<string[]>([]);
+  const [moves, setMoves] = useState<Move[]>([]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const rules = useRulesModal(CHAPTER_IDS);
+
+  const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+  const activeFilterCount = sizes.length + moves.length;
+
+  const filtered = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return mounts
+      .filter(
+        (m) =>
+          (!term ||
+            m.name.toLowerCase().includes(term) ||
+            m.description.toLowerCase().includes(term) ||
+            m.benefits.iniciante.toLowerCase().includes(term) ||
+            m.benefits.veterano.toLowerCase().includes(term) ||
+            m.benefits.mestre.toLowerCase().includes(term) ||
+            m.origin.toLowerCase().includes(term)) &&
+          (originFilter === "todos" || getOriginGroup(m.origin) === originFilter) &&
+          (sizes.length === 0 || sizes.includes(m.size.trim())) &&
+          (moves.length === 0 || moves.every((mv) => movesOf(m).includes(mv)))
+      )
+      .sort((a, b) => a.name.trim().localeCompare(b.name.trim(), "pt-BR"));
+  }, [searchTerm, originFilter, sizes, moves]);
+
+  /* Verbete aberto: /montarias?montaria=cavalo abre direto */
+  const entry = useEntryModal("montaria", mounts, filtered);
+
+  return (
+    <div className="min-h-screen bg-[rgb(var(--bg-rgb))] text-amber-950 font-serif selection:bg-amber-800 selection:text-amber-50 relative overflow-x-clip bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[rgb(var(--bg-rgb))] to-[rgb(var(--bg-edge-rgb))]">
+
+      <div className="fixed inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(var(--bg-rgb),0.15)_100%)]" />
+
+      <SiteHeader current="Montarias" themeToggle={<ThemeToggle />} />
+
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <PageTitle>Montarias</PageTitle>
+
+        <CatalogToolbar
+          searchId="busca-montarias"
+          searchLabel="Buscar montaria"
+          placeholder="Buscar por nome, descrição ou benefício..."
+          searchTerm={searchTerm}
+          onSearch={setSearchTerm}
+          origins={ORIGINS}
+          originFilter={originFilter}
+          onOrigin={setOriginFilter}
+          onOpenRules={rules.openRules}
+        />
+
+        {/* Tamanho e deslocamento: abertos no computador, recolhidos no celular */}
+        <div className="mb-8 rounded-sm border border-[rgb(var(--gilt-rgb))]/25 bg-[rgb(var(--bg-card-rgb))]/50">
+          <button
+            type="button"
+            aria-expanded={filtersOpen}
+            aria-controls="filtros-montarias"
+            onClick={() => setFiltersOpen((o) => !o)}
+            className={`md:hidden w-full flex items-center justify-between gap-3 px-4 py-3 font-display text-sm font-bold tracking-wide ${FOCUS}`}
+          >
+            <span className="flex items-center gap-2">
+              <FilterGlyph className="text-[rgb(var(--gilt-rgb))]" />
+              Filtros
+              {activeFilterCount > 0 && <span className="rpg-seal !w-6 !h-6 text-xs">{activeFilterCount}</span>}
+            </span>
+            <span className={`text-xs transition-transform ${filtersOpen ? "rotate-180" : ""}`} aria-hidden="true">▼</span>
+          </button>
+          <div id="filtros-montarias" className={`${filtersOpen ? "block" : "hidden"} md:block px-4 pb-4 md:p-5 space-y-3 border-t md:border-t-0 border-[rgb(var(--gilt-rgb))]/20 pt-4`}>
+            <FilterRow title="Tamanho">
+              {SIZES.map((s) => (
+                <Chip key={s} active={sizes.includes(s)} onClick={() => setSizes((p) => toggle(p, s))}>
+                  {s}
+                </Chip>
+              ))}
+            </FilterRow>
+            <FilterRow title="Deslocamento">
+              {MOVE_FILTERS.map((mv) => (
+                <Chip key={mv} active={moves.includes(mv)} onClick={() => setMoves((p) => toggle(p, mv))}>
+                  <MoveGlyph move={mv} className="text-[rgb(var(--accent-rgb))]" />
+                  {mv}
+                </Chip>
+              ))}
+            </FilterRow>
+            {activeFilterCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSizes([]);
+                  setMoves([]);
+                }}
+                className={`font-display text-sm font-bold text-amber-950/70 hover:text-amber-950 underline decoration-dotted underline-offset-4 ${FOCUS}`}
+              >
+                Limpar filtros
+              </button>
+            )}
+          </div>
+        </div>
+
+        <ResultsHeading>
+          {filtered.length} {filtered.length === 1 ? "Montaria Encontrada" : "Montarias Encontradas"}
+        </ResultsHeading>
+
+        {filtered.length === 0 ? (
+          <EmptyResults>Nenhuma montaria encontrada com os filtros aplicados.</EmptyResults>
+        ) : (
+          <Masonry items={filtered} render={(m: Mount) => (
+              <div key={m.id} {...entryTrigger(() => entry.open(m), `Abrir ${m.name}`)} className={`cursor-pointer rounded-sm transition-transform hover:-translate-y-0.5 ${FOCUS}`}>
+                <MountCard mount={m} tier="todos" />
+              </div>
+            )} />
+        )}
+      </main>
+
+      {/* ================= Verbete expandido (link próprio) ================= */}
+      {entry.selected && (
+        <EntryModal id="montaria-titulo" entry={entry} origin={entry.selected.origin}>
+          <div className={`${ENTRY_IN_MODAL} [&_h3]:hidden [&>article>span]:hidden`}>
+            <MountCard mount={entry.selected} tier="todos" />
+          </div>
+        </EntryModal>
+      )}
+
+      {/* ================= Modal: Regras ================= */}
+      {rules.open && (
+        <RulesModal
+          title="Regras de Montarias"
+          chapters={CHAPTERS}
+          initialChapter={rules.initialChapter}
+          onChapter={rules.onChapter}
+          onClose={rules.closeRules}
+        />
+      )}
+
+      <SiteFooter />
     </div>
   );
 }
