@@ -5,7 +5,7 @@
 // limite gratuito do mês acabar, as páginas seguem funcionando só no navegador.
 //
 // Banco: Upstash Redis (Vercel → Storage → Marketplace → Upstash). A integração
-// cria as variáveis KV_REST_API_URL e KV_REST_API_TOKEN (ou UPSTASH_REDIS_REST_*).
+// cria as variáveis *_REST_API_URL e *_REST_API_TOKEN (com qualquer prefixo).
 // Para criar contas, defina também CONTA_ADMIN (uma senha só sua) na Vercel.
 //
 // Chaves no banco:
@@ -19,9 +19,25 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-const ADMIN = process.env.CONTA_ADMIN || "";
+// Acha as credenciais do Upstash com qualquer prefixo que a integração da Vercel tenha usado
+// (KV_REST_API_URL, STORAGE_KV_REST_API_URL, UPSTASH_REDIS_REST_URL…). Nunca usa o token só de leitura.
+const envAcha = (fins: string[]) => {
+  const chaves = Object.keys(process.env).filter((k) => !/READ_ONLY/i.test(k));
+  for (const fim of fins) {
+    const exata = chaves.find((k) => k === fim);
+    if (exata && process.env[exata]) return process.env[exata] as string;
+  }
+  for (const fim of fins) {
+    const k = chaves.find((c) => c.endsWith("_" + fim) && process.env[c]);
+    if (k) return process.env[k] as string;
+  }
+  return "";
+};
+const URL_ = envAcha(["KV_REST_API_URL", "UPSTASH_REDIS_REST_URL", "REDIS_REST_URL"]).replace(/\/+$/, "");
+const TOKEN = envAcha(["KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN", "REDIS_REST_TOKEN"]);
+// só os NOMES das variáveis parecidas com banco (nunca os valores), para ajudar a diagnosticar
+const envNomes = () => Object.keys(process.env).filter((k) => /KV|REDIS|UPSTASH|STORAGE/i.test(k)).sort().join(", ") || "nenhuma";
+const ADMIN = (process.env.CONTA_ADMIN || "").trim(); // ignora espaço/Enter colado sem querer
 
 const APPS = ["fichas", "mesa"] as const;
 type App = (typeof APPS)[number];
@@ -37,7 +53,7 @@ type Res = { result?: unknown; error?: string };
 class LimiteError extends Error {}
 
 async function redis(cmds: Cmd[]): Promise<unknown[]> {
-  if (!URL_ || !TOKEN) throw new Error("banco não configurado");
+  if (!URL_ || !TOKEN) throw new Error(`banco não configurado (variáveis de banco encontradas neste deploy: ${envNomes()}). Ligue o Upstash a este projeto no ambiente Production e faça um Redeploy`);
   if (!cmds.length) return [];
   const r = await fetch(`${URL_}/pipeline`, {
     method: "POST",
@@ -94,7 +110,8 @@ export async function POST(req: Request) {
   try {
     // ── Administração (só com a senha CONTA_ADMIN) ──────────────────────────
     if (acao.startsWith("admin-")) {
-      if (!ADMIN || req.headers.get("x-admin") !== ADMIN) return erro("senha de administrador incorreta", 401);
+      if (!ADMIN) return erro("CONTA_ADMIN não está configurada neste deploy: crie a variável na Vercel e faça um Redeploy", 500);
+      if ((req.headers.get("x-admin") || "").trim() !== ADMIN) return erro("senha de administrador incorreta", 401);
 
       if (acao === "admin-criar") {
         const nome = String(body.nome || "").trim().slice(0, 80) || "Sem nome";

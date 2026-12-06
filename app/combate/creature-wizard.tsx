@@ -1,5 +1,6 @@
 "use client";
 
+import { Skull } from "lucide-react";
 import { useState } from "react";
 import { Threat } from "@/types/threat";
 import {
@@ -221,10 +222,10 @@ function AttackGroup({ tipo, titulo, ataques, params, onChange, fc, lc }: {
   const add = () => onChange([...ataques, newAttack(tipo, "")]);
 
   return (
-    <div className="bg-[rgb(var(--bg-card-rgb))]/60 border-2 border-amber-900/20 rounded-xl p-4 space-y-3">
+    <div className="bg-[rgb(var(--bg-card-rgb))]/60 border border-[rgb(var(--gilt-rgb))]/30 rounded p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-red-800">{titulo}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-heading">{titulo}</p>
           {hits > 0 && (
             <p className="text-[11px] text-amber-950/55 mt-0.5">
               {hits} golpe{hits > 1 ? "s" : ""} · dano médio por golpe ≈ {Math.round(params.danoMedio / hits)} (total {params.danoMedio})
@@ -232,7 +233,7 @@ function AttackGroup({ tipo, titulo, ataques, params, onChange, fc, lc }: {
           )}
         </div>
         <button onClick={add}
-          className="px-3 py-1.5 rounded-lg border-2 border-dashed border-amber-900/30 text-[11px] font-bold uppercase tracking-widest text-amber-950/60 hover:border-red-800/40 hover:text-red-800 transition-all">
+          className="px-3 py-1.5 rounded-lg border border-dashed border-[rgb(var(--gilt-rgb))]/40 text-[11px] font-bold uppercase tracking-widest text-amber-950/60 hover:border-[rgb(var(--accent-rgb))]/50 hover:text-heading transition-all">
           + Ataque
         </button>
       </div>
@@ -242,7 +243,7 @@ function AttackGroup({ tipo, titulo, ataques, params, onChange, fc, lc }: {
       )}
 
       {group.map((a, k) => (
-        <div key={a.id} className="bg-[rgb(var(--bg-rgb))] border border-amber-900/15 rounded-lg p-3 space-y-3">
+        <div key={a.id} className="bg-[rgb(var(--bg-rgb))] border border-[rgb(var(--gilt-rgb))]/25 rounded-lg p-3 space-y-3">
           <div className="grid grid-cols-[1fr_auto_auto] gap-2 items-end">
             <div>
               <label className={lc}>Nome</label>
@@ -256,7 +257,7 @@ function AttackGroup({ tipo, titulo, ataques, params, onChange, fc, lc }: {
               </select>
             </div>
             <button onClick={() => remove(a.id)} title="Remover ataque"
-              className="h-[38px] w-9 flex items-center justify-center rounded-lg border-2 border-amber-900/20 text-amber-950/50 hover:text-red-800 hover:border-red-800/40 transition-all text-sm">✕</button>
+              className="h-[38px] w-9 flex items-center justify-center rounded-lg border border-[rgb(var(--gilt-rgb))]/30 text-amber-950/50 hover:text-heading hover:border-[rgb(var(--accent-rgb))]/50 transition-all text-sm">✕</button>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -410,21 +411,21 @@ export default function CreatureWizard({
     };
   };
 
-  const fc = "w-full bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg px-3 py-2 text-amber-950 font-serif text-sm focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 transition-all shadow-sm";
+  const fc = "w-full bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded-lg px-3 py-2 text-amber-950 font-serif text-sm focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 transition-all shadow-sm";
   const lc = "text-[10px] uppercase tracking-widest text-amber-950/60 font-bold mb-1 block";
-  const helpText = "text-xs text-amber-950/55 italic leading-relaxed mt-2 border-l-2 border-red-800/30 pl-3";
+  const helpText = "text-xs text-amber-950/55 italic leading-relaxed mt-2 border-l-2 border-[rgb(var(--accent-rgb))]/40 pl-3";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgb(var(--void-rgb))]/70 backdrop-blur-sm">
-      <div className="bg-[rgb(var(--bg-rgb))] border-2 border-amber-900/40 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col font-serif">
+      <div className="bg-[rgb(var(--bg-rgb))] border border-[rgb(var(--gilt-rgb))]/50 rounded-sm shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col font-serif">
 
         {/* Header */}
-        <div className="p-6 border-b-2 border-amber-900/20 bg-[rgb(var(--bg-card-rgb))] rounded-t-2xl">
+        <div className="p-6 border-b border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] rounded-t-2xl">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-2xl font-bold text-red-800 tracking-wide flex items-center gap-2">
-              <span>☠</span> {mode === "create" ? "Criar Nova Ameaça" : "Ajustar Ameaça Existente"}
+            <h2 className="font-display text-2xl font-bold text-heading tracking-wide flex items-center gap-2">
+              <Skull size={20} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" /> {mode === "create" ? "Criar Nova Ameaça" : "Ajustar Ameaça Existente"}
             </h2>
-            <button onClick={onCancel} className="text-amber-950/40 hover:text-red-800 text-2xl leading-none transition-colors">✕</button>
+            <button onClick={onCancel} className="text-amber-950/40 hover:text-heading text-2xl leading-none transition-colors">✕</button>
           </div>
           {/* Progress steps */}
           <div className="flex items-center gap-1">
@@ -432,12 +433,12 @@ export default function CreatureWizard({
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <button
                   onClick={() => setStep(i as WizardStep)}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all ${
+                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black border transition-all ${
                     i === step
-                      ? "bg-red-800 border-red-900 text-white"
+                      ? "bg-[rgb(var(--accent-rgb))] border-[rgb(var(--accent-rgb))] text-white"
                       : i < step
                       ? "bg-emerald-700/20 border-emerald-700/50 text-emerald-500"
-                      : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/20 text-amber-950/40"
+                      : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/30 text-amber-950/40"
                   }`}
                 >
                   {i < step ? "✓" : i}
@@ -445,7 +446,7 @@ export default function CreatureWizard({
               </div>
             ))}
           </div>
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-red-800 mt-2">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-heading mt-2">
             Passo {step}: {STEP_LABELS[step]}
           </p>
         </div>
@@ -482,7 +483,7 @@ export default function CreatureWizard({
                 </p>
               </div>
               {mode === "adjust" && baseThreat && (
-                <div className="bg-amber-800/10 border border-amber-800/20 rounded-xl p-3 text-xs text-amber-950/70">
+                <div className="bg-amber-800/10 border border-amber-800/20 rounded p-3 text-xs text-amber-950/70">
                   <strong>Criatura base:</strong> {baseThreat.name} (ND {baseThreat.nd}, {baseThreat.tipo})
                 </div>
               )}
@@ -497,8 +498,8 @@ export default function CreatureWizard({
                 <div className="flex flex-wrap gap-2">
                   {TYPES.map((t) => (
                     <button key={t} onClick={() => update({ tipo: t })}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition-all ${
-                        state.tipo === t ? "bg-red-800/15 border-red-800/40 text-red-900" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/20 text-amber-950/70 hover:border-amber-700/40"
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                        state.tipo === t ? "bg-[rgb(var(--accent-rgb))]/15 border-[rgb(var(--accent-rgb))]/50 text-heading" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/30 text-amber-950/70 hover:border-[rgb(var(--gilt-rgb))]/50"
                       }`}>{t}</button>
                   ))}
                 </div>
@@ -509,8 +510,8 @@ export default function CreatureWizard({
                 <div className="flex flex-wrap gap-2">
                   {SIZES.map((s) => (
                     <button key={s} onClick={() => update({ tamanho: s })}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition-all ${
-                        state.tamanho === s ? "bg-red-800/15 border-red-800/40 text-red-900" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/20 text-amber-950/70 hover:border-amber-700/40"
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                        state.tamanho === s ? "bg-[rgb(var(--accent-rgb))]/15 border-[rgb(var(--accent-rgb))]/50 text-heading" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/30 text-amber-950/70 hover:border-[rgb(var(--gilt-rgb))]/50"
                       }`}>{s}</button>
                   ))}
                 </div>
@@ -522,10 +523,10 @@ export default function CreatureWizard({
                   {CREATURE_FUNCTIONS.map((f) => (
                     <button key={f.id}
                       onClick={() => update({ functionId: f.id, combatRole: f.suggestedRole })}
-                      className={`text-left p-3 rounded-xl border-2 transition-all ${
-                        state.functionId === f.id ? "bg-red-800/10 border-red-800/40" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/15 hover:border-amber-700/40"
+                      className={`text-left p-3 rounded border transition-all ${
+                        state.functionId === f.id ? "bg-[rgb(var(--accent-rgb))]/10 border-[rgb(var(--accent-rgb))]/50" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/25 hover:border-[rgb(var(--gilt-rgb))]/50"
                       }`}>
-                      <p className="font-bold text-sm text-red-800">{f.label}</p>
+                      <p className="font-bold text-sm text-heading">{f.label}</p>
                       <p className="text-[11px] text-amber-950/60 leading-snug mt-0.5">{f.description}</p>
                     </button>
                   ))}
@@ -537,10 +538,10 @@ export default function CreatureWizard({
                 <div className="grid sm:grid-cols-3 gap-2">
                   {(Object.keys(ROLE_DESCRIPTIONS) as CombatRole[]).map((r) => (
                     <button key={r} onClick={() => update({ combatRole: r })}
-                      className={`text-left p-3 rounded-xl border-2 transition-all ${
-                        state.combatRole === r ? "bg-red-800/10 border-red-800/40" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/15 hover:border-amber-700/40"
+                      className={`text-left p-3 rounded border transition-all ${
+                        state.combatRole === r ? "bg-[rgb(var(--accent-rgb))]/10 border-[rgb(var(--accent-rgb))]/50" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/25 hover:border-[rgb(var(--gilt-rgb))]/50"
                       }`}>
-                      <p className="font-bold text-sm text-red-800">{ROLE_DESCRIPTIONS[r].label}</p>
+                      <p className="font-bold text-sm text-heading">{ROLE_DESCRIPTIONS[r].label}</p>
                       <p className="text-[11px] text-amber-950/60 leading-snug mt-0.5">{ROLE_DESCRIPTIONS[r].description}</p>
                     </button>
                   ))}
@@ -601,24 +602,24 @@ export default function CreatureWizard({
                 <div className="flex flex-wrap gap-1.5">
                   {ALL_ND_OPTIONS.map((nd) => (
                     <button key={nd} onClick={() => update({ nd })}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border-2 transition-all ${
-                        state.nd === nd ? "bg-red-800 border-red-900 text-white" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/20 text-amber-950/70 hover:border-amber-700/40"
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                        state.nd === nd ? "bg-[rgb(var(--accent-rgb))] border-[rgb(var(--accent-rgb))] text-white" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/30 text-amber-950/70 hover:border-[rgb(var(--gilt-rgb))]/50"
                       }`}>{nd}</button>
                   ))}
                 </div>
               </div>
               {params && (
-                <div className="bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/20 rounded-xl p-4">
-                  <p className="text-xs font-bold uppercase tracking-widest text-red-800 mb-2">
+                <div className="bg-[rgb(var(--bg-card-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded p-4">
+                  <p className="text-xs font-bold uppercase tracking-widest text-heading mb-2">
                     Patamar: {params.patamar} · Papel: {ROLE_DESCRIPTIONS[role].label}
                   </p>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Ataque</p><p className="font-black text-red-800">+{params.valorAtaque}</p></div>
-                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Dano Médio</p><p className="font-black text-red-800">{params.danoMedio}</p></div>
-                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Defesa</p><p className="font-black text-red-800">{params.defesa}</p></div>
-                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">PV</p><p className="font-black text-red-800">{params.pv}</p></div>
-                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">CD Efeito</p><p className="font-black text-red-800">{params.cdEfeitoPadrao}</p></div>
-                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Resist.</p><p className="font-black text-red-800 text-xs">{params.resistenciaForte}/{params.resistenciaMedia}/{params.resistenciaFraca}</p></div>
+                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Ataque</p><p className="font-black text-heading">+{params.valorAtaque}</p></div>
+                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Dano Médio</p><p className="font-black text-heading">{params.danoMedio}</p></div>
+                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Defesa</p><p className="font-black text-heading">{params.defesa}</p></div>
+                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">PV</p><p className="font-black text-heading">{params.pv}</p></div>
+                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">CD Efeito</p><p className="font-black text-heading">{params.cdEfeitoPadrao}</p></div>
+                    <div className="bg-[rgb(var(--bg-inset-rgb))] rounded-lg p-2"><p className="text-[9px] text-amber-950/50 uppercase">Resist.</p><p className="font-black text-heading text-xs">{params.resistenciaForte}/{params.resistenciaMedia}/{params.resistenciaFraca}</p></div>
                   </div>
                 </div>
               )}
@@ -637,8 +638,8 @@ export default function CreatureWizard({
                 <label className={lc}>Distribuição de Resistências</label>
                 <div className="grid sm:grid-cols-3 gap-3">
                   {(["fort", "ref", "von"] as const).map((attr) => (
-                    <div key={attr} className="bg-[rgb(var(--bg-card-rgb))] rounded-xl p-3 border border-amber-900/15">
-                      <p className="text-xs font-bold text-red-800 uppercase mb-2">{attr === "fort" ? "Fortitude" : attr === "ref" ? "Reflexos" : "Vontade"}</p>
+                    <div key={attr} className="bg-[rgb(var(--bg-card-rgb))] rounded p-3 border border-[rgb(var(--gilt-rgb))]/25">
+                      <p className="text-xs font-bold text-heading uppercase mb-2">{attr === "fort" ? "Fortitude" : attr === "ref" ? "Reflexos" : "Vontade"}</p>
                       <div className="space-y-1.5">
                         {(["resistenciaPrincipal", "resistenciaMediana", "resistenciaFraca"] as const).map((field) => {
                           const labels = { resistenciaPrincipal: `Forte (${params.resistenciaForte})`, resistenciaMediana: `Média (${params.resistenciaMedia})`, resistenciaFraca: `Fraca (${params.resistenciaFraca})` };
@@ -655,7 +656,7 @@ export default function CreatureWizard({
                                 } as Partial<WizardState>);
                               }}
                               className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
-                                isSelected ? "bg-red-800/20 border-red-800/40 text-red-900" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/15 text-amber-950/60 hover:border-amber-700/40"
+                                isSelected ? "bg-[rgb(var(--accent-rgb))]/20 border-[rgb(var(--accent-rgb))]/50 text-heading" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/25 text-amber-950/60 hover:border-[rgb(var(--gilt-rgb))]/50"
                               }`}>
                               {labels[field]}
                             </button>
@@ -677,7 +678,7 @@ export default function CreatureWizard({
                   <input type="range" min={-2} max={2} step={1} value={state.ajusteDefesa}
                     onChange={(e) => update({ ajusteDefesa: Number(e.target.value) })}
                     className="flex-1" />
-                  <span className="font-black text-red-800 text-lg w-16 text-center">
+                  <span className="font-black text-heading text-lg w-16 text-center">
                     {params.defesa + state.ajusteDefesa}
                   </span>
                 </div>
@@ -705,16 +706,16 @@ export default function CreatureWizard({
               {(() => {
                 const textos = buildAttackTexts(state.ataques, params.valorAtaque, params.danoMedio);
                 return (
-                  <div className="bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/20 rounded-xl p-4 space-y-2">
-                    <p className="text-xs font-bold uppercase tracking-widest text-red-800">Resultado na ficha</p>
+                  <div className="bg-[rgb(var(--bg-card-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded p-4 space-y-2">
+                    <p className="text-xs font-bold uppercase tracking-widest text-heading">Resultado na ficha</p>
                     {!textos.corpoacorpo && !textos.distancia && (
                       <p className="text-sm text-amber-950/55 italic">Nenhum ataque definido.</p>
                     )}
                     {textos.corpoacorpo && (
-                      <p className="text-sm text-amber-950/85"><span className="font-bold text-red-800">Corpo a corpo: </span>{textos.corpoacorpo}</p>
+                      <p className="text-sm text-amber-950/85"><span className="font-bold text-heading">Corpo a corpo: </span>{textos.corpoacorpo}</p>
                     )}
                     {textos.distancia && (
-                      <p className="text-sm text-amber-950/85"><span className="font-bold text-red-800">À distância: </span>{textos.distancia}</p>
+                      <p className="text-sm text-amber-950/85"><span className="font-bold text-heading">À distância: </span>{textos.distancia}</p>
                     )}
                   </div>
                 );
@@ -728,8 +729,8 @@ export default function CreatureWizard({
               {(() => {
                 const est = estimateHabilityCount(role, params.patamar);
                 return (
-                  <div className="bg-[rgb(var(--bg-card-rgb))] border-2 border-amber-900/20 rounded-xl p-4">
-                    <p className="text-xs font-bold uppercase tracking-widest text-red-800 mb-1">Quantidade recomendada</p>
+                  <div className="bg-[rgb(var(--bg-card-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded p-4">
+                    <p className="text-xs font-bold uppercase tracking-widest text-heading mb-1">Quantidade recomendada</p>
                     <p className="text-sm text-amber-950/80">
                       Entre <strong>{est.min}</strong> e <strong>{est.max}</strong> habilidades para um {ROLE_DESCRIPTIONS[role].label.toLowerCase()} de patamar {params.patamar}.
                     </p>
@@ -789,8 +790,8 @@ export default function CreatureWizard({
                 <div className="flex gap-2">
                   {["Nenhum", "Metade", "Padrão", "Dobro"].map((t) => (
                     <button key={t} onClick={() => update({ tesouro: t })}
-                      className={`flex-1 px-3 py-2 rounded-lg text-xs font-bold border-2 transition-all ${
-                        state.tesouro === t ? "bg-red-800/15 border-red-800/40 text-red-900" : "bg-[rgb(var(--bg-inset-rgb))] border-amber-900/20 text-amber-950/70"
+                      className={`flex-1 px-3 py-2 rounded-lg text-xs font-bold border transition-all ${
+                        state.tesouro === t ? "bg-[rgb(var(--accent-rgb))]/15 border-[rgb(var(--accent-rgb))]/50 text-heading" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--gilt-rgb))]/30 text-amber-950/70"
                       }`}>{t}</button>
                   ))}
                 </div>
@@ -801,20 +802,20 @@ export default function CreatureWizard({
               </div>
 
               {/* Resumo final */}
-              <div className="bg-[rgb(var(--void-rgb))] text-white rounded-xl p-5 mt-2">
-                <p className="text-xs uppercase tracking-widest text-red-400 font-bold mb-3">Resumo da Ficha</p>
+              <div className="bg-[rgb(var(--bg-inset-rgb))] text-amber-950 rounded p-5 mt-2">
+                <p className="text-xs uppercase tracking-widest text-heading font-bold mb-3">Resumo da Ficha</p>
                 {(() => {
                   const t = buildFinalThreat();
                   return (
                     <div className="space-y-1 text-sm">
-                      <p className="font-bold text-base">{t.name} <span className="text-white/50 text-xs">ND {t.nd}</span></p>
-                      <p className="text-white/70 text-xs">{t.tipo} · {t.tamanho} · {t.papel}</p>
-                      <p className="text-white/85">DEF {t.defesa} · Fort +{t.fort} · Ref +{t.ref} · Von +{t.von} · PV {t.pv}</p>
-                      <p className="text-white/85">Iniciativa {t.iniciativa >= 0 ? "+" : ""}{t.iniciativa}</p>
-                      <p className="text-white/85">Desl. {t.deslocamento}</p>
-                      {t.ataqueCorpoACorpo && <p className="text-white/85">CaC: {t.ataqueCorpoACorpo}</p>}
-                      {t.ataqueDistancia && <p className="text-white/85">Dist: {t.ataqueDistancia}</p>}
-                      <p className="text-white/60 text-xs">{t.habilidades.length} habilidade(s)</p>
+                      <p className="font-bold text-base">{t.name} <span className="text-amber-950/70 text-xs">ND {t.nd}</span></p>
+                      <p className="text-amber-950/90 text-xs">{t.tipo} · {t.tamanho} · {t.papel}</p>
+                      <p className="text-amber-950/105">DEF {t.defesa} · Fort +{t.fort} · Ref +{t.ref} · Von +{t.von} · PV {t.pv}</p>
+                      <p className="text-amber-950/105">Iniciativa {t.iniciativa >= 0 ? "+" : ""}{t.iniciativa}</p>
+                      <p className="text-amber-950/105">Desl. {t.deslocamento}</p>
+                      {t.ataqueCorpoACorpo && <p className="text-amber-950/105">CaC: {t.ataqueCorpoACorpo}</p>}
+                      {t.ataqueDistancia && <p className="text-amber-950/105">Dist: {t.ataqueDistancia}</p>}
+                      <p className="text-amber-950/80 text-xs">{t.habilidades.length} habilidade(s)</p>
                     </div>
                   );
                 })()}
@@ -824,13 +825,13 @@ export default function CreatureWizard({
         </div>
 
         {/* Footer */}
-        <div className="p-5 border-t-2 border-amber-900/20 bg-[rgb(var(--bg-card-rgb))] rounded-b-2xl flex items-center justify-between gap-3">
-          <button onClick={onCancel} className="px-5 py-2.5 rounded-xl border-2 border-amber-900/20 text-amber-950/60 font-bold text-xs uppercase tracking-widest hover:border-red-800/40 hover:text-red-800 transition-all">
+        <div className="p-5 border-t border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] rounded-b-2xl flex items-center justify-between gap-3">
+          <button onClick={onCancel} className="px-5 py-2.5 rounded border border-[rgb(var(--gilt-rgb))]/30 text-amber-950/60 font-bold text-xs uppercase tracking-widest hover:border-[rgb(var(--accent-rgb))]/50 hover:text-heading transition-all">
             Cancelar
           </button>
           <div className="flex items-center gap-3">
             {step > 0 && (
-              <button onClick={goBack} className="px-5 py-2.5 rounded-xl border-2 border-amber-900/30 text-amber-950/70 font-bold text-xs uppercase tracking-widest hover:border-amber-700/50 transition-all">
+              <button onClick={goBack} className="px-5 py-2.5 rounded border border-[rgb(var(--gilt-rgb))]/40 text-amber-950/70 font-bold text-xs uppercase tracking-widest hover:border-[rgb(var(--gilt-rgb))]/60 transition-all">
                 ← Voltar
               </button>
             )}
@@ -838,12 +839,12 @@ export default function CreatureWizard({
               <button
                 onClick={goNext}
                 disabled={step === 0 && !state.nome.trim()}
-                className="px-8 py-2.5 bg-red-800 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-red-900 hover:-translate-y-0.5 transition-all shadow-md disabled:opacity-40 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
+                className="px-8 py-2.5 rpg-btn-blood rounded font-black text-xs uppercase tracking-widest transition-all shadow-md disabled:opacity-40 disabled:hover:translate-y-0 disabled:cursor-not-allowed"
               >
                 Próximo →
               </button>
             ) : (
-              <button onClick={() => onComplete(buildFinalThreat())} className="px-8 py-2.5 bg-emerald-700 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-emerald-800 hover:-translate-y-0.5 transition-all shadow-md">
+              <button onClick={() => onComplete(buildFinalThreat())} className="px-8 py-2.5 bg-emerald-700 text-white rounded font-black text-xs uppercase tracking-widest hover:bg-emerald-800 transition-all shadow-md">
                 ✓ {mode === "create" ? "Criar Ameaça" : "Salvar Ajustes"}
               </button>
             )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Gift } from "lucide-react";
 import { useState } from "react";
 import { tesouros } from "@/data/tesouros";
 import {
@@ -57,17 +58,17 @@ function NumberPad({ label, hint, value, onChange }: {
 }) {
   return (
     <div className="flex flex-col gap-1 font-serif">
-      <label className="text-[11px] font-bold tracking-widest uppercase text-red-800/80">{label}</label>
+      <label className="text-[11px] font-bold tracking-widest uppercase text-[rgb(var(--gilt-rgb))]">{label}</label>
       {hint && <p className="text-[10px] text-amber-950/60 -mt-0.5 mb-1 font-medium">{hint}</p>}
       <div className="flex items-center gap-2">
         <input
           type="number" min={1} max={100} value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="01–100"
-          className="w-28 px-3 py-2 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-red-800 font-mono font-bold text-lg text-center focus:outline-none focus:border-red-800/50 focus:ring-1 focus:ring-red-800/50 placeholder:text-amber-900/30 shadow-sm transition-all"
+          className="w-28 px-3 py-2 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded-lg text-heading font-mono font-bold text-lg text-center focus:outline-none focus:border-[rgb(var(--gilt-rgb))] focus:ring-1 focus:ring-[rgb(var(--accent-rgb))]/50 placeholder:text-amber-900/30 shadow-sm transition-all"
         />
         {value && (
-          <button onClick={() => onChange("")} className="text-amber-900/40 hover:text-red-800 hover:bg-red-800/10 rounded-full w-6 h-6 flex items-center justify-center transition-colors text-sm" title="Limpar">✕</button>
+          <button onClick={() => onChange("")} className="text-amber-900/40 hover:text-heading hover:bg-[rgb(var(--accent-rgb))]/10 rounded-full w-6 h-6 flex items-center justify-center transition-colors text-sm" title="Limpar">✕</button>
         )}
       </div>
     </div>
@@ -77,27 +78,27 @@ function NumberPad({ label, hint, value, onChange }: {
 function ResultBadge({ label, roll, result, sub }: { label: string; roll: number; result: string; sub?: string }) {
   const empty = result === "—";
   return (
-    <div className={`flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-lg border-2 text-sm font-medium font-serif shadow-sm ${
-      empty ? "bg-[rgb(var(--bg-card-rgb))]/50 border-amber-900/20 text-amber-950/50" : "bg-[rgb(var(--bg-inset-rgb))] border-red-800/30 text-red-800"
+    <div className={`flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium font-serif shadow-sm ${
+      empty ? "bg-[rgb(var(--bg-card-rgb))]/50 border-[rgb(var(--gilt-rgb))]/30 text-amber-950/50" : "bg-[rgb(var(--bg-inset-rgb))] border-[rgb(var(--accent-rgb))]/40 text-heading"
     }`}>
-      <span className="font-mono font-bold text-base px-2 py-0.5 bg-red-800/10 rounded">{roll}</span>
-      <span className="text-red-800/40 text-lg">→</span>
+      <span className="font-mono font-bold text-base px-2 py-0.5 bg-[rgb(var(--accent-rgb))]/10 rounded">{roll}</span>
+      <span className="text-[rgb(var(--gilt-rgb))] text-lg">→</span>
       <span className="font-bold text-[10px] tracking-widest uppercase text-amber-950/60">{label}:</span>
       <span className="text-base">{result}</span>
-      {sub && <span className="text-xs text-amber-950/70 italic ml-1 border-l border-amber-900/20 pl-2">{sub}</span>}
+      {sub && <span className="text-xs text-amber-950/70 italic ml-1 border-l border-[rgb(var(--gilt-rgb))]/30 pl-2">{sub}</span>}
     </div>
   );
 }
 
 function MiniHeader({ title }: { title: string }) {
-  return <h4 className="text-base font-bold text-red-800 tracking-wide mb-3">{title}</h4>;
+  return <h4 className="text-base font-bold text-heading tracking-wide mb-3">{title}</h4>;
 }
 
 function MiniRollTable<T extends AnyEntry>({ table, selected, onSelect, extraCol }: {
   table: readonly T[]; selected: number | null; onSelect?: (v: number) => void; extraCol?: (e: T) => string | null;
 }) {
   return (
-    <div className="border-2 border-amber-900/15 rounded-lg overflow-hidden shadow-sm bg-[rgb(var(--bg-inset-rgb))] max-h-48 overflow-y-auto custom-scrollbar">
+    <div className="border border-[rgb(var(--gilt-rgb))]/25 rounded-lg overflow-hidden shadow-sm bg-[rgb(var(--bg-inset-rgb))] max-h-48 overflow-y-auto custom-scrollbar">
       <table className="w-full text-xs">
         <tbody className="divide-y divide-amber-900/10">
           {table.map((entry, i) => {
@@ -106,11 +107,11 @@ function MiniRollTable<T extends AnyEntry>({ table, selected, onSelect, extraCol
             return (
               <tr key={i}
                 onClick={() => onSelect?.(entry.min)}
-                className={`transition-all ${onSelect ? "cursor-pointer" : ""} ${isHit ? "bg-red-800/10 border-l-3 border-l-red-800" : onSelect ? "hover:bg-[rgb(var(--bg-card-rgb))]/50" : ""}`}>
-                <td className={`px-3 py-1.5 font-mono w-16 ${isHit ? "text-red-800 font-bold" : "text-amber-950/60"}`}>
+                className={`transition-all ${onSelect ? "cursor-pointer" : ""} ${isHit ? "bg-[rgb(var(--accent-rgb))]/10 border-l-3 border-l-[rgb(var(--accent-rgb))]" : onSelect ? "hover:bg-[rgb(var(--bg-card-rgb))]/50" : ""}`}>
+                <td className={`px-3 py-1.5 font-mono w-16 ${isHit ? "text-heading font-bold" : "text-amber-950/60"}`}>
                   {entry.min === entry.max ? String(entry.min).padStart(2, "0") : `${String(entry.min).padStart(2, "0")}-${String(entry.max).padStart(2, "0")}`}
                 </td>
-                <td className={`px-3 py-1.5 ${isHit ? "text-red-800 font-bold" : "text-amber-950/85"}`}>{getDisplay(entry)}</td>
+                <td className={`px-3 py-1.5 ${isHit ? "text-heading font-bold" : "text-amber-950/85"}`}>{getDisplay(entry)}</td>
                 {extraCol && <td className="px-3 py-1.5 text-amber-950/60 hidden sm:table-cell">{extra}</td>}
               </tr>
             );
@@ -254,14 +255,14 @@ export default function TreasureModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[rgb(var(--void-rgb))]/70 backdrop-blur-sm">
-      <div className="bg-[rgb(var(--bg-rgb))] border-2 border-amber-900/40 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col font-serif">
+      <div className="bg-[rgb(var(--bg-rgb))] border border-[rgb(var(--gilt-rgb))]/50 rounded-sm shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col font-serif">
 
         {/* Header */}
-        <div className="p-6 border-b-2 border-amber-900/20 bg-[rgb(var(--bg-card-rgb))] rounded-t-2xl flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-red-800 tracking-wide flex items-center gap-2">
-            <span>🎁</span> Tesouro do Combate
+        <div className="p-6 border-b border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] rounded-t-2xl flex items-center justify-between">
+          <h2 className="font-display text-2xl font-bold text-heading tracking-wide flex items-center gap-2">
+            <Gift size={20} className="text-[rgb(var(--gilt-rgb))]" aria-hidden="true" /> Tesouro do Combate
           </h2>
-          <button onClick={onClose} className="text-amber-950/40 hover:text-red-800 text-2xl leading-none transition-colors">✕</button>
+          <button onClick={onClose} className="text-amber-950/40 hover:text-heading text-2xl leading-none transition-colors">✕</button>
         </div>
 
         <div className="overflow-y-auto p-6 flex-1 custom-scrollbar space-y-6">
@@ -273,8 +274,8 @@ export default function TreasureModal({
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                 {tesouros.map((t) => (
                   <button key={t.nd} onClick={() => selectND(t.nd)}
-                    className="py-3 px-2 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg shadow-sm hover:border-red-800/50 hover:bg-[rgb(var(--bg-card-rgb))] transition-all text-center font-bold text-amber-950 text-sm">
-                    <span className="block text-[9px] font-bold uppercase tracking-widest text-red-800/60 mb-0.5">ND</span>
+                    className="py-3 px-2 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded-lg shadow-sm hover:border-[rgb(var(--accent-rgb))]/60 hover:bg-[rgb(var(--bg-card-rgb))] transition-all text-center font-bold text-amber-950 text-sm">
+                    <span className="block text-[9px] font-bold uppercase tracking-widest text-[rgb(var(--gilt-rgb))] mb-0.5">ND</span>
                     {t.nd}
                   </button>
                 ))}
@@ -283,25 +284,25 @@ export default function TreasureModal({
           ) : (
             <>
               {/* ND selecionado + trocar */}
-              <div className="flex items-center justify-between bg-[rgb(var(--bg-card-rgb))] p-4 rounded-xl border-2 border-amber-900/20">
+              <div className="flex items-center justify-between bg-[rgb(var(--bg-card-rgb))] p-4 rounded border border-[rgb(var(--gilt-rgb))]/30">
                 <div>
-                  <p className="text-[10px] font-bold tracking-widest uppercase text-red-800 mb-0.5">Nível de Desafio</p>
+                  <p className="text-[10px] font-bold tracking-widest uppercase text-heading mb-0.5">Nível de Desafio</p>
                   <h3 className="text-2xl font-bold text-amber-950">ND {selectedND}</h3>
                 </div>
-                <button onClick={() => setSelectedND(null)} className="px-4 py-2 bg-[rgb(var(--bg-inset-rgb))] border-2 border-amber-900/20 rounded-lg text-xs text-amber-950/70 hover:text-red-800 hover:border-red-800/50 transition-all font-bold uppercase tracking-wide flex items-center gap-1.5">
+                <button onClick={() => setSelectedND(null)} className="px-4 py-2 bg-[rgb(var(--bg-inset-rgb))] border border-[rgb(var(--gilt-rgb))]/30 rounded-lg text-xs text-amber-950/70 hover:text-heading hover:border-[rgb(var(--accent-rgb))]/60 transition-all font-bold uppercase tracking-wide flex items-center gap-1.5">
                   <span>↺</span> Trocar
                 </button>
               </div>
 
               {/* Rolagem principal */}
-              <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5">
+              <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5">
                 <MiniHeader title="Tabela 8-1: Dinheiro & Itens" />
                 <div className="flex flex-wrap gap-5 mb-4">
                   <NumberPad label="D% — Dinheiro" value={rollDinheiro} onChange={setRollDinheiro} />
                   <NumberPad label="D% — Itens" value={rollItens} onChange={setRollItens} />
                 </div>
                 {(dRoll !== null || iRoll !== null) && (
-                  <div className="flex flex-wrap gap-2 pt-3 border-t-2 border-amber-900/10">
+                  <div className="flex flex-wrap gap-2 pt-3 border-t border-[rgb(var(--gilt-rgb))]/20">
                     {dRoll !== null && <ResultBadge label="Dinheiro" roll={dRoll} result={dRes || "—"} />}
                     {iRoll !== null && <ResultBadge label="Itens" roll={iRoll} result={iRes || "—"} />}
                   </div>
@@ -316,7 +317,7 @@ export default function TreasureModal({
 
               {/* Riqueza */}
               {needsRiqueza && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5">
+                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5">
                   <MiniHeader title={`Riqueza ${grauLabel}`} />
                   <div className="flex flex-wrap items-end gap-3 mb-3">
                     <NumberPad label="D% — Riqueza" value={rollRiqueza} onChange={setRollRiqueza} />
@@ -328,7 +329,7 @@ export default function TreasureModal({
 
               {/* Diverso */}
               {needsDiverso && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5">
+                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5">
                   <MiniHeader title="Item Diverso" />
                   <div className="flex flex-wrap items-end gap-3 mb-3">
                     <NumberPad label="D% — Diverso" value={rollDiverso} onChange={setRollDiverso} />
@@ -340,12 +341,12 @@ export default function TreasureModal({
 
               {/* Equipamento */}
               {needsEquip && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5 space-y-4">
+                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5 space-y-4">
                   <MiniHeader title="Equipamento" />
                   <NumberPad label="D% — Categoria" hint="01-60 Arma · 61-90 Armadura · 91-100 Esotérico" value={rollEqCat} onChange={(v) => { setRollEqCat(v); setRollEqItem(""); }} />
                   <MiniRollTable table={EQUIPAMENTO_CATEGORIAS} selected={eqCatNum} onSelect={(v) => { setRollEqCat(String(v)); setRollEqItem(""); }} />
                   {eqSubtable && eqCatEntry && (
-                    <div className="pt-3 border-t-2 border-amber-900/10 space-y-3">
+                    <div className="pt-3 border-t border-[rgb(var(--gilt-rgb))]/20 space-y-3">
                       <div className="flex flex-wrap items-end gap-3">
                         <NumberPad label={`D% — ${eqCatEntry.label}`} value={rollEqItem} onChange={setRollEqItem} />
                         {eqItemRes && eqItemNum !== null && <ResultBadge label={eqCatEntry.label} roll={eqItemNum} result={getDisplay(eqItemRes)} />}
@@ -358,12 +359,12 @@ export default function TreasureModal({
 
               {/* Superior */}
               {needsSuperior && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5 space-y-4">
+                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5 space-y-4">
                   <MiniHeader title={`Superior (${numMelhorias} melhoria${numMelhorias > 1 ? "s" : ""})`} />
                   <NumberPad label="D% — Categoria" hint="01-60 Arma · 61-90 Armadura/Escudo · 91-100 Esotérico" value={rollSupCat} onChange={(v) => { setRollSupCat(v); setRollSupBase(""); setRollSupItem(""); }} />
                   <MiniRollTable table={SUPERIOR_CATEGORIAS} selected={supCatNum} onSelect={(v) => { setRollSupCat(String(v)); setRollSupBase(""); setRollSupItem(""); }} />
                   {supBaseTable && supCatEntry && (
-                    <div className="pt-3 border-t-2 border-amber-900/10 space-y-3">
+                    <div className="pt-3 border-t border-[rgb(var(--gilt-rgb))]/20 space-y-3">
                       <div className="flex flex-wrap items-end gap-3">
                         <NumberPad label={`D% — Qual ${supCatEntry.label}?`} value={rollSupBase} onChange={(v) => { setRollSupBase(v); setRollSupItem(""); }} />
                         {supBaseRes && supBaseNum !== null && <ResultBadge label="Item Base" roll={supBaseNum} result={getDisplay(supBaseRes)} />}
@@ -372,13 +373,13 @@ export default function TreasureModal({
                     </div>
                   )}
                   {supMelhoriaTable && supBaseNum !== null && supCatEntry && (
-                    <div className="pt-3 border-t-2 border-amber-900/10 space-y-3">
+                    <div className="pt-3 border-t border-[rgb(var(--gilt-rgb))]/20 space-y-3">
                       <div className="flex flex-wrap items-end gap-3">
                         <NumberPad label={`D% — Melhoria (${supCatEntry.label})`} value={rollSupItem} onChange={setRollSupItem} />
                         {supItemRes && supItemNum !== null && <ResultBadge label="Melhoria" roll={supItemNum} result={getDisplay(supItemRes)} />}
                       </div>
                       <MiniRollTable table={supMelhoriaTable} selected={supItemNum} onSelect={(v) => setRollSupItem(String(v))} />
-                      {numMelhorias > 1 && <p className="text-[10px] font-bold text-red-800/80 uppercase tracking-widest">Para as demais melhorias, role novamente nesta tabela.</p>}
+                      {numMelhorias > 1 && <p className="text-[10px] font-bold text-[rgb(var(--gilt-rgb))] uppercase tracking-widest">Para as demais melhorias, role novamente nesta tabela.</p>}
                     </div>
                   )}
                 </div>
@@ -386,7 +387,7 @@ export default function TreasureModal({
 
               {/* Poção */}
               {needsPocao && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5">
+                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5">
                   <MiniHeader title="Poção" />
                   <div className="flex flex-wrap items-end gap-3 mb-3">
                     <NumberPad label="D% — Poção" value={rollPocao} onChange={setRollPocao} />
@@ -398,11 +399,11 @@ export default function TreasureModal({
 
               {/* Mágico */}
               {needsMagico && (
-                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border-2 border-amber-900/20 rounded-xl p-5 space-y-4">
+                <div className="bg-[rgb(var(--bg-card-rgb))]/50 border border-[rgb(var(--gilt-rgb))]/30 rounded p-5 space-y-4">
                   <MiniHeader title={`Mágico (${magGrauLabel})`} />
                   <NumberPad label="1d6 — Categoria" hint="1-2 Arma · 3 Armadura/Escudo · 4-6 Acessório" value={rollMagCat} onChange={(v) => { setRollMagCat(v); setRollMagItem(""); setRollMagEsp(""); }} />
                   {magEncantosTable && magCatLabel && (
-                    <div className="pt-3 border-t-2 border-amber-900/10 space-y-3">
+                    <div className="pt-3 border-t border-[rgb(var(--gilt-rgb))]/20 space-y-3">
                       <div className="flex flex-wrap items-end gap-3">
                         <NumberPad label={`D% — Encanto (${magCatLabel})`} value={rollMagItem} onChange={(v) => { setRollMagItem(v); setRollMagEsp(""); }} />
                         {magItemRes && magItemNum !== null && <ResultBadge label="Encanto" roll={magItemNum} result={getDisplay(magItemRes)} sub={"efeito" in magItemRes ? String(magItemRes.efeito) : undefined} />}
@@ -411,7 +412,7 @@ export default function TreasureModal({
                     </div>
                   )}
                   {magAcessorioTable && magCatLabel && (
-                    <div className="pt-3 border-t-2 border-amber-900/10 space-y-3">
+                    <div className="pt-3 border-t border-[rgb(var(--gilt-rgb))]/20 space-y-3">
                       <div className="flex flex-wrap items-end gap-3">
                         <NumberPad label={`D% — Acessório ${magGrauLabel}`} value={rollMagItem} onChange={setRollMagItem} />
                         {magItemRes && magItemNum !== null && <ResultBadge label="Acessório" roll={magItemNum} result={getDisplay(magItemRes)} sub={"preco" in magItemRes ? String(magItemRes.preco) : undefined} />}
@@ -420,8 +421,8 @@ export default function TreasureModal({
                     </div>
                   )}
                   {magNeedsEspecifica && (
-                    <div className="pt-3 border-t-2 border-amber-900/10 space-y-3">
-                      <p className="text-xs font-medium text-red-800 bg-[rgb(var(--bg-inset-rgb))] rounded-lg px-3 py-2 border border-red-800/20">O encanto remete a uma tabela específica. Role mais um D%:</p>
+                    <div className="pt-3 border-t border-[rgb(var(--gilt-rgb))]/20 space-y-3">
+                      <p className="text-xs font-medium text-heading bg-[rgb(var(--bg-inset-rgb))] rounded-lg px-3 py-2 border border-[rgb(var(--accent-rgb))]/30">O encanto remete a uma tabela específica. Role mais um D%:</p>
                       <div className="flex flex-wrap items-end gap-3">
                         <NumberPad label="D% — Item Específico" value={rollMagEsp} onChange={setRollMagEsp} />
                         {magEspRes && magEspNum !== null && <ResultBadge label="Item Específico" roll={magEspNum} result={getDisplay(magEspRes)} sub={"preco" in magEspRes ? String(magEspRes.preco) : undefined} />}
@@ -436,8 +437,8 @@ export default function TreasureModal({
         </div>
 
         {/* Footer */}
-        <div className="p-5 border-t-2 border-amber-900/20 bg-[rgb(var(--bg-card-rgb))] rounded-b-2xl flex justify-end">
-          <button onClick={onClose} className="px-6 py-2.5 bg-red-800 text-white rounded-xl font-bold text-sm uppercase tracking-widest hover:bg-red-900 transition-all shadow-md">
+        <div className="p-5 border-t border-[rgb(var(--gilt-rgb))]/30 bg-[rgb(var(--bg-card-rgb))] rounded-b-2xl flex justify-end">
+          <button onClick={onClose} className="px-6 py-2.5 rpg-btn-blood rounded font-bold text-sm uppercase tracking-widest transition-all shadow-md">
             Fechar
           </button>
         </div>
