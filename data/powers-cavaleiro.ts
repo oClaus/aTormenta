@@ -1,5 +1,6 @@
 import { Power } from "@/types/power";
-
+//#region A Lenda de Ghanor
+//#endregion
 export const powersCavaleiro: Power[] = [
     //#region A Lenda de Ghanor
     { id: "Investida Esmagadora",
