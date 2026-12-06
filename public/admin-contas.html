@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contas · A-Tormenta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141124;--card:#1d1932;--ink:#ece9f5;--mut:#a59fbd;--gilt:#c9a24b;--blood:#7f1d1d;--blood-hi:#b92d28;--line:rgba(201,162,75,.3)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#221c3d,var(--bg) 60%);color:var(--ink);font:17px/1.55 "Crimson Pro",Georgia,serif;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:32px 18px 60px}
+h1,h2{font-family:Cinzel,serif;letter-spacing:.06em;color:#e0574f;margin:0 0 12px}h1{font-size:2rem}h2{font-size:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:18px}
+input{background:#0f0c1d;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:9px 12px;font:inherit;min-width:0}
+input:focus{outline:none;border-color:var(--gilt)}
+button{font:700 .78rem Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(236,233,245,.06);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--gilt)}button.pri{background:linear-gradient(180deg,var(--blood-hi),var(--blood));border-color:var(--gilt)}button.del{color:#f08a84}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;max-width:360px}
+.hint{color:var(--mut);font-size:.95rem;margin:6px 0 0}
+code{font:600 1.05rem/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--gilt)}
+.novo{margin-top:14px;padding:14px;border:1px dashed var(--gilt);border-radius:4px;display:none}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:700 .72rem Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+td .row{gap:6px}td button{padding:6px 9px;font-size:.7rem}
+.msg{color:#f08a84}
+@media(max-width:700px){thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Contas online</h1>
+  <p class="hint">Página só sua. Crie um código para cada jogador ou mestre; com ele, a pessoa conecta as fichas e a Mesa do Mestre na nuvem.</p>
+
+  <section class="card" id="login">
+    <h2>Senha de administrador</h2>
+    <div class="row"><input id="senha" type="password" placeholder="Valor de CONTA_ADMIN na Vercel" autocomplete="current-password"><button class="pri" id="entrar">Entrar</button></div>
+    <p class="msg" id="lmsg"></p>
+  </section>
+
+  <div id="painel" hidden>
+    <section class="card">
+      <h2>Criar conta</h2>
+      <div class="row"><input id="nome" placeholder="Nome da conta (ex.: Jouviã, Mesa de sábado)" maxlength="80"><button class="pri" id="criar">Criar código</button></div>
+      <div class="novo" id="novo"></div>
+    </section>
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Contas existentes</h2><button id="atualizar">Atualizar</button></div>
+      <div id="lista"><p class="hint">Carregando…</p></div>
+    </section>
+    <p class="hint">Fichas: quantidade de fichas na conta. Mesa: registros da Mesa do Mestre (aventuras, NPCs, combates…). Apagar uma conta não apaga nada dos aparelhos; só a cópia na nuvem.</p>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let senha=sessionStorage.getItem('a-tormenta-admin')||'';
+async function api(acao,extra){const r=await fetch('/api/conta',{method:'POST',headers:{'Content-Type':'application/json','x-admin':senha},body:JSON.stringify({acao,...extra})});const j=await r.json().catch(()=>({ok:false,erro:'resposta inválida'}));if(!j.ok)throw new Error(j.erro||'erro');return j}
+const data=iso=>iso?new Date(iso).toLocaleDateString('pt-BR'):'—';
+async function listar(){const el=$('#lista');try{const {contas}=await api('admin-listar');
+  el.innerHTML=contas.length?`<table><thead><tr><th>Nome</th><th>Código</th><th>Criada</th><th>Fichas</th><th>Mesa</th><th></th></tr></thead><tbody>${contas.map(c=>`<tr><td><b>${esc(c.nome)}</b></td><td><code>${esc(c.codigo)}</code></td><td>${data(c.criada)}</td><td>${c.fichas}</td><td>${c.mesa}</td><td><div class="row"><button data-copiar="${esc(c.codigo)}">Copiar</button><button data-ren="${esc(c.codigo)}" data-nome="${esc(c.nome)}">Renomear</button><button class="del" data-apagar="${esc(c.codigo)}" data-nome="${esc(c.nome)}">Apagar</button></div></td></tr>`).join('')}</tbody></table>`:'<p class="hint">Nenhuma conta ainda.</p>'}
+  catch(e){el.innerHTML=`<p class="msg">${esc(e.message)}</p>`}}
+async function entrar(){senha=$('#senha').value||senha;$('#lmsg').textContent='';try{await api('admin-listar');sessionStorage.setItem('a-tormenta-admin',senha);$('#login').hidden=true;$('#painel').hidden=false;listar()}catch(e){$('#lmsg').textContent=e.message}}
+$('#entrar').onclick=entrar;$('#senha').onkeydown=e=>{if(e.key==='Enter')entrar()};
+$('#criar').onclick=async()=>{const b=$('#criar');b.disabled=true;try{const j=await api('admin-criar',{nome:$('#nome').value});const n=$('#novo');n.style.display='block';
+  n.innerHTML=`Conta <b>${esc(j.nome)}</b> criada. Código: <code>${esc(j.codigo)}</code> <button data-copiar="${esc(j.codigo)}">Copiar</button><p class="hint">Mande este código para a pessoa. Ela digita em “Conta online”, na página de Fichas ou na Mesa do Mestre (Backup).</p>`;$('#nome').value='';listar()}
+  catch(e){alert(e.message)}b.disabled=false};
+$('#atualizar').onclick=listar;
+document.addEventListener('click',async e=>{const t=e.target;
+  if(t.dataset.copiar){try{await navigator.clipboard.writeText(t.dataset.copiar);t.textContent='Copiado!';setTimeout(()=>t.textContent='Copiar',1500)}catch{prompt('Copie o código:',t.dataset.copiar)}}
+  if(t.dataset.ren){const n=prompt('Novo nome da conta:',t.dataset.nome);if(n==null)return;try{await api('admin-renomear',{codigo:t.dataset.ren,nome:n});listar()}catch(er){alert(er.message)}}
+  if(t.dataset.apagar){const c=t.dataset.apagar;if(prompt(`Apagar a conta “${t.dataset.nome}” da nuvem? Os aparelhos continuam com os dados deles.\n\nPara confirmar, digite o código: ${c}`)?.toUpperCase().trim()!==c)return;try{const j=await api('admin-apagar',{codigo:c});alert('Conta apagada ('+j.apagadas+' chaves).');listar()}catch(er){alert(er.message)}}});
+if(senha){$('#senha').value=senha;entrar()}
+</script>
+</body>
+</html>
