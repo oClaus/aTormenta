@@ -2,6 +2,168 @@
 import { Organization, OrganizationEntry, comOrigem } from "@/types/organization";
 
 const exemploRevista: OrganizationEntry[] = [
+  //#region Dragão Brasil - 217
+  { id: "tropel-dos-cascos-sangrentos",
+    name: "Tropel dos Cascos Sangrentos",
+    origem: "Dragão Brasil - 217",
+    summary: "Um bando de centauros dissidentes de Namalkah que abandonaram Hippion para seguir Megalokk, liderados por Rark Cascos Sangrentos.",
+    image: "/mundo/orgs/tropel-dos-cascos-sangrentos.png",
+    facts: [
+      { label: "Tipo", value: "Organização aventuresca de influência nacional" },
+      { label: "Líder", value: "Rark Cascos Sangrentos (centauro clérigo de Megalokk)" },
+      { label: "Tamanho", value: "1" },
+      { label: "Manutenção", value: "T$ 900" },
+    ],
+    sections: [
+      {
+        title: "Sanguinário tropel de Namalkah",
+        variant: "destaque",
+        content:
+          "Os Cascos Sangrentos são um bando de centauros dissidentes que abandonaram Hippion para seguir Megalokk, o Deus dos Monstros. Conhecidos como tiranos canibais, sua sociedade, no entanto, segue um código próprio: tomam como prisioneiros apenas humanos e finntroll capturados em batalha e se alimentam apenas de adversários poderosos em rituais que visam absorver força. Liderados pelo clérigo Rark Cascos Sangrentos, desenvolveram uma cultura brutal, mas coesa, que os manteve firmes mesmo durante a invasão da Supremacia Purista.\nSurpreendentemente, Rark e seus guerreiros foram convencidos a lutar ao lado dos namalkahnianos, e sua participação virou lenda. Com seus machados mágicos, Rark virou um símbolo de resistência e ferocidade, despertando a admiração — e o culto — de jovens que hoje abandonam a civilização para seguir seus passos e o chamado do Deus dos Monstros.",
+      },
+      {
+        title: "Tropel dos Cascos Sangrentos",
+        subtitle: "Organização aventuresca de influência nacional",
+        variant: "regra",
+        content:
+          "**Líder:** Rark Cascos Sangrentos (centauro clérigo de Megalokk).\n**Tamanho:** 1; **Manutenção:** T$ 900.\n**Admissão:** para tornar-se um dos Cascos Sangrentos, inicialmente era preciso ser um centauro, mas dizem que Rark passou a aceitar humanoides namalkahnianos se estiverem acompanhados pelo seu irmão cavalo. Além disso, o candidato deve derrotar um inimigo mais forte (de ND igual ou maior que o seu) que se mostre uma verdadeira ameaça em combate; então deve ingerir sua carne ao participar do ritual no qual os Cascos absorvem a força de seus oponentes.\n**Bases de Operações:** descentralizados em Namalkah.\n**Deveres:** servir às Obrigações & Restrições de Megalokk (Tormenta20, p. 102). Quanto mais oponentes fortes derrotar, mais feroz um membro dos Cascos Sangrentos deve ser.\n**Agentes:** nenhum.",
+      },
+    ],
+  },
+  { id: "ordem-da-nova-alvorada",
+    name: "Ordem da Nova Alvorada",
+    origem: "Dragão Brasil - 217",
+    summary: "Uma ordem de magos-cavaleiros sediada no Bastião da Alvorada, no norte de Wynlla, fundada por Aurora Solbringger.",
+    image: "/mundo/orgs/ordem-da-nova-alvorada.png",
+    facts: [
+      { label: "Tipo", value: "Organização cavaleiresca e arcana de influência territorial" },
+      { label: "Líder", value: "Aurora Solbringger (humana arcanista e cavaleira)" },
+      { label: "Tamanho", value: "2" },
+      { label: "Manutenção", value: "T$ 1.200" },
+    ],
+    sections: [
+      {
+        title: "Ordem arcana de Wynlla",
+        variant: "destaque",
+        content:
+          "No norte de Wynlla, uma parte do território se encontra com a Conflagração do Aço, uma zona de guerra disputada entre Bielefeld e a Supremacia Purista. Embora raramente participe dos combates diretos, o reino mantém diversas estruturas defensivas na região, sendo a mais icônica o Bastião da Alvorada — lar de uma ordem de magos-cavaleiros fundada por Aurora Solbringger, uma desertora da Ordem Magibélica que recusou servir ao regime purista.\nA ordem começou como um grupo rebelde durante a Guerra Artoniana e evoluiu para uma força respeitada em Wynlla, tanto como defesa estratégica quanto como centro de treinamento para Magos de Batalha. Sua sede, um imponente cubo de pedra e metal, remete à lendária Fortaleza Móvel e ostenta flâmulas com um leão flamejante — um símbolo de afronta aos soldados de elite da Supremacia Purista.",
+      },
+      {
+        title: "Ordem da Nova Alvorada",
+        subtitle: "Organização cavaleiresca e arcana de influência territorial",
+        variant: "regra",
+        content:
+          "**Líder:** Aurora Solbringger (humana arcanista e cavaleira).\n**Tamanho:** 2; **Manutenção:** T$ 1.200.\n**Admissão:** para ser aceito na Ordem da Nova Alvorada, o candidato deve ter se tornado um Mago de Batalha de Wynlla (Heróis de Arton, pp. 179-180). Após provar suas habilidades no Centro de Treinamento Arcano Militar, é preciso se apresentar no Bastião da Alvorada e servir como um escudeiro de um cavaleiro da Alvorada ou encontrar um que esteja disposto a ordená-lo pulando essa etapa — algo que aconteceu muito durante a Guerra Artroniana, quando cavaleiros da Alvorada foram ordenados aos montes para lutar no front. Além de tudo isso, o candidato deve provar ser capaz de usar tanto armadura pesada e armas marciais quanto lançar magias arcanas e cavalgar.\n**Bases de Operações:** Bastião da Alvorada (matriz) e diversos fortes menores na fronteira de Wynlla com a Conflagração do Aço.\n**Deveres:** membros da Ordem da Alvorada devem seguir o Código de Honra da classe cavaleiro (Tormenta20, p. 53) e as Obrigações & Restrições de Wynna (Tormenta20, p. 105).\n**Agentes:** cavalariços, conjuradores (magias arcanas), estrategistas.",
+      },
+    ],
+  },
+  { id: "guilda-ametista",
+    name: "Guilda Ametista",
+    origem: "Dragão Brasil - 217",
+    summary: "Uma clássica guilda de aventureiros surgida em Zakharin que intermedia contratos e presta auxílio a heróis em início de carreira.",
+    image: "/mundo/orgs/guilda-ametista.png",
+    facts: [
+      { label: "Tipo", value: "Organização aventuresca e profissional de influência regional" },
+      { label: "Líder", value: "Conselho de aventureiros liderado por Bartha Hurandom" },
+      { label: "Tamanho", value: "3" },
+      { label: "Manutenção", value: "T$ 1.500" },
+    ],
+    sections: [
+      {
+        title: "Clássica guilda de aventureiros",
+        variant: "destaque",
+        content:
+          "Fundada por Ceresarielar (Ceres para os íntimos), um elfo e cavaleiro libertador; a Guilda Ametista surgiu em Zakharin com o propósito de prestar auxílio para aventureiros em início de carreira, intermediando grupos compostos por estes futuros heróis com pessoas que precisassem de seus serviços. Com o tempo, os agentes da Ametista, como os aventureiros da Guilda passaram a ser reconhecidos, construíram fama em Zakharov — inclusive auxiliando seus exércitos durante a Guerra Artoniana.\nHoje, os agentes da Ametista construíram outras sedes ao redor de Arton, às vezes servindo aos necessitados de ajuda, às vezes àqueles capazes de pagar pelo serviço. O feito mais recente dos agentes teve como responsável um grupo promissor que ajudou sobreviventes a escapar de Aslothia, levando-os até a sede svalana da Guilda.",
+      },
+      {
+        title: "Guilda Ametista",
+        subtitle: "Organização aventuresca e profissional de influência regional",
+        variant: "regra",
+        content:
+          "**Líder:** um conselho de aventureiros liderado por Bartha Hurandom (anão paladino de Valkaria) e composto por Dracus Fortitus (minotauro guerreiro), Komin (golem druida de Allihanna), Ellanor Danthallas (elfa lefou ladina), Morgana Scarletwound (clériga de Tenebra) e pelas irmãs Kalista (aggelus bárbara) e Ophelia (sulfure feiticeira).\n**Tamanho:** 3; **Manutenção:** T$ 1.500.\n**Admissão:** para se tornar um agente Ametista, é preciso se apresentar para um dos mestres da Guilda em uma das sedes e demonstrar alinhamento com seu código de honra (veja Deveres, abaixo) — personagens com habilidades como Código do Herói, Código de Honra e Devoto Fiel de um deus bondoso cumprem automaticamente este pré-requisito; outros devem passar pelo crivo da Guilda. Além disso, é preciso cumprir uma missão designada pelo mestre, que pode envolver qualquer tipo de contrato escolhido por ele.\nNão há restrições de classe ou raça e apenas devotos de Aharadak e Sszzaas não são aceitos na Guilda.\n**Bases de Operações:** Zakharov (matriz), Valkaria, Nova Malpetrim, Roschfallen e a Cidade de Svalas.\n**Deveres:** um agente Ametista nunca pode desistir de um contrato, deve cumpri-lo ou morrer tentando (a única exceção são casos nos quais o contratante esteja intencionalmente mentindo ou escondendo informações importantes). Além disso, devem sempre oferecer abrigo, auxílio e confiança a outros membros da Guilda. Também não é permitido negar um pedido de ajuda de alguém inocente, mesmo que isso não faça parte de um contrato.\n**Agentes:** artesãos, espiões, gerentes, médicos, socorristas, taverneiros.",
+      },
+    ],
+  },
+  { id: "guilda-dos-mineradores",
+    name: "Guilda dos Mineradores",
+    origem: "Dragão Brasil - 217",
+    summary: "Um poderoso sindicato do crime sediado em Yuvalin que controla a economia de minérios de Zakharov por meio de intimidação e violência.",
+    facts: [
+      { label: "Tipo", value: "Organização profissional e criminosa de influência nacional" },
+      { label: "Líder", value: "Chefes desconhecidos das famílias mais ricas de Zakharov" },
+      { label: "Tamanho", value: "4" },
+      { label: "Manutenção", value: "T$ 1.800" },
+    ],
+    sections: [
+      {
+        title: "União familiar e profissional",
+        variant: "destaque",
+        content:
+          "Sediada em Yuvalin, a Guilda dos Mineradores é um dos sindicatos do crime mais poderosos do Reinado, com ramificações que ultrapassam as fronteiras de Zakharov. Embora seus líderes originais tenham sido expulsos por heróis, a Guilda continua ativa e temida, sendo secretamente controlada por patriarcas de famílias ricas — nem todos residentes no reino. Sua influência é tamanha que a família real Roggandin reconhece: desde a perda da aliança com os anões de Doherimm, a economia zakharoviana está praticamente nas mãos da Guilda.\nA organização lucra explorando os mineiros locais e inflacionando os preços dos minérios, impedindo qualquer concorrência por meio da intimidação e violência. Comerciantes estrangeiros que tentem negociar com Zakharov enfrentam represálias brutais, muitas vezes pelas mãos do temido assassino Manto da Morte — o carrasco preferido da Guilda na hora de eliminar rivais.",
+      },
+      {
+        title: "Guilda dos Mineradores",
+        subtitle: "Organização profissional e criminosa de influência nacional",
+        variant: "regra",
+        content:
+          "**Líder:** chefes desconhecidos das famílias mais ricas de Zakharov.\n**Tamanho:** 4; **Manutenção:** T$ 1.800.\n**Admissão:** é difícil integrar a Guilda sem ter nascido em uma das famílias que a comanda. Mesmo sendo exploratória e desleal, ela ainda é procurada por muitos e burgueses e artesãos de habilidades sem igual podem acabar sendo aceitos mais cedo ou mais tarde… Mas a aceitação vem com um preço, já que não é permitido a nenhum membro desertar. Haveriam tantos candidatos se esta cláusula fosse conhecida?\n**Bases de Operações:** Yuvalin (matriz), cidades desconhecidas ao redor de Arton.\n**Deveres:** membros da Guilda dos Mineradores devem obedecer à hierarquia pois, acima de tudo, revoltar-se contra seus superiores só é bem-visto quando há provas — e isso raramente acontece. Além disso, nenhum artesão, minerador, aventureiro ou comerciante está acima das leis da Guilda em Yuvalin e Zakharov, podem se curvar a elas ou sofrer as consequências.\n**Agentes:** assassinos, auxiliares, bandoleiros, burocratas, contrabandistas, espiões, gerentes, negociantes, patronos.",
+      },
+    ],
+  },
+  { id: "lanca-de-sckharshantallas",
+    name: "Lança de Sckharshantallas",
+    origem: "Dragão Brasil - 217",
+    summary: "Uma ordem de cavaleiros devotos de Sckhar dedicada à caça e extermínio de todos os outros dragões em nome do Dragão-Rei do Fogo.",
+    image: "/mundo/orgs/lanca-de-sckharshantallas.png",
+    facts: [
+      { label: "Tipo", value: "Organização cavaleiresca de influência regional" },
+      { label: "Líder", value: "Sckhar, o Dragão-Rei do Fogo" },
+      { label: "Tamanho", value: "5" },
+      { label: "Manutenção", value: "T$ 2.100" },
+    ],
+    sections: [
+      {
+        title: "Tropas do Dragão-Rei",
+        variant: "destaque",
+        content:
+          "A Lança de Sckharshantallas é uma ordem de cavaleiros dedicada à caça e extermínio de dragões, nascida da tradição local incentivada por Sckhar e sua igreja. Inicialmente organizada pela cor dos dragões enfrentados, a ordem passou a classificar seus membros conforme o brilho do fogo: Brasa, Chama e Labareda. A progressão depende da coragem e eficiência demonstradas em caçadas, sempre sob avaliação dos superiores. Suas missões frequentemente envolvem grupos de cavaleiros e podem levá-los além das fronteiras do reino.\nEmbora vistos como arrogantes por outros povos, os cavaleiros da Lança são idolatrados em Sckharshantallas, desfilando com armaduras decoradas com motivos dracônicos. Após cada caçada, parte do tesouro confiscado dos dragões é doada para um fundo anual, cuja recompensa é entregue ao responsável pelo feito mais grandioso. A ordem não poupa nenhum dragão — nem mesmo os Dragões-Reais ou Kallyadranoch — com exceção de seu patrono, Sckhar, único ser dracônico considerado sagrado entre eles.",
+      },
+      {
+        title: "Lança de Sckharshantallas",
+        subtitle: "Organização cavaleiresca de influência regional",
+        variant: "regra",
+        content:
+          "**Líder:** Sckhar, o Dragão-Rei do Fogo.\n**Tamanho:** 5; **Manutenção:** T$ 2.100.\n**Admissão:** para ingressar na Lança, o candidato deve ser devoto de Sckhar e se apresentar em um dos postos da ordem, pagar um tributo de 500 TO em honra a Sckhar e tornar-se escudeiro. A provação começa ao lado de um cavaleiro experiente, em uma missão que geralmente envolve enfrentar um dragão. A natureza do desafio varia: alguns exigem uma presa imensa, outros aceitam atos equivalentes de bravura, e há os que demandam o golpe final com uma lança como rito essencial.\nSe aprovado, o escudeiro é submetido a um interrogatório conduzido por três Labaredas desconhecidos, sob efeito de incensos místicos que impedem que ele minta. Neste transe, seus segredos são revelados, testando sua lealdade e coragem. Caso seja considerado digno, ele passa pela dolorosa cerimônia de sagração: uma runa é queimada em seu ombro com a ponta incandescente de uma lança, enquanto entoa litanias sagradas. Ao final, torna-se oficialmente uma Brasa da Lança de Sckharshantallas.\n**Bases de Operações:** Ghallistryx (matriz), Dutras, Forte Curanthor e outros fortes espalhados por Sckharshantallas.\n**Deveres:** todo membro da Lança deve obedecer às Obrigações & Restrições de Sckhar (Guia de Deuses Menores, p. 43) e dedicar sua vida a caçar os dragões que invadem o território do Dragão-Rei do Fogo ou derrotar seus maiores inimigos fora dele.\n**Agentes:** arautos, armeiros, artesãos, cavalariços, estrategistas, médicos, reforços.",
+      },
+    ],
+  },
+  { id: "guilda-de-ladroes-de-thartann",
+    name: "Guilda de Ladrões de Thartann",
+    origem: "Dragão Brasil - 217",
+    summary: "A mais antiga organização criminosa de Arton, sediada na capital de Ahlen e controlada pelo secreto Conselho de Mestres.",
+    facts: [
+      { label: "Tipo", value: "Organização criminosa de influência global" },
+      { label: "Líder", value: "Sete membros do Conselho de Mestres da Guilda" },
+      { label: "Tamanho", value: "6" },
+      { label: "Manutenção", value: "T$ 2.400" },
+    ],
+    sections: [
+      {
+        title: "Ladrões mais antigos de Arton",
+        variant: "destaque",
+        content:
+          "A Guilda de Ladrões de Thartann é a mais antiga organização criminosa de Arton, nascida ainda durante a colonização de Lamnor. Fundada por ladrões e clérigos de Hyninn que se uniram para garantir a sobrevivência do crime no novo continente, a guilda criou seu próprio jargão e identidade. Após observarem as disputas iniciais entre nobres no que viria a ser Ahlen, os criminosos decidiram se estabelecer ali, fundando raízes na futura capital, Thartann. Desde então, dominam o submundo local com influência infiltrada na guarda, no exército e nas casas nobres.\nA Guilda regula todo tipo de atividade ilegal na cidade: se um roubo não for autorizado, o ladrão é caçado; se for, recebe proteção. Também controla o tráfico de achbuld, jogos ilegais e todo tipo de atividade criminosa. Tudo sob o comando secreto do Conselho de Mestres — sete figuras anônimas. Nem eles mesmos conhecem as identidades uns dos outros. Seus encontros são mágicos, vozes distorcidas e sucessões automáticas garantem a continuidade da organização. Essa estrutura descentralizada faz da Guilda de Thartann uma entidade quase impossível de derrubar — pois sempre haverá mais ladrões nas sombras.",
+      },
+      {
+        title: "Guilda de Ladrões de Thartann",
+        subtitle: "Organização criminosa de influência global",
+        variant: "regra",
+        content:
+          "**Líder:** sete membros do Conselho de Mestres da Guilda, um grupo altamente secreto, cuja identidade é desconhecida até de seus comandados.\n**Tamanho:** 6; **Manutenção:** T$ 2.400.\n**Admissão:** para ser membro da Guilda, um ladrão precisa primeiro encontrar uma sede. Até hoje ninguém foi capaz de descobrir sozinho a sede principal, em algum lugar nos subterrâneos da cidade, apenas algumas das inúmeras sedes secundárias. Uma vez que tenha encontrado uma sede, o pretenso membro passa por alguns testes de lealdade e então acompanha um ladrão em alguns “trabalhos”. Durante este estágio probatório, o novo ladrão deve aprender todas as técnicas da Guilda. Uma vez que seu professor o considere apto, ele faz um grande roubo, entregando todo o lucro à Guilda no final. Tendo sucesso, o novo membro recebe uma marca e passa a ser um ladrão oficial de Thartann. A marca pode variar de uma pequena tatuagem até a amputação da ponta de um dedo ou outra mutilação menor.\n**Bases de Operações:** Thartann (matriz) e um incontável número de localidades de Arton.\n**Deveres:** roubar sem escrúpulos, espalhar achbuld pelo continente, organizar jogos ilegais… Um membro da Guilda de Ladrões deve desempenhar seu papel onde quer que esteja, sempre obedecer às ordens dos seus superiores e nunca, em hipótese alguma, revelar informações comprometedoras da Guilda ou dos seus membros.\n**Agentes:** artesãos, assassinos, assistentes, bandoleiros, burocratas, caravaneiros, contrabandistas, espiões, gerentes, mensageiros, mercadores, negociantes, patronos.",
+      },
+    ],
+  },
+  //#endregion
   //#region Dragão Brasil - 228
   { id: "arautos-do-destruidor",
   name: "Arautos do Destruidor",
@@ -609,6 +771,8 @@ const exemploRevista: OrganizationEntry[] = [
       },
     ],
   },
+  //#endregion
+
   //#region Dragão Brasil - 232
   { id: "andarilhos-do-ocaso",
   name: "Andarilhos do Ocaso",
@@ -667,6 +831,8 @@ const exemploRevista: OrganizationEntry[] = [
       },
     ],
   },
+  //#endregion
+
   //#region Dragão Brasil - 233
   { id: "culto-de-kammapa",
     name: "Culto de Kammapa",

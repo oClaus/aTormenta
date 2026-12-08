@@ -36,6 +36,76 @@ export const distinctions: Distinction[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 187
+  { id: "Irmão Inseparável",
+  name: "Irmão Inseparável",
+  origin: "Dragão Brasil - 187",
+  image: "/distincoes/IrmaoInseparavel.png",
+  introduction: `Não é raro que aventureiros tenham animais como ajudantes ou amigos. Podem ser companheiros de caça, montarias, aliados de batalha. Existe um elo, porém, ainda maior que esse. Uma comunhão que transcende as dificuldades de comunicação e as barreiras mundanas, que desafia até mesmo os limites da magia. Uma simbiose espiritual entre humanoide e animal possível apenas através da tristeza profunda da perda.\nOs raros humanoides e animais que conseguem realizar esse feito são chamados de irmãos inseparáveis, obtendo um grau de cooperação inigualado.\nCulturas muito afeiçoadas aos animais têm a maior chance de produzir irmãos inseparáveis. Os duyshidakk produzem mais irmãos inseparáveis do que qualquer outro povo. Nas terras selvagens de Lamnor, animais têm muito mais facilidade de sobreviver que humanoides. Os ginetes de Namalkah não ficam muito atrás, mas costumam ser afetados tão negativamente pela morte de seus companheiros que não conseguem completar a admissão. Sabe-se que alguns cavaleiros de Bielefeld também chegaram a se tornar irmãos insperáveis de suas montarias.\nÉ fácil para um irmão inseparável reconhecer outra pessoa com habilidades semelhantes: existe uma certa característica no toque, no olhar, por diferentes que sejam as formas de tratar animais. Apesar disso, nunca existiu nenhuma espécie de organização ou, por irônico que seja, irmandade entre eles. Tendo como único ponto em comum elos fortes com criaturas animais, pouco poderia fazer com que esses indivíduos cooperassem entre si.`,
+  admission: `Para dar verdadeiro valor ao seu companheiro, primeiro o candidato precisa perdê-lo. Essa é a parte mais difícil do processo, lidar com a dor da perda e ter forças o bastante para buscar uma alternativa. A forma como o companheiro perdeu a vida não faz diferença, mas caso seja uma situação que vá contra a ideia de um elo entre humanoide e animal, o candidato não pode continuar a admissão. Não há problema se o candidato sacrificar seu companheiro quando ele estiver morrendo por conta de uma doença incurável ou se o companheiro for vítima de morte violenta pelas mãos de um inimigo, mas o candidato não pode matar seu companheiro exclusivamente para cumprir a admissão!\nDepois de morrer, o companheiro animal ou montaria precisa ser trazido de volta à vida. A forma mais prática é o Dom da Ressurreição dos devotos de Thyatis. A pessoa responsável pela ressurreição também não pode ser o devoto; é muito fácil dar uma segunda chance ao seu melhor amigo, afinal de contas. A igreja de Thyatis costuma pedir pagamentos incomuns para essas situações, o que normalmente resultará em uma aventura. Depois da ressurreição, o elo entre humanoide e animal fica mais forte e o candidato se torna um irmão inseparável.`,
+  mark: `**Elo Eterno**\nVocê e seu companheiro animal estão espiritualmente ligados para sempre. \nVocê recebe a habilidade Empatia Selvagem (veja Tormenta20, capítulo 1). Se já tiver essa habilidade, recebe +2 em Adestramento. Além disso, enquanto seu companheiro inseparável estiver em alcance curto, você recebe +2 em testes de resistência. Estes bônus aumentam em +1 para cada dois outros poderes de irmão inseparável que você possuir. \nPré-requisito: uma habilidade que forneça um parceiro animal (como Companheiro Animal), Companheiro Animal ou Montaria.`,
+  powers: [
+    {
+      name: "Ação Fraterna",
+      description: `Seu companheiro age para ajudá-lo sempre que possível. O custo de seu poder Surto Heroico é reduzido em –2 PM. Além disso, você pode usar este poder duas vezes por rodada. Se fizer isso, uma das ações adicionais deve ser executada por seu companheiro inseparável. Ele usa as suas estatísticas, mas está limitado ao que uma criatura de sua espécie conseguiria fazer (por exemplo, um lobo não poderia arrombar uma fechadura ou lançar uma magia, mas poderia fazer um ataque corpo a corpo). \nPré-requisitos: Elo Eterno, Surto Heroico.`,
+    },
+    {
+      name: "Ataque Conjunto",
+      description: `Você e seu companheiro animal agem como uma só criatura em batalha. \nVocê recebe uma arma natural que representa um ataque de seu companheiro inseparável. Esta arma causa 1d6 pontos de dano de um tipo entre corte, impacto ou perfuração (escolhido ao adquirir este poder). Quando usa a ação agredir com outra arma, você pode gastar 1 PM para fazer um ataque corpo a corpo extra com a arma de seu companheiro. Para cada dois outros poderes de irmão inseparável que você possui, o dano desta arma natural aumenta em um passo. \nPré-requisitos: Elo Eterno.`,
+    },
+    {
+      name: "Defesa Coordenada",
+      description: `Você e seu companheiro protegem um ao outro como ninguém. Vocês nunca mais vão permitir serem separados. \nEnquanto seu companheiro inseparável estiver em alcance curto, você recebe +2 na Defesa e, quando sofre dano, pode gastar 2 PM para reduzir esse dano à metade. Se fizer isso, role 1d6. Em um resultado 1, seu companheiro inseparável fica muito ferido e não pode mais ser usado (nem fornece quaisquer bônus) até o fim da cena. Para cada dois outros poderes de irmão inseparável que você possuir, esse dado aumenta em um passo. \nPré-requisitos: Elo Eterno.`,
+    },
+    {
+      name: "Presença Revigorante",
+      description: `Apenas estar ao lado do seu irmão de alma já é uma grande motivação. \nNo início de cada cena em que estiver com seu companheiro inseparável, você recebe 20 pontos de vida temporários. Estes PV aumentam em +5 para cada dois outros poderes de irmão inseparável que você possuir. \nPré-requisitos: Elo Eterno.`,
+    },
+    {
+      name: "Que Gracinha",
+      description: `A conexão genuína entre humanoide e animal pode derreter o mais duro dos corações. \nQuando faz um teste de Enganação ou Diplomacia com seu companheiro inseparável em alcance curto, você pode gastar 2 PM para somar sua Sabedoria ao teste. Para cada dois outros poderes de irmão inseparável que possuir, você recebe um bônus adicional de +1 nesse teste ao usar este poder. \nPré-requisitos: Elo Eterno.`,
+    },
+    {
+      name: "Treinamento Intensivo",
+      description: `Os companheiros de grandes heróis desenvolvem habilidades incríveis. \nEscolha um poder de bucaneiro, ladino ou guerreiro. Você deve cumprir os requisitos desse poder (considere que seu nível nestas classes é igual ao seu nível de personagem) e ele não pode ter um atributo mental (Int, Sab ou Car) em seus pré-requisitos. Enquanto seu companheiro inseparável estiver em alcance curto, você pode usar o poder escolhido. Para cada outros seis poderes de irmão inseparável, você pode escolher um poder adicional. \nPré-requisitos: Elo Eterno.`,
+    },
+  ],
+  },
+  // Dragão Brasil - 188
+  { id: "Mestre da Fúria fria",
+    name: "Mestre da Fúria Fria",
+    origin: "Dragão Brasil - 188",
+    image: "/distincoes/mestrefuriafria.png",
+    introduction: `Adentrar o estado de fúria selvagem atingido por um bárbaro é uma sensação única. Um júbilo marcial que domina mente e corpo, uma força interna que parece guiar as ações em busca de mais violência. Se entregar completamente a essa fera enjaulada no próprio peito pode resultar na completa perda de identidade de um combatente, se tornando nada além de um monstro sanguinário que se deleita com o sofrimento alheio.\nPara um pequeno séquito de nativos das Montanhas Uivantes, porém, a fúria não precisa ser sempre tão incontrolável e devastadora. Ela pode ser cruel e traiçoeira como a vingança, mantida sempre em cheque; fria, mas tão mortal quanto as nevascas súbitas da região. Aparentemente calma, mas um turbilhão de raiva sob sua superfície congelada. Esses são os ideais principais da Ordem da Fúria Fria.\nFundada séculos atrás por um Escolhido de Beluhga, a Ordem da Fúria Fria consiste de combatentes capazes de controlar corpo e mente a ponto de atingir um estado de transe de batalha furioso, mas sem perder a razão. São mais precisos que brutais, mais traiçoeiros que selvagens, além de serem tocados pelo frio mágico de sua patrona.\nO treinamento para se tornar um mestre da fúria fria é extremamente traumático. Esse trauma se reflete diretamente nos cabelos brancos de todos os mestres; o estresse intenso gera uma canície acelerada.`,
+    admission: `Para se tornar um mestre da fúria fria, o candidato precisa questionar o mecanismo da fúria, encerrando-a voluntariamente para fazer uma ação normalmente não permitida pelo poder. Além disso, precisa ter conhecimento sobre a existência da Ordem da Fúria Fria. Esse grupo é muito recluso e pouco numeroso: mesmo com séculos de existência, apenas algumas dezenas de membros existiram. Atualmente, seus números podem ser contados nos dedos da mão. Sabendo que a Ordem existe, o candidato precisa localizar seu quartel-general, uma caverna nas Uivantes. Isso requer exploração dessa região inóspita, sendo que nenhum membro da ordem dá essa informação para um candidato. Encontrar a caverna faz parte do teste.\nTendo encontrado a caverna, o candidato é testado em mente e espírito. Esse é um processo longo e penoso, exigindo semanas de provações que matariam a maior parte das pessoas. O candidato deve nadar em lagos congelados, partir geleiras com cabeçadas, passar uma noite no frio congelante tendo somente um cantil de hidromel como parceiro, meditar enquanto é cutucado com ferros em brasa, enfrentar animais com as próprias mãos e se alimentar exclusivamente de neve por três dias, sem contar outras tarefas designadas especificamente para cada candidato. As provações continuam, no mínimo, até que o trauma torne os cabelos do candidato brancos.\nCaso atenda às expectativas da Ordem, o candidato passa por um ritual no qual um pedaço magicamente tratado de gelo eterno é inserido em seu coração. A partir daí, ele pode ser considerado um mestre da fúria fria.`,
+    mark: `**Furia Fria**\nDizem que o mundo pode terminar em fogo ou gelo. Um mestre da fúria fria conhece o bastante sobre o ódio para saber que o gelo é adequado para fins de destruição, carregando-o em seu coração.\nQuando entra em fúria, seus olhos assumem uma tonalidade azul intensa e você pode fazer ações que exijam calma e concentração, como usar a perícia Furtividade ou lançar magias. Sua fúria também não termina mesmo que você não tenha atacado ou sido alvo de um efeito hostil. Além disso, enquanto estiver em fúria, seus ataques têm a margem de crítico aumentada em um. Essa margem aumenta em +1 para cada dois outros poderes de mestre da fúria fria que você possuir.Pré-requisitos: Fúria ou Fúria Divina, Vontade de Ferro, treinado em Atletismo, Sobrevivência e Vontade.`,
+    powers: [
+      {
+        name: "Alma de Gelo Eterno",
+        description: `O gelo eterno das Uivantes é mais resistente que o bronze.\n Quando usa Alma de Bronze, você recebe 5 PV temporários adicionais para cada poder de mestre da fúria fria. Além disso, enquanto tiver os PV temporários concedidos por Alma de Bronze, você é imune a frio.\nPré-requisitos: Alma de Bronze, Fúria Fria.`,
+      },
+      {
+        name: "Aura Congelante",
+        description: `A frieza da fúria de um mestre não é apenas conceitual. O gelo eterno em seu peito cria um ambiente inóspito, uma miniatura das Montanhas Uivantes, para todos que ousarem chegar perto.\nEnquanto você estiver em fúria, todos os espaços a 1,5m de você são considerados terreno difícil e causam 1d6 pontos de dano de frio a cada criatura que terminar seu próprio turno neles.\nPara cada dois outros poderes de mestre da fúria fria que você possuir, essa área aumenta em +1,5m e o dano de frio aumenta em +1d6.\nPré-requisitos: Fúria Fria.`,
+      },
+      {
+        name: "Defesa Cruel",
+        description: `Sobreviver no frio inclemente das Uivantes permite que você aproveite ao máximo a dor de seus inimigos, posicionando-se para se defender de acordo com os ferimentos que causou.\nEnquanto estiver em fúria, sempre que causar dano corpo a corpo em um oponente, você recebe +4 na Defesa contra ataques dele por 1 rodada. Esse bônus aumenta em +1 para cada dois outros poderes de mestre da fúria fria que você possuir.\nPré-requisitos: Fúria Fria, Pele de Ferro.`,
+      },
+      {
+        name: "Golpe Congelante",
+        description: `Quando desfere um ataque com todas as suas forças, você invoca o frio das Uivantes.\nQuando usa o poder Golpe Poderoso, seu ataque causa +1d6 pontos de dano de frio. Esse dado de dano aumenta em um passo para cada dois outros poderes de mestre da fúria fria que você possuir.\nPré-requisitos: Fúria Fria, Golpe Poderoso.`,
+      },
+      {
+        name: "Investida Avalanche",
+        description: `Quando um mestre da fúria fria faz uma investida, a neve abafa seus passos e seu cabelo branco o camufla na paisagem estéril do gelo. É fácil perdê-lo de vista – um erro que só costuma ser cometido uma vez.\nQuando usa o poder Investida Imprudente, você pode gastar 2 PM para não sofrer penalidades na Defesa e executar o movimento em qualquer direção, em vez de apenas em linha reta. Além disso, você ignora terreno difícil durante a investida e pode fazer um teste de Furtividade como parte dela, sem redutores, oposta à Percepção do seu alvo. Caso tenha sucesso, o alvo fica desprevenido contra o ataque.\nPré-requisitos: treinado em Furtividade, Fúria Fria, Investida Imprudente.`,
+      },
+      {
+        name: "Lâmina da Geleira",
+        description: `Entre todas as armas usadas pelos mestres da fúria fria, a preferida é a espada bastarda. Seu tamanho e peso são adequados para os golpes poderosos permitidos pela ira, enquanto sua lâmina reta e equilibrada proporciona um estilo de luta extremamente versátil.\nVocê se torna proficiente com a espada bastarda como uma arma exótica e recebe +2 em testes de ataque para manobras e em rolagens de dano com ela. O bônus em rolagens de dano aumenta em +1 para cada dois outros poderes de mestre da fúria fria.\nPré-requisitos: Foco em Arma (espada bastarda), Fúria Fria.`,
+      },
+    ],
+  },
   // Dragão Brasil - 205
   { id: "Xerife de Azgher",
     name: "Xerife de Azgher",
@@ -509,40 +579,7 @@ export const distinctions: Distinction[] = [
       },
     ],
   },
-  { id: "Mestre da Fúria fria",
-    name: "Mestre da Fúria Fria",
-    origin: "Dragão Brasil",
-    image: "/distincoes/mestrefuriafria.png",
-    introduction: `Adentrar o estado de fúria selvagem atingido por um bárbaro é uma sensação única. Um júbilo marcial que domina mente e corpo, uma força interna que parece guiar as ações em busca de mais violência. Se entregar completamente a essa fera enjaulada no próprio peito pode resultar na completa perda de identidade de um combatente, se tornando nada além de um monstro sanguinário que se deleita com o sofrimento alheio.\nPara um pequeno séquito de nativos das Montanhas Uivantes, porém, a fúria não precisa ser sempre tão incontrolável e devastadora. Ela pode ser cruel e traiçoeira como a vingança, mantida sempre em cheque; fria, mas tão mortal quanto as nevascas súbitas da região. Aparentemente calma, mas um turbilhão de raiva sob sua superfície congelada. Esses são os ideais principais da Ordem da Fúria Fria.\nFundada séculos atrás por um Escolhido de Beluhga, a Ordem da Fúria Fria consiste de combatentes capazes de controlar corpo e mente a ponto de atingir um estado de transe de batalha furioso, mas sem perder a razão. São mais precisos que brutais, mais traiçoeiros que selvagens, além de serem tocados pelo frio mágico de sua patrona.\nO treinamento para se tornar um mestre da fúria fria é extremamente traumático. Esse trauma se reflete diretamente nos cabelos brancos de todos os mestres; o estresse intenso gera uma canície acelerada.`,
-    admission: `Para se tornar um mestre da fúria fria, o candidato precisa questionar o mecanismo da fúria, encerrando-a voluntariamente para fazer uma ação normalmente não permitida pelo poder. Além disso, precisa ter conhecimento sobre a existência da Ordem da Fúria Fria. Esse grupo é muito recluso e pouco numeroso: mesmo com séculos de existência, apenas algumas dezenas de membros existiram. Atualmente, seus números podem ser contados nos dedos da mão. Sabendo que a Ordem existe, o candidato precisa localizar seu quartel-general, uma caverna nas Uivantes. Isso requer exploração dessa região inóspita, sendo que nenhum membro da ordem dá essa informação para um candidato. Encontrar a caverna faz parte do teste.\nTendo encontrado a caverna, o candidato é testado em mente e espírito. Esse é um processo longo e penoso, exigindo semanas de provações que matariam a maior parte das pessoas. O candidato deve nadar em lagos congelados, partir geleiras com cabeçadas, passar uma noite no frio congelante tendo somente um cantil de hidromel como parceiro, meditar enquanto é cutucado com ferros em brasa, enfrentar animais com as próprias mãos e se alimentar exclusivamente de neve por três dias, sem contar outras tarefas designadas especificamente para cada candidato. As provações continuam, no mínimo, até que o trauma torne os cabelos do candidato brancos.\nCaso atenda às expectativas da Ordem, o candidato passa por um ritual no qual um pedaço magicamente tratado de gelo eterno é inserido em seu coração. A partir daí, ele pode ser considerado um mestre da fúria fria.`,
-    mark: `**Furia Fria**\nDizem que o mundo pode terminar em fogo ou gelo. Um mestre da fúria fria conhece o bastante sobre o ódio para saber que o gelo é adequado para fins de destruição, carregando-o em seu coração.\nQuando entra em fúria, seus olhos assumem uma tonalidade azul intensa e você pode fazer ações que exijam calma e concentração, como usar a perícia Furtividade ou lançar magias. Sua fúria também não termina mesmo que você não tenha atacado ou sido alvo de um efeito hostil. Além disso, enquanto estiver em fúria, seus ataques têm a margem de crítico aumentada em um. Essa margem aumenta em +1 para cada dois outros poderes de mestre da fúria fria que você possuir.Pré-requisitos: Fúria ou Fúria Divina, Vontade de Ferro, treinado em Atletismo, Sobrevivência e Vontade.`,
-    powers: [
-      {
-        name: "Alma de Gelo Eterno",
-        description: `O gelo eterno das Uivantes é mais resistente que o bronze.\n Quando usa Alma de Bronze, você recebe 5 PV temporários adicionais para cada poder de mestre da fúria fria. Além disso, enquanto tiver os PV temporários concedidos por Alma de Bronze, você é imune a frio.\nPré-requisitos: Alma de Bronze, Fúria Fria.`,
-      },
-      {
-        name: "Aura Congelante",
-        description: `A frieza da fúria de um mestre não é apenas conceitual. O gelo eterno em seu peito cria um ambiente inóspito, uma miniatura das Montanhas Uivantes, para todos que ousarem chegar perto.\nEnquanto você estiver em fúria, todos os espaços a 1,5m de você são considerados terreno difícil e causam 1d6 pontos de dano de frio a cada criatura que terminar seu próprio turno neles.\nPara cada dois outros poderes de mestre da fúria fria que você possuir, essa área aumenta em +1,5m e o dano de frio aumenta em +1d6.\nPré-requisitos: Fúria Fria.`,
-      },
-      {
-        name: "Defesa Cruel",
-        description: `Sobreviver no frio inclemente das Uivantes permite que você aproveite ao máximo a dor de seus inimigos, posicionando-se para se defender de acordo com os ferimentos que causou.\nEnquanto estiver em fúria, sempre que causar dano corpo a corpo em um oponente, você recebe +4 na Defesa contra ataques dele por 1 rodada. Esse bônus aumenta em +1 para cada dois outros poderes de mestre da fúria fria que você possuir.\nPré-requisitos: Fúria Fria, Pele de Ferro.`,
-      },
-      {
-        name: "Golpe Congelante",
-        description: `Quando desfere um ataque com todas as suas forças, você invoca o frio das Uivantes.\nQuando usa o poder Golpe Poderoso, seu ataque causa +1d6 pontos de dano de frio. Esse dado de dano aumenta em um passo para cada dois outros poderes de mestre da fúria fria que você possuir.\nPré-requisitos: Fúria Fria, Golpe Poderoso.`,
-      },
-      {
-        name: "Investida Avalanche",
-        description: `Quando um mestre da fúria fria faz uma investida, a neve abafa seus passos e seu cabelo branco o camufla na paisagem estéril do gelo. É fácil perdê-lo de vista – um erro que só costuma ser cometido uma vez.\nQuando usa o poder Investida Imprudente, você pode gastar 2 PM para não sofrer penalidades na Defesa e executar o movimento em qualquer direção, em vez de apenas em linha reta. Além disso, você ignora terreno difícil durante a investida e pode fazer um teste de Furtividade como parte dela, sem redutores, oposta à Percepção do seu alvo. Caso tenha sucesso, o alvo fica desprevenido contra o ataque.\nPré-requisitos: treinado em Furtividade, Fúria Fria, Investida Imprudente.`,
-      },
-      {
-        name: "Lâmina da Geleira",
-        description: `Entre todas as armas usadas pelos mestres da fúria fria, a preferida é a espada bastarda. Seu tamanho e peso são adequados para os golpes poderosos permitidos pela ira, enquanto sua lâmina reta e equilibrada proporciona um estilo de luta extremamente versátil.\nVocê se torna proficiente com a espada bastarda como uma arma exótica e recebe +2 em testes de ataque para manobras e em rolagens de dano com ela. O bônus em rolagens de dano aumenta em +1 para cada dois outros poderes de mestre da fúria fria.\nPré-requisitos: Foco em Arma (espada bastarda), Fúria Fria.`,
-      },
-    ],
-  },
+  
   { id: "Aeronauta Goblin",
     name: "Aeronauta Goblin",
     origin: "Herois de Arton",
@@ -1704,40 +1741,7 @@ Os materiais especiais que podem ser empregados em ornitópteros, bem como seu c
     },
   ],
   },
-  { id: "Irmão Inseparável",
-  name: "Irmão Inseparável",
-  origin: "Dragão Brasil",
-  image: "/distincoes/IrmaoInseparavel.png",
-  introduction: `Não é raro que aventureiros tenham animais como ajudantes ou amigos. Podem ser companheiros de caça, montarias, aliados de batalha. Existe um elo, porém, ainda maior que esse. Uma comunhão que transcende as dificuldades de comunicação e as barreiras mundanas, que desafia até mesmo os limites da magia. Uma simbiose espiritual entre humanoide e animal possível apenas através da tristeza profunda da perda.\nOs raros humanoides e animais que conseguem realizar esse feito são chamados de irmãos inseparáveis, obtendo um grau de cooperação inigualado.\nCulturas muito afeiçoadas aos animais têm a maior chance de produzir irmãos inseparáveis. Os duyshidakk produzem mais irmãos inseparáveis do que qualquer outro povo. Nas terras selvagens de Lamnor, animais têm muito mais facilidade de sobreviver que humanoides. Os ginetes de Namalkah não ficam muito atrás, mas costumam ser afetados tão negativamente pela morte de seus companheiros que não conseguem completar a admissão. Sabe-se que alguns cavaleiros de Bielefeld também chegaram a se tornar irmãos insperáveis de suas montarias.\nÉ fácil para um irmão inseparável reconhecer outra pessoa com habilidades semelhantes: existe uma certa característica no toque, no olhar, por diferentes que sejam as formas de tratar animais. Apesar disso, nunca existiu nenhuma espécie de organização ou, por irônico que seja, irmandade entre eles. Tendo como único ponto em comum elos fortes com criaturas animais, pouco poderia fazer com que esses indivíduos cooperassem entre si.`,
-  admission: `Para dar verdadeiro valor ao seu companheiro, primeiro o candidato precisa perdê-lo. Essa é a parte mais difícil do processo, lidar com a dor da perda e ter forças o bastante para buscar uma alternativa. A forma como o companheiro perdeu a vida não faz diferença, mas caso seja uma situação que vá contra a ideia de um elo entre humanoide e animal, o candidato não pode continuar a admissão. Não há problema se o candidato sacrificar seu companheiro quando ele estiver morrendo por conta de uma doença incurável ou se o companheiro for vítima de morte violenta pelas mãos de um inimigo, mas o candidato não pode matar seu companheiro exclusivamente para cumprir a admissão!\nDepois de morrer, o companheiro animal ou montaria precisa ser trazido de volta à vida. A forma mais prática é o Dom da Ressurreição dos devotos de Thyatis. A pessoa responsável pela ressurreição também não pode ser o devoto; é muito fácil dar uma segunda chance ao seu melhor amigo, afinal de contas. A igreja de Thyatis costuma pedir pagamentos incomuns para essas situações, o que normalmente resultará em uma aventura. Depois da ressurreição, o elo entre humanoide e animal fica mais forte e o candidato se torna um irmão inseparável.`,
-  mark: `**Elo Eterno**\nVocê e seu companheiro animal estão espiritualmente ligados para sempre. \nVocê recebe a habilidade Empatia Selvagem (veja Tormenta20, capítulo 1). Se já tiver essa habilidade, recebe +2 em Adestramento. Além disso, enquanto seu companheiro inseparável estiver em alcance curto, você recebe +2 em testes de resistência. Estes bônus aumentam em +1 para cada dois outros poderes de irmão inseparável que você possuir. \nPré-requisito: uma habilidade que forneça um parceiro animal (como Companheiro Animal), Companheiro Animal ou Montaria.`,
-  powers: [
-    {
-      name: "Ação Fraterna",
-      description: `Seu companheiro age para ajudá-lo sempre que possível. O custo de seu poder Surto Heroico é reduzido em –2 PM. Além disso, você pode usar este poder duas vezes por rodada. Se fizer isso, uma das ações adicionais deve ser executada por seu companheiro inseparável. Ele usa as suas estatísticas, mas está limitado ao que uma criatura de sua espécie conseguiria fazer (por exemplo, um lobo não poderia arrombar uma fechadura ou lançar uma magia, mas poderia fazer um ataque corpo a corpo). \nPré-requisitos: Elo Eterno, Surto Heroico.`,
-    },
-    {
-      name: "Ataque Conjunto",
-      description: `Você e seu companheiro animal agem como uma só criatura em batalha. \nVocê recebe uma arma natural que representa um ataque de seu companheiro inseparável. Esta arma causa 1d6 pontos de dano de um tipo entre corte, impacto ou perfuração (escolhido ao adquirir este poder). Quando usa a ação agredir com outra arma, você pode gastar 1 PM para fazer um ataque corpo a corpo extra com a arma de seu companheiro. Para cada dois outros poderes de irmão inseparável que você possui, o dano desta arma natural aumenta em um passo. \nPré-requisitos: Elo Eterno.`,
-    },
-    {
-      name: "Defesa Coordenada",
-      description: `Você e seu companheiro protegem um ao outro como ninguém. Vocês nunca mais vão permitir serem separados. \nEnquanto seu companheiro inseparável estiver em alcance curto, você recebe +2 na Defesa e, quando sofre dano, pode gastar 2 PM para reduzir esse dano à metade. Se fizer isso, role 1d6. Em um resultado 1, seu companheiro inseparável fica muito ferido e não pode mais ser usado (nem fornece quaisquer bônus) até o fim da cena. Para cada dois outros poderes de irmão inseparável que você possuir, esse dado aumenta em um passo. \nPré-requisitos: Elo Eterno.`,
-    },
-    {
-      name: "Presença Revigorante",
-      description: `Apenas estar ao lado do seu irmão de alma já é uma grande motivação. \nNo início de cada cena em que estiver com seu companheiro inseparável, você recebe 20 pontos de vida temporários. Estes PV aumentam em +5 para cada dois outros poderes de irmão inseparável que você possuir. \nPré-requisitos: Elo Eterno.`,
-    },
-    {
-      name: "Que Gracinha",
-      description: `A conexão genuína entre humanoide e animal pode derreter o mais duro dos corações. \nQuando faz um teste de Enganação ou Diplomacia com seu companheiro inseparável em alcance curto, você pode gastar 2 PM para somar sua Sabedoria ao teste. Para cada dois outros poderes de irmão inseparável que possuir, você recebe um bônus adicional de +1 nesse teste ao usar este poder. \nPré-requisitos: Elo Eterno.`,
-    },
-    {
-      name: "Treinamento Intensivo",
-      description: `Os companheiros de grandes heróis desenvolvem habilidades incríveis. \nEscolha um poder de bucaneiro, ladino ou guerreiro. Você deve cumprir os requisitos desse poder (considere que seu nível nestas classes é igual ao seu nível de personagem) e ele não pode ter um atributo mental (Int, Sab ou Car) em seus pré-requisitos. Enquanto seu companheiro inseparável estiver em alcance curto, você pode usar o poder escolhido. Para cada outros seis poderes de irmão inseparável, você pode escolher um poder adicional. \nPré-requisitos: Elo Eterno.`,
-    },
-  ],
-  },
+  
   
   
   

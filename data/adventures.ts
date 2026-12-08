@@ -15319,5 +15319,839 @@ export const adventures: Adventure[] = [
     }
   ]
   },
+  { id: "Baile Rampeiro",
+  name: "Baile Rampeiro",
+  theme: "Festival, Fuga Urbana e Intriga Nobre",
+  image: "/aventuras/baile-rampeiro.png",
+  summary: "Durante a Noite das Máscaras em Ahlen, os heróis conhecem uma jovem aristocrata disfarçada em um boteco da periferia. Quando capangas tentam sequestrá-la, o grupo precisa escoltá-la pelas multidões ou telhados de Tharthann, enfrentando foliões zumbis e uma duelista mercenária.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou que comecem uma nova campanha. Se precisarem de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Baile Rampeiro."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Uma das maiores festas de rua de Arton, a Noite das Máscaras em Ahlen permite que nobres e camponeses se confundam. A lei ignora rixas de sangue que se resolvem em ruelas e o palácio Rishantor, a morada do rei, é aberto a todos, sendo o ponto central da folia."
+    },
+    {
+      type: "text",
+      content: "Mais longe desse epicentro, os mais desamparados, ou mesmo aqueles que evitam multidões, bebem em alambiques e botecos de qualidade duvidosa, brigam e jogam cartas, nem sempre nessa ordem. Alguns jovens aristocratas vêm aqui para ficarem anônimos, mas têm fins trágicos."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Baile Rampeiro é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Enquanto comemoram a Noite das Máscaras em um boteco, todos são convidados a jogar com uma jovem misteriosa. Bebendo e jogando, descobrem mais sobre ela, porém há pouco tempo para questionar, pois quatro capangas avançam batendo na multidão."
+    },
+    {
+      type: "text",
+      content: "Após o combate, os personagens devem decidir: enfrentar as multidões ou fugir pelos telhados da cidade. Quando estiverem tentando recuperar seu fôlego, uma multidão de foliões estranhos ataca. Finalmente, quando chegam à residência da nobre, há mais um inimigo a derrotar."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – A rampa"
+    },
+    {
+      type: "text",
+      content: "Na capital de Ahlen, Tharthann, a maioria das pessoas se acotovela para entrar no palácio Rishantor na única noite em que a entrada da população é permitida. Máscaras para todos os lados, é o dia de esquecer quem é nobre e quem é plebeu. Longe dali, nas partes “menos afortunadas”, aqueles que não se importam com o opulento castelo também possuem suas formas de se divertir..."
+    },
+    {
+      type: "text",
+      content: "Na periferia há uma rua de terra batida que sobe uma colina, chamada pelos locais de “a rampa”, e este é o destino daqueles com menos dinheiro ou não interessados na atenção atraída para o palácio. Tavernas improvisadas e simples estão dispostas do topo da colina até sua base, e uma prática comum aqui é “descer a rampa”, ou seja, começar bebendo na parte superior e terminar a noitada na última taverna a fechar, que fica na base, normalmente rastejando até lá."
+    },
+    {
+      type: "text",
+      content: "Não muito abaixo do topo, o grupo está em uma dessas instalações improvisadas, na frente de uma casa transformada em um balcão para servir as bebidas, e meia dúzia de mesas espalhadas na calçada. Um bardo toca uma música rápida e popular, para animar e dançar, enquanto nas mesas pessoas jogam cartas. Apesar de todos usarem máscaras, uma jovem mulher destoa do ambiente."
+    },
+    {
+      type: "text",
+      content: "Treinados em Ofício (alfaiate), ou aqueles que passarem em um teste de Investigação (CD 15), percebem que as roupas dela são meticulosamente desarrumadas, como se fosse uma fantasia de humildade. Todos ao redor dessa moça estão felizes (e um teste de Intuição contra CD 15 mostra que é alegria desinteressada). Quando percebe os olhares, ela gesticula para se aproximarem."
+    },
+    {
+      type: "text",
+      content: "“Ei! Vocês... têm cara de aventureiros!” a voz dela é morosa, e ela está obviamente embriagada “Sempre quis conhecer heróis, e Nimb sabe como causar encontros aleatórios. Topam uma partidinha de wyr... digo, digo... cavillan, isso! Topam?”"
+    },
+    {
+      type: "text",
+      content: "Mesmo que os personagens não queiram jogar, ela insistirá para que bebam juntos, jogando conversa fora. Cada dose da aguardente local exige um teste de Fortitude (CD 10 +2 para cada teste anterior na mesma cena). A primeira falha deixa frustrado, a segunda fraco, a terceira esmorecido, a quarta exausto e a quinta, finalmente, inconsciente, fazendo o personagem desmaiar sobre a mesa de jogo. Exceto por essa última condição, todas duram até o fim da Cena 2."
+    },
+    {
+      type: "text",
+      content: "Aqueles que desejarem jogar devem apostar T$ 5, e então fazer um teste de Jogatina oposta a todos os outros participantes da partida (a dama misteriosa tem +7 em seus testes de Jogatina). A pessoa que tiver o maior resultado, leva todos os Tibares apostados. Aqueles não treinados em Jogatina podem fingir saber jogar usando Enganação, mas sofrem uma penalidade de –5 no teste. Quando alguém periga ficar sem dinheiro, a moça perde propositalmente."
+    },
+    {
+      type: "text",
+      content: "Durante o jogo, ou enquanto bebem, ela se apresenta como Josephine. Aqueles treinados em Nobreza entendem tratar-se de uma aristocrata, porém, com um teste de Nobreza CD (15) desvendam a identidade dela: é a marquesa Josephine Mellvillie, nobre conhecida por ajudar os mais necessitados. Caso seja questionada, mente (muito mal) dizendo não saber quem é a pessoa sobre a qual falam."
+    },
+    {
+      type: "text",
+      content: "Após cinco rodadas, da bebida ou de jogo, ou caso alguém ganhe T$ 50, Josephine estará inebriada demais para continuar. E, nesse momento, uma confusão começa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – Estraga festa"
+    },
+    {
+      type: "text",
+      content: "Enquanto se divertiam, os aventureiros não perceberam a aproximação de quatro figuras, vestindo máscaras iguais, armaduras de couro e portando porretes. Ao verem Josephine, começam a bater em todos no caminho, gritando para sair de sua frente. O olhar da jovem está assustado e confuso, e ela cambaleia para trás tentando afastar-se dos agressores. Quando chegam perto, atacam os personagens como se fossem obstáculos."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Bandidos x4 (Tormenta20, Capítulo 7: Ameaças)."
+    },
+    {
+      type: "text",
+      content: "Se os personagens questionarem os atacantes, os bandidos nada falam. Seu objetivo é claro: assustar com os ataques, derrubar qualquer um que não fuja e raptar a nobre. Heróis não precisam de mais motivação do que defender um inocente, porém, caso precisem ser convencidos, a marquesa oferecerá T$ 50 como pagamento."
+    },
+    {
+      type: "text",
+      content: "As mesas do bar podem ser viradas com uma ação padrão, e oferecem cobertura leve, e garrafas podem ser usadas como armas de arremesso improvisadas (dano 1d6 impacto, crítico 3x; em um acerto crítico a garrafa causa dano de corte e se quebra)."
+    },
+    {
+      type: "text",
+      content: "Com o fim do combate, Josephine tenta se levantar, e, ainda tonta, vomita para o lado, sua face numa expressão de pavor por quase ter sido agredida pelos malfeitores. Tremendo, vira para o grupo e diz, em um tom de confissão, praticamente berrando para ser ouvida além dos barulhos."
+    },
+    {
+      type: "text",
+      content: "“Meus amigos, devo admitir algo: sou de uma casa nobre, e detesto esse fato. Tento usar os bens de minha família para ajudar aqueles que precisam, mas isso vem incomodando a aristocracia ahleniense, que deseja manter o status quo. Isso é segredo, não contem a ninguém, mas acho que querem me matar usando a celebração de hoje como disfarce. Posso contar com sua ajuda, que mesmo mal os conhecendo, já tenho em grande estima, para chegar até minha moradia? O quê? Claro que serão remunerados!”"
+    },
+    {
+      type: "text",
+      content: "Pode ser que a ideia de uma nobre de Ahlen querendo ajudar alguém pareça mentira, mas um teste de Intuição (CD 10) comprova a honestidade dela. Quanto ao pagamento, a marquesa propõe dez Tibares para cada um, o que parece pouco, até perceberem que ela está falando de Tibares de ouro, em uma recompensa equivalente a T$ 100 para cada um! (Caso tenham necessitado de motivação monetária para enfrentar os bandidos, reduza T$ 50 desta oferta.)"
+    },
+    {
+      type: "text",
+      content: "Agora, tendo aceitado a proposta, devem decidir qual rota tomarão para chegar à morada da jovem marquesa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Selva de pedra, mar de gente"
+    },
+    {
+      type: "text",
+      content: "As ruas estão apinhadas de foliões, todos tentando chegar ao palácio ou apenas curtindo a noite, o que atrapalha um plano de fuga rápido, e aumenta as chances de encontrarem outros bandidos. Enquanto olham ao redor, surge uma ideia: os telhados da capital são tão próximos que, com um pouco de destreza e muita sorte, é possível cruzar toda Tharthann através deles, chegando à residência dos Mellvillie."
+    },
+    {
+      type: "text",
+      content: "A decisão da rota fica por conta do grupo, mas os perigos estão bem claros: pelas ruas cheias se moverão mais devagar e terão de enfrentar mais criminosos; enquanto pelos telhados, terão de pular de um para o outro, e ainda há o risco de haver perseguidores lá em cima."
+    },
+    {
+      type: "text",
+      content: "Se escolherem enfrentar a multidão, o caminho conta como terreno difícil e fornece cobertura leve. Para atravessá-la, cada personagem deve realizar três testes de Força CD 15. Cada falha atrai um bandido (Tormenta20, Capítulo 7: Ameaças) que ataca quem falhou no teste, e o combate deve ser resolvido antes do próximo teste. É possível usar perícias, com aprovação do mestre, porém contra CD 20. Após três testes, independente da quantidade de sucessos, o aventureiro sai da multidão, e quando todos tiverem saído, vá para a Cena 4."
+    },
+    {
+      type: "text",
+      content: "Se decidirem pelos telhados, devem escalar a lateral de um prédio (Atletismo CD 15) e fazer um teste de Acrobacia (CD 15) todo turno para se mover. Entretanto, lá em cima há um chefe bandido (veja NPCs & Criaturas), armado com uma besta leve, a 30m do ponto em que subiram ao telhado. É o momento de uma perseguição sobre Tharthann (Tormenta20, Capítulo 6: O Mestre, em Ambientes de Aventura): a cada turno, na iniciativa, é necessário fazer o teste de Acrobacia para se mover e um teste de Atletismo para correr. Caso os aventureiros se desloquem 100m, o perseguidor desiste. Também é possível atacá-lo, iniciando um combate direto."
+    },
+    {
+      type: "text",
+      content: "Caso escapem, ou derrotem o inimigo, a próxima cena começa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – A multidão dos mortos"
+    },
+    {
+      type: "text",
+      content: "Após todas essas confusões, o grupo finalmente tem um respiro ao chegar a uma rua menos cheia, com caixotes e barracas abandonadas. Josephine está muito enjoada também, e pede um momento para se recompor."
+    },
+    {
+      type: "text",
+      content: "Durante essa pausa, a nobre abre sua bolsa, de onde pega dois frascos de um estimulante equivalente a essência de mana, e os entrega aos personagens. Após alguns momentos de paz, Josephine olha ao redor e diz “Estamos perto agora, mais algumas ruas e poderemos nos abrigar em minha propriedade”. Apesar da boa notícia, algo estranho ocorre quando um grupo de foliões entram nesta rua."
+    },
+    {
+      type: "text",
+      content: "Todos devem fazer um teste de Percepção (CD 10). Aqueles que passarem notam que há algo de errado com o andar trôpego daquelas pessoas, assim como seu olhar vago. Todos naquela pequena multidão estão mortos, continuando a se mover talvez pelo êxtase sinistro da celebração, e anseiam que mais pessoas se juntem a eles!"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Turba de Zumbis Foliões (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Quem tiver passado no teste de Percepção pode agir no primeiro turno do combate, mas aqueles que tiverem falhado estarão surpreendidos. É possível, para alguém que tenha passado no teste, avisar o resto do grupo com uma ação completa."
+    },
+    {
+      type: "text",
+      content: "Os foliões são lentos, mas com um grande alcance e ataques perigosos. Apesar de poderem ser atrasados, as criaturas estarão em uma perseguição faminta por vida, logo, a melhor estratégia seria tomar distância e atacá-los. Para criar bloqueios no caminho, derrubando barracas ou caixas, é necessária uma ação padrão e um teste de Força (CD 10), o que acarretará nos mortos-vivos gastando uma ação completa para destruir o obstáculo e continuar avançando."
+    },
+    {
+      type: "text",
+      content: "Após lidarem com esses zumbis, estarão ainda mais perto da mansão Mellvillie."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – A duelista"
+    },
+    {
+      type: "text",
+      content: "As coisas se acalmam, apontando que a noite pode estar perto de seu fim. Josephine se anima então, apontando para a casa ancestral de sua família, onde finalmente terão refúgio. Repentinamente, antes de se aproximarem do local, uma mulher usando um chapéu de abas largas com uma pena e uma máscara prateada, assim como trajes espalhafatosos na cor púrpura, se coloca entre o grupo e seu destino."
+    },
+    {
+      type: "text",
+      content: "“Boas noites. Não posso permitir que avancem, me contrataram para dar cabo da marquesa e devo dizer que pagaram uma boa quantia para isso. Não é meu trabalho favorito, mas a vida de mercenária tem dessas. Espero que compreendam. Logo, prazer, meu nome é Íris, e rogo que estejam em paz com os deuses.”"
+    },
+    {
+      type: "text",
+      content: "Antes de avançar para o combate, é possível fazer um apelo final à mulher: cada personagem pode escolher entre fazer um teste de Diplomacia para mudar a atitude dela ou prestar ajuda ao teste de um outro. O teste é oposto à Vontade de Íris, e sua atitude começa como inamistosa, apenas desistindo do combate se for levada a prestativa."
+    },
+    {
+      type: "text",
+      content: "Entretanto, caso consigam mudar sua atitude, mesmo em um passo, o combate muda. Se indiferente, os seus ataques terão uma penalidade de –2. Caso a tornem amistosa, todos os seus ataques causarão dano não-letal (sem que ela sofra penalidade para isso)."
+    },
+    {
+      type: "text",
+      content: "Criatura. Íris, duelista mercenária (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Íris está fazendo isso por dinheiro, muito dinheiro, mais do que personagens teriam a oferecer, e a própria Josephine não teria como cobrir a proposta. Entretanto, caso seja reduzida a 10 PV ou menos, a duelista fugirá: sua vida vale mais que qualquer recompensa."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Uma noite alucinante"
+    },
+    {
+      type: "text",
+      content: "Quando finalmente chegam ao palacete de Josephine, todos são cercados por mordomos e servos. Ainda bêbada, Josephine explica que os aventureiros a protegeram, e que devem ser tratados como visitantes de honra."
+    },
+    {
+      type: "text",
+      content: "Descansar na mansão obviamente conta como uma condição de recuperação luxuosa, e os personagens ainda podem escolher uma refeição dentre os itens da sessão de alimentação do Tormenta20 (Capítulo 2: Equipamentos). Josephine deixa claro que podem ficar lá por tantos dias quanto necessário para se recuperarem, e estará disposta a contratar o grupo como seus guarda-costas pessoais: o ataque de Íris pode ter sido apenas o começo."
+    },
+    {
+      type: "text",
+      content: "Ainda há o mistério dos responsáveis pelo ataque, e apenas com a ajuda de aventureiros sagazes o mistério poderá ser resolvido. Todos avançam para o 2º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "MARQUESA JOSEPHINE MELLVILLIE (PARCEIRA INICIANTE)\nA família Mellvillie sempre esteve envolvida nos jogos políticos de Tharthann, não estando acima de assassinatos e chantagens para adquirir mais poder e status. Entretanto, quando os pais de Josephine morreram em um estranho acidente de carruagem, a jovem se viu marquesa, mas com o desejo de ajudar aqueles que pareciam invisíveis à corte: o povo.\nComo parceira, Josephine permite a um personagem rolar dois dados sempre que fizer um teste de uma perícia baseada em Carisma, e então escolher o melhor resultado."
+    },
+    {
+      type: "text",
+      content: "CHEFE BANDIDO (ND 1)\nUse as mesmas estatísticas do chefe bandido presente em Tormenta20, Capítulo 7: Ameaças, na sessão Ermos, mas adicione o seguinte ataque à distância: besta leve +9 (1d8+5, 19, alcance médio)."
+    },
+    {
+      type: "text",
+      content: "TURBA DE FOLIÕES ZUMBIS (ND 2)\nUse as mesmas estatísticas de uma turba zumbi presente em Tormenta20, Capítulo 7: Ameaças, na sessão Reino dos Mortos, mas adicione as duas habilidades abaixo.\nMortos muito Loucos Apesar de possuírem inteligência nula, os zumbis foliões não são imunes a efeitos mentais, e sofrem –5 em testes de resistência contra Músicas de Bardo.\nUm de Nós! (Movimento) Se os zumbis começarem seu turno adjacentes a uma criatura morta, o absorverão para sua massa, ganhando +10 PV."
+    },
+    {
+      type: "text",
+      content: "ÍRIS, DUELISTA MERCENÁRIA (ND 4)\nHumanoide (humano) Médio\nIniciativa +10, Percepção +5\nDefesa 19, Fort +3, Ref +15, Von +8, redução de fogo 10\nPontos de Vida 60\nDeslocamento 9m (6q)\nCorpo a Corpo Florete x2 +12 (1d6+7, 18).\nÀ Distância Adaga +9 (1d4+5, 19).\nEsgrimista Exímia (Reação) Uma vez por rodada, quando é alvo de um ataque corpo a corpo, Íris pode fazer um teste de ataque oposto ao teste de Luta do atacante. Se vencer, evita o dano e pode fazer um ataque corpo a corpo contra o atacante.\nEvasão Quando sofre um efeito que permite um teste de Reflexos para reduzir o dano à metade, Íris não sofre dano algum se passar. Esta habilidade exige liberdade de movimentos; e ela não pode usá-la se estiver com a condição imóvel.\nFor 1, Des 4, Con 2, Int 1, Sab –1, Car 3\nPerícias Acrobacia +10, Enganação +8\nEquipamento Adaga x5, capa esvoaçante aprimorada, couraça ajustada, florete. Tesouro Metade."
+    }
+  ]
+  },
+  { id: "Guardiã de Meu Irmão",
+  name: "Guardiã de Meu Irmão",
+  theme: "Resgate, Infiltração e Tirania",
+  image: "/aventuras/guardia-de-meu-irmao.png",
+  summary: "Uma elfa contrata os heróis para resgatar seu irmão minotauro, mantido cativo por um aristocrata tapistano escravagista. Após lidarem com guardas corruptos, o grupo deve criar distrações em uma fazenda, infiltrar-se em uma prisão-labirinto e enfrentar o próprio prisioneiro sob controle mental.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou que comecem uma nova campanha. Se precisarem de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Guardiã de Meu Irmão."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Várias comunidades se reorganizaram a partir dos destroços do Império de Tauron, prontas a defender sua recém-adquirida liberdade. Porém, a mesma descentralização responsável por essa independência forneceu a oportunidade para vilões exercerem sua tirania sobre inocentes."
+    },
+    {
+      type: "text",
+      content: "Mesmo com a mensagem de que escravidão nunca mais será aceita, a vastidão do território e a falta de organização permitem aos mais inescrupulosos e tradicionalistas o poder de manter prisioneiros escravizados. Lutar contra esses monstros é a missão de qualquer herói."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Guardiã de Meu Irmão é uma breve jornada, uma aventura curta pensada para uma sessão única, que também pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Uma elfa está buscando ajuda em uma clássica taverna. Seu irmão está sob poder de um minotauro escravagista, sendo mantido em uma fazenda isolada. Quando os heróis aceitam a missão, guardas corruptos entram na taverna e um combate se inicia."
+    },
+    {
+      type: "text",
+      content: "Chegando ao local, devem criar distrações para permitir a infiltração no prédio principal da propriedade, e então descer às masmorras labirínticas onde o irmão aguarda cativo. Após o resgate, estarão cara a cara com o responsável por esse local terrível."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – Irmã preocupada"
+    },
+    {
+      type: "text",
+      content: "Dizem que tavernas têm o poder de atrair novas jornadas, então muitos aventureiros iniciantes as frequentam em busca de suas primeiras missões. O cheiro de cerveja velha já está impregnado na madeira do local, mas isso não o torna menos aconchegante."
+    },
+    {
+      type: "text",
+      content: "A clientela inclui aqui todo tipo de gente, mas ninguém exótico como os personagens dos jogadores. O taverneiro, um minotauro mais velho e pançudo, observa o ambiente de trás da bancada. A porta se abre e uma figura esguia, coberta por um capuz verde vai até o balcão, troca algumas palavras inaudíveis com o dono do estabelecimento e então caminha na direção do grupo."
+    },
+    {
+      type: "text",
+      content: "Ao abaixar o capuz, revela-se uma elfa; cabelos castanhos da cor de casca de árvore, tatuagens típicas de Lenórienn. De forma gentil, porém direta, pergunta:"
+    },
+    {
+      type: "text",
+      content: "“Com licença, mas os senhores são aventureiros? Meu nome é Prima e desejo auxílio para resgatar meu irmão mais novo. Por favor, posso pagar bem por seus préstimos.”"
+    },
+    {
+      type: "text",
+      content: "Ela continua: seu irmão, Secundus, foi capturado e preso por um aristocrata tapistano. Na frente de todos, o minotauro se apresenta como um cidadão exemplar, apenas trabalhando para o retorno do império à sua antiga glória, secretamente desejando o retorno aos tempos da escravidão. Em uma fazenda afastada, esse monstro chamado Janus Laevinus mantém seus prisioneiros."
+    },
+    {
+      type: "text",
+      content: "Nenhuma autoridade tem coragem de tocar nele, por um misto de leniência e a falta de organização. Por isso, Prima resolveu procurar por ajuda para resgatar seu irmão e libertar os demais prisioneiros desse cativeiro."
+    },
+    {
+      type: "text",
+      content: "Entretanto, levantar-se contra o minotauro ainda requer coragem e um bocado de estratégia, mesmo que os soldados à disposição dele sejam jovens inexperientes. Desafetos de Laevinus são levados para uma masmorra labiríntica embaixo do casarão principal da propriedade. É lá que Prima crê estar seu irmão."
+    },
+    {
+      type: "text",
+      content: "Caso algum dos aventureiros desconfie de Prima, faça um teste de Intuição contra a Enganação +8 da elfa. Em caso de sucesso, nota-se haver algo a mais na história. Para extrair mais informações, é necessário um teste de Diplomacia oposto à Vontade dela (+5), para fazê-la revelar aquilo que a envergonha: Janus é o pai da elfa e de seu irmão."
+    },
+    {
+      type: "text",
+      content: "Ela oferece uma recompensa de T$ 200, além de qualquer valor encontrado na fazenda. Quando os aventureiros estiverem prestes a aceitar a proposta, guardas mal-encarados adentram a taverna e se aproximam."
+    },
+    {
+      type: "text",
+      content: "“Vocês aí, são suspeitos de um crime, então é melhor virem com a gente, ou haverá problema.”"
+    },
+    {
+      type: "text",
+      content: "Aqueles treinados em Intuição percebem as más intenções desses sujeitos. O menor protesto iniciará um combate."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Guarda Corrupto x4 (veja NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Esses guardas receberam dinheiro de Laevinus, mas fugirão se dois forem reduzidos a 0 PV ou menos. É bom lembrar: matar oficiais, mesmo inescrupulosos, em uma taverna movimentada atrairá mais problemas — podendo fazer um sargento da guarda e seis guardas da cidade (veja Tormenta20, Capítulo 7) aparecerem para levar os heróis para a cadeia."
+    },
+    {
+      type: "text",
+      content: "Se forem com os corruptos, estes esperarão chegar em uma rua deserta e atacarão pelas costas."
+    },
+    {
+      type: "text",
+      content: "Prima ajudará nos combates como parceira veterana (ver NPCs & Criaturas, mais adiante), e sugere partirem o quanto antes."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – A fazenda"
+    },
+    {
+      type: "text",
+      content: "As estradas do Império de Tauron, antes bem delimitadas, hoje estão abandonadas e mal cuidadas. Em seus arredores, bandidos aguardam à espreita, bem como feras selvagens. Depois de contemplar a ruína dos minotauros por alguns dias, os aventureiros chegam à propriedade de Laevinus: uma fazenda, com campos de plantio, um casarão, uma pequena construção sem janelas, um enorme celeiro e um modesto curral, contendo principalmente trobos."
+    },
+    {
+      type: "text",
+      content: "Apontando para o cenário logo adiante, Prima fala novamente da prisão abaixo do casarão e menciona o perigo de um ataque direto. Será necessário criar distrações, mas sem exagero, pois podem aumentar a segurança da fazenda se houver confusão demais."
+    },
+    {
+      type: "text",
+      content: "Ela sugere as ações abaixo."
+    },
+    {
+      type: "text",
+      content: "1 Atacar patrulha. Em um ponto afastado, os aventureiros combatem dois legionários inexperientes (NPCs & Criaturas).\n2 Espantar animais. Um teste de Adestramento ou Intimidação (CD 15) faz os animais debandarem. Aqueles capazes de se comunicar com animais passam automaticamente nesse teste.\n3 Libertar escravizados. Se esgueirando pela propriedade, os heróis chegam na construção sem janelas e, lá dentro, encontram aqueles feitos de escravos. Para soltá-los, devem destrancar a porta com um teste de Ladinagem (CD 15).\n4 Queimar celeiro. Para iniciar um incêndio no grande celeiro, os aventureiros devem causar ao menos 20 pontos de dano de fogo contra a estrutura, que rapidamente é coberta de chamas."
+    },
+    {
+      type: "text",
+      content: "Se não criarem alguma distração, entrando diretamente no prédio, os heróis enfrentarão uma decúria de legionários inexperientes (veja NPCs & Criaturas, mais adiante). Duas distrações fornecem um bônus de +5 em testes de Furtividade para se infiltrar, e três aumentam o bônus para +10. Quatro distrações removem a necessidade de infiltrar-se na cena 3, porém, se houver uma falha total na masmorra-labirinto, dois legionários inexperientes (ver NPCs & Criaturas, mais adiante) atacarão, em vez de apenas um."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Prisão-Labirinto"
+    },
+    {
+      type: "text",
+      content: "O casarão é um prédio impressionante, de pé direito bem alto e colunas imponentes, construído em um elegante estilo tapistano. Prima aponta direções e pede a todos máxima discrição e furtividade."
+    },
+    {
+      type: "text",
+      content: "Se ao menos uma distração tiver sido realizada, haverá poucos soldados aqui. Ainda assim, infiltrar-se requer três testes de Furtividade de cada personagem opostos à Percepção dos legionários (+1). Falhar em dois testes atrai a atenção de um legionário inexperiente (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Quando todos os heróis tiverem acumulado três sucessos, chegam a uma passagem com escada para o subterrâneo. Descendo os degraus, chegam a uma antessala, seguida por um corredor, este virando para a direita em poucos metros. Prima explica: é um labirinto, pensado para evitar fugas dos prisioneiros “especiais” de Laevinus."
+    },
+    {
+      type: "text",
+      content: "Encontrar o caminho para a cela de Secundus é um teste estendido de Investigação (CD 15), que requer cinco sucessos antes de três falhas. A cada sucesso, encontram uma cela contendo um prisioneiro, que pode auxiliar como um parceiro iniciante à escolha do mestre (Tormenta20, Capítulo 6), mas é necessário destrancar a cela com um teste de Ladinagem (CD 20). Caso três falhas sejam acumuladas, um legionário inexperiente ataca."
+    },
+    {
+      type: "text",
+      content: "Com cinco sucessos acumulados, os heróis chegam à cela de Secundus. O “irmãozinho” da elfa é um minotauro de quase dois metros, com as mesmas tatuagens élficas da irmã. Prima corre para abraçá-lo, muito emocionada, mas ele parece confuso e distante, possivelmente devido ao tempo preso."
+    },
+    {
+      type: "text",
+      content: "No pescoço dele há uma coleira metálica, praticamente impossível de ser destrancada (Ladinagem CD 40), mas passível de destruição (defesa 10, RD 15, 12 PV). Testes de Misticismo (CD 25) revelam a aura moderada do objeto e uma versão da magia marionete."
+    },
+    {
+      type: "text",
+      content: "Após o resgate, o caminho de volta à superfície não apresenta desafios."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – Progenitura"
+    },
+    {
+      type: "text",
+      content: "Ao chegar na escada, é possível ouvir uma potente voz: “Saiam logo, invasores. Do alto da minha misericórdia, farei de vocês a mais nova adição aos meus... servos”. O discurso é seguido por uma gargalhada cruel."
+    },
+    {
+      type: "text",
+      content: "Do lado de fora, quatro legionários aguardam apontando lanças em direção a entrada. Muito atrás, sobre uma biga, está Laevinus, um imenso minotauro largo vestindo apenas uma toga. Ao ver os invasores, abre um sorriso maldoso."
+    },
+    {
+      type: "text",
+      content: "“Prima, minha primogênita! Voltou para seu pai? Mesmo nessas circunstâncias, enche meu coração de alegria vê-la aqui. Por que não larga essas armas e vem para meu lado?”"
+    },
+    {
+      type: "text",
+      content: "Prima cerra os punhos, rilha os dentes e responde aos gritos."
+    },
+    {
+      type: "text",
+      content: "“Você é um monstro! Não temos pai, tivemos uma mãe e, por sua culpa, hoje ela está com os deuses!”"
+    },
+    {
+      type: "text",
+      content: "Então, em um movimento rápido, Prima coloca uma flecha no arco e a dispara contra Laevinus. Um dos soldados imediatamente intercepta o projétil com seu escudo."
+    },
+    {
+      type: "text",
+      content: "“Pena não ser possível argumentar com você, querida. Entretanto, deixarei meu presente final. Secundus, EXECUTAR!”"
+    },
+    {
+      type: "text",
+      content: "Com essas palavras, o olhar distante do irmão de Prima é substituído por uma expressão de fúria. A elfa vira-se para olhá-lo, Laevinus foge, e os legionários avançam."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Secundus Enfurecido e Legionários Inexperientes x4 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Caso ainda esteja usando a coleira de controle, Secundus fica ensandecido, atacando qualquer criatura próxima, exceto Prima. A mentalidade militar incutida nos jovens legionários os faz acreditar que devem dar sua vida, lutando até a morte."
+    },
+    {
+      type: "text",
+      content: "Após a derrota dos legionários e a resolução com Secundus, a situação se acalma."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Irmãos Coragem"
+    },
+    {
+      type: "text",
+      content: "Com os inimigos derrotados, Prima tenta acalmar o irmão tempo o suficiente para poder destruir a coleira, ou ao menos desacordá-lo de forma não-letal. Com o minotauro inconsciente, destruir a coleira é apenas uma questão de tempo."
+    },
+    {
+      type: "text",
+      content: "Não haverá mais legionários na propriedade, e libertar as pessoas escravizadas não requer qualquer teste. Investigando a mansão, os heróis encontram uma sala de “troféus”, armas e escudos de vários povos expostas."
+    },
+    {
+      type: "text",
+      content: "Existem seis armas com uma modificação (uma katana precisa, um machado anão maciço, um arco longo certeiro, um alfanje banhado a ouro, uma funda certeira e um tridente cruel) e dois escudos (um escudo pesado reforçado e um escudo leve de madeira Tollon)."
+    },
+    {
+      type: "text",
+      content: "Vasculhando o escritório de Laevinus, os heróis encontram T$ 500 e 3 riquezas menores. Além disso, há um bilhete na escrivaninha:"
+    },
+    {
+      type: "text",
+      content: "Lorde Drako está descontente com seus progressos. Suas ações têm chamado atenção demais e seu pedido de entrada ainda está em análise. Continue causando problemas e tomaremos ações mais severas."
+    },
+    {
+      type: "text",
+      content: "O selo da missiva é um símbolo muito estranho, pois parece a cabeça de um dragão envolta em chamas. Com um teste de Conhecimento ou Religião (CD 20) revela-se algo assustador: este selo parece usar a simbologia do falecido deus Tauron, sincretizada com a do deus-dragão Kallyadranoch."
+    },
+    {
+      type: "text",
+      content: "O significado disso é um mistério para outro momento. Por hora, os aventureiros avançam para o 2º nível."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "PRIMA (PARCEIRA VETERANA)\nNascida em uma família tradicional tapistana, antes da derrocada do império, ainda pequena, percebeu que havia algo de podre na sociedade onde vivia. Junto de seu irmão, Secundus, fugiu para apoiar diversos grupos rebeldes.\nUsando um arco longo de manufatura élfica, Prima como parceira oferece a um personagem, uma vez na rodada, +1d10 em rolagens de dano à distância."
+    },
+    {
+      type: "text",
+      content: "GUARDA CORRUPTO (ND 1/4)\nHumanoide (humano) Médio\nIniciativa +3, Percepção +2\nDefesa 14, Fort +2, Ref +1, Von –1\nPontos de Vida 5\nDeslocamento 9m (6q)\nCorpo a Corpo Maça +6 (1d8+2).\nFor 2, Des 1, Con 2, Int 0, Sab 0, Car –1\nPerícias Intimidação +3\nEquipamento Apito, couro batido, maça. Tesouro Metade."
+    },
+    {
+      type: "text",
+      content: "LEGIONÁRIO INEXPERIENTE (ND 1/2)\nHumanoide (minotauro) Médio\nIniciativa +0, Percepção +1, faro\nDefesa 13, Fort +5, Ref –1, Von +3\nPontos de Vida 8\nDeslocamento 9m (6q)\nCorpo a Corpo Chifres +9 (1d6+3) e lança +9 (1d6+3).\nA distância Azagaia +7 (1d6).\nFalange (Movimento) Se o legionário inexperiente estiver usando um escudo e adjacente a um aliado com esta habilidade, ele pode formar uma falange com esse aliado. Enquanto estiverem adjacentes um ao outro, os participantes da falange recebem +2 na Defesa e em testes de resistência.\nFor 3, Des 0, Con 2, Int 0, Sab –1, Car –1\nEquipamento Couro batido, escudo leve e lança.\nTesouro Nenhum."
+    },
+    {
+      type: "text",
+      content: "DECÚRIA DE LEGIONÁRIOS INEXPERIENTES (ND 4)\nHumanoide (minotauro) Grande\nIniciativa +2, Percepção +3, faro\nDefesa 13, Fort +7, Ref +1, Von +5\nPontos de Vida 40\nDeslocamento 9m (6q)\nCorpo a Corpo Chifres +19 (2d6+6) e lança +19 (2d6+6).\nA Distância Azagaia +17 (2d8).\nAtaque em Bando Se um ataque da decúria exceder a Defesa do inimigo por 10 ou mais, causa o dobro do dano (inclusive bônus numéricos e dados extras). Se um ataque da decúria errar, ela ainda assim causa metade do dano.\nBando 10 legionários inexperientes.\nFalange (Movimento) Se a decúria estiver usando escudo, pode formar uma falange consigo mesma e com aliados adjacentes com esta habilidade. Enquanto estiver em falange, recebem +2 na Defesa e em testes de resistência.\nForma Coletiva A decúria é imune a efeitos que afetem apenas uma criatura e não causam dano, como a magia Raio do Enfraquecimento, mas sofre 50% a mais de dano de efeitos de área, como uma Bola de Fogo. Um personagem com o poder Trespassar que acerte a decúria pode usar este poder uma vez por turno, pagando seu custo normal.\nFor 3, Des 0, Con 2, Int 0, Sab –1, Car –1\nEquipamento Couro batido, escudo leve e lança.\nTesouro Metade."
+    },
+    {
+      type: "text",
+      content: "SECUNDUS ENFURECIDO (ND 1)\nEste jovem minotauro se identifica mais com a herança do lado materno, e, apesar do físico potente, prefere apreciar flores e poesia élfica. Porém, pela coleira de controle colocada nele por seu próprio pai, torna-se uma criatura violenta, agredindo qualquer um próximo... exceto sua irmã.\nHumanoide (minotauro) Médio\nIniciativa +3, Percepção +0, faro\nDefesa 16, Fort +11, Ref +5, Von +0\nPontos de Vida 60\nDeslocamento 9m (6q)\nCorpo a Corpo Ataque desarmado x2 +9 (1d6+4) e chifres +9 (1d6+4).\nMarrada Potente (Livre) Se Secundus acerta um ataque com chifres, faz a manobra empurrar (teste +11).\nPunhos Desnorteantes Quando Secundus acerta um ataque desarmado, a vítima deste fica enjoada por uma rodada (Fortitude CD 14 evita). Se passar no teste, fica imune a essa habilidade por um dia.\nFor 3, Des 1, Con 2, Int 2, Sab 0, Car 0\nTesouro Nenhum."
+    }
+  ]
+  },
+  { id: "Testamento Feérico",
+    name: "Testamento Feérico",
+    theme: "Jornada pelos Ermos, Fadas e Puristas",
+    image: "/aventuras/testamento-feerico.png",
+    summary: "Transportados magicamente para um banquete ilusório na Pondsmânia, os heróis são encarregados de cumprir o testamento de um lorde feérico falecido: levar seu caixão até o reino de Zakharov. Pelo caminho, enfrentam bandoleiros, homens-piranha e patrulhas da Supremacia Purista.",
+    sections: [
+      {
+        type: "text",
+        content: "As leis que regem as fadas não fazem sentido. Algumas lendas dizem que esses seres surgiram de sonhos caóticos da deusa Wynna enquanto Nimb sussurrava em seus ouvidos. Por outro lado, estudiosos apontam a ligação dos seres feéricos com os ambientes naturais. Nem mesmo o povo da Pondsmânia é capaz de dar uma resposta única. Mesmo os historiadores entre eles podem mudar de versão de um momento para o outro, e até registros por escrito da história das fadas alteram-se entre uma leitura e outra."
+      },
+      {
+        type: "text",
+        content: "Enquanto isso, sabe-se muito bem como os puristas surgiram. Esses vilões sempre foram parte da estrutura do Exército com Uma Nação, mas com a ascensão da Rainha-Imperatriz Shivara I, viram a oportunidade de um golpe de estado. Liderados por Hermann Von Krauser, guerrearam contra o Reinado, desejando espalhar sua ideologia preconceituosa e eliminar aqueles considerados inferiores. Derrotados, hoje os puristas traçam dezenas de planos escusos para recuperar seu poder."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "RESUMO DA AVENTURA"
+      },
+      {
+        type: "text",
+        content: "Testamento Feérico é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+      },
+      {
+        type: "text",
+        content: "Os personagens participam de um banquete misterioso, mas não se lembram de como chegaram ali. Após algum tempo, são informados de sua missão: um lorde feérico faleceu recentemente, mas sua alma só terá paz, desfazendo-se, se for levado ao reino de Zakharov."
+      },
+      {
+        type: "text",
+        content: "Os problemas começam logo, quando precisam enfrentar um grupo de bandoleiros. Seguindo ainda pelo caminho marcado, são atacados por estranhos piratas fluviais. Adentrando Namalkah, encontrarão mercadores amigáveis, e serão atacados por ginetes puristas. O trecho final os levará a atravessar parte do território da Supremacia, e terão que enfrentar um bando de patrulheiros se quiserem chegar a seu objetivo final."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Cena 1: UM BANQUETE ORDINÁRIO"
+      },
+      {
+        type: "text",
+        content: "Vocês estão sentados em cadeiras confortáveis, enquanto uma música suave toca ao longe. O cheiro da comida acerta seus estômagos em cheio, e só então vocês notam o quão famintos estavam até este momento. Além disso, suas gargantas estão secas, a ideia de beber um caneco de cerveja ou mesmo água parece impossivelmente tentadora. O burburinho de vozes ao redor é confuso, mas logo um homem muito esguio, vestido em um fraque impecável vem colocar na mesa o mais fantástico banquete que vocês seriam capazes de imaginar."
+      },
+      {
+        type: "text",
+        content: "Se o começo desta cena parece confuso, é justamente essa a ideia. Sem saber, os personagens foram transportados a este local com magia das fadas da Pondsmânia, e todo o ambiente é encantado para parecer uma taverna em horário movimentado. Caso algum dos personagens pergunte o que está acontecendo, peça a todos um teste de Vontade (CD 25). Para manter o mistério, não diga a CD do teste, nem quem passou. Os bem-sucedidos percebem que se trata de um salão de um palacete, que as vozes e música são ilusão, e que a comida, apesar de apetitosa, não é exatamente tão vistosa quanto parece."
+      },
+      {
+        type: "text",
+        content: "Se eles não perceberem a ilusão, o homem esguio diz que podem comer à vontade. Logo depois, ele traz canecos a todos, contendo suas bebidas favoritas. Quando beberem, devem fazer um teste de Fortitude (CD 25), ou ficam embriagados (sofrendo –2 em testes baseados em Carisma ou Destreza). Nesse momento também podem fazer um novo teste de Vontade, contra a ilusão, com um bônus de +2. Se algum personagem já tiver superado a ilusão no primeiro teste, pode fazer um teste para ajudar com uma perícia a sua escolha e que faça sentido (de acordo com o mestre), e este bônus afeta todos os aliados na cena."
+      },
+      {
+        type: "text",
+        content: "Após terem comido e bebido, ou se todos conseguirem livrar-se da ilusão, o homem esguio para na frente de todos. “Mil perdões por usar essa estratégia desonesta. Entretanto, espero que compreendam quando contar o motivo de toda esta farsa.” Ele então estala os dedos, a ilusão se dissolve lentamente como tinta escorrendo de um quadro. “Me chamo Dobrev, sou um duende e vocês estão nos domínios de meu senhor lorde Jandelir, na Pondsmânia”."
+      },
+      {
+        type: "text",
+        content: "O palacete parece um lugar triste, como se as próprias paredes fossem capazes de demonstrar um sentimento. Elas são cinzas, todas as cores do local são tons desbotados. Dobrev explica que seu mestre faleceu recentemente. Entretanto, sua alma não descansou, toda a região onde vivia sofre assombrada pelas memórias do nobre silfo. Então o duende mordomo lembrou-se do testamento não aberto de seu senhor. Lá, além de um mapa, havia instruções para que seu corpo fosse levado até o reino de Zakharov, onde foi muito feliz em sua curta experiência como aventureiro."
+      },
+      {
+        type: "text",
+        content: "Se perguntado sobre recompensa, Dobrev explica que pagará cada um com uma lembrança de infância esquecida. Se pedirem dinheiro, dirá “Ah, sim. O metal que vocês trocam por coisas. Cem para cada um, é um valor justo?” Apesar de não conhecer muito, ao tentarem barganhar com o duende, descobrem nele uma grande força de vontade (+5 de bônus no teste)."
+      },
+      {
+        type: "text",
+        content: "Ele explica que usou ilusão para que o grupo se alimentasse da comida das fadas, que tem um efeito similar à magia Missão Divina (Tormenta20, p. 199), e ao fim de cada dia que não estiverem tentando seguir a missão, sofrem uma penalidade cumulativa de –2 em todos os testes (Vontade CD 20, ou 25 se tiverem comido e bebido). “Novamente, não foi minha decisão! Estava tudo, inclusive o nome de cada um de vocês, no testamento!”"
+      },
+      {
+        type: "text",
+        content: "Ao verificar o documento, nota-se que o duende fala a verdade. Então ele mostra um mapa, dizendo que a melhor opção, ou ao menos a mais rápida e segura, é seguirem por Sambúrdia, depois pelo sul de Namalkah, e então, finalmente, por um trecho da Supremacia Purista isolado até entrar em Zakharov. Passar direto de Namalkah para Zakharov não é uma opção no momento (os eventos da Jornada heroica: Coração de Rubi ainda não aconteceram durante esta aventura)."
+      },
+      {
+        type: "text",
+        content: "Assim que estiverem prontos, Dobrev entrega o caixão de seu senhor: um feito de madeira adornada, com menos de um metro (para efeitos de carga, ocupa 5 espaços). Ao sair do palacete, vocês automaticamente se encontram na floresta da Greenaria, sem vestígios do lugar onde estavam."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Cena 2: FLAUTA ENVOLVENTE"
+      },
+      {
+        type: "text",
+        content: "A viagem levará algum tempo, mas logo vocês se acostumam com o ritmo. Seguindo o mapa do testamento, vocês evitam diversos perigos, mas ainda assim devem manter-se atentos."
+      },
+      {
+        type: "text",
+        content: "No trecho final da floresta, todos os personagens começam a ouvir uma flauta ao longe. Independente de investigarem ou não, logo são cercados por cinco bandidos, um deles com patas e chifres de bode, entretido em tocar seu instrumento. “Passem o que tiverem para cá... especialmente essa caixa esquisita aí!”"
+      },
+      {
+        type: "text",
+        content: "Criaturas. Bandoleiro sátiro (NPCs e Criaturas) e bandidos x4 (Tormenta20, p. 289)."
+      },
+      {
+        type: "text",
+        content: "O sátiro ficará em alcance curto, afetando os aventureiros com sua habilidade flautista mágico ou atirando suas flechas. Se os outros bandidos forem derrotados antes, ele se renderá “Não compensa! Parou de ser divertido já.” Em troca de sua liberdade, o sátiro os guiará até a saída da floresta em segurança."
+      },
+      {
+        type: "text",
+        content: "A viagem que estão fazendo se resume ao perigo complexo Jornada Pelos Ermos (Tormenta20, pp. 320 e 321). Neste primeiro momento, o teste é para florestas e a viagem é curta (CD 20, os testes exigidos são descritos em cada cena). Apenas um personagem pode fazer o teste, mas todos os outros podem ajudar. É possível recuperar o dano sofrido pelo perigo complexo com um dia inteiro de viagem dedicado a descanso, mas se o fizerem, terão que fazer o teste de Vontade contra os efeitos da Missão Divina. Se pouparam o sátiro, e ele os tiver guiando, o primeiro teste é um sucesso automático, caso contrário, eles devem fazê-lo."
+      },
+      {
+        type: "text",
+        content: "Após mais alguns dias, os personagens estão no território que um dia foi conhecido como Callistia."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Cena 3: ATAQUE DOS PIRANHAS"
+      },
+      {
+        type: "text",
+        content: "O clima muda bastante, e vocês passam a cruzar diversos rios e suas comunidades ribeirinhas. Em muitos pontos, balsas puxadas por cordas fazem a travessia. Embarcações fluviais também acabam se tornando uma visão comum. Talvez para a desvantagem de vocês! Um barco extremamente precário se aproxima, fazendo-os pensar como ainda não afundou. De dentro, três pessoas mal-encaradas saltam sobre vocês, com dentes afiados e adagas em punho."
+      },
+      {
+        type: "text",
+        content: "Criaturas. Grumete-piranha x5 (NPCs & Criaturas)."
+      },
+      {
+        type: "text",
+        content: "Homens-piranha são os piratas fluviais mais temidos de Sambúrdia. São criminosos conhecidos pelos dentes afiados e pela fama de não deixar sobreviventes em seus ataques. No interior da embarcação existem mais dois piratas, que só entrarão em combate quando um de seus companheiros for derrotado."
+      },
+      {
+        type: "text",
+        content: "É possível afundar a embarcação, causando dano suficiente a ela (Defesa 10, RD 5 e 100 PV), e com isso se livrando dos dois grumetes-piranha no barco. Entretanto, se derrotarem os piratas, podem vasculhar o barco, encontrando um tesouro equivalente a uma criatura ND 3. Além disso, se algum personagem for treinado em Pilotagem, pode usar o navio para o teste da Jornada pelos Ermos. Falando no perigo complexo, a CD para os testes nesta região é 15, e podem fazer o segundo teste após o combate."
+      },
+      {
+        type: "text",
+        content: "Quando os personagens forem descansar, avise que todos avançaram para o 2º nível. Os rios vão se tornando menos presentes, e fazendas vão se tornando mais comuns. Ao longe, é possível ver um bando de cavalos selvagens correndo pelas pradarias: vocês sabem que chegaram ao reino de Namalkah."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Cena 4: MASCATES AMIGÁVEIS"
+      },
+      {
+        type: "text",
+        content: "As belas planícies e colinas de Namalkah vão até onde a vista alcança. “Ê mundão grande sem porteira”, dizem outros viajantes, sempre montados a cavalo. Em um dos dias, avistam um grupo de homens cavalgando, todos carregando diversas bolsas e alforges. Quando avistam os aventureiros, fazem um sinal de paz e pedem para se aproximar."
+      },
+      {
+        type: "text",
+        content: "Esses mascates viajam por todo o reino, comprando e vendendo mercadorias diversas. Com eles é possível comprar qualquer item sem melhorias, e cada personagem pode, se quiser, encontrar com os vendedores ao menos um item superior que o interesse, pelo preço normal."
+      },
+      {
+        type: "text",
+        content: "Além disso, depois de negociar com os comerciantes, está perto da hora de acampar. Os mascates propõem que durmam todos num mesmo acampamento, para montar guarda em conjunto. Durante a noite, eles preparam uma refeição coletiva, que fornece +5 PV temporários durante a próxima cena como benefício de item de alimentação. Se os personagens tiverem gastado pelo menos T$ 300, os mercadores oferecem direções para seguirem a viagem, fornecendo um bônus de +2 no teste do perigo complexo."
+      },
+      {
+        type: "text",
+        content: "Quando acordam no dia seguinte, os mascates seguem seu caminho, e os personagens sua jornada. Faça o terceiro teste da Jornada pelos Ermos."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Cena 5: CAVALEIROS SOMBRIOS"
+      },
+      {
+        type: "text",
+        content: "O trecho de Namalkah está sendo bastante tranquilo, até vocês verem no horizonte quatro figuras montadas em cavalos. A visão não é estranha para o reino, até ficar claro que estão usando armaduras pesadas demais e, o mais destoante, esporas. Os quatro cavaleiros estão cercando uma criatura grande no chão, que a princípio poderia parecer um cavalo, mas o torso humanoide revela ser, na verdade, um centauro."
+      },
+      {
+        type: "text",
+        content: "Os cavaleiros são, na verdade, recrutas puristas, volta e meia enviados ao território de Namalkah para roubar cavalos ou causar problemas. Ao verem os aventureiros, se houver ao menos um não-humano, vão avançar fazendo uma investida montada."
+      },
+      {
+        type: "text",
+        content: "Criaturas. Recruta purista ginete x4 (NPCs & Criaturas)."
+      },
+      {
+        type: "text",
+        content: "Os puristas são covardes, e vão atacar mantendo sua distância. Em seu fanatismo, estão prontos para morrer por sua causa. Porém, deixaram um último trunfo. Quando um personagem não-humano chegar a 3 metros do centauro enredado, uma joia estranha começa a brilhar e zunir. Um personagem que passe em um teste de Guerra (CD 17) sabe que humanoides capturados pelos puristas têm uma joia explosiva implantada em seu peito, sendo chamados de “purificados” pelos vilões."
+      },
+      {
+        type: "text",
+        content: "A gema da purificação explodirá em 3 turnos, causando 6d6 pontos de dano de essência a todas as criaturas em alcance curto. O único jeito de removê-la é passando em um teste de Ladinagem ou Misticismo (CD 20). Uma falha causa explosão imediata. Se os personagens passarem no teste de Guerra para identificá-la, dê a eles toda essa informação para saberem com o que estão lidando."
+      },
+      {
+        type: "text",
+        content: "Se conseguirem salvar o centauro, ele derrama lágrimas de alegria. Comunicando-se em língua de sinais, se oferece para guiá-los, garantindo mais um sucesso no perigo complexo. Em caso de falha, devem eles mesmos lidar com os acontecimentos e com o quarto teste para a Jornada pelos Ermos."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Cena 6: ATRAVÉS DO TERRITÓRIO INIMIGO"
+      },
+      {
+        type: "text",
+        content: "O trecho final é o mais assustador e perigoso. Para sair de Namalkah e chegar a Zakharov, só existe a opção de adentrar o território da Supremacia Purista, evitando estradas e patrulhas."
+      },
+      {
+        type: "text",
+        content: "Passar pelas estepes de Zakharov não é uma opção, considerando os perigos da Tormenta ali presentes. Então, no trecho final da viagem, os personagens se embrenham no território purista. O sol parece iluminar pouco aqui, e ao contrário das paisagens verdejantes vistas no caminho, tudo é cinza e sem viço. Em vez das florestas, restos de bosques desbastados são tudo que ainda resta. De tempos em tempos, colunas de fumaça negra sobem aos céus."
+      },
+      {
+        type: "text",
+        content: "Seja pela sorte das fadas, ou pela intervenção dos deuses, o caminho vai se demonstrando livre de perigos. O último teste da Jornada pelos Ermos pode ser feito com Furtividade em vez de Sobrevivência."
+      },
+      {
+        type: "text",
+        content: "Quando chegam ao ponto em que falta apenas um dia de viagem até cruzar a fronteira, ouve-se o som de trombetas. Rastreando-os, e apenas agora conseguindo alcançá-los, está uma patrulha de recrutas puristas, prontos a capturá-los para conquistar glória."
+      },
+      {
+        type: "text",
+        content: "Criaturas. Patrulha purista (NPCs & Criaturas)."
+      },
+      {
+        type: "text",
+        content: "Os inimigos focarão seus ataques em personagens não humanos, aproveitando-se de seu ódio puro. Opcionalmente, os aventureiros podem tentar fugir dos puristas, usando as regras de perseguições (Tormenta20, p. 274). Os puristas correm até estarem fatigados, desistindo da caçada. Entretanto, se alcançarem os fugitivos, o combate se inicia."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "Epílogo: FIM DE UMA JORNADA, COMEÇO DE OUTRA"
+      },
+      {
+        type: "text",
+        content: "Depois de semanas de viagem, vocês finalmente chegam a Zakharov! O clima fica mais frio, mas as florestas voltam a ser densas e vívidas. Porém, assim que atravessam o rio Iörvaen, o caixão começa a balançar."
+      },
+      {
+        type: "text",
+        content: "A tampa do objeto é expelida para longe. Uma revoada de pequenas luzes, que lembram vagalumes, sai da caixa, alçando os céus. Por um momento, todos vocês têm certeza de ouvir um “Muito obrigado”, sussurrado pelo vento."
+      },
+      {
+        type: "text",
+        content: "Quando olham para o caixão, percebem que está repleto de moedas de ouro (T$ 1.000). Além disso, o peso que havia em suas almas pelo efeito da Missão Divina se dissipa: eles estão livres para seguir seu destino."
+      },
+      {
+        type: "text",
+        content: "Para onde irão é tema para uma próxima aventura. Neste momento todos avançam para o 3º nível."
+      },
+      {
+        type: "break"
+      },
+      {
+        type: "subtitle",
+        content: "NPCs e Criaturas"
+      },
+      {
+        type: "text",
+        content: "BANDOLEIRO SÁTIRO\nEspírito (sátiro) Médio\nIniciativa +5, Percepção +1, visão na penumbra\nDefesa 13, Fort +3, Ref +5, Von +0\nPontos de Vida 6\nDeslocamento 12m (8q)\nCorpo a Corpo Chifres +7 (1d6+4).\nÀ Distância Arco curto +9 (1d6+6).\nFlautista Mágico (Padrão) O sátiro lança uma das seguintes magias como um bardo, com os efeitos descritos, mas sem gastar PM (CD 13). Ele só pode usar esta habilidade se estiver empunhando sua flauta.\n- Amedrontar Um animal ou humanoide em alcance curto fica apavorado por 1 rodada e depois abalado (Von reduz para abalado por 1d4 rodadas).\n- Enfeitiçar Um animal ou humanoide em alcance curto fica enfeitiçado (Von anula).\n- Hipnotismo Um animal ou humanoide em alcance curto fica fascinado (Von anula e deixa imune por 1 dia).\n- Sono Um humanoide em alcance curto fica inconsciente e caído ou, se estiver em combate, exausto por 1 rodada e então fatigado (Von reduz para fatigado por 1d4 rodadas em ambos os casos).\nFor 1, Des 3, Con 1, Int 0, Sab –1, Car 2\nPerícias Atletismo +3, Atuação +4.\nEquipamento Arco curto, armadura de couro, flechas x10, instrumento musical (flauta). Tesouro Metade."
+      },
+      {
+        type: "text",
+        content: "GRUMETE-PIRANHA (ND ½)\nHumanoide (humano) Médio\nIniciativa +5, Percepção +3\nDefesa 12, Fort +1, Ref +4, Von +3\nPontos de Vida 6\nDeslocamento 9m (6q)\nCorpo a Corpo Duas adagas +10 (1d4+4, 19).\nDentes Afiados (Reação) Uma vez por rodada, quando uma criatura adjacente erra um ataque contra o grumete-piranha por 5 ou mais, sofre 1d4+4 pontos de dano de corte.\nFor 2, Des 2, Con 2, Int –1, Sab 0, Car –1\nPerícias Acrobacia +4, Atletismo +5.\nEquipamento Adaga x2. Tesouro Metade."
+      },
+      {
+        type: "text",
+        content: "RECRUTA PURISTA GINETE (ND ½)\nHumanoide (humano) Médio\nIniciativa +3, Percepção +0\nDefesa 14, Fort +6, Ref +2, Von +0\nPontos de Vida 8\nDeslocamento 6m (4q)\nCorpo a Corpo Alabarda +9 (1d10+7, x3).\nCavaleiro Iniciante O purista passa automaticamente em testes de Cavalgar para não cair da montaria quando sofre dano.\nCorcel Roubado O purista cavalga um cavalo de guerra (veja Tormenta20, p. 262). Enquanto ele estiver montado, seu deslocamento se torna 12m e ele recebe uma ação de movimento extra por turno (apenas para se deslocar).\nÓdio Puro O recruta purista ginete recebe +5 em testes de Vontade quando está seguindo ordens de um superior e +2 em rolagens de dano contra humanoides não humanos.\nFor 2, Des 1, Con 2, Int –1, Sab –1, Car 0\nPerícias Cavalgar +3.\nEquipamento Alabarda, cota de malha, sela. Tesouro Nenhum."
+      },
+      {
+        type: "text",
+        content: "PATRULHA PURISTA\nHumanoide (humano) Grande\nIniciativa +3, Percepção +0\nDefesa 21, Fort +15, Ref +8, Von +4\nPontos de Vida 27\nDeslocamento 6m (4q)\nCorpo a Corpo [bando] Alabarda +15 (2d10+14, x3).\nBando Se um ataque da patrulha purista exceder a Defesa do inimigo por 10 ou mais, ele causa o dobro do dano. Se um ataque da patrulha errar, ela ainda assim causa metade do dano. Um bando é imune a manobras de combate e efeitos que afetam apenas uma criatura e não causam dano, mas sofre 50% a mais de dano de efeitos de área. Um personagem com o poder Trespassar que acerte a criatura pode usá-lo para fazer um ataque adicional contra ela (mas apenas uma vez por turno).\nÓdio Puro Os puristas recebem +5 em testes de Vontade quando estão seguindo ordens de um superior e +2 em rolagens de dano contra humanoides não humanos.\nFor 2, Des 1, Con 2, Int –1, Sab –1, Car 0\nEquipamento Alabarda x10, cota de malha x10. Tesouro Metade."
+      }
+    ]
+  },
   
 ];

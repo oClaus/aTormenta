@@ -85,6 +85,14 @@ const SECTIONS: { id: string; title: string; description: string; icon: string; 
     href: "/chefes",
     group: "crossover",
   },
+  {
+    id: "destino",
+    title: "Ligados pelo Destino",
+    description: "Os vinte mundos dos deuses e os destinados que fortalecem o grupo.",
+    icon: "/temas/destino.png",
+    href: "/mundo-de-arton/destino",
+    group: "mestre",
+  },
 ];
 
 /* Placa de capítulo: arte em moldura dourada, estandarte com o nome e uma linha do que há dentro */

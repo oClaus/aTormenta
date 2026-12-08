@@ -19,7 +19,8 @@ import {
   ScrollText, 
   Flame,
   Gem,
-  Skull
+  Skull,
+  Hexagon
 } from "lucide-react";
 
 
@@ -200,6 +201,14 @@ export const equipmentCategories: EquipmentCategory[] = [
     icon: Gem,
     color: "from-purple-600 to-purple-900",
     href: "/equipamentos/acessorios",
+  },
+  {
+    id: "runas",
+    title: "Runas",
+    description: "Símbolos místicos infundidos em armas, dádivas dos deuses.",
+    icon: Hexagon,
+    color: "from-sky-600 to-violet-900",
+    href: "/equipamentos/runas",
   },
   {
     id: "amaldicoados",

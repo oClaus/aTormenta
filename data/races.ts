@@ -1042,6 +1042,32 @@ export const races: Race[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 187
+  { id: "Qunari",
+    name: "Qunari Ω",
+    origin: "Dragão Brasil - 187",
+    image: "/racas/qunari.png",
+    description: "Acredita-se que os Qunari vieram de além do mar, até pelo fato de costumarem ser os melhores navegadores de Thedas. Estabelecidos principalmente em Par Vollen e Seheron, os Qunari costumam ser vistos com suspeita pelo resto de Thedas. \n A cultura Qunari é muito fechada e existe variação nas nomenclaturas que são bem importantes. Apesar de existir a raça Qunari, você só é considerado um Qunari se seguir o Qun*, caso contrário é chamado de Tal-Vashoth, um termo para alguém que nasceu no Qun, mas o abandonou. Esse termo é considerado uma desonra. E alguém de outra raça que entre para o qun pode passar a ser chamado de qunari também. \n O Qun é o que rege a sociedade dos qunari, um conjunto de regras para manter a sociedade deles funcionando. Laços familiares não são tão fortes, e os qunari não são chamados pelos seus nomes normalmente, e sim pelo seu título. Por exemplo, o nome de Sten, em Dragon Age: Origins, é a função dele, mas nós tratamos como nome. Iron Bull, de Dragon Age: Inquisition, é uma exceção. O mais importante para o qunari é realizar a sua função e eles são regidos por três governantes, cada um responsável por uma área: Arishok (líder militar), Arigena (líder dos artesãos e trabalhadores braçais) e Ariqun (líder espiritual).",
+    abilities: [
+      {
+      name: "Estatura Intimidadora",
+      description: "Qunari podem usar Força em vez de Carisma para testes de Intimidação.",
+    },
+    {
+      name: "Disciplina Militar",
+      description: "A forte disciplina militar que permeia a cultura qunari concede +2 em Iniciativa e Guerra.",
+    },
+    {
+      name: "Lógica do Qun",
+      description: "Repressão da individualidade e foco cultural no autocontrole dão aos qunari +2 em Vontade e Guerra.",
+    }
+    ],
+    attributeModifiers: [
+      { attribute: "for", modifier: 2 },
+      { attribute: "con", modifier: 1 },
+      { attribute: "int", modifier: -1 }
+    ]
+  },
   // Dragão Brasil - 190
   { id: "Gorons",
     name: "Gorons Ω",
@@ -2523,31 +2549,7 @@ export const races: Race[] = [
   },
   
   
-  { id: "Qunari",
-    name: "Qunari Ω",
-    origin: "Dragão Brasil - Dragon Age",
-    image: "/racas/qunari.png",
-    description: "Acredita-se que os Qunari vieram de além do mar, até pelo fato de costumarem ser os melhores navegadores de Thedas. Estabelecidos principalmente em Par Vollen e Seheron, os Qunari costumam ser vistos com suspeita pelo resto de Thedas. \n A cultura Qunari é muito fechada e existe variação nas nomenclaturas que são bem importantes. Apesar de existir a raça Qunari, você só é considerado um Qunari se seguir o Qun*, caso contrário é chamado de Tal-Vashoth, um termo para alguém que nasceu no Qun, mas o abandonou. Esse termo é considerado uma desonra. E alguém de outra raça que entre para o qun pode passar a ser chamado de qunari também. \n O Qun é o que rege a sociedade dos qunari, um conjunto de regras para manter a sociedade deles funcionando. Laços familiares não são tão fortes, e os qunari não são chamados pelos seus nomes normalmente, e sim pelo seu título. Por exemplo, o nome de Sten, em Dragon Age: Origins, é a função dele, mas nós tratamos como nome. Iron Bull, de Dragon Age: Inquisition, é uma exceção. O mais importante para o qunari é realizar a sua função e eles são regidos por três governantes, cada um responsável por uma área: Arishok (líder militar), Arigena (líder dos artesãos e trabalhadores braçais) e Ariqun (líder espiritual).",
-    abilities: [
-      {
-      name: "Estatura Intimidadora",
-      description: "Qunari podem usar Força em vez de Carisma para testes de Intimidação.",
-    },
-    {
-      name: "Disciplina Militar",
-      description: "A forte disciplina militar que permeia a cultura qunari concede +2 em Iniciativa e Guerra.",
-    },
-    {
-      name: "Lógica do Qun",
-      description: "Repressão da individualidade e foco cultural no autocontrole dão aos qunari +2 em Vontade e Guerra.",
-    }
-    ],
-    attributeModifiers: [
-      { attribute: "for", modifier: 2 },
-      { attribute: "con", modifier: 1 },
-      { attribute: "int", modifier: -1 }
-    ]
-  },
+  
  
   { id: "Jotunn",
     name: "Jotunn Ω",

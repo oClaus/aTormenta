@@ -84,6 +84,166 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 179,
   },
   //#endregion
+  //#region DB - 187
+  {
+    id: "DB187-01",
+    question: "> Boa noite, queridíssimos juízes, Venho aqui com duas dúvidas rápidas sobre *Ordem Paranormal*.\n\n1) Dados extras na arma, como o de *golpe pesado* e de *empuxo*, são multiplicados ao obter um acerto crítico com a arma?",
+    answer: "> Paranormalíssimo conselheiro Portilho, seguem suas respostas!\n\n1) Um acerto crítico multiplica os dados de dano da arma, não multiplicando dados de dano adicionais. *Empuxo* e *Golpe Pesado*, porém, aumentam o dano da arma. Portanto, são multiplicados em caso de crítico.",
+    magazineNumber: 187,
+  },
+  {
+    id: "DB187-02",
+    question: "2) É possível utilizar espaços de prestígio mais alto como 3 ou 4 para pegar itens mais baixos? Por exemplo pra pegar um item de prestígio 2.",
+    answer: "2) Pela regra estrita, não. Não existem espaços de prestígio, e sim um limite para cada categoria. Porém, nada impede que o mestre permita essa situação específica.",
+    magazineNumber: 187,
+  },
+  {
+    id: "DB187-03",
+    question: "> Boa tarde, justos conselheiros da corte! Minha dúvida é sobre *A Lenda de Ghanor RPG*. O poder *Estudar o Adversário*, na página 88, descreve: “Sempre que erra um ataque, você recebe um bônus cumulativo de +2 em testes de ataque contra o mesmo alvo até o fim da cena. Pré-requisito: Int 1.” Estes bônus persistem mesmo após o ataque acertar? Ou é mais parecido com o poder “*Até Acertar*” (T20, pág. 76) de Lutador?",
+    answer: "> Marcialíssimo conselheiro Everton, sua resposta é bem simples. Os bônus de fato persistem após o ataque acertar, durando até o final da cena.",
+    magazineNumber: 187,
+  },
+  {
+    id: "DB187-04",
+    question: "O poder *Autoconfiança* do nobre ainda faz com que uma penalidade em Destreza seja aplicada na Defesa?",
+    answer: "Não. Com seu texto anterior, *Autoconfiança* substituía apenas o bônus. Ou seja, uma penalidade de Destreza ainda seria aplicada à Defesa. Com o texto atualizado da versão *Jogo do Ano*, *Autoconfiança* substitui Destreza por Carisma e portanto não aplica mais penalidades de Destreza na Defesa.",
+    magazineNumber: 187,
+  },
+  {
+    id: "DB187-05",
+    question: "> Saudações, digníssimos membros juízes,\n\nUm aeronauta goblin com os poderes “*Cabeça nas Nuvens*” e “*Combate Aéreo*” que ative uma engenhoca de “*Tentáculos de Trevas*” ou “*Mão Poderosa de Talude*” está fazendo um teste de ataque com Ofício (engenhoqueiro). Nesse caso ele iria somar os bônus de ambos os poderes no teste? Ou eles são considerados de mesma fonte e portanto fica o maior bônus?",
+    answer: "> Elevadíssimo conselheiro Antonio, sua resposta chegou voando! Excetuando que as engenhocas citadas podem realizar testes de ataque apenas como parte de manobras, sim, os bônus se acumulam.",
+    magazineNumber: 187,
+  },
+  {
+    id: "DB187-06",
+    question: "Como funciona a interação da magia *Aparência Perfeita* com itens como *Coroa Majestosa*. Explico: Suponha que o mago Theo tenha Carisma 1. Ele está usando a *Coroa Majestosa*, que fornece Carisma +2, ficando então com Carisma 3. Ele então lança em si mesmo *Aparência Perfeita*. Pelo texto da magia o Carisma torna-se 5. Porém, o texto da magia também diz que isso conta como um bônus. Ou seja, se conta como um bônus, eu entendo que é como se a magia fornecesse um bônus igual à diferença entre Carisma 5 e o Carisma do mago. Mago de Carisma 1, bônus de +4, mago de Carisma 0, bônus de +5, e assim sucessivamente.\n\nCaso essa interpretação de bônus seja a correta, então Theo iria pra Carisma 7? Caso esteja errada, eu poderia acumular *Aparência Perfeita* e *Mente Divina* pra Carisma, já que uma torna meu Carisma 5 e a outra me dá bônus no atributo?",
+    answer: "> Majestosíssimo conselheiro Lukas, agradecemos pela bela pergunta! A interação entre *Aparência Perfeita* e *Coroa Majestosa* é como descrito, sim: ambos acumulam. Apesar de *Aparência Perfeita* substituir o valor de Carisma, isso conta como um bônus. O que isso significa? Que a alteração de *Aparência Perfeita* é regida pelas mesmas regras dos bônus. Ou seja, ela não acumula com bônus da mesma fonte. Você pode acumular *Aparência Perfeita* e *Coroa Majestosa*, mas não pode acumular *Aparência Perfeita* e *Mente Divina*, já que ambas são magias.",
+    magazineNumber: 187,
+  },
+  {
+    id: "DB187-07",
+    question: "> Eminências meritíssimas, na página 106 de *Tormenta 20*, há o seguinte texto:\n\n“Uma criatura pode usar uma arma feita para até uma categoria de tamanho maior ou menor que a dela, mas sofre –5 nos testes de ataque e a arma ocupa um espaço a mais ou a menos, respectivamente (mínimo meio espaço)”.\n\nIsso significa que armas reduzidas ocupam um espaço a menos mesmo para criaturas minúsculas (como sílfides) e o texto ficou ambíguo por causa de restrição de espaço no livro (colocando mais informações num mesmo texto)? Ou armas reduzidas ocupam espaço normal para criaturas minúsculas (armas aumentadas ocupam espaço normal para criaturas Grandes e Enormes) e as armas normais ocupam um espaço a mais?\n\nO Sílfide Bárbaro Hekili Halulu agradece o esclarecimento!",
+    answer: "> Enfurecidíssimo conselheiro Marcus, trazemos uma pequena resposta para sua grande pergunta. Armas reduzidas e armas aumentadas ocupam espaço normal para criaturas do tamanho adequado.",
+    magazineNumber: 187,
+  },
+  //#endregion
+  //#region DB - 188
+  {
+    id: "DB188-01",
+    question: "> Saudações, magnânimos membros do Tribunal. Venho por meio desta tentar resolver uma confusão.\n\nAlguém que esteja sob efeito da condição “confuso”, quando rola uma das ações descritas, deve gastar todas suas ações realizando a determinada ação? Como ações extras interagem com a condição?",
+    answer: "> Confusíssimo conselheiro Bruno, a jogada da condição confuso rege todas as ações que a criatura tomaria no turno. Se houverem ações remanescentes depois da ação listada ser realizada, elas são descartadas.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-02",
+    question: "1) Não é possível usar o bônus de uma *Luva de Ferro* vestindo-a, apenas a empunhando?",
+    answer: "> Prolixo conselheiro Julio Cesar, encurtamos boa parte do texto das suas perguntas por questões de espaço. Isto posto, vamos às suas respostas.\n\n1) Sim. Empunhar um item, nesse caso, é usar a mão utilizada para conjurar magias para apresentá-lo. É uma abstração para critérios de desenvolvimento. Repare que um item esotérico como a *luva de ferro*, mesmo vestido, não contará para o limite de itens de fato vestidos pelo personagem. Um item vestido, em termos de regras, é aquele que fornece um bônus por estar ocupando aquele espaço. É inclusive possível que o personagem vista quantos itens quiser, mas só poderá se beneficiar daqueles dentro do seu limite.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-03",
+    question: "2) O poder de imobilizar para deixar indefeso do lutador funciona independente do tamanho da criatura?",
+    answer: "2) Sim. Como mencionamos anteriormente, é uma abstração. Personagens míticos são capazes de feitos similares em lendas e histórias de fantasia.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-04",
+    question: "3) O uso de acalmar da perícia Adestramento é uma vitória automática contra qualquer animal?",
+    answer: "3) Depende do que você considera vitória. Você pode acalmar um animal, o que impede que ele o ataque em um vácuo, mas não permite que você atravesse seu território impunemente ou entre em sua toca para resgatar um item perdido.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-05",
+    question: "4) Por que o druida precisa de carisma para certos poderes? O atributo principal dele não deveria ser Sabedoria?",
+    answer: "4) Porque certas habilidades não dependem dos instintos ou força de vontade do druida, mas sim do seu magnetismo pessoal e do seu traquejo com outros seres. É uma escolha temática. O atributo principal do druida continua sendo Sabedoria; isso não quer dizer que os outros atributos devem ser ignorados completamente em detrimento dele.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-06",
+    question: "> Bom dia gente! Tenho duas dúvidas:\n\n1) Como ficou o aumento de atributo por poder? Vai ser o mesmo atributo uma vez por patamar, ou só poderá aumentar um tipo de atributo um máximo de duas vezes? Pois vi as duas aplicações em materiais oficiais lançados próximos e fiquei confuso.",
+    answer: "> Bom dia, Conselheiro Antonio! Temos duas respostas!\n\n1) *Aumento de atributo* só pode ser aplicado uma vez a cada atributo em cada patamar.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-07",
+    question: "2) Poder Concedido pode ser adquirido ao avançar de nível?",
+    answer: "2) Poderes concedidos podem ser adquiridos ao avançar de nível.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-08",
+    question: "O poder de druida *Aspecto do Verão* melhora (aumenta 1d6) de armas naturais ou somente armas normais?",
+    answer: "> Ensolaradíssimo conselheiro Paulo Vinicius, o verão esquenta a tudo e a todos. O bônus é aplicado a apenas uma arma, mas essa arma pode ser uma arma natural.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-09",
+    question: "Dúvida sobre equipamentos: *Capa Esvoaçante* dá +1 em todos os testes de Enganação, inclusive para Disfarçar, Falsificar e Mentir? Não devia, sei lá, ser +2 em Enganação para fintar ou algo assim?",
+    answer: "> Assiduosíssimo conselheiro Matheus Borges Ziderich, é isso mesmo. O bônus de *Capa Esvoaçante* é uma abstração.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-10",
+    question: "> Saudações aos digníssimos membros do STR, venho por meio deste requisitar o parecer do tribunal para as seguintes indagações feitas por mim acerca dos domínios arcanos.\n\n1) Magias com duração diferentes de instantânea que causam dano e possuem aprimoramentos para aumentar esse dano, tal qual “*Nuvem Tempestuosa*” e “*Geiser Cáustico*” com o aprimoramento de +2PM (ambas da DB 182), têm um aumento de todo o dano causado? Ou é apenas para o primeiro dano causado? Isso é válido apenas para os aprimoramentos da magia ou também para outras fontes, como poderes da classe como *arcano de batalha*, ou itens como *baga de fogo*?",
+    answer: "> Elementalíssimo conselheiro Lucas Waterkemper Alberton, os povos da Grande Savana o saúdam com a resposta para as suas perguntas:\n\n1) Apenas para o dano inicial, independente da fonte.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-11",
+    question: "2) Sobre cargas elementais (DB 182), efeitos externos que alterem o tipo de dano da magia, como *baga de fogo*, *liquen lilaz*, que adicionam um tipo de dano a magia concedem e/ou se beneficiam de carga elemental de *Combustão de Mana* e *Véu do Inverno*? No caso de magias com mais de um tipo de dano como *Relâmpago Flamejante de Reynard*, adicionam tanto carga elemental de *Combustão de Mana* e *Dínamo Mágico*? Qual a interação disso com *confluência elemental*? São obtidas imediatamente 2 cargas? ou apenas uma?",
+    answer: "2) Efeitos externos que alterem o tipo de dano de uma magia não afetam cargas elementais. Magias que lidam com mais de um elemento geram cargas múltiplas.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-12",
+    question: "> Membros do STR, venho por meio desta missiva, solicitar orientação a respeito de uma das magias mais subvalorizadas do nosso amado T20. Trata-se de *Conjurar Monstro*.\n\n1) A magia diz que a Defesa do monstro é igual a do conjurador, porém, como funciona a interação disso com *Imagem Espelhada*, que depende do oponente poder ver as cópias? Caso aplique na defesa, um ataque que erre o monstro eliminaria uma cópia (como se tivesse errado o conjurador)?",
+    answer: "> Alinhadíssimos conselheiros Kadu, Daniel e Felipe, reunimos suas perguntas em uma só missiva! Seguem as respostas.\n\n1) *Imagem Espelhada* aumenta a Defesa do conjurador, o que também aumenta a Defesa do monstro. Ataques contra o monstro não são ataques contra o conjurador e, portanto, não afetam *Imagem Espelhada*.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-13",
+    question: "2) Magias com efeitos de buff podem ser usadas no monstro, como *Pele de Pedra*, por exemplo? Magias de cura (*Curar ferimentos* e *Transmutar Objetos*) funcionam nele?",
+    answer: "2) Não. Essas magias têm como alvos criaturas e o monstro não é uma criatura.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-14",
+    question: "3) *Conjurar Monstro* já é por si só uma magia muito poderosa e versátil, mas meus jogadores apresentaram uma interpretação meio descabida que a torna ainda mais roubada. Considerando que o monstro conjurado pode servir como ponto de origem para uma magia lançada pelo conjurador, este poderia usar o monstro para lançar *Toque Chocante* com a modificação de “como parte da execução fazer um ataque”, para, neste caso, fazer um ataque com o monstro acertando automaticamente e impossibilitando que o alvo tenha direito à resistência para evitar metade do dano?",
+    answer: "3) Não. O ataque de *Toque Chocante* deve ser feito pelo conjurador. Nesse caso, o aprimoramento e a opção de usar o monstro como ponto de origem são incompatíveis.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-15",
+    question: "1) Sobre as Obrigações & Restrições de Valkaria, o tempo máximo em determinado local é para sempre ou “reseta”?",
+    answer: "> Diretíssimo Conselheiro Railson, vamos para suas respostas sem mais delongas:\n\n1) Antes de prosseguir nessa resposta, é importante lembrar que Obrigações e Restrições são manifestações práticas da filosofia de uma divindade. Um devoto quer seguir suas Obrigações e Restrições; é naquilo que ele acredita e por isso recebe poderes dessa devoção. Qualquer resposta sobre Obrigações e Restrições variará de mesa para mesa, dependendo de como o mestre deseja que seja o contato com as divindades e de como cada divindade interpreta os próprios dogmas. Nesse caso específico, Valkaria quer que seus devotos sigam adiante, mas não os proíbe de retornar a um local já visitado anteriormente. Então, desde que passe uma quantidade razoável de tempo em outro lugar (digamos, o suficiente para viver uma aventura) o devoto poderia voltar e “resetar” o tempo esperado de sua estadia.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-16",
+    question: "2) Uma *Obra-Prima* (poder de 20o nível do Inventor) é considerada um artefato menor?",
+    answer: "2) Como uma regra geral, não. Mas os detalhes de cada obra-prima são definidos pelo jogador e pelo mestre em conjunto, então é possível que algumas obras-primas sejam consideradas artefatos.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-17",
+    question: "3) Magias lançadas por *Mão da Divindade* (poder de 20o nível do Clérigo) são consideradas poder de um deus maior para questões de *campo anti-magia*?",
+    answer: "3) Não, ainda é o clérigo lançado as magias.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-18",
+    question: "4) Aço-rubi ignora a imunidade provida pelo poder *Anatomia Insana*?",
+    answer: "4) Sim.",
+    magazineNumber: 188,
+  },
+  {
+    id: "DB188-19",
+    question: "> Saudações excelentíssimos membros do Supremo Tribunal Regreiro, trago aqui minhas súplicas de mestre para fazer classificações para meus sofridos jogadores. Nos moldes atuais de *Tormenta20*, a magia *Campo de Força* conjurada com o aprimoramento que muda a execução para reação evita venenos que sejam inoculados através de ferimento?",
+    answer: "> Saudações, venenosíssimo conselheiro Yuki Hiro! Não. Venenos inoculados dependem do acerto, não do dano, para obter efeito. Ou seja, a redução de dano fornecida por *Campo de Força* não ajuda em nada: não protege contra o acerto e nem contra a perda de vida.",
+    magazineNumber: 188,
+  },
+  //#endregion
   //#region DB - 189
   {
     id: "DB189-01",
@@ -1520,6 +1680,98 @@ export const regreiroQAs: RegreiroQA[] = [
     question: "> Saudações, meritíssimos juízes! O poder concedido de Laan, *Pé na Estrada*, concede imunidade às condições lento e imóvel. Como este poder interage com a condição agarrado? Você ainda consegue se deslocar? Se consegue se deslocar, você sai do agarramento ou você consegue arrastar quem te agarrou?",
     answer: "> Saudações gazofiladas, conselheiro! Um devoto de Laan, se agarrado, fica desprevenido normalmente. Em seu turno, pode se mover normalmente — caso saia do alcance natural da criatura que o agarrou, deixa de estar agarrado.",
     magazineNumber: 216,
+  },
+  //#endregion
+  //#region DB - 217
+  {
+    id: "DB217-01",
+    question: "> Boa tarde caríssimos juízes! Hoje trago duas dúvidas relacionadas a poderes de *Heróis de Arton*.\n\n1) O poder *Gênio Inovador* permite adicionar uma quinta melhoria a um item pronto ou ele deve ser feito do zero? Seria necessário fazer um teste para adicionar a quinta melhoria?",
+    answer: "> Saudações heroicas, conselheiro! Vamos às suas respostas.\n\n1) Sim, permite. O teste depende do tipo do item, como consta na perícia Ofício.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-02",
+    question: "2) Um paladino de Khalmyr pode usar o poder *Arma Sacramentada* com uma *Vingadora Sagrada*? Ou ainda prevalece a regra de que itens específicos não podem receber encantos?",
+    answer: "2) Sim! A regra de que itens específicos não podem receber encantos é uma regra de fabricação. Encantos temporários podem ser aplicados sem problemas.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-03",
+    question: "> Saudações, entidades regreiras! Surgiu uma dúvida em minhas mesas devido à existência do elemental de veneno. Para quesitos de interpretação, o tipo de dano veneno seria considerado um elemento, ou ele se trata de um dano à parte? A magia *Resistência a Energia* não menciona este tipo de dano como opção para receber redução.",
+    answer: "> Saudações ofídicas, conselheiro! Veneno é um tipo de efeito, sim. Mas efeitos de veneno não causam dano e sim perda de vida. Portanto, não existe redução de veneno e RD não afeta veneno.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-04",
+    question: "> Boa noite, mestres da lei! Tenho duas perguntas que podem gerar um SPOILER! Quais os efeitos do metal arco-íris para armaduras? Um kallyanach feiticeiro dracônico de sexto nível com o *Cetro do Poder Usurpado* e o poder *Raio Poderoso* causa quanto dano com um *Raio Arcano*?",
+    answer: "> Saudações spoilerentas, conselheiro! Os efeitos de metal arco-íris em armaduras ainda são desconhecidos. O *Cetro do Poder Usurpado* faz referência à tabela de dano de armas, mas trata-se de uma magia. Isso se mostrou uma ideia pouco feliz. Considere que, se já possuir *Raio Arcano*, o usuário do Cetro recebe +1 ponto de dano por dado e que um kallyanach recebe um dado adicional de dano. Dessa forma, nosso feiticeiro tem um *Raio Arcano* de 2d8, por poder lançar magias de 2º círculo. Com *Raio Poderoso*, aumenta para 2d12. Como é kallyanach, aumenta para 3d12. Como já tem o poder *Raio Arcano*, o dano final é 3d12+3.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-05",
+    question: "> Saudações nobre tribunal! Um clérigo ou paladino de Khalmyr precisa agir como um policial, cumprindo as leis, prendendo os criminosos e confiscando itens proibidos ou isso é uma questão individual do personagem? Se uma criatura incorpórea ou com deslocamento de escavação estiver dentro do chão e tiver um alcance superior a 1,5m, seria possível atacar criaturas de pé no chão?",
+    answer: "> Saudações justas, conselheiro! O comportamento policial não está incluso nas obrigações e restrições de Khalmyr, mas há pelo menos uma alusão ao mesmo em suas crenças e objetivos. Cabe ao jogador decidir como seu devoto se porta e ao mestre quão importantes as crenças e objetivos serão durante o jogo.\n\nQuanto ao ataque vindo do chão, isso não é possível com armas a distância, por exigirem que o atacante veja seu alvo. Com uma arma corpo a corpo alongada ou recurso similar, seria possível uma tentativa de ataque às cegas, com –5 no teste de ataque e camuflagem total para o defensor (para todos os efeitos, a criatura será considerada cega).",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-06",
+    question: "> Saudações, excelentíssimos juízes. Caso eu faça um personagem usando a regra de raças, posso aumentar um atributo que, pela regra padrão, não pode ser aumentado? Na regra de devoção aberta, eu posso escolher ser devoto de qualquer deus com o paladino e o druida? Eu poderia ser um paladino de Arsenal, por exemplo?",
+    answer: "> Saudações obrigatórias, conselheiro! Usando raças abertas, você pode aplicar os bônus a qualquer atributo, até mesmo Constituição para um osteon. Quanto à devoção aberta, isso não afeta as restrições de classes; apenas modifica as limitações de Escolhendo Seu Deus (*Tormenta20*, p. 96), efetivamente dando a todo personagem a mesma liberdade que humanos têm. Da mesma forma que um humano paladino deve escolher um deus listado na classe, mesmo podendo ser “devoto de qualquer divindade” conforme Escolhendo Seu Deus, um personagem usando Devoções Abertas também tem. Ainda assim, converse com seu mestre: quem sabe ele não faz uma exceção?",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-07",
+    question: "> Saudações. Na *Dragão Brasil* 200 fiz uma pergunta sobre críticos multiplicarem o bônus da vantagem *Magia* em *3DeT Victory*, e a resposta foi não. Neste caso, a técnica *Mata-Kaiju* seria mais pirotecnia do que poder destrutivo? Ou será que existe nela poder do tamanho de uma montanha e ainda assim não consigo enxergá-lo? De qualquer forma, aguardo sua resposta",
+    answer: "> Saudações explosivas, conselheiro! Existem várias vantagens ao usar *Mata-Kaiju*. Primeiramente, os críticos ainda multiplicam o Poder do personagem, apesar de não multiplicarem o bônus de *Magia*. Além disso, a área de efeito é enorme, afetando muitos inimigos ao mesmo tempo. Mais ainda, todos os testes de defesa são feitos com duas Perdas. Finalmente, e esse certamente é o “poder do tamanho de uma montanha” que lhe escapou, *Mata-Kaiju* causa dano duas escalas de poder acima do normal para o personagem.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-08",
+    question: "> Olá, meus grandes senhores do tribunal, tenho algumas dúvidas acumuladas que gostaria de perguntar a vocês.\n\n1) O que acontece quando personagens com alcance natural alto (por tamanho, por exemplo) usam armas como chicote, corrente de espinhos e similares? Seria bem estranho um personagem colossal ter seu alcance reduzido pela metade.",
+    answer: "> Saudações, conselheiro! Vamos às suas respostas.\n\n1) Uma leitura muito rígida das regras indica que essas armas afetam apenas inimigos a até 4,5m ou dentro do alcance natural. A intenção não é essa, mas a regra foi pensada considerando apenas criaturas Médias, já que não há raças Grandes no livro básico. Considere a diferença entre o alcance natural de uma criatura Média e o da arma em questão. Por exemplo, para um chicote (alcance 4,5m) a diferença para o alcance de uma criatura Média (alcance 1,5m) é 3m. Some esse valor ao alcance natural de seu tamanho (por exemplo, 3m + 3m se você for uma criatura Grande) usando um chicote.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-09",
+    question: "2) O texto sobre limites de carga dá exemplos sobre exceções ao padrão de um item ocupar um espaço. Um destes exemplos são moedas; mil moedas ocupam um espaço. Se moedas são itens, tibares também são. Isso significa que é possível usar habilidades como *Espólio* ou *Herança* para obter tibares em vez de itens?",
+    answer: "2) Não, mas este tribunal aplaude de pé seu empenho em obter uma vantagem adicional com as regras. Tanto *Espólio* quanto *Herança* concedem um item de até T$ 2.000; mil tibares, pela sua própria lógica, são mil itens, não um. A intenção da regra é clara; o jogador deve escolher um item. Caso contrário, receberia o valor adicional diretamente.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-10",
+    question: "3) Por que devotos de Sartan não são jogáveis? Afinal, há vários outros deuses malignos como Aharadak, Kallyadranoch e Sszzass que promovem atos cruéis e têm devotos jogáveis. Se realmente a intenção é de que realmente seus devotos não fossem jogáveis, por que não temos uma lista de ameaças de Sartan?",
+    answer: "3) Aharadak, Kallyadranoch e Sszzass são deuses maiores, blocos componentes de Arton, aspectos inegáveis da realidade do mundo. Por isso contêm multitudes e podem ter devotos heroicos, mesmo sendo malignos. O mesmo não vale para Sartan, um deus menor objetivamente maligno e apocalíptico. Não há uma seção de ameaças relacionada a Sartan justamente por ser uma divindade menor.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-11",
+    question: "> Caros magistrados regreiros, venho por meio desta tirar algumas dúvidas sobre a intenção da mecânica de batalhas, apresentada para T20 na *Jornada Heroica: Guerra Artoniana*. Num evento atacar contra dois, o inimigo faz testes de ataque? Existe a chance de acerto crítico? O mesmo acontece no caso de defender?\n\nDesde já agradeço pela atenção.",
+    answer: "> Saudações bélicas, conselheiro! Em eventos atacar e atacar contra dois, errar um ataque significa que um herói sofre o dano de um ataque inimigo (ou o dobro, em atacar contra dois). Não há teste de ataque. Defender é diferente; se os inimigos erram um ataque, o herói em questão tem uma rodada de combate normal para realizar ataques e causar-lhes dano.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-12",
+    question: "> Saudações, meus nobres juízes! Me ajudem com essa questão. A magia *Maaais Klunc* diz que o mestre pode exigir testes de Inteligência para as tarefas mentais, mesmo que simplórias. Qual seria a CD destes testes? Ela varia de acordo com a \"dificuldade\" da tarefa? Se for o caso, poderiam nos dar alguns exemplos para nortear os valores adequados para cada tarefa?",
+    answer: "> Saudações apresuntadas, conselheiro! A CD desses testes depende exclusivamente do mestre. Ele pode levar em consideração as diretrizes apresentadas na página 220 de *Tormenta20* para decidir quão difícil é determinada ação.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-13",
+    question: "> Olá, caros juízes, trago dúvidas sobre a fabricação de itens. O poder *Artesão Criativo* permite usar Ofício (artesão) no lugar de outros ofícios, inclusive como pré-requisito. Devo considerar, então, que um inventor com esse poder pode fabricar todo e qualquer item e pegar todo e qualquer poder que tenha um ofício como requisito?",
+    answer: "> Saudações artesanais, conselheiro! Exatamente, o poder *Artesão Criativo* permite usar Ofício (artesão) para fabricar qualquer item e para cumprir pré-requisitos de qualquer outro tipo de Ofício. É muita criatividade!",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-14",
+    question: "> Meus estimados e virtuosos paladinos, minha dúvida é sobre o paladino. Se eu tiver *Virtude Paladinesca* (humildade) e *Virtude Paladinesca* (paciência) e passar a primeira rodada de uma cena orando ou sem fazer nada, receberia ambos os bônus?",
+    answer: "> Saudações virtuosas, conselheiro! A resposta é não. Ambos os poderes requerem uma ação completa para serem ativados, mas esta ação é usada para fazer coisas diferentes: orar, para humildade, e meditar, para paciência. Talvez um mestre bonzinho aceite a combinação.",
+    magazineNumber: 217,
+  },
+  {
+    id: "DB217-15",
+    question: "> Prezados juízes, creio que minha mesa esteja sofrendo os efeitos da ausência de um(a) clérigo(a) de Tannah-Toh. Temos dúvida sobre a magia *Metamorfose*. Quando é refeito o teste de resistência de alvos involuntários do aprimoramento de transformar alvos em uma criatura ou objeto inofensivo: no turno do conjurador ou do alvo do efeito?",
+    answer: "> Saudações metamórficas, conselheiro! O teste de resistência é refeito no início dos turnos do alvo.",
+    magazineNumber: 217,
   },
   //#endregion
   //#region DB - 218
