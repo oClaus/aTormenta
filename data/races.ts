@@ -1042,6 +1042,136 @@ export const races: Race[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 186
+  { id: "Elfo de Elfheim",
+    name: "Elfo de Elfheim Ω",
+    origin: "Dragão Brasil - 186",
+    image: "/racas/elfo_elfheim.png",
+    description: "Alfheim, o Reino dos Elfos \n Não fosse palco de uma longa guerra entre elfos luminosos e elfos negros, este Reino possuiria ares tranquilos com suas florestas densas e volumosas. O motivo para o conflito é a Luz de Alfheim, disputada pelos dois grupos de maneira ferrenha. Os céus do Reino sempre estão azuis quando os luminosos estão sob controle da Luz, mas logo o firmamento é tingido de vermelho quando os elfos negros tomam controle. \n Apesar de elfos negros serem vistos como cruéis e malignos por natureza quando comparados aos elfos luminosos, as coisas não são assim tão simples. Há mais tons de cinza nesse conflito do que qualquer analogia fácil entre luz e trevas. Duas raças ancestrais que dividem uma mesma origem, os elfos luminosos (Ljósálfar) são seres pálidos de pele quase translúcida e olhos brilhantes, enquanto os elfos negros (Dökkalfar) têm a pele variando em tons de grafite e características insetóides." ,
+    abilities: [
+      {
+      name: "Dökkalfar",
+      description: "Ao escolher ser da linhagem Dökkalfar ganha todos estas habilidades. ",
+      subAbilities: [
+        {
+          name: "Armamento das Sombras",
+          description: "Você pode gastar 1 PM para cobrir sua arma com energia das trevas. Sua próxima rolagem de dano com a arma nesta cena causa +1d6 pontos de dano de trevas."
+        },
+        {
+          name: "Ser das Sombras",
+          description: "Você recebe visão no escuro, deslocamento de escalada 9m e redução de trevas 10."
+        }
+      ]
+    },
+    {
+      name: "Ljósálfar",
+      description: "Ao escolher ser da linhagem Ljósálfar ganha todos estas habilidades. ",
+      subAbilities: [
+        {
+          name: "Armas Luminosas",
+          description: "Você pode gastar uma ação de movimento e 1 PM para criar uma arma que saiba usar feita de luz sólida. A arma dura até o fim da cena ou até você soltá-la, é considerada mágica e fornece +1 em testes de ataque."
+        },
+        {
+          name: "Filho da Luz",
+          description: "Você recebe +2 em Percepção, visão no escuro e imunidade às condições cego e ofuscado."
+        }
+      ]
+    },
+    {
+      name: "Voo",
+      description: "Enquanto a maioria dos elfos escuros têm asas insetóides, os elfos luminosos conseguem voar usando a bênção da Luz. Você pode gastar 1 PM por rodada para voar com deslocamento de 12m.", 
+    },
+    ],
+    attributeModifiers: [
+      { description: "Ljósálfar: Destreza +2, Inteligência +1" },
+      { description: "Dökkalfar:  Força +2, Carisma +1" },
+    ]
+  },
+  { id: "Jotunn",
+    name: "Jotunn Ω",
+    origin: "Dragão Brasil - 186",
+    image: "/racas/jotunn.png",
+    description: "Jötunheim, o Reino dos Gigantes de Gelo \n Lar das montanhas mais altas de todos os Nove Reinos, este Reino não possui mais nativos, todos mortos em uma campanha genocida feita por Thor e seu Mjölnir. Nem todos os Jötnar (Jötunn no singular, outro nome para os gigantes de gelo) eram realmente grandes em tamanho. Muitos tinham o tamanho de um humano comum, outros possuíam cabeças de animais ou até eram animais por completo, como a própria Serpente do Mundo, Jörmungandr. \n\n Muspelheim, o Reino dos Gigantes de Fogo \n Um dos Reinos mais primordiais da mitologia nórdica, este lugar é tomado de lava e fumaça vulcânica, completamente inabitável. Já foi habitada por gigantes, mas isso foi há muito tempo. Não se sabe o paradeiro de seu rei, Sutr — alguns supõem que esteja dormindo apenas esperando o Ragnarök. É um dos reinos mais avessos à vida humana, então aventureiros devem estar bem preparados se quiserem desbravá-lo. \n\n Os Jotunns \n As poderosas e ancestrais raças de gigantes nativas de Jötunheim e Muspelheim, antigamente abundante em Midgard, mas praticamente dizimada pelos Aesir por conta de seu medo e inveja. Apesar de sua alcunha, os jotnar variam muito de estatura, apresentando desde corpos enormes como montanhas até o tamanho de humanos comuns.",
+    abilities: [
+      {
+      name: "Poder Jotunn",
+      description: "Escolha três poderes da lista a seguir:",
+      subAbilities: [
+        {
+          name: "Gigante",
+          description: "Seu tamanho é Grande e você recebe 3 espaços de inventário por ponto de Força, ao invés de 2."
+        },
+        {
+          name: "Manipulação Elemental",
+          description: "Você aprende e pode lançar Explosão de chamas (fogo), Névoa (gelo) ou Transmutar objetos (rocha) (atributo-chave Força). Caso aprenda novamente essa magia, seu custo diminui em –1 PM."
+        },
+        {
+          name: "Percepção Paracronal",
+          description: "Você tem visões sobre o futuro, vislumbrando eventos que não aconteceram ainda. Você aprende e pode lançar Augúrio, mas o tempo de execução da magia aumenta para 1 minuto."
+        },
+        {
+          name: "Resistência Superior",
+          description: "Sua pele é um couro grosso feito de matéria elemental. Você recebe +2 na Defesa e redução 10 contra fogo (fogo), frio (gelo) ou ácido (rocha)"
+        },
+      ]
+    }
+    ],
+    attributeModifiers: [
+      { description: "Jotunn de fogo: Força +2, Destreza +1, Sabedoria -1" },
+      { description: "Jotunn de gelo: Força +2, Inteligência +1, Carisma -1" },
+      { description: "Jotunn de rocha: Constituição +2, Força +1, Inteligência -1" }
+    ]
+  },
+  { id: "Vanir",
+    name: "Vanir Ω",
+    origin: "Dragão Brasil - 186",
+    image: "/racas/vanir.png",
+    description: "Vanaheim, o Reino dos Vanir \n Este reino tomado de selvas, criaturas perigosas e umidade já foi o lar dos deuses Vanir, inimigos derrotados dos Aesir. Poucas pessoas, além dos próprios Vanir, puderam pisar em Vanaheim nos últimos tempos, já que Odin também bloqueou a passagem para o Reino. Em meio às ruínas erguidas aos deuses Vanir, os últimos poucos membros de uma resistência tramam planos para enfrentar os Aesir novamente, enquanto impedem que os deuses asgardianos invadam e tomem Vanaheim de forma definitiva. \n Considerados divinos como os Aesir, os Vanir são uma raça escassa e desconfiada desde sua quase aniquilação e vivem escondidos dos Aesir, tramando sua vingança. Sua afinidade com as energias mágicas e com a magia antiga é um grande poder e uma grande maldição.",
+    abilities: [
+      {
+      name: "Afinidade Mágica",
+      description: "Você aprende e pode lançar três magias de 1º círculo, arcanas ou divinas, à sua escolha (atributo-chave Carisma). As magias são consideradas divinas para todos os efeitos e você pode aplicar aprimoramentos nessas magias como se fosse um Druida de mesmo nível que seu nível de personagem. Caso aprenda novamente essas magias, seu custo diminui em –1 PM.",
+    },
+    {
+      name: "Bênção da Magia Ancestral",
+      description: "Você pode lançar qualquer magia que conheça sobre outra criatura inteligente com que possa se comunicar. Ao invés de ser alvo dos efeitos normais da magia, essa criatura recebe a capacidade de lançar esta magia uma única vez até o fim da cena, com os mesmos efeitos mas sem custo em PM.",
+    },
+    {
+      name: "Elusivo",
+      description: "Você passou a vida escondendo sua origem e poderes para evadir seus perseguidores. Você recebe +2 em Enganação e Intuição.",
+    }
+    ],
+    attributeModifiers: [
+      { attribute: "sab", modifier: 2 },
+      { attribute: "car", modifier: 1 },
+      { attribute: "con", modifier: -1 }
+    ]
+  },
+  { id: "Anão de Svartalfheim",
+    name: "Anão de Svartalfheim Ω",
+    origin: "Dragão Brasil - 186",
+    image: "/racas/anao_svaltafheim.png",
+    description: "Svartalfheim, o Reino dos Anões \n Um Reino próspero, tranquilo, mas ao mesmo tempo apreensivo e temeroso da benevolência de seu patrono, Odin. Os anões são gênios da manufatura e da arquitetura, e trabalham para o Pai-de-Todos em troca de proteção. Não possuem permissão para falar com ninguém que não seja Aesir ou de Asgard. \n As terras de Svartalfheim são mais férteis, o clima também é mais ameno e agradável. A genialidade anã também oferece mais comodidades, como maquinário e sistemas de fornecimento de água. As riquezas naturais são exploradas pelos artesãos anões e por Asgard — seu aço é tão superior que é conhecido como “aço de Svartalfheim” em outros Reinos. \n Anões de Svartalfheim, os mais astutos e talentosos artesãos, alquimistas e cientistas dos Nove Reinos, responsáveis por construir e aperfeiçoar as armas que os deuses irão brandir no dia do Ragnarok.",
+    abilities: [
+      {
+      name: "Caminhar entre os Reinos",
+      description: "Você usa as fendas entre os reinos para se mover sem ser detectado. Você aprende e pode lançar a magia Salto Dimensional (atributo-chave Inteligência), mas só pode lançá-la sobre si mesmo. Caso aprenda novamente essa magia, seu custo diminui em –1 PM.",
+    },
+    {
+      name: "Pacifista",
+      description: "Violência é sempre o último recurso para um anão. Você recebe +5 em Diplomacia e Furtividade e sempre fica abalado durante o primeiro turno de um combate.",
+    },
+    {
+      name: "Tecelão do Improvável",
+      description: "Você é capaz de usar materiais “impossíveis” como o canto dos pássaros, o aroma do orvalho ou o choro de uma criança, como matéria-prima para fabricar itens. Para você, o custo de fabricação de qualquer item mundano é um quinto do preço, ao invés de um terço.",
+    },
+    ],
+    attributeModifiers: [
+      { attribute: "int", modifier: 2 },
+      { attribute: "con", modifier: 1 },
+      { attribute: "car", modifier: -1 }
+    ]
+  },
   // Dragão Brasil - 187
   { id: "Qunari",
     name: "Qunari Ω",
@@ -2551,135 +2681,7 @@ export const races: Race[] = [
   
   
  
-  { id: "Jotunn",
-    name: "Jotunn Ω",
-    origin: "Dragão Brasil - God of War Ragnarok",
-    image: "/racas/jotunn.png",
-    description: "Jötunheim, o Reino dos Gigantes de Gelo \n Lar das montanhas mais altas de todos os Nove Reinos, este Reino não possui mais nativos, todos mortos em uma campanha genocida feita por Thor e seu Mjölnir. Nem todos os Jötnar (Jötunn no singular, outro nome para os gigantes de gelo) eram realmente grandes em tamanho. Muitos tinham o tamanho de um humano comum, outros possuíam cabeças de animais ou até eram animais por completo, como a própria Serpente do Mundo, Jörmungandr. \n\n Muspelheim, o Reino dos Gigantes de Fogo \n Um dos Reinos mais primordiais da mitologia nórdica, este lugar é tomado de lava e fumaça vulcânica, completamente inabitável. Já foi habitada por gigantes, mas isso foi há muito tempo. Não se sabe o paradeiro de seu rei, Sutr — alguns supõem que esteja dormindo apenas esperando o Ragnarök. É um dos reinos mais avessos à vida humana, então aventureiros devem estar bem preparados se quiserem desbravá-lo. \n\n Os Jotunns \n As poderosas e ancestrais raças de gigantes nativas de Jötunheim e Muspelheim, antigamente abundante em Midgard, mas praticamente dizimada pelos Aesir por conta de seu medo e inveja. Apesar de sua alcunha, os jotnar variam muito de estatura, apresentando desde corpos enormes como montanhas até o tamanho de humanos comuns.",
-    abilities: [
-      {
-      name: "Poder Jotunn",
-      description: "Escolha três poderes da lista a seguir:",
-      subAbilities: [
-        {
-          name: "Gigante",
-          description: "Seu tamanho é Grande e você recebe 3 espaços de inventário por ponto de Força, ao invés de 2."
-        },
-        {
-          name: "Manipulação Elemental",
-          description: "Você aprende e pode lançar Explosão de chamas (fogo), Névoa (gelo) ou Transmutar objetos (rocha) (atributo-chave Força). Caso aprenda novamente essa magia, seu custo diminui em –1 PM."
-        },
-        {
-          name: "Percepção Paracronal",
-          description: "Você tem visões sobre o futuro, vislumbrando eventos que não aconteceram ainda. Você aprende e pode lançar Augúrio, mas o tempo de execução da magia aumenta para 1 minuto."
-        },
-        {
-          name: "Resistência Superior",
-          description: "Sua pele é um couro grosso feito de matéria elemental. Você recebe +2 na Defesa e redução 10 contra fogo (fogo), frio (gelo) ou ácido (rocha)"
-        },
-      ]
-    }
-    ],
-    attributeModifiers: [
-      { description: "Jotunn de fogo: Força +2, Destreza +1, Sabedoria -1" },
-      { description: "Jotunn de gelo: Força +2, Inteligência +1, Carisma -1" },
-      { description: "Jotunn de rocha: Constituição +2, Força +1, Inteligência -1" }
-    ]
-  },
-  { id: "Vanir",
-    name: "Vanir Ω",
-    origin: "Dragão Brasil - God of War Ragnarok",
-    image: "/racas/vanir.png",
-    description: "Vanaheim, o Reino dos Vanir \n Este reino tomado de selvas, criaturas perigosas e umidade já foi o lar dos deuses Vanir, inimigos derrotados dos Aesir. Poucas pessoas, além dos próprios Vanir, puderam pisar em Vanaheim nos últimos tempos, já que Odin também bloqueou a passagem para o Reino. Em meio às ruínas erguidas aos deuses Vanir, os últimos poucos membros de uma resistência tramam planos para enfrentar os Aesir novamente, enquanto impedem que os deuses asgardianos invadam e tomem Vanaheim de forma definitiva. \n Considerados divinos como os Aesir, os Vanir são uma raça escassa e desconfiada desde sua quase aniquilação e vivem escondidos dos Aesir, tramando sua vingança. Sua afinidade com as energias mágicas e com a magia antiga é um grande poder e uma grande maldição.",
-    abilities: [
-      {
-      name: "Afinidade Mágica",
-      description: "Você aprende e pode lançar três magias de 1º círculo, arcanas ou divinas, à sua escolha (atributo-chave Carisma). As magias são consideradas divinas para todos os efeitos e você pode aplicar aprimoramentos nessas magias como se fosse um Druida de mesmo nível que seu nível de personagem. Caso aprenda novamente essas magias, seu custo diminui em –1 PM.",
-    },
-    {
-      name: "Bênção da Magia Ancestral",
-      description: "Você pode lançar qualquer magia que conheça sobre outra criatura inteligente com que possa se comunicar. Ao invés de ser alvo dos efeitos normais da magia, essa criatura recebe a capacidade de lançar esta magia uma única vez até o fim da cena, com os mesmos efeitos mas sem custo em PM.",
-    },
-    {
-      name: "Elusivo",
-      description: "Você passou a vida escondendo sua origem e poderes para evadir seus perseguidores. Você recebe +2 em Enganação e Intuição.",
-    }
-    ],
-    attributeModifiers: [
-      { attribute: "sab", modifier: 2 },
-      { attribute: "car", modifier: 1 },
-      { attribute: "con", modifier: -1 }
-    ]
-  },
-  { id: "Elfo de Elfheim",
-    name: "Elfo de Elfheim Ω",
-    origin: "Dragão Brasil - God of War Ragnarok",
-    image: "/racas/elfo_elfheim.png",
-    description: "Alfheim, o Reino dos Elfos \n Não fosse palco de uma longa guerra entre elfos luminosos e elfos negros, este Reino possuiria ares tranquilos com suas florestas densas e volumosas. O motivo para o conflito é a Luz de Alfheim, disputada pelos dois grupos de maneira ferrenha. Os céus do Reino sempre estão azuis quando os luminosos estão sob controle da Luz, mas logo o firmamento é tingido de vermelho quando os elfos negros tomam controle. \n Apesar de elfos negros serem vistos como cruéis e malignos por natureza quando comparados aos elfos luminosos, as coisas não são assim tão simples. Há mais tons de cinza nesse conflito do que qualquer analogia fácil entre luz e trevas. Duas raças ancestrais que dividem uma mesma origem, os elfos luminosos (Ljósálfar) são seres pálidos de pele quase translúcida e olhos brilhantes, enquanto os elfos negros (Dökkalfar) têm a pele variando em tons de grafite e características insetóides." ,
-    abilities: [
-      {
-      name: "Dökkalfar",
-      description: "Ao escolher ser da linhagem Dökkalfar ganha todos estas habilidades. ",
-      subAbilities: [
-        {
-          name: "Armamento das Sombras",
-          description: "Você pode gastar 1 PM para cobrir sua arma com energia das trevas. Sua próxima rolagem de dano com a arma nesta cena causa +1d6 pontos de dano de trevas."
-        },
-        {
-          name: "Ser das Sombras",
-          description: "Você recebe visão no escuro, deslocamento de escalada 9m e redução de trevas 10."
-        }
-      ]
-    },
-    {
-      name: "Ljósálfar",
-      description: "Ao escolher ser da linhagem Ljósálfar ganha todos estas habilidades. ",
-      subAbilities: [
-        {
-          name: "Armas Luminosas",
-          description: "Você pode gastar uma ação de movimento e 1 PM para criar uma arma que saiba usar feita de luz sólida. A arma dura até o fim da cena ou até você soltá-la, é considerada mágica e fornece +1 em testes de ataque."
-        },
-        {
-          name: "Filho da Luz",
-          description: "Você recebe +2 em Percepção, visão no escuro e imunidade às condições cego e ofuscado."
-        }
-      ]
-    },
-    {
-      name: "Voo",
-      description: "Enquanto a maioria dos elfos escuros têm asas insetóides, os elfos luminosos conseguem voar usando a bênção da Luz. Você pode gastar 1 PM por rodada para voar com deslocamento de 12m.", 
-    },
-    ],
-    attributeModifiers: [
-      { description: "Ljósálfar: Destreza +2, Inteligência +1" },
-      { description: "Dökkalfar:  Força +2, Carisma +1" },
-    ]
-  },
-  { id: "Anão de Svartalfheim",
-    name: "Anão de Svartalfheim Ω",
-    origin: "Dragão Brasil - God of War Ragnarok",
-    image: "/racas/anao_svaltafheim.png",
-    description: "Svartalfheim, o Reino dos Anões \n Um Reino próspero, tranquilo, mas ao mesmo tempo apreensivo e temeroso da benevolência de seu patrono, Odin. Os anões são gênios da manufatura e da arquitetura, e trabalham para o Pai-de-Todos em troca de proteção. Não possuem permissão para falar com ninguém que não seja Aesir ou de Asgard. \n As terras de Svartalfheim são mais férteis, o clima também é mais ameno e agradável. A genialidade anã também oferece mais comodidades, como maquinário e sistemas de fornecimento de água. As riquezas naturais são exploradas pelos artesãos anões e por Asgard — seu aço é tão superior que é conhecido como “aço de Svartalfheim” em outros Reinos. \n Anões de Svartalfheim, os mais astutos e talentosos artesãos, alquimistas e cientistas dos Nove Reinos, responsáveis por construir e aperfeiçoar as armas que os deuses irão brandir no dia do Ragnarok.",
-    abilities: [
-      {
-      name: "Caminhar entre os Reinos",
-      description: "Você usa as fendas entre os reinos para se mover sem ser detectado. Você aprende e pode lançar a magia Salto Dimensional (atributo-chave Inteligência), mas só pode lançá-la sobre si mesmo. Caso aprenda novamente essa magia, seu custo diminui em –1 PM.",
-    },
-    {
-      name: "Pacifista",
-      description: "Violência é sempre o último recurso para um anão. Você recebe +5 em Diplomacia e Furtividade e sempre fica abalado durante o primeiro turno de um combate.",
-    },
-    {
-      name: "Tecelão do Improvável",
-      description: "Você é capaz de usar materiais “impossíveis” como o canto dos pássaros, o aroma do orvalho ou o choro de uma criança, como matéria-prima para fabricar itens. Para você, o custo de fabricação de qualquer item mundano é um quinto do preço, ao invés de um terço.",
-    },
-    ],
-    attributeModifiers: [
-      { attribute: "int", modifier: 2 },
-      { attribute: "con", modifier: 1 },
-      { attribute: "car", modifier: -1 }
-    ]
-  },
+  
   
   
   

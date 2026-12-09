@@ -1083,10 +1083,6 @@ export const origins: Origin[] = [
   },
   //#endregion
 
-
-
-
-
   //#region A Lenda de Ghanor
   {
     id: "Ajudante de Curandeiro",
@@ -1388,11 +1384,75 @@ export const origins: Origin[] = [
   },
   //#endregion
 
-
-
-
-
   //#region Dragão Brasil
+  // Dragão Brasil - 186
+  { id: "Súdito dos Aesir",
+    name: "Súdito dos Aesir",
+    description: "Asgard é mais que um reino — é uma verdadeira fortaleza onde habitam os deuses Aesir, seus súditos e os mais valorosos guerreiros de todos os tempos. Forasteiros não sabem exatamente como é o lugar, já que Odin não permite o acesso a Asgard vindo de outros Reinos. Os sortudos que conseguiram pisar neste Reino sem alertar Odin conhecem a paisagem paradisíaca e idílica, com planícies praticamente inabitadas do lado de fora das grandes Muralhas de Asgard. Dos muros para dentro, o acesso é ainda mais restrito e vigiado por Heimdall, o Vigilante dos Aesir. Você vive nos domínios dos Aesir, os grandes deuses, sempre disponível para cumprir suas ordens e caprichos sem hesitar. Essa proximidade com o divino faz com que sua saúde e boa sorte sejam quase inabaláveis, assim como sua fé.",
+    items: [
+      "Um acessório com a runa de um dos Aesir, que concede +1 em Fortitude, Reflexos ou Vontade (escolhido na criação de personagem)",
+    ],
+    benefits: [
+      " Conhecimento, Diplomacia, Religião (perícias);",
+      " Sortudo, Súplica aos Aesir (poderes).",
+    ],
+    uniquePower: {
+      name: "Súplica aos Aesir",
+      description: "Quando faz um teste de perícia (exceto testes de ataque ou resistência), você pode gastar 1 PM para fazer uma rápida oração aos deuses e receber um bônus de +2 nesse teste. A cada quatro níveis, você pode gastar +1 PM para aumentar esse bônus em +1."
+    },
+    source: "Dragão Brasil - 186"
+  },
+  { id: "Retornado de Helheim",
+    name: "Retornado de Helheim",
+    description: "Este Reino congelante é a pós-vida para a maioria das pessoas — aquelas que tiveram uma morte honrada em campo de batalha. Vítimas de assassinato, doença ou velhice vêm parar aqui. É dito que o frio é tão castigador que é capaz de congelar almas. Criaturas cruéis torturam os mortos, que são obrigados a reviverem seus maiores arrependimentos em vida. De alguma forma você retornou do reino dos mortos, seja por conta de uma encantamento poderoso ou mero capricho dos Aesir. Seu corpo retornou de forma saudável, mas sua mente retém as memórias do inferno gelado.",
+    items: [
+      "Um acessório ou arma simples ligada ao motivo de sua primeira morte. Enquanto você estiver empunhando ou vestindo o item, seus pontos de mana máximos aumentam em +1",
+    ],
+    benefits: [
+      " Intimidação, Sobrevivência, Vontade (perícias);",
+      " Mente Calejada, Presença Aterradora (poderes).",
+    ],
+    uniquePower: {
+      name: "Mente Calejada",
+      description: "Acostumado aos horrores que presenciou em Helheim, você recebe +5 em testes de resistência contra efeitos de medo e é imune à condição apavorado. Efeitos que o deixariam apavorado, deixam abalado ao invés disso."
+    },
+    source: "Dragão Brasil - 186"
+  },
+  { id: "Nativo de Midgard",
+    name: "Nativo de Midgard",
+    description: "O nome deste Reino significa, literalmente, “terra do meio” e não poderia ser mais certeiro. Considerado um lugar no meio do caminho entre todos os outros reinos, Midgard é a terra dos humanos e dos animais. Apesar da baixa temperatura, possui terras cultiváveis, rios e mares fecundos. Os habitantes não têm contato direto com os deuses, oferecendo apenas sua devoção e fidelidade. Apesar disso, ao longo dos acontecimentos de God of War é possível ver que os deuses estão mais presentes em Midgard do que se esperaria. Você cresceu ao lado de grandes heróis e guerreiros, sendo preparado para o Ragnarok desde sua infância.",
+    items: [
+      "Uma arma simples ou marcial que saiba usar",
+      "um escudo leve (se souber usar escudos)",
+    ],
+    benefits: [
+      " Atletismo, Luta, Pontaria, Sobrevivência (perícias);",
+      " Em busca do Valhalla, Proficiência, um poder de combate à sua escolha (poderes).",
+    ],
+    uniquePower: {
+      name: "Em busca do Valhalla",
+      description: "Você vive apenas por uma morte gloriosa em combate, para que as valkírias reconheçam seu valor e carreguem sua alma imortal até os salões dos grandes guerreiros. Sempre que estiver lutando contra ameaças de ND maior que o seu nível, você recebe +2 em testes de ataque e rolagens de dano, mas sofre uma penalidade de –2 na Defesa e em testes de resistência."
+    },
+    source: "Dragão Brasil - 186"
+  },
+  { id: "Sobrevivente da Névoa",
+    name: "Sobrevivente da Névoa",
+    description: "Provavelmente o menor dos Reinos, e ainda assim, um lugar traiçoeiro e perigoso. Uma vez lar de anões, agora este é um verdadeiro labirinto tomado por uma névoa espessa — a arquitetura anã é apenas um rastro do que já existiu antes. A névoa foi uma maldição lançada por Odin e drena lentamente a energia vital de qualquer um que ouse explorar o Reino. Não bastasse isso, Nilfheim está cheio de monstros. De alguma maneira você sobreviveu à maldição que destruiu seu reino e conseguiu sair do labirinto de monstros, mas essa experiência o marcou para sempre.",
+    items: [
+      "Lampião",
+      "mochila de aventureiro",
+      "capa pesada",
+    ],
+    benefits: [
+      " Atletismo, Furtividade e Sobrevivência (perícias);",
+      " Atlético, Rastejador de Masmorras (poderes).",
+    ],
+    uniquePower: {
+      name: "Rastejador de Masmorras",
+      description: "Você sabe se esgueirar em silêncio através dos ambientes mais hostis para não atrair atenção indesejada. Você não sofre penalidade de –5 em Furtividade para para se esconder depois de se mover e sua penalidade de armadura não se aplica em testes de Furtividade."
+    },
+    source: "Dragão Brasil - 186"
+  },
   // Dragão Brasil - 214
   { id: "Iniciado Verdugo (Ubani)",
     name: "Iniciado Verdugo (Ubani)",
@@ -1534,10 +1594,6 @@ export const origins: Origin[] = [
     source: "Dragão Brasil - 233"
   },
   //#endregion
-
-
-
-
 
   //#region Tormenta20 - Jogo do Ano
   { id: "Acólito",
@@ -2155,73 +2211,8 @@ export const origins: Origin[] = [
     },
     source: "Dragão Brasil"
   },
-  { id: "Súdito dos Aesir",
-    name: "Súdito dos Aesir",
-    description: "Asgard é mais que um reino — é uma verdadeira fortaleza onde habitam os deuses Aesir, seus súditos e os mais valorosos guerreiros de todos os tempos. Forasteiros não sabem exatamente como é o lugar, já que Odin não permite o acesso a Asgard vindo de outros Reinos. Os sortudos que conseguiram pisar neste Reino sem alertar Odin conhecem a paisagem paradisíaca e idílica, com planícies praticamente inabitadas do lado de fora das grandes Muralhas de Asgard. Dos muros para dentro, o acesso é ainda mais restrito e vigiado por Heimdall, o Vigilante dos Aesir. Você vive nos domínios dos Aesir, os grandes deuses, sempre disponível para cumprir suas ordens e caprichos sem hesitar. Essa proximidade com o divino faz com que sua saúde e boa sorte sejam quase inabaláveis, assim como sua fé.",
-    items: [
-      "Um acessório com a runa de um dos Aesir, que concede +1 em Fortitude, Reflexos ou Vontade (escolhido na criação de personagem)",
-    ],
-    benefits: [
-      " Conhecimento, Diplomacia, Religião (perícias);",
-      " Sortudo, Súplica aos Aesir (poderes).",
-    ],
-    uniquePower: {
-      name: "Súplica aos Aesir",
-      description: "Quando faz um teste de perícia (exceto testes de ataque ou resistência), você pode gastar 1 PM para fazer uma rápida oração aos deuses e receber um bônus de +2 nesse teste. A cada quatro níveis, você pode gastar +1 PM para aumentar esse bônus em +1."
-    },
-    source: "Dragão Brasil - God of War"
-  },
-  { id: "Retornado de Helheim",
-    name: "Retornado de Helheim",
-    description: "Este Reino congelante é a pós-vida para a maioria das pessoas — aquelas que tiveram uma morte honrada em campo de batalha. Vítimas de assassinato, doença ou velhice vêm parar aqui. É dito que o frio é tão castigador que é capaz de congelar almas. Criaturas cruéis torturam os mortos, que são obrigados a reviverem seus maiores arrependimentos em vida. De alguma forma você retornou do reino dos mortos, seja por conta de uma encantamento poderoso ou mero capricho dos Aesir. Seu corpo retornou de forma saudável, mas sua mente retém as memórias do inferno gelado.",
-    items: [
-      "Um acessório ou arma simples ligada ao motivo de sua primeira morte. Enquanto você estiver empunhando ou vestindo o item, seus pontos de mana máximos aumentam em +1",
-    ],
-    benefits: [
-      " Intimidação, Sobrevivência, Vontade (perícias);",
-      " Mente Calejada, Presença Aterradora (poderes).",
-    ],
-    uniquePower: {
-      name: "Mente Calejada",
-      description: "Acostumado aos horrores que presenciou em Helheim, você recebe +5 em testes de resistência contra efeitos de medo e é imune à condição apavorado. Efeitos que o deixariam apavorado, deixam abalado ao invés disso."
-    },
-    source: "Dragão Brasil - God of War"
-  },
-  { id: "Nativo de Midgard",
-    name: "Nativo de Midgard",
-    description: "O nome deste Reino significa, literalmente, “terra do meio” e não poderia ser mais certeiro. Considerado um lugar no meio do caminho entre todos os outros reinos, Midgard é a terra dos humanos e dos animais. Apesar da baixa temperatura, possui terras cultiváveis, rios e mares fecundos. Os habitantes não têm contato direto com os deuses, oferecendo apenas sua devoção e fidelidade. Apesar disso, ao longo dos acontecimentos de God of War é possível ver que os deuses estão mais presentes em Midgard do que se esperaria. Você cresceu ao lado de grandes heróis e guerreiros, sendo preparado para o Ragnarok desde sua infância.",
-    items: [
-      "Uma arma simples ou marcial que saiba usar",
-      "um escudo leve (se souber usar escudos)",
-    ],
-    benefits: [
-      " Atletismo, Luta, Pontaria, Sobrevivência (perícias);",
-      " Em busca do Valhalla, Proficiência, um poder de combate à sua escolha (poderes).",
-    ],
-    uniquePower: {
-      name: "Em busca do Valhalla",
-      description: "Você vive apenas por uma morte gloriosa em combate, para que as valkírias reconheçam seu valor e carreguem sua alma imortal até os salões dos grandes guerreiros. Sempre que estiver lutando contra ameaças de ND maior que o seu nível, você recebe +2 em testes de ataque e rolagens de dano, mas sofre uma penalidade de –2 na Defesa e em testes de resistência."
-    },
-    source: "Dragão Brasil - God of War"
-  },
-  { id: "Sobrevivente da Névoa",
-    name: "Sobrevivente da Névoa",
-    description: "Provavelmente o menor dos Reinos, e ainda assim, um lugar traiçoeiro e perigoso. Uma vez lar de anões, agora este é um verdadeiro labirinto tomado por uma névoa espessa — a arquitetura anã é apenas um rastro do que já existiu antes. A névoa foi uma maldição lançada por Odin e drena lentamente a energia vital de qualquer um que ouse explorar o Reino. Não bastasse isso, Nilfheim está cheio de monstros. De alguma maneira você sobreviveu à maldição que destruiu seu reino e conseguiu sair do labirinto de monstros, mas essa experiência o marcou para sempre.",
-    items: [
-      "Lampião",
-      "mochila de aventureiro",
-      "capa pesada",
-    ],
-    benefits: [
-      " Atletismo, Furtividade e Sobrevivência (perícias);",
-      " Atlético, Rastejador de Masmorras (poderes).",
-    ],
-    uniquePower: {
-      name: "Rastejador de Masmorras",
-      description: "Você sabe se esgueirar em silêncio através dos ambientes mais hostis para não atrair atenção indesejada. Você não sofre penalidade de –5 em Furtividade para para se esconder depois de se mover e sua penalidade de armadura não se aplica em testes de Furtividade."
-    },
-    source: "Dragão Brasil - God of War"
-  },
+  
+  
   { id: "Bacharel",
     name: "Bacharel",
     description: "Para que a justiça de Khalmyr seja cumprida, os inocentes devem ser protegidos e os culpados, punidos. Seja atuando em grandes tribunais do Reinado, seja resolvendo tumultos locais repentinos em que alguém pode acabar na forca, você foi treinado para argumentar, questionar, debater, objetar. É capaz de defender vítimas e acusar criminosos, utilizando como arma apenas argumentos, jurisprudências, filosofia e bom senso. Quando dizem que a pena é mais poderosa que a espada, estão falando sobre você.",

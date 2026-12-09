@@ -16153,5 +16153,582 @@ export const adventures: Adventure[] = [
       }
     ]
   },
+  { id: "Torre Pirata",
+  name: "Torre Pirata",
+  theme: "Resgate, Piratas e Exploração Marítima",
+  image: "/aventuras/torre-pirata.png",
+  summary: "Contratados sob sigilo mágico por uma cavaleira da Ordem da Luz em Bielefeld, os heróis precisam resgatar o filho de um nobre khubariano sequestrado por piratas. Para isso, devem escalar uma torre semissubmersa, enfrentar um canceronte de guarda, lidar com marujos carteadores e derrotar o arrogante Capitão Rothger.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou que comecem uma nova campanha. Se precisarem de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Torre Pirata."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "Em seu desejo expansionista, o rei Thomas Lendilkar não contava com despertar a ira do Deus-Dragão dos Mares, Benthos. Por essa ambição, o soberano humano e seu reino, Bielefeld, pagaram um preço caro."
+    },
+    {
+      type: "text",
+      content: "A costa do reino dos cavaleiros foi afundada, e os restos da capital original hoje repousam sob as ondas. Estruturas abandonadas parcialmente cobertas por água salgada guardam segredos, assim como servem de abrigo para criminosos marítimos."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Torre Pirata é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É pensada para um grupo de quatro personagens de 2º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Uma cavaleira da Luz precisa que resgatem sigilosamente o filho de um nobre khubariano. O rapaz foi sequestrado por piratas, e esses ameaçam contatar os pais do jovem caso suas demandas absurdas não sejam atendidas."
+    },
+    {
+      type: "text",
+      content: "Então, os personagens serão levados até esconderijo dos bandidos: uma antiga torre, submersa até a metade. Assim, eles deverão escalar até a entrada no topo, enfrentar o guardião, lidar com um grupo de marujos carteadores e finalmente chegar à câmara onde está o capitão pirata."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – Porta dos Fundos"
+    },
+    {
+      type: "text",
+      content: "Em Bielefeld a cultura da cavalaria é visível em todas as partes. Bandeiras e brasões pendurados, assim como pessoas trajando armaduras brilhantes, montadas em alazões, são comuns no dia a dia. Acordos costumam ser feitos às claras e a palavra de honra vale tanto quanto a lei. Tudo isso só aumenta a estranheza quando todos são levados por uma série de portas discretas até um escritório no interior de um palacete."
+    },
+    {
+      type: "text",
+      content: "A sala é decorada com heráldica em escudos, uma armadura dourada e tapeçarias. No centro há uma mulher madura debruçada sobre papéis em uma escrivaninha de madeira escura. Ela possui uma postura marcial e o brasão da Ordem da Luz enfeita o colete acolchoado que veste. Quando entram no aposento, ela lança um olhar cansado a todos."
+    },
+    {
+      type: "text",
+      content: "“Creio que sejam os aventureiros que requisitei. Sou lady Avelina Tagetes, cavaleira da Ordem da Luz. Espero que compreendam que esta reunião é de máximo sigilo. Para garantir isso, tenho algumas precauções.”"
+    },
+    {
+      type: "text",
+      content: "Nesse momento, ela desliza um contrato para cada um dos convidados, assim como pena e tinta. Aqueles treinados em Misticismo podem fazer um teste contra CD 23 para identificar que estes papéis funcionam como a magia Missão Divina, com o aprimoramento que impõe uma penalidade cumulativa de –2 em todos os testes e rolagens, caso os alvos executem uma ação determinada pela cavaleira. Entretanto, mesmo que falhem, ela oferece uma explicação."
+    },
+    {
+      type: "text",
+      content: "“Se assinarem, não poderão mencionar esta missão para mais ninguém, sob a pena de sofrerem um revés terrível. Ofereço mil tibares de pagamento para cada um, desde que sejam bem-sucedidos. Esta é apenas uma salvaguarda, mas devo pedir que decidam aceitar ou não antes de fornecer mais detalhes.”"
+    },
+    {
+      type: "text",
+      content: "Ela permite que avaliem o pergaminho, dando a oportunidade de escolherem 20 no teste de Misticismo para obter as informações acima. Se alguém fizer um teste de Intuição, qualquer resultado comprova a veracidade de suas palavras, porém se rolar 20 ou mais percebe também medo e preocupação legítimos."
+    },
+    {
+      type: "text",
+      content: "Caso a oferta de T$ 1000 não convença o grupo, ela estará disposta a oferecer também sua armadura, aqui exposta (uma armadura completa banhada a ouro e reforçada, no valor de T$ 6000)."
+    },
+    {
+      type: "text",
+      content: "Ao assinar os papéis, uma marca na forma do símbolo sagrado de Khalmyr surge no pulso de cada um, e se a missão for mencionada para alguém não ciente da situação, os aventureiros sofrerão as penalidades da magia. Nesse momento, os ombros da cavaleira pendem, enquanto ela solta um suspiro aliviado."
+    },
+    {
+      type: "text",
+      content: "“Muito obrigado, detesto ter de medir minhas palavras. Pois bem: o filho de um nobre de Khubar foi deixado sob meus cuidados, como escudeiro.”"
+    },
+    {
+      type: "text",
+      content: "Aqueles treinados em Conhecimento ou Nobreza sabem do passado complicado ente Bielefeld e Khubar."
+    },
+    {
+      type: "text",
+      content: "“O jovem se chama Grakk-Askenn, e apesar de falar demais, era um bom rapaz. Infelizmente, enquanto resolvia uma tarefa, foi capturado por uma corja vil de piratas. Agora pedem uma quantidade impossível de tibares, assim como a liberação de diversos criminosos. Se essa notícia chegar a Khubar, pode causar um problema diplomático, então preciso que o resgatem, são e salvo. Além do pagamento, terão minha eterna gratidão, assim como de minha Ordem.”"
+    },
+    {
+      type: "text",
+      content: "Apesar de singela, esta frase final pode ser muito interessante, especialmente para aqueles que desejam contato com a Ordem da Luz. Tendo assinado o contrato, um dos servos da cavaleira os levará até o porto, de onde sairão em um pequeno e discreto bote, pilotado por um pescador que fala apenas o necessário (um teste de Percepção CD 15 revela que ele tem o mesmo símbolo no pulso que os personagens)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – “Cão” de Guarda"
+    },
+    {
+      type: "text",
+      content: "Algumas horas se passam, e então é possível ver o local que os criminosos usam de base: fora das águas, metade de uma torre, ondas batendo na lateral da construção parcialmente submersa. Discretamente escondido por trás da torre está um navio, sem qualquer bandeira de identificação, mas em seu casco pode-se ler “O Bagre Imberbe”."
+    },
+    {
+      type: "text",
+      content: "A construção, um resquício do que havia aqui antes da fúria de Benthos tragar a costa do reino, é feita de rocha sólida, a parte em contato com a água apresentando uma cobertura de cracas. Não há qualquer janela que sirva de ponto de entrada na lateral do prédio, e não é possível entrar pela parte submersa."
+    },
+    {
+      type: "text",
+      content: "Se tentarem convencer o pescador a levá-los até o barco ancorado, ele dirá que prefere voltar a nado do que arriscar a vida assim. Resta-lhes apenas escalar a torre, o que requer passar em um teste de Atletismo (CD 20). Quem falhar por 5 ou mais, cai nas águas, mas não sofre qualquer dano e logo é resgatado pelo pescador. Entretanto, uma queda alerta a criatura no alto da torre. Personagens que voem ou tenham deslocamento de escalada dispensam o teste."
+    },
+    {
+      type: "text",
+      content: "No final da escalada, os aventureiros veem uma portinhola de madeira que parece levar ao interior, e sobre ela um canceronte, grande como uma carroça. Caso tenham subido sem problemas, a criatura estará surpreendida na primeira rodada, mas se alguém tiver caído durante a escalada, ela estará pronto para a briga."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Canceronte de Guarda (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "O canceronte não vai sair de cima do alçapão, que ocupa uma área de um metro e meio quadrado. A atitude dele é hostil, e dificilmente será acalmado. Entretanto, aqueles capazes de se comunicar com animais podem tentar algo para acalmá-lo na primeira rodada, sem sofrer penalidades por estar em combate."
+    },
+    {
+      type: "text",
+      content: "Após lidarem com o crustáceo gigante, podem investigar o barco (cena 3), ou descer para o interior da torre (cena 4)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Apenas um barco..."
+    },
+    {
+      type: "text",
+      content: "O navio atracado à lateral da torre não é muito grande, possui uma vela central e não mais do que isso. Não há sinal de viva alma no convés."
+    },
+    {
+      type: "text",
+      content: "Caso desejem investigar a embarcação antes de entrarem na torre, haverá uma série de cordames conectados ao convés superior. Se alguém pedir para fazer um teste de Percepção (CD 20), notará a presença de um papagaio escondido nos mastros."
+    },
+    {
+      type: "text",
+      content: "Quando alguém pisar no convés a ave começará a gritar “Intrusos, intrusos!”, atraindo três piratas que estavam no interior do navio. É possível acertar o pássaro com um teste de Pontaria (CD 15), antes de descer ao barco, eliminando-o, desde que este tenha sido percebido. Porém, se nada for feito, começa uma luta no convés."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Piratas x3 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Derrotando-os, é possível explorar o convés inferior da nau sem pressa, mas não há muito exceto as redes em que os tripulantes dormem e comida de qualidade duvidosa. Investigação (CD 20) permite encontrar um pequeno baú trancado. Abri-lo requer um sucesso em teste de Ladinagem (CD 20), revelando T$ 300 em seu interior."
+    },
+    {
+      type: "text",
+      content: "Além do baú, não há mais nada de valor no barco."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – Vamos Jogar"
+    },
+    {
+      type: "text",
+      content: "O alçapão revela uma escada de pedra descendo ao interior da construção. Tochas nas paredes fornecem pouca iluminação, mas é possível ver uma mesa no meio do aposento. Sentados à esta estão quatro piratas, jogando cartas. Repentinamente, um desses se levanta e começa a gritar."
+    },
+    {
+      type: "text",
+      content: "“Seu trapaceiro zoado! Filho de um peixe-boi caolho!”"
+    },
+    {
+      type: "text",
+      content: "Esta pirata então soca a quem estava xingando, que cai desmaiado no chão. Caso os personagens queiram fazer uma aproximação discreta, peça que façam testes de Furtividade opostos a Percepção de um dos piratas. Se os aventureiros vencerem, os marujos estarão surpreendidos na primeira rodada. Entretanto, assim que tiverem oportunidade de falar levantam as mãos e dizem:"
+    },
+    {
+      type: "text",
+      content: "“Oh, oh, oh! Calma, lá meu bom! Falta pelo menos um jogador nessa mesa digníssima! Que tal uma partida de leve ao invés de sacar as armas, hum?”"
+    },
+    {
+      type: "text",
+      content: "Intuição (CD 20) deixa claro que não desejam brigar, e nem mesmo são leais ao capitão até a morte. Questionados, explicam que o trabalho não valeu a pena e que estão cansados do garoto sequestrado (“Ele não cala a boca nem a pau!”) e do capitão (“To ligado que ele vai descer o cacete e acabar com a gente à qualquer momento”). O acordo é simples: quando o dinheiro acabar, todos voltam ao barco e fingem ter tomado uma surra."
+    },
+    {
+      type: "text",
+      content: "Se insistirem em lutar, inicie o combate contra 3 piratas (NPCs & Criaturas), porém, se aceitarem o jogo, use o Perigo Complexo abaixo:"
+    },
+    {
+      type: "text",
+      content: "CAVILAN DE MARUJO (ND 2)\nUma partida “amigável” de cavilan com um grupo de piratas.\nObjetivo: Acabar com o dinheiro dos marujos para que voltem ao navio.\nEfeito: A aposta inicial é de T$ 50. Caso mais de uma pessoa entre no jogo, ambos terão de fazer a mesma aposta, considerando os tibares de cada um nas rodadas. Os piratas contam como um só, tendo T$ 150.\nA cada rodada o personagem que joga deve escolher entre apostar 10 ou 30 tibares, e os piratas entrarão com o triplo do valor, representando os três cobrindo a aposta. Caso não tenha tibares o suficiente para cobrir a aposta, os piratas apostam tudo que tiverem.\nJogada Simples (Jogatina CD 16): Um turno simples, sem complicação. Se passar no teste, leva todo o valor apostado.\nBlefe (Enganação CD 18): Através de manipulação, você convence os outros jogadores a desistir, mesmo que tenham uma boa mão. Se passar, recebe todos os tibares apostados.\nTrapacear (Ladinagem CD 16): Claro que esta carta não estava no seu bolso. Se passar no teste, leva a aposta, se não, é pego no truque recebendo um soco que causa 1d3+2 pontos de dano de impacto.\nOfender (Intimidação CD 18): Caso tenha falhado em um teste em uma rodada anterior, é possível acusar um dos marujos de trapaça, recebendo +2 em seu próximo teste.\nAjudar ou Atrapalhar (Varia CD 20): Personagens que não estejam envolvidos no jogo podem ajudar seu colega ou atrapalhar os outros oponentes de alguma forma, fornecendo um bônus cumulativo de +2 a uma pessoa que esteja jogando. Qualquer perícia justificável pode ser usada, porém apenas uma vez."
+    },
+    {
+      type: "text",
+      content: "Quando o dinheiro acabar, os piratas se retiram, carregando o desacordado, e agradecendo pela partida. Do outro lado do aposento há mais um alçapão que leva à câmara onde o refém está sendo mantido."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – O Capitão"
+    },
+    {
+      type: "text",
+      content: "A próxima sala é bastante parecida com a anterior, porém o cheiro de água salgada invade suas narinas, assim como os gritos de uma pessoa aos ouvidos: “Vocês sabem quem eu sou? Quando minha família souber, e a minha mestra, vocês serão punidos! Se não estivesse amarrado aqui em cima, daria eu mesmo uma lição em todos!”"
+    },
+    {
+      type: "text",
+      content: "Os berros ajudam a disfarçar a entrada na sala, entretanto não há maneira de evitar ser visto após descer alguns lances das escadas. Os protestos vêm de um jovem khubariano, dependurado do teto com uma corda amarrada em sua cintura, sobre uma outra passagem que no passado levaria aos andares inferiores, mas dá para o mar."
+    },
+    {
+      type: "text",
+      content: "Dois piratas estão sentados em caixotes, tentando ignorar a barulheira, enquanto uma terceira pessoa, de pele azul claro, dentes afiados, um chapéu mais elegante na cabeça, aponta para o rapaz."
+    },
+    {
+      type: "text",
+      content: "“Se continuar com isso, não vou te dar para os selakos... Eu mesmo vou te devorar!”"
+    },
+    {
+      type: "text",
+      content: "Quando percebem os personagens, os dois piratas sacam suas espadas, enquanto seu capitão Rothger, empunha seu machado, que parece feito de coral."
+    },
+    {
+      type: "text",
+      content: "“Mandaram os cães para resolver o problema, é? Vão enfeitar a o mastro do meu Bagre Imberbe!”"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Capitão Rothger e Piratas x2 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "O capitão luta até a morte, sua arrogância o fazendo subestimar os aventureiros, mas os dois piratas ao seu lado tentam fugir assim que possível."
+    },
+    {
+      type: "text",
+      content: "Se quiserem libertar Grakk-Askenn, é necessário causar 1 ponto de dano à corda que o segura, e então pular na água e fazer um teste de Atletismo (CD 15) para nadar até a borda com o rapaz com uma ação completa, e então é possível desamarrar as cordas com uma ação padrão. Ele servirá como um parceiro guardião iniciante (fornece +2 na Defesa de um personagem)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Andou na Prancha"
+    },
+    {
+      type: "text",
+      content: "Uma vez resgatado, Grakk-Askenn agirá como se não estivesse em perigo, mas agradece a “ajudinha” fornecida. Vasculhando os baús, os personagens encontram T$ 180 e um estranho frasco. É necessário um teste de Misticismo para identificar que se trata de uma poção de Suporte Ambiental."
+    },
+    {
+      type: "text",
+      content: "O retorno é tranquilo, apesar do falatório do escudeiro. Quando vê o grupo, a cavaleira da Luz parece extremamente aliviada por seu retorno. Após realizar o pagamento que foi combinado, ela rasga os contratos, e então os símbolos nos pulsos dos personagens somem."
+    },
+    {
+      type: "text",
+      content: "Todos avançam para o 3º nível, enquanto o rapaz narra como heroicamente enfrentou uma centena de piratas sozinho."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "CANCERONTE DE GUARDA (ND 2)\nEsses crustáceos são muito similares a um caranguejo, porém de proporções gigantescas, suas pinças capazes amassar metal, e sua carne apreciada como uma iguaria. Alguns raros podem ser adestrados para servir como animais de prontidão, guardando locais submarinos.\nAnimal Grande\nIniciativa +3, Percepção +4, visão no escuro\nDefesa 22, Fort +13, Ref +2, Von +7, redução de dano 5/impacto\nPontos de Vida 50\nDeslocamento 6m (4q), natação 12m (8q)\nCorpo a Corpo Duas pinças +12 (1d10+5).\nAgarrar Aprimorado (livre) Se o canceronte acertar um ataque de pinça, pode fazer a manobra agarrar (teste +14).\nFor 4, Des 0, Con 4, Int –5, Sab 1, Car –2\nTesouro Nenhum, mas sua carne pode ser vendida por T$ 100 ou usada de matéria-prima para uma grande refeição que pode ser dividida pelo grupo, fornecendo +2 PV temporários a todos."
+    },
+    {
+      type: "text",
+      content: "PIRATA (ND 1/2)\nUm típico marujo independente que resolveu ganhar a vida no crime.\nHumanoide (humano) Médio\nIniciativa +6, Percepção +2\nDefesa 16, Fort +2, Ref +5, Von +1\nPontos de Vida 8\nDeslocamento 9m (6q)\nCorpo a Corpo Cimitarra +9 (1d6+6, 18).\nFor 0, Des 2, Con 1, Int 0, Sab 1, Car –1\nPerícias Acrobacia +6, Atletismo +4.\nEquipamento Cimitarra. Tesouro Metade."
+    },
+    {
+      type: "text",
+      content: "CAPITÃO ROTHGER (ND 2)\nNascido nas profundezas, Rothger desejava ser parte de outro mundo. Um mundo de tesouros e saques. Quando foi exilado de suas terras, o tritão levou apenas seu machado de coral, e quando chegou à superfície, rapidamente galgou posições nos barcos em que serviu, não por fazer um bom trabalho, mas por sua violência. Quando pôde, se amotinou contra um capitão fraco, e tomou seu navio, o Bagre Imberbe.\nHumanoide (tritão) Médio\nIniciativa +12, Percepção +9\nDefesa 19, Fort +8, Ref +11, Von +3\nPontos de Vida 70\nDeslocamento 9m (6q), natação 12m (8q)\nCorpo a Corpo Machado de guerra +14 (1d12+13, x4).\nAssustar (padrão) O capitão Rothger faz um teste de Intimidação oposto pela Vontade de uma criatura em alcance curto. Se o resultado for maior que a Vontade da criatura, ela fica abalada pelo resto da cena, e se passar por 10 pontos ou mais, a criatura fica apavorada por uma rodada e abalada pelo resto da cena.\nGrito Despedaçador (padrão) Um alvo em alcance curto sofre 1d8+2 pontos de dano de impacto e fica atordoado (Fortitude CD 16 reduz o dano à metade e evita a condição).\nFor 5, Des 4, Con 2, Int –1, Sab 1, Car 1\nPerícias Acrobacia +12, Atletismo +8, Intimidação +11, Pilotagem +12.\nEquipamento Couro batido, machado de guerra cruel.\nTesouro Padrão."
+    }
+  ]
+  },
+  { id: "O Baile Infinito",
+  name: "O Baile Infinito",
+  theme: "Mistério, Encantamento e Ameaça da Tormenta",
+  image: "/aventuras/o-baile-infinito.png",
+  summary: "Contratados por uma baronesa de Trebuck para investigar o desaparecimento de seu filho e de seus soldados, os heróis descobrem uma turba de infectos marchando rumo à vila enquanto o castelo inteiro foi tomado por uma festa mágica incessante promovida por um aggelus devoto de Marah.",
+  sections: [
+    {
+      type: "text",
+      content: "Marah, a Deusa da Paz e do Amor, é conhecida por seu completo desprezo pela violência. Seus devotos, em situações de agressão, mesmo entre a vida e a morte, devem fugir ou se entregar, independente das consequências. Essa atitude pacifista fez com que muitos de seus seguidores deixassem de agir frente a perigos e tirania. Alguns questionam se essa passividade toda, na verdade, poderia causar mais mal do que bem."
+    },
+    {
+      type: "text",
+      content: "Alguns membros da nobreza artoniana se destacam por entender seu papel protetor. Um barão é pouco ou nada sem a população de vassalos a seu serviço. Em troca, o nobre deve agir contra as ameaças que atacam os plebeus, organizando guardas e patrulhas. Para alguns é um sonho viver em um castelo, longe de preocupações como semear e colher. Entretanto, questione qualquer suserano responsável e ele dirá que o que faz é o mínimo pelo sacrifício dos trabalhadores. Sendo justo ou não, quando ignoram suas obrigações, quem mais sofre é o povo."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "RESUMO DA AVENTURA"
+    },
+    {
+      type: "text",
+      content: "O Baile Infinito é uma breve jornada, uma aventura pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. Ela é ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Uma influente nobre de Trebuck pede para conversar com os personagens. Preocupada com seu filho, enviou um grupo de guardas para investigar a falta de notícias, mas esses também pararam de enviar respostas. Cabe então aos aventureiros investigar. No caminho, avistam uma multidão de infectos, zumbis da Tormenta, se movendo lentamente na direção da mesma vila que desejam visitar."
+    },
+    {
+      type: "text",
+      content: "Chegando ao local, eles veem uma população faminta e preocupada com seu suserano. Eles apontam o castelo, mas temem pelo destino dos aventureiros. Ninguém os recebe na porta da construção, mas eles encontram pessoas farreando no interior. Agora o grupo deve resistir às tentações no interior do castelo, como um baile fascinante, avanços sedutores e um banquete apetitoso."
+    },
+    {
+      type: "text",
+      content: "No fim, eles encontram o nobre acompanhado de um ser abençoado por Marah."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1: PREOCUPAÇÕES MATERNAS"
+    },
+    {
+      type: "text",
+      content: "Os feudos de Trebuck são compostos por diferentes domínios comandados por nobres. A área de Tormenta ao noroeste é um terror constante há duas décadas, e aqueles com terras nas imediações temem o dia que as nuvens rubras surgirão sobre eles. A nobreza aqui sabe seu valor, enfrentando a tempestade e protegendo a população. Por isso parece um tanto surpreendente quando uma pessoa desse nível de poder social resolve pedir a ajuda de aventureiros."
+    },
+    {
+      type: "text",
+      content: "Uma baronesa chamada Gillern os recebe em um palacete agradável, pensado mais como uma morada de veraneio do que como fortificação. Apesar de viver aqui, ela é uma mulher de ombros largos e postura rígida, e mesmo vestindo trajes elegantes, neles há ombreiras e grevas. Aqueles que passarem em um teste de Intuição, Investigação ou Percepção (CD 10) também notam olheiras e rugas de preocupação no rosto da nobre. Ela se senta desconfortavelmente em um trono demasiadamente acolchoado. Um conselheiro acena para os personagens se aproximarem:"
+    },
+    {
+      type: "text",
+      content: "“Senhores, esta é vossa graça, a baronesa Gillern, herdeira do escudo de prata, primeira a...” Ele logo é interrompido por um gesto da nobre. Ela pousa seu olhar sobre os personagens e pergunta: “Algum de vocês tem filhos?” Se a resposta for positiva, ela assente, perguntando como se sentem de estarem afastados. Se for uma negativa, a baronesa diz: “Então não espero que compreendam minha preocupação, mas talvez simpatizem com meu pedido.”"
+    },
+    {
+      type: "text",
+      content: "Lady Gillern então explica que seu filho mais velho e herdeiro, Edmond, cuida de um antigo castelo da família. O jovem é seu orgulho, e sempre demonstrou liderança. Há mais de um mês, entretanto, deixou de responder às cartas semanais. Logo a nobre enviou um pequeno destacamento de soldados, temendo que algo pudesse ter acontecido. Porém, eles também pararam de responder. Por isso, neste momento, resolveu contratar aventureiros para descobrir o que está acontecendo na vila ao redor da fortificação."
+    },
+    {
+      type: "text",
+      content: "Se questionada por que não vai ela mesma, o conselheiro toma a frente e explica que a baronesa tem diversas outras responsabilidades urgentes. Lady Gillern massageia as têmporas nesse momento. Ela diz haver muita tensão e, se partir agora, talvez não seja capaz de manter seus súditos a salvo."
+    },
+    {
+      type: "text",
+      content: "A oferta que faz então é mais uma prova de seu desespero: T$ 800 para o grupo, a ser dividido entre seus membros. A pequena fortuna é capaz de encher os olhos, e a nobre também fornecerá dois bálsamos restauradores e duas essências de mana para cada um, além do transporte de carroça até a vila. Se tentarem pedir mais, o conselheiro fica vermelho de raiva diante do abuso, mas antes que ele possa falar, ela aumenta a oferta para T$ 1.000, a serem pagos após o retorno, desde que tragam seu filho vivo."
+    },
+    {
+      type: "text",
+      content: "Assim que aceitarem a missão, a baronesa levanta-se e aperta a mão de cada um dos aventureiros. O conselheiro parece pronto a protestar, mas desta vez não precisa que sua senhora o pare, ele mesmo compreende a solenidade do momento."
+    },
+    {
+      type: "text",
+      content: "Tão logo seja possível para os personagens, a carroça estará pronta para partir em direção ao castelo."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2: A MARCHA DOS MORTOS"
+    },
+    {
+      type: "text",
+      content: "A carroça parte assim que possível. A baronesa faz questão de acenar no momento da partida, e acompanha com os olhos o veículo sumindo no horizonte. Dentro do carro existem provisões suficientes para a viagem de ida, mas talvez não para o retorno. A condutora é uma mulher alegre, pronta a dividir histórias de suas viagens. Ela informa aos aventureiros que a viagem durará sete dias."
+    },
+    {
+      type: "text",
+      content: "Em algum ponto do terceiro dia, enquanto a carroça passa por uma estrada ladeando uma ravina, os personagens são capazes de ver algo se movimentando no fundo do cânion. Uma multidão de corpos trôpegos avança, seguindo na mesma direção que os aventureiros. Um olhar mais detalhado à distância revela que não são apenas zumbis, mas algo ainda mais aterrador: são mortos pestilentos reerguidos pela Tormenta, conhecidos como infectos."
+    },
+    {
+      type: "text",
+      content: "Apesar de visíveis, é impossível atacá-los ou atrapalhar sua lenta caminhada. Um teste de Guerra (CD 20), ou outra perícia apropriada, revela que, no passo que estão seguindo, chegarão à vila em nove dias (cinco após os aventureiros)."
+    },
+    {
+      type: "text",
+      content: "Se pensarem em dar meia volta, a condutora explica que se tentarem retornar condenarão a comunidade, pois não conseguirão chegar com reforços ou soldados a tempo de impedir a turba de infectos. Voltar agora significa deixar a vila à sua própria sorte, e desistir da missão."
+    },
+    {
+      type: "text",
+      content: "Munidos desta informação, e sabendo o que está em jogo, o único caminho é seguir em frente."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3: VILA DOS CONDENADOS"
+    },
+    {
+      type: "text",
+      content: "Na metade do sétimo dia, logo vocês avistam a colina onde se encontra o castelo, assim como a vila mais abaixo. No caminho também percebem diversas fazendas abandonadas, campos inteiros de trigo secos e um ou outro animal, como cavalos e trobos, apenas pele e osso, vagando sem rumo. Quando chegam à vila em si, todas as pessoas saem à rua. Famintos, desesperados e implorando por ajuda, eles cercam a carroça, não de forma agressiva, mas felizes de verem alguém chegar."
+    },
+    {
+      type: "text",
+      content: "Os camponeses aqui não têm muito a oferecer. Sua comida está escassa e precisam amontoar-se nas casas da vila, pois as fazendas não estão seguras, e temem se aproximar do castelo. Se perguntados sobre o que aconteceu, um aldeão mais alto e de pele bronzeada pelo sol, mas muito magro, conta o que as pessoas sabem."
+    },
+    {
+      type: "text",
+      content: "Há aproximadamente um mês, o baronete Edmond salvou um ser magnífico do ataque de bandidos da região. O ser tinha as feições de um anjo, e todos sentiam uma paz profunda emendando dele. Alguns juravam que era um celestial enviado por Marah. O “anjo” se apresentou como Sarriel, e sugeriu uma comemoração no castelo. Infelizmente, isso foi apenas o começo do problema."
+    },
+    {
+      type: "text",
+      content: "A pequena corte, assim como todos os camponeses, foram convidados para um baile em homenagem ao convidado e à bravura de Edmond. Os que foram não mais retornaram. Outros que decidiram investigar também não voltaram. Depois de algumas semanas, os soldados enviados pela baronesa Gillern passaram pela vila, e a população implorou que não seguissem para o castelo."
+    },
+    {
+      type: "text",
+      content: "Se contarem ao líder dos camponeses sobre a marcha dos infectos, todos se apavoram. Seria possível organizar uma evacuação, mas há a chance de, no meio do caminho, encontrarem os mortos-vivos. Outras rotas são perigosas demais sem a escolta de soldados. A condutora parte em um de seus cavalos para informar a baronesa da situação, mas os reforços não chegarão antes da turba."
+    },
+    {
+      type: "text",
+      content: "O grupo pode descansar na vila se quiser, mas todos sabem que não há tempo a perder."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4: DANCE ATÉ O FIM DO AMOR"
+    },
+    {
+      type: "text",
+      content: "A aproximação da construção é tensa, principalmente pela total ausência de guardas. Os portões estão escancarados, sem qualquer sentinela, e o som muito alto de música pode ser ouvido. Assim que adentram o castelo, a melodia parece ressoar fundo até mesmo em seus ossos, e suas mentes ficam um tanto confusas, inebriadas. No salão principal, várias pessoas dançam. Nobres, camponeses e os soldados enviados pela baronesa rodopiam alegres, sem notar a aproximação dos aventureiros."
+    },
+    {
+      type: "text",
+      content: "O enorme salão de entrada está ocupado por pessoas dançando, aparentemente sem sinal de cansaço, enquanto outras tocam instrumentos musicais. Entretanto, qualquer um treinado em Atuação percebe que há muito mais som de música do que instrumentos sendo tocados, como se as notas surgissem das próprias paredes."
+    },
+    {
+      type: "text",
+      content: "Estar aqui é ser tomado ao mesmo tempo por uma paz antinatural e um desejo incontrolável de dançar. Para escapar disso, use o perigo complexo abaixo."
+    },
+    {
+      type: "text",
+      content: "ATRAVESSAR O SALÃO DE BAILE\nA música tenta dominar a sua mente, e as pessoas dançando parecem tão interessantes! No fundo, entretanto, você sabe que deve sair deste lugar o quanto antes.\nObjetivo: Sair do salão.\nNo início de seu turno, cada personagem deve fazer um teste de Vontade (CD 15) para evitar ser dominado pelo baile. Se falhar, perde 1 PM e fica fascinado, sendo compelido a dançar até o dia seguinte (não pode fazer ações contra o perigo enquanto está dançando).\nUm personagem que passe um dia inteiro dançando fica fatigado no primeiro dia, exausto no segundo, e inconsciente no terceiro. No quarto dia desperta, mas pode ser afetado novamente pelo efeito do salão. A turba de infectos invade a vila e o castelo no fim do quinto dia.\nPara sair do salão, o personagem precisa de 3 sucessos nas ações atravessar ou carregar outro. Esse avanço é um representação de vários minutos (ou horas) tentando passar pelo extenso local cheio de gente.\nAtravessar (Vontade ou outras, CD 15): O personagem tenta resistir e avançar pelo salão. Se falhar, não avança. Se passar, acumula 1 sucesso para sair do baile. Os testes podem ser de Vontade ou de qualquer outra perícia que o jogador consiga justificar e que o mestre aprove. Cada perícia que não seja Vontade só pode ser usada uma vez pelo perigo.\nApresentação Destoante (Atuação CD 20): O personagem faz uma performance que, por alguns momentos, distrai o grupo inteiro do fascínio do salão. Todos os personagens recebem +5 no próximo teste de Vontade para não ficar fascinado.\nPuxar Outro (Vontade ou outras, CD 20): O personagem puxa um aliado próximo (com no máximo um sucesso de diferença). Isso funciona como a ação atravessar, acima, mas com CD maior. Se passar, o personagem acumula um sucesso para si e para o aliado.\nApresentação Destoante (Atuação, CD varia): O personagem usa seu turno para distrair os companheiros com uma apresentação que combate a música do baile. O personagem faz um teste para ajudar (Tormenta20, p. 221). Todos os personagens (incluindo ele mesmo), recebem o bônus da ajuda em todos os testes contra o perigo até atravessarem o salão de baile.\nBalançar Outro (Nenhum Teste): O personagem deixa de avançar nessa rodada, mas balança um outro personagem, removendo a condição fascinado."
+    },
+    {
+      type: "text",
+      content: "Aventureiros fora do salão de baile não estão mais sob efeito da música e podem seguir para a próxima cena."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5: SÚPLICAS DE AMOR"
+    },
+    {
+      type: "text",
+      content: "Ao saírem do salão de baile, um alívio toma a todos. O corredor em que estão também está abarrotado de pessoas, se abraçando, beijando ou se acariciando de alguma forma. Quando veem os aventureiros, abrem imensos sorrisos. “Fiquem, meus amores. Fiquem!”"
+    },
+    {
+      type: "text",
+      content: "Se continuarem andando, a expressão de alegria nas pessoas deste corredor some. Algumas delas começam a chorar e outras os acusam “Vocês não nos amam mais!” Seis deles estão tão desesperados que tentam agarrar os personagens à força para mantê-los aqui!"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Suplicantes x6 (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Os suplicantes são pessoas inocentes, afetadas pelo efeito que envolve todo o castelo. Eles estão desesperados, e por isso usam a ação agarrar nos personagens, e causam dano não letal nas rodadas seguintes para não ficarem sozinhos. É possível convencer um deles a não “combater”, com um teste de Diplomacia ou Enganação oposto à Vontade deles."
+    },
+    {
+      type: "text",
+      content: "Do outro lado do corredor há um salão para banquetes."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6: O BANQUETE"
+    },
+    {
+      type: "text",
+      content: "Este salão é menor do que o primeiro, mas ainda é grande. Quase todo seu espaço é ocupado por mesas e pessoas se fartando de comidas que aparentam ser deliciosas. Se olharem por um momento, vocês percebem que há nas mesas o alimento favorito de cada um de vocês."
+    },
+    {
+      type: "text",
+      content: "Nesta sala, o banquete mágico nunca acaba, e todos podem comer aquilo que desejam. Qualquer personagem que gaste uma ação completa se alimentando da mesa cura 1d8+1 PV e recupera 1d4 PM. É possível se alimentar mais de uma vez e os efeitos são cumulativos. Se o personagem estiver com PV e PM máximos, recebe 1d8+1 PV temporários e 1d4 PM temporários (esse bônus dura 1 dia, não se acumula, mas pode ser recebido novamente, pois um valor maior de pontos temporários substitui um menor)."
+    },
+    {
+      type: "text",
+      content: "Entretanto, cada vez que um personagem se alimenta, deve fazer um teste de Vontade (CD 16) ou fica fascinado, gastando todas as suas ações para comer e beber sem parar. Aqueles que se alimentarem fascinados não recebem os bônus descritos acima e ainda perdem 1d8+1 PV. Um personagem não pode ser reduzido a menos de 0 PV por essa perda, nem fica sangrando."
+    },
+    {
+      type: "text",
+      content: "Um personagem que fique inconsciente desta forma acorda no dia seguinte, e deve fazer um novo teste de Vontade para não voltar a comer. Além da perda de vida, um personagem fica lento na primeira falha, enjoado na segunda, e finalmente, fraco na terceira."
+    },
+    {
+      type: "text",
+      content: "Aqui há uma passagem para uma cozinha vazia e uma escada de acesso ao segundo andar e os aposentos do baronete Edmund."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 7: PAZ E AMOR?"
+    },
+    {
+      type: "text",
+      content: "O aposento superior do castelo é ao mesmo tempo um escritório e quarto para o nobre responsável pela fortificação. Há uma belíssima poltrona onde Edmond está sentado e uma enorme cama com dossel. Na frente dele há uma figura que poderia muito bem ser mesmo um anjo. É Sarriel, citado na história dos camponeses. Enquanto ele dança, o baronete esquece-se do mundo ao redor."
+    },
+    {
+      type: "text",
+      content: "Quando Sarriel nota a chegada dos personagens, para de dançar, mas abre os braços e um enorme sorriso. “Olá! Eu não conheço vocês ainda, mas sejam bem-vindos ao palácio de meu lindo Edmond! Existe algo que possamos fazer para deixar vocês mais relaxados e felizes?”"
+    },
+    {
+      type: "text",
+      content: "Um teste de Intuição prova que as intenções do aggelus Sarriel são legítimas. Ele realmente deseja a felicidade de todos, só não compreende muito como suas ações afetam os outros. Se questionado sobre os aldeões, ele diz que já convidou todos para o castelo, e não entende por que ainda não vieram. Caso mencionem o nome da baronesa, Edmond abre um sorriso e diz sentir saudades. Ele espera que ela se junte a eles logo. Finalmente, se o grupo falar dos infectos a caminho, Sarriel diz: “É mais importante viver feliz do que ser violento. Do que adiantaria, levantar armas contra eles, causando ainda mais mal? Isso não é certo! Se morrermos aqui, ao menos morremos juntos!”"
+    },
+    {
+      type: "text",
+      content: "Sarriel não vai mudar de ideia, mas a expressão de Edmond se altera por um segundo com a menção dos infectos e da Tormenta. O único jeito de convencê-lo é vencendo Sarriel em cinco testes de Diplomacia ou Intimidação opostos à Diplomacia do aggelus. Isso é um teste estendido, e se tiverem uma falha total (Tormenta20, p. 222), Edmond resolve expulsá-los. Neste caso o grupo deverá enfrentar Edmond e Sarriel."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Sarriel de Marah e Edmond Gillern (NPCs e Criaturas)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo: FIM DE FESTA"
+    },
+    {
+      type: "text",
+      content: "Quando Sarriel é vencido no teste estendido, Edmond percebe que é hora de acabar com a festa. O aggelus fica extremamente decepcionado, e resolve partir, fazendo com que os estranhos efeitos no castelo cessem imediatamente. Se derrotarem Sarriel em combate, Edmond parece sair de um transe. Ele ainda fica triste, mas agradece aos personagens por ajudá-lo. O efeito no castelo também se dissipa."
+    },
+    {
+      type: "text",
+      content: "As pessoas que participaram do “Baile Infinito” sentem vergonha dos dias passados ali. Mas não há tempo para pensar nisso! Os infectos estão a caminho, e será necessário guiar as pessoas para um lugar mais seguro, ou então recebê-los no forte, e preparar-se para um cerco dos mortos-vivos da Tormenta. Será que os reforços da baronesa chegarão a tempo?"
+    },
+    {
+      type: "text",
+      content: "Os personagens avançam para o 2º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs e Criaturas"
+    },
+    {
+      type: "text",
+      content: "SUPLICANTE (ND ¼)\nHumanoide (humano) Médio\nIniciativa +0, Percepção +3\nDefesa 10, Fort +3, Ref +0, Von +1, imunidade a medo\nPontos de Vida 3\nDeslocamento 9m (6q)\nCorpo a Corpo Ataque desarmado +5 (1d3+1, não letal).\nAbraço Apertado (Livre) Se o suplicante acerta um ataque desarmado, pode fazer a manobra agarrar (teste +7).\nCulpa Acachapante Se uma criatura reduz o suplicante a 0 PV ou menos com dano letal, ela fica abalada e alquebrada até o dia seguinte (Von CD 12 muda a duração para 1 rodada).\nFor 1, Des 0, Con 1, Int 0, Sab 1, Car 0\nTesouro Metade."
+    },
+    {
+      type: "text",
+      content: "EDMOND GILLERN (ND 1)\nHumanoide (humano) Médio\nIniciativa +2, Percepção +2\nDefesa 16, Fort +11, Ref +5, Von +0\nPontos de Vida 35\nDeslocamento 9m (6q)\nCorpo a Corpo Espada longa +9 (1d8+10, 19).\nInterpor-se (Reação) Se estiver adjacente à Sarriel quanto ele sofre dano, Edmond sofre todo o dano que Sarriel sofreria.\nFor 2, Des 0, Con 2, Int 1, Sab 0, Car 3\nPerícias Diplomacia +5, Nobreza +3, Guerra +3,\nEquipamento Escudo pesado reforçado, espada longa certeira. Tesouro Dobro."
+    },
+    {
+      type: "text",
+      content: "SARRIEL DE MARAH\nEspírito (aggelus) Médio\nIniciativa +3, Percepção +4, visão no escuro\nDefesa 15, Fort +2, Ref +7, Von +13\nPontos de Vida 49\nDeslocamento 9m (6q)\nAmor Encarnado Quando faz um teste de perícia baseada em Carisma, Sarriel rola dois dados e usa o melhor resultado.\nAura Pacífica Sarriel emana uma aura de calmaria de 9m de raio. Criaturas nessa área sofrem –5 em testes de ataque e rolagens de dano.\nDominar Sentimentos (Padrão) Sarriel fala e gesticula para uma criatura inteligente (Int –3 ou maior) em alcance curto. O alvo fica enfeitiçado ou fascinado até o final da cena, à escolha de Sarriel (Von CD 18 evita e deixa imune a esta habilidade até o fim da cena).\nFor –1, Des 2, Con 0, Int 0, Sab 3, Car 4\nPerícias Atuação +7, Cura +6, Diplomacia +7.\nTesouro Nenhum."
+    }
+  ]
+  },
   
 ];

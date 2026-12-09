@@ -84,6 +84,62 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 179,
   },
   //#endregion
+  //#region DB - 186
+  {
+    id: "DB186-01",
+    question: "1) Qual é a explicação da ação de “reempunhar um arco longo”? Por regra ela existe, mas a cena em si é meio estranha, já que você segura um arco apenas com uma mão e a outra está livre, afinal você está sempre a usando para puxar flechas, o que exige muito movimento da outra mão. Do jeito que está, se alguém usar essa outra mão para pegar uma poção, depois precisa “reempunhar” o arco de alguma forma. É até difícil narrar uma cena assim, afinal a mão que vai ser reempunhada está tão livre que você consegue usá-la para puxar uma flecha e depois a colocar no arco.",
+    answer: "> Excelentíssimo conselheiro Julio Cesar, muito obrigado pela sua missiva! Sem mais delongas, vamos direto para suas respostas.\n\n1) Empunhar uma arma não significa apenas segurá-la, mas sim assumir uma postura adequada para seu uso. Caso a mão seja usada para pegar outros itens ou até mesmo empunhar outras armas, essa postura fica comprometida. O uso da ação de movimento para reempunhar representa esse ajuste. Lembre-se, porém, que caso seja possível sacar a arma como ação livre (por exemplo, através do poder *Saque Rápido*) a ação de reempunhar também é feita como ação livre.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-02",
+    question: "2) Uma criatura Média pode agarrar uma criatura Colossal? Como os valores de ataque sobem muito, é bem comum em nível alto alguém agarrar um colosso supremo ou algo assim, mas é uma cena um tanto estranha, afinal a pessoa agarra um dedo do pé do colosso, e ele para. Pior ainda, um lutador usando *Imobilizar* em um Colosso Supremo.",
+    answer: "2) Sim, apesar de que o mestre pode proibir a ação caso a ache sem cabimento. Personagens de tamanho humano agarrando e imobilizando monstros gigantescos é algo comum em histórias lendárias, figurando entre os feitos de heróis como Hércules.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-03",
+    question: "Os poderes de paladino *Aura de Cura* e *Cura Pelas Mãos* podem curar um companheiro osteon?",
+    answer: "> Paladiníssimo conselheiro Paulo Vinicius, a resposta é sim e não. *Aura de Cura* não é um efeito de luz e, portanto, pode afetar osteons. *Cura Pelas Mãos*, porém, é um efeito de luz e portanto não pode curar osteons.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-04",
+    question: "1) A magia *Mão Poderosa de Talude* cria uma mão flutuante entre o conjurador e um oponente. Essa mão pode realizar certas atividades de acordo com a vontade do conjurador, mas uma em especial gerou uma dúvida em uma discussão com amigos: a ação “agarrar”. Diferente da descrição da ação “empurrar”, que deixa claro que a mão empurra o oponente até o alcance máximo da magia, não é dito se esse oponente deve estar adjacente ao conjurador ou se a ação agarrar pode ser feita à distância. Além disso, também não é dito se a mão orbita o conjurador ou se é materializada em um espaço vazio e nem é dado para ela um valor de deslocamento, Vocês poderiam esclarecer esses pontos, por favor?",
+    answer: "> Arcaníssimo conselheiro Gilmar, vamos às suas respostas!\n\n1) A mão é conjurada em um espaço a escolha do conjurador, dentro do alcance da magia e entre o conjurador e um oponente escolhido pelo conjurador. Dentro destes limites, ela pode tanto agarrar quanto empurrar o oponente escolhido dentro do alcance da magia, por isso ela não necessita de um valor de deslocamento. Na prática, com uma ação de movimento o conjurador faz com que a mão alcance o oponente em qualquer lugar (novamente, dentro do alcance da magia). Por fim, quando faz a ação empurrar, a mão não está limitada por seu deslocamento; ela empurra o oponente tanto quanto o resultado de seu teste permitir, até o alcance máximo da magia.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-05",
+    question: "2) Gostaria de saber como funciona um *Campo Antimagia* com armas de ataque a distância. No FAQ 1.2 foi informado que conjuradores podem lançar magias para fora de seu *Campo Antimagia*, mas e se o jogador atirar de dentro de um *Campo Antimagia* contra um alvo que esteja fora do campo usando uma arma mágica de disparo? E se ele atirar contra um alvo que esteja dentro de um *Campo Antimagia* usando a mesma arma enquanto está do lado de fora?",
+    answer: "2) Recentemente, os membros do STR optaram por uma nova interpretação do texto de *Campo Antimagia*, que será incorporada à nova versão do FAQ. Com essa nova interpretação, um conjurador não pode lançar magias dentro do Campo. Quanto a armas de disparo, o poder de itens mágicos é apenas suprimido pelo campo. Ou seja, um alvo fora do campo é afetado pelos encantamentos, um alvo dentro do campo não é afetado por eles. A critério do mestre, inclusive, qualquer efeito que afete testes de ataque não se aplicaria se o atirador estiver dentro do campo antimagia.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-06",
+    question: "Qual seria a ação necessária para trocar a empunhadura de uma arma adaptável? Por exemplo, para trocar entre empunhar uma espada bastarda com uma mão para empunhar a mesma espada bastarda com as duas mãos?",
+    answer: "> Marcialíssimo conselheiro Lucas, a ação necessária é uma ação de movimento, de forma similar a reempunhar uma arma de duas mãos (T20 página 142). Porém, caso a arma em questão possa ser sacada como uma ação livre (por exemplo, caso o usuário tenha o poder *Saque Rápido*), a empunhadura pode ser trocada como uma ação livre.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-07",
+    question: "> Algumas dúvidas que surgiram em uma mesa que mestro:\n\n1) A ativação dos poderes *Armadilha* e *Marca da Presa*, ambos de Caçador, é considerada uma ação chamativa para efeitos de Furtividade?",
+    answer: "> Excelentíssimo arapuqueiro e conselheiro Everton, vamos às suas respostas!\n\n1) A perícia Furtividade indica que “Esconder-se é uma ação livre que você só pode fazer no final do seu turno e apenas se terminar seu turno em um lugar onde seja possível se esconder. (...) Se tiver atacado ou feito outra ação muito chamativa, sofre –20.” A definição de ações muito chamativas é deixada em aberto justamente para dar margem aos mestres para tomar decisões em situações específicas. A resposta final desse tipo de pergunta sempre caberá primariamente ao mestre da mesa em questão. Porém, *Marca da Presa* é uma ação que depende exclusivamente do caçador e não exige gestos nem palavras. Parece bem razoável considerá-la uma ação mais discreta. Os poderes de *Armadilha*, por outro lado, envolvem uso de vários artifícios com grande potencial para fazer barulho. É razoável considerá-los uma ação muito chamativa. Porém, lembre-se que você sempre pode argumentar com seu mestre — talvez o seu caçador tenha pedido ajuda ao inventor do grupo para lubrificar as peças, tornando sua armadilha menos barulhenta.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-08",
+    question: "2) Uma criatura sob efeito de *Marca da Presa* que caia em uma armadilha de espinhos recebe o dano extra da *Marca da Presa*?",
+    answer: "2) Sim. *Marca da Presa* se aplica a todas as rolagens de dano contra a criatura afetada.",
+    magazineNumber: 186,
+  },
+  {
+    id: "DB186-09",
+    question: "> Olá, venho tirar outra dúvida e já deixo minha gratidão pela resposta.\n\nComo efeitos de teleporte interagem com a condição agarrado? Um arcanista agarrado é capaz de se teleportar, ou mesmo passando nos dois testes ele ainda seria incapaz de sair dessa situação?",
+    answer: "> Excelentíssimo conselheiro Fagner, sua pergunta é capaz de fazer Noturno dos X-Men fazer BAMF e deixar para trás uma pequena nuvem de enxofre!\n\nAntes de mais nada, lembre-se que estar agarrado é considerado uma condição terrível para lançar magias (T20 página 171). Ou seja, o arcanista do exemplo precisa ter sucesso em um teste de Vontade com CD 20 + custo em PM da magia de teleporte para poder lançar a magia. Caso tenha sucesso, porém, escapa da condição agarrado.",
+    magazineNumber: 186,
+  },
+  //#endregion
   //#region DB - 187
   {
     id: "DB187-01",
@@ -1594,6 +1650,86 @@ export const regreiroQAs: RegreiroQA[] = [
     question: "Como as obrigações e restrições de Valkaria funcionam quanto a voltar para o mesmo local? O tempo permanecido no local se soma?",
     answer: "Não. Se a permanência do devoto não foi superior ao tempo permitido, ele cumpriu suas obrigações. Se voltar mais tarde, fará nova jogada para determinar o tempo permitido, referente somente à estadia atual. Fica a critério do mestre quanto tempo deve se passar antes do retorno, porém, para não determinar moradia. Em termos gerais, o tempo real de jogo é mais valorizado do que o tempo fora de jogo — lembre-se que é de Valkaria que estamos falando! Uma aventura fora do território pode ser o suficiente para voltar sem quebrar as obrigações e restrições. Fora de jogo, porém, alguns meses podem ser adequados.",
     magazineNumber: 210,
+  },
+  //#endregion
+  //#region DB - 215
+  {
+    id: "DB215-01",
+    question: "> Eu, Vicente, já qualificado neste pedido como combeiro e mestre iniciante, venho por meio desta satisfazer dúvidas pertinentes aos poderes de samurai apresentados na DB 201. O poder *Corte do Vácuo* faz com que o samurai gaste 1 PM para fazer um ataque com a sua arma ancestral em alcance curto. Esse ataque recebe os benefícios de outros poderes como *Grito de Kiai* ou *Corte Lacerante*?",
+    answer: "> Saudações afiadíssimas, conselheiro! *Corte do Vácuo* apenas muda o alcance para curto e o dano para essência. Todos os demais benefícios se aplicam normalmente; qualquer poder ou habilidade que poderia ser usado com um golpe normal pode ser usado com *Corte do Vácuo*.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-02",
+    question: "> Olá caros juízes, trago dúvidas sobre a magia *Possessão* e seu aprimoramento que permite ganhar as habilidades de raça e classe do alvo. Se usada contra um outro personagem jogador e o conjurador consiga possuir o corpo, o que acontece com poderes, perícias, magias e PMs durante a duração da magia?",
+    answer: "> Saudações possessas, conselheiro! Esta pergunta é mais simples do que parece. O conjurador mantém os valores da própria ficha, mas também recebe as habilidades de raça e classe do alvo. Então perícias e PMs permanecem inalterados (exceto no caso de habilidades como *Sangue Mágico*), mas o conjurador ganha acesso às magias e poderes do alvo.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-03",
+    question: "> Queridos juízes, o poder *Médico de Campo* afeta a habilidade *Magias* ou apenas habilidades não-mágicas?",
+    answer: "> Saudações mundanas, conselheiro! O poder *Médico de Campo* afirma “você soma sua Sabedoria aos PV restaurados por suas habilidades e itens mundanos de cura”. O adjetivo “mundanos”, nesta frase, se aplica tanto a habilidades quanto a itens. Ou seja, o poder não funciona com magias.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-04",
+    question: "> Olá, caros juízes! Trago uma dúvida sobre ações. É possível usar *Velocidade Ladina* e *Surto Heroico* para obter uma ação completa extra naquele turno?",
+    answer: "> Saudações apressadas, conselheiro! Sim, é possível. Uma ação completa é formada por uma ação padrão e uma ação de movimento combinadas, independente de sua origem.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-05",
+    question: "> Salve excelentíssimos magistrados do combo! Tenho algumas dúvidas:\n\n1) A magia *Queda Suave* pode ser utilizada em projéteis como balas e bolas de canhão para reduzir o dano desses ataques pela metade? O texto da magia cita uma flecha como exemplo.",
+    answer: "> Saudações numeradas, conselheiro! Vamos às suas respostas:\n\n1) Sim, pode. Qualquer projétil é afetado. Balas e bolas de canhão são projéteis.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-06",
+    question: "2) Um conjurador desprevenido contra um ataque a distância poderia usar uma magia como reação (como *Escudo da Fé* ou *Campo de Força* com aprimoramento de reação)?",
+    answer: "2) Sim. A condição desprevenido não impede o uso de nenhuma ação. É diferente de surpreendido, quando um personagem não pode fazer ações, mas ainda pode fazer reações.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-07",
+    question: "> Olá, uma pequena dúvida de um sílfide curioso! O poder *Estilo Desarmado* é afetado por categorias de tamanho? Um sílfide Minúsculo teria 1d4 de dano, enquanto um ogro Grande teria 1d8, ou ambos seriam 1d6?",
+    answer: "> Saudações pequeninas, conselheiro! Sim, tamanho influencia *Estilo Desarmado*. Ataques desarmados são considerados armas leves corpo a corpo. Armas são afetadas pelas regras de tamanho.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-08",
+    question: "> Bom dia, boa tarde e boa noite, magnânimos! O poder *Gênio Inovador* permite a um alquimista (inventor variante) criar itens superiores?",
+    answer: "> Saudações inventivas, conselheiro! Não. O poder permite aplicar melhorias gratuitas, mas o personagem precisa poder fazer itens superiores a partir de outra fonte.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-09",
+    question: "> Olá! A marca da distinção Escapista Magnífico, *Vantagem Secreta*, poderia nulificar a fraqueza de um osteon contra magias de cura?",
+    answer: "> Saudações furtivas, conselheiro! Sim, é exatamente esse tipo de coisa que *Vantagem Secreta* faz.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-10",
+    question: "> Gloriosos meritíssimos, em *Libertação de Valkaria* temos o poder concedido de Glórienn chamado *Esgrima do Povo Ancestral*, que permite usar Destreza em vez de Força no ataque e dano com espadas curtas, espadas longas e floretes. Um personagem com este poder e *Acuidade com Arma* recebe, em vez dos efeitos normais do poder, +1 em testes de ataque e rolagens de dano com espadas curtas, espadas longas e florete. Isso quer dizer que devotos de Glórienn devem usar espadas longas com Força? Elfos com o poder *Esgrima Élfica*, de *Heróis de Arton*, consideram todas as espadas como armas ágeis. Isso significa que um elfo com *Esgrima Élfica* não pode usar espada curta e espada longa com *Ambidestria*, já que consideraria espada curta como ágil em vez de leve?",
+    answer: "> Saudações élficas, conselheiro! Personagens com o poder *Esgrima do Povo Ancestral*, com ou sem *Acuidade com Arma*, usam Destreza para atacar com espada longa. Caso tenham ambos os poderes, também recebem +1 em testes de ataque e rolagens de dano com a arma.\n\nQuanto a *Esgrima Élfica*, perceba que ágil e leve ocupam lugares diferentes nas armas. Leve é um tipo de empunhadura, ágil é uma habilidade. A espada curta continua sendo leve, mas passa também a ser considerada ágil (embora, nesse caso específico, isso não conceda nenhum benefício).",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-11",
+    question: "Como o novo poder racial *Conforto do Aço* (*Heróis de Arton*) interage com a *Autoconfiança* do nobre?",
+    answer: "> Saudações blindadas, conselheiro! Um anão nobre com *Conforto do Aço* pode somar seu Carisma na Defesa mesmo quando usa armaduras pesadas.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-12",
+    question: "A classe variante Magimarcialista (*Heróis de Arton*) obtém cargas ao usar ataques ou magias. Mas e quando magias fazem parte do ataque e vice-versa? E os aliados do magimarcialista recebem o efeito de habilidades como *Inspiração Revigorante*? Como vocês podem ver, gostei muito desta classe!",
+    answer: "> Saudações magimarciais, conselheiro! Perceba que o magimarcialista recebe cargas marciais quando faz ações agredir, ou seja, você não as recebe caso use o aprimoramento de *Toque Chocante* para fazer um ataque. Você ainda recebe cargas arcanas por lançar qualquer magia de bardo, incluindo aquelas com Execução livre, então você pode obter cargas arcanas e marciais na mesma rodada lançando *Concentração de Combate* e atacando, por exemplo. Quanto aos seus aliados, eles nunca são considerados inspirados, então não podem se beneficiar de poderes como *Inspiração Revigorante*.",
+    magazineNumber: 215,
+  },
+  {
+    id: "DB215-13",
+    question: "Para magias que aumentam o número de alvos, como *Dardo Gélido* e *Crânio Voador de Vladslav*, o dano é dividido entre os alvos (como explicitamente dito na magia *Seta Infalível de Talude*) ou cada alvo recebe o dano completo? Todos os alvos recebem dano adicional por *Arcano de Batalha*?",
+    answer: "> Saudações magibélicas, conselheiro! *Seta Infalível de Talude* é um caso diferente: o que aumenta é o número de setas, que podem ser direcionadas individualmente, não de alvos. *Dardo Gélido* e *Crânio Infalível de Vladislav* causam dano total em todos os alvos, incluindo eventuais bônus por *Arcano de Batalha*.",
+    magazineNumber: 215,
   },
   //#endregion
   //#region DB - 216

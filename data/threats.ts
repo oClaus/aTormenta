@@ -26428,7 +26428,42 @@ export const threats: Threat[] = [
   pericias: [],
   equipamentos: [],
   tesouro: "Frutas-poção."
-},
+  },
+  { id: "Folião Funesto",
+    name: "Folião Funesto",
+    description: "Os bailes do reino de Ahlen são lendários. De fora do reino se comenta muito a exuberância, as máscaras, a cacofonia de sons e sensações. Dentro de Ahlen, os bailes são muito aguardados. O povo sofrido espera por esse momento de júbilo para extravasar as dores de suas duras vidas. Por alguns momentos, os altos impostos e a discriminação de classe podem ser esquecidas.\nEmbriagados e eufóricos, os mascarados dançam e gargalham. Os que não se entregam à festa, porém, comentam sobre acontecimentos estranhos. Assassinatos, roubos, desaparecimentos; todo tipo de artimanha desonesta, encoberta aos olhos públicos mas discutida pelos alcoviteiros. Um dos mais peculiares desses acontecimentos deu origem ao Folião Funesto.\nAcredita-se que um nobre local preparou um golpe de estado, desejando derrubar a família Vorlat em um ataque coordenado. Para tanto, usou de seus poderes arcanos para invocar uma criatura nativa de Al-Gazarra, o mundo de Nimb. Usou como oferenda uma máscara de baile, uma relíquia tradicional de sua família, passada de geração em geração. A criatura caótica surgiu na forma de um folião e partiu para sua missão.\nNinguém sabe o que os Vorlat fizeram para se defender. Alguns dizem que houve um combate e eles venceram; outros afirmam que negociaram por suas vidas usando a lábia pela qual são conhecidas as casas nobres; por fim, alguns insinuam a existência prévia de um pacto entre a família e o Deus do Caos. A verdade é que o tal folião extraplanar perseguiu a família de seu invocador e os matou um a um. A cada assassinato, parecia crescer e se tornar mais monstruoso e caricato. O Folião Funesto.\nAté onde se sabe, apenas um Folião Funesto caminha por Arton. Ele segue em busca de festas, onde se alimenta da alegria dos foliões que mata. O Folião é um humanoide de gênero indistinto, trajando roupas de baile, com pernas extremamente longas. Sua pele é multicolorida, parecida com uma colcha de retalhos; tem textura de tecido, podendo ser confundida com roupas vestidas em um boneco. Tem chifres longos, adornados, além de pernas longas e finas. Luta usando seus chifres, além de fazer seus oponentes se perderem na folia e invocar foliões para lutar ao seu lado. Apesar de entender todos os idiomas, o Folião Funesto jamais fala: se comunica exclusivamente com gestos simples, quase infantis.",
+    nd: "18",
+    tipo: "Espírito",
+    tamanho: "Colossal",
+    papel: "Solo",
+    origin: "Dragão Brasil",
+    tema: "Monster Chefe",
+    image: "/ameacas/foliaofunesto.png",
+    iniciativa: 25,
+    percepcao: 11,
+    defesa: 56,
+    fort: 18,
+    ref: 32,
+    von: 26,
+    resistenciaDano: "imune a efeitos de medo e movimento, percepção às cegas, visão no escuro",
+    pv: 1080,
+    deslocamento: "15m (10q)",
+    ataqueCorpoACorpo: "Chute x2 +49 (10d10+17) e chifre x2 +49 (8d12+20)",
+    habilidades: [
+        "Invocar Celebrantes de Pano (padrão): O folião funesto invoca 2d6 celebrantes de pano em alcance médio. Os celebrantes agem a partir da próxima rodada do folião. Eles têm deslocamento 12m e podem gastar uma ação padrão para causar 1d10 pontos de dano de corte em uma criatura adjacente. Os celebrantes possuem For 0, Des 2, Defesa 56, 1 PV e falham automaticamente em qualquer teste de resistência ou oposto. Quando morre, um celebrante explode em fogos de artifício e paetês em um raio de 1,5m. Criaturas nessa área sofrem 6d6 pontos de dano de fogo e ficam atordoadas por uma rodada e ofuscadas até o fim da cena (Reflexos CD 47 reduz o dano à metade e evita as condições).Recarga (não haver nenhum celebrante de pano na cena).",
+        "Máscara de Baile: Quando o Folião Funesto é derrotado, caso sua máscara não seja destruída, ele se reforma com seus pontos de vida completos em 24 horas. Um artefato do caos, a máscara só pode ser destruída caso seja atingida por uma vingadora sagrada com um golpe em um ângulo reto. Descobrir essa informação exige um teste de Religião (CD 50); ou uma missão por si só.",
+        "Roubar Alegria (reação): Quando é alvo de um ataque ou efeito que cause dano, o Folião Funesto pode roubar a alegria do atacante. O alvo fica pasmo por 1d6 rodadas. (Vontade CD 47 evita)."
+    ],
+    for: "12",
+    des: "0",
+    con: "10",
+    int: "2",
+    sab: "2",
+    car: "8",
+    pericias: [],
+    equipamentos: [],
+    tesouro: "O Folião Funesto não acumula riquezas materiais."
+  },
   //#endregion
 
   //#region Dragão Brasil
@@ -45167,40 +45202,7 @@ export const threats: Threat[] = [
  
  
  
-{ id: "Folião Funesto",
-    name: "Folião Funesto",
-    description: "Os bailes do reino de Ahlen são lendários. De fora do reino se comenta muito a exuberância, as máscaras, a cacofonia de sons e sensações. Dentro de Ahlen, os bailes são muito aguardados. O povo sofrido espera por esse momento de júbilo para extravasar as dores de suas duras vidas. Por alguns momentos, os altos impostos e a discriminação de classe podem ser esquecidas.\nEmbriagados e eufóricos, os mascarados dançam e gargalham. Os que não se entregam à festa, porém, comentam sobre acontecimentos estranhos. Assassinatos, roubos, desaparecimentos; todo tipo de artimanha desonesta, encoberta aos olhos públicos mas discutida pelos alcoviteiros. Um dos mais peculiares desses acontecimentos deu origem ao Folião Funesto.\nAcredita-se que um nobre local preparou um golpe de estado, desejando derrubar a família Vorlat em um ataque coordenado. Para tanto, usou de seus poderes arcanos para invocar uma criatura nativa de Al-Gazarra, o mundo de Nimb. Usou como oferenda uma máscara de baile, uma relíquia tradicional de sua família, passada de geração em geração. A criatura caótica surgiu na forma de um folião e partiu para sua missão.\nNinguém sabe o que os Vorlat fizeram para se defender. Alguns dizem que houve um combate e eles venceram; outros afirmam que negociaram por suas vidas usando a lábia pela qual são conhecidas as casas nobres; por fim, alguns insinuam a existência prévia de um pacto entre a família e o Deus do Caos. A verdade é que o tal folião extraplanar perseguiu a família de seu invocador e os matou um a um. A cada assassinato, parecia crescer e se tornar mais monstruoso e caricato. O Folião Funesto.\nAté onde se sabe, apenas um Folião Funesto caminha por Arton. Ele segue em busca de festas, onde se alimenta da alegria dos foliões que mata. O Folião é um humanoide de gênero indistinto, trajando roupas de baile, com pernas extremamente longas. Sua pele é multicolorida, parecida com uma colcha de retalhos; tem textura de tecido, podendo ser confundida com roupas vestidas em um boneco. Tem chifres longos, adornados, além de pernas longas e finas. Luta usando seus chifres, além de fazer seus oponentes se perderem na folia e invocar foliões para lutar ao seu lado. Apesar de entender todos os idiomas, o Folião Funesto jamais fala: se comunica exclusivamente com gestos simples, quase infantis.",
-    nd: "18",
-    tipo: "Espírito",
-    tamanho: "Colossal",
-    papel: "Solo",
-    origin: "Dragão Brasil",
-    image: "/ameacas/foliaofunesto.png",
-    iniciativa: 25,
-    percepcao: 11,
-    defesa: 56,
-    fort: 18,
-    ref: 32,
-    von: 26,
-    resistenciaDano: "imune a efeitos de medo e movimento, percepção às cegas, visão no escuro",
-    pv: 1080,
-    deslocamento: "15m (10q)",
-    ataqueCorpoACorpo: "Chute x2 +49 (10d10+17) e chifre x2 +49 (8d12+20)",
-    habilidades: [
-        "Invocar Celebrantes de Pano (padrão): O folião funesto invoca 2d6 celebrantes de pano em alcance médio. Os celebrantes agem a partir da próxima rodada do folião. Eles têm deslocamento 12m e podem gastar uma ação padrão para causar 1d10 pontos de dano de corte em uma criatura adjacente. Os celebrantes possuem For 0, Des 2, Defesa 56, 1 PV e falham automaticamente em qualquer teste de resistência ou oposto. Quando morre, um celebrante explode em fogos de artifício e paetês em um raio de 1,5m. Criaturas nessa área sofrem 6d6 pontos de dano de fogo e ficam atordoadas por uma rodada e ofuscadas até o fim da cena (Reflexos CD 47 reduz o dano à metade e evita as condições).Recarga (não haver nenhum celebrante de pano na cena).",
-        "Máscara de Baile: Quando o Folião Funesto é derrotado, caso sua máscara não seja destruída, ele se reforma com seus pontos de vida completos em 24 horas. Um artefato do caos, a máscara só pode ser destruída caso seja atingida por uma vingadora sagrada com um golpe em um ângulo reto. Descobrir essa informação exige um teste de Religião (CD 50); ou uma missão por si só.",
-        "Roubar Alegria (reação): Quando é alvo de um ataque ou efeito que cause dano, o Folião Funesto pode roubar a alegria do atacante. O alvo fica pasmo por 1d6 rodadas. (Vontade CD 47 evita)."
-    ],
-    for: "12",
-    des: "0",
-    con: "10",
-    int: "2",
-    sab: "2",
-    car: "8",
-    pericias: [],
-    equipamentos: [],
-    tesouro: "O Folião Funesto não acumula riquezas materiais."
-},
+
 
 
 
