@@ -16730,5 +16730,275 @@ export const adventures: Adventure[] = [
     }
   ]
   },
+  { id: "Segredos Alquímicos",
+  name: "Segredos Alquímicos",
+  theme: "Alquimia, Exploração de Laboratório e Mistério",
+  image: "/aventuras/segredos-alquimicos.png",
+  summary: "Contratados por um golem pesquisador em Wynlla para investigar um laboratório alquímico abandonado, os heróis enfrentam magatixas, glops e um piso coberto de poções misturadas. Após decifrarem o código que abre o cofre secreto, precisam lidar com uma perigosa esfera alquímica.",
+  sections: [
+    {
+      type: "text",
+      content: "A coluna Breves Jornadas oferece aventuras simples, rápidas e completas para Tormenta20, com tudo que será necessário para jogar. Fichas especiais serão fornecidas aqui, enquanto àquelas presentes no livro básico terão indicadas as páginas em que se encontram."
+    },
+    {
+      type: "text",
+      content: "O objetivo é fornecer ao mestre um ponto de partida eficiente para que todos se divirtam por uma tarde, ou que comecem uma nova campanha. Se precisarem de fichas de personagens prontas, é possível encontrá-las na coluna Heróis de Bolso, no Blog da Jambô."
+    },
+    {
+      type: "text",
+      content: "Esta aventura chama-se Segredos Alquímicos."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Introdução"
+    },
+    {
+      type: "text",
+      content: "O estudo da magia é algo existente em Arton. De jovens que apresentam estranhos poderes elementais, até os grandes arquimagos moldando a própria energia arcana, todos buscam o aperfeiçoamento de sua técnica. E um dos caminhos é o da criação de elixires e poções mágicas."
+    },
+    {
+      type: "text",
+      content: "Muito além de bálsamos mundanos, esses especialistas são capazes de conter encantamentos em frascos, para serem utilizados em outro momento. Alguns desses boticários formidáveis não conjuram feitiços, sua magia vem da compreensão dos elementos do mundo."
+    },
+    {
+      type: "text",
+      content: "Entretanto, esses experimentos às vezes podem se revelar perigosos. Mesmo o menor erro no cálculo de um determinado ingrediente pode ser a diferença entre uma cura e um veneno... ou uma explosão!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Resumo da Aventura"
+    },
+    {
+      type: "text",
+      content: "Segredos Alquímicos é uma breve jornada, pensada para ser jogada em uma única sessão, mas que também pode integrar uma campanha maior. É uma aventura para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Um pesquisador golem procura o grupo para que o ajudem a investigar o laboratório abandonado de um alquimista. O lugar está infestado de pestes atraídas ou geradas pelos experimentos abandonados, e há uma porta de cofre cuja misteriosa senha precisa ser decifrada."
+    },
+    {
+      type: "text",
+      content: "Assim que conseguirem interpretar algumas das notas deixadas para trás, os personagens podem abrir a tranca em segurança, mas ainda terão de lidar com um último perigo: uma esfera perigosa formada por uma amálgama de poções."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1 – O Alquimista Metálico"
+    },
+    {
+      type: "text",
+      content: "Wynlla, o reino da magia, repleto de oportunidades de aventuras mágicas. Seja em zonas de magia selvagem, construtos ensandecidos ou hordas de mortos-vivos, os perigos aqui são variados, assim como seus heróis, quase sempre exibindo poderes arcanos."
+    },
+    {
+      type: "text",
+      content: "Seja através do contato direto, ou anúncio em um quadro de missões, os personagens são reunidos em uma taverna. Pratos flutuam para as mesas com comidas multicoloridas, enquanto vassouras enfeitiçadas limpam o ambiente. Um anão de barbas brancas e chapéu pontudo discute teoria mágica com uma qareen vestindo uma armadura pesada. E então, o contratante chega."
+    },
+    {
+      type: "text",
+      content: "Inicialmente, a impressão é que ele veste uma armadura prateada completamente selada. Ao ver o grupo, acena e se aproxima. De dentro da couraça, uma voz jovem e contente contrasta com a aparência marcial e altura do sujeito."
+    },
+    {
+      type: "text",
+      content: "“O-olá, e boa tarde! Podem me chamar de Arquimedes. Sou um pesquisador alquímico e busco ajuda para investigar um laboratório abandonado nos limites desta cidade. Eu posso pagar cinquenta tibares para cada um... e oferecer duas essências de mana para cada. Me desculpem se for pouco, é tudo que tenho, mas o que for achado no local lhes pertencerá, só desejo as notas de pesquisa. Parece bom para vocês?”"
+    },
+    {
+      type: "text",
+      content: "A aparência exótica surpreende, mas golens, ou quem for treinado em misticismo, sabem que se trata de um golem; informação que Arquimedes não tem problema em dividir."
+    },
+    {
+      type: "text",
+      content: "A proposta é boa, especialmente por causa das essências de mana, mas caso alguém ainda esteja relutante, é possível ligar o misterioso alquimista, dono do laboratório, ou mesmo o próprio local, ao histórico de algum dos personagens. Assim que concordarem, Arquimedes os leva até o local."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2 – Que cheiro é esse?"
+    },
+    {
+      type: "text",
+      content: "O prédio em questão fica em uma região afastada, onde outros pequenos laboratórios e boticários estão mais presentes. Arquimedes possui um mapa, porém esse não é muito preciso, mas eventualmente conseguem chegar à entrada. Ao se aproximarem, todos sentem um cheiro desagradável."
+    },
+    {
+      type: "text",
+      content: "Olhando mais atentamente ao redor, percebem pequenas lagartixas espalhadas pelo local. Elas começam a farejar algo... e atacam!"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Magatixa x6 (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Estas criaturas alimentam-se de itens alquímicos e poções, e atacam o grupo com objetivo de devorar as essências de mana entregues pelo golem. As magatixas estão mais interessadas em devorar as essências do que lutar, e caso devorem os preparados, fogem. Se forem derrotadas, é possível fazer um teste de Investigação ou Sobrevivência (CD 20) para encontrar um buraco onde elas guardavam seus tesouros."
+    },
+    {
+      type: "text",
+      content: "A porta para o interior do laboratório está emperrada. Se tentarem abri-la durante o combate precisarão de uma ação completa e um teste de Força (CD 20), em que todos podem ajudar. Uma vez terminada a luta, é possível forçar a porta sem necessidade de testes."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3 – Cuidado! Piso Escorregadio"
+    },
+    {
+      type: "text",
+      content: "O ambiente aqui tem um cheiro muito forte, lembrando álcool ou outras substâncias. O chão está inundado com um líquido multicolorido, e qualquer passo em falso pode levar a uma queda."
+    },
+    {
+      type: "text",
+      content: "Com um teste de Misticismo ou Ofício (alquimista) (CD 20), é possível identificar que o líquido se trata de várias poções misturadas no chão. Infelizmente para aventureiros gananciosos, não é possível isolar uma da outra, ou mesmo saber quais misturas são."
+    },
+    {
+      type: "text",
+      content: "As cocções parecem estáveis, é possível andar pela sala, mas o cômodo conta como terreno difícil, e para se mover é necessário um teste de Acrobacia (CD 10). Em caso de falha, o personagem escorrega e cai, sofrendo um dos efeitos abaixo (role 1d8 para definir qual)."
+    },
+    {
+      type: "text",
+      content: "- 1 e 2. Poção de Curar Ferimentos. O personagem recupera 2d8+2 pontos de vida, mas se for um morto-vivo, ao invés disso sofre 2d8+2 pontos de dano de luz (Vontade CD 15 reduz o dano à metade).\n- 3. Poção de Sono. Peça um teste de Vontade (CD 15). Em caso de falha, o personagem fica inconsciente (e já está caído) ou, se estiver envolvido em combate, fica exausto por 1 rodada, depois fatigado até o fim da cena. Se passar no teste, fica apenas fatigado por 1d4 rodadas.\n- 4. Granada de Névoa. Toda a área é coberta por uma névoa espessa, obscurecendo a visão. Criaturas a até 1,5m têm camuflagem leve e a até 3m têm camuflagem total. Esse efeito dura até o fim da cena e só acontece uma vez na cena (se rolado novamente, nada acontece).\n- 5. Óleo de Escuridão. As roupas do personagem passam a emanar sombras em uma área com 6m de raio (Reflexos CD 15 evita esse efeito). Criaturas dentro da área recebem camuflagem leve. As sombras não podem ser iluminadas por nenhuma fonte de luz natural.\n- 6. Poção de Resistência a Energia (ácido). O personagem caído recebe redução a ácido 10 até o fim da cena.\n- 7. Poção de Visão Mística. Os olhos de quem sofreu a queda passam a enxergar auras mágicas. O efeito é similar ao uso de Misticismo para detectar magia, mas se percebe todas as auras mágicas em alcance médio e recebe informações sobre elas, e dura até o fim da cena.\n- 8. Poção de Infligir Ferimentos. O personagem sofre 2d8+2 pontos de dano de trevas (Fortitude CD 15 reduz à metade). Mortos vivos, por outro lado, recuperam 2d8+2 PV."
+    },
+    {
+      type: "text",
+      content: "Porém, esse não é o único perigo aqui. Espalhados pela sala estão quatro glops, que após anos de contato com as substâncias, se tornaram imunes a seus efeitos, além de ignorarem o terreno difícil e a chance de cair."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Glops x4 (Tormenta20, Capítulo 7: Ameaças)."
+    },
+    {
+      type: "text",
+      content: "As pequenas ameaças combatem até o fim de suas energias. Depois que são derrotadas, é possível explorar a câmara (agora, não serão mais necessários testes de Acrobacia para se deslocar pelo lugar)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4 – Laboratório Arruinado"
+    },
+    {
+      type: "text",
+      content: "Podendo observar a sala agora, vê-se que ela possui um pé-direito alto, e as várias janelas estão seladas com tábuas. Em todas paredes existem instrumentos para criação de poções das mais variadas formas e tamanhos, assim como frascos quebrados, cujo conteúdo provavelmente era o líquido cobrindo o piso."
+    },
+    {
+      type: "text",
+      content: "Remover as tábuas das janelas não é difícil, apenas requer tempo e paciência, mas uma vez feito, a iluminação ajuda a enxergar melhor a área. Muitos móveis estão destruídos pela umidade, e um teste de Investigação (CD 15) revela que o processo levou anos."
+    },
+    {
+      type: "text",
+      content: "Andando mais pelo ambiente, o grupo encontra algo que chama atenção: uma enorme porta reforçada do que parece ser um cofre. Qualquer um treinado em Ladinagem reconhece que será incrivelmente difícil abrir uma dessas (Ladinagem CD 40), e um teste de Misticismo para detectar magia revela uma aura moderada de magia."
+    },
+    {
+      type: "text",
+      content: "Além disso, um teste de Investigação (CD 20) revela uma armadilha instalada na porta que, caso seja destrancada ou aberta à força, libera um gás venenoso que causa a perda de 3d6 pontos de vida a todos, além de deixá-los fracos (Fortitude CD 25 reduz o dano à metade e evita a condição). Para desarmá-la é necessário um teste de Ladinagem (CD 25)."
+    },
+    {
+      type: "text",
+      content: "No centro da porta existe um disco, porém, onde em um cofre haveriam números, estão símbolos. Personagens treinados em Ofício (alquimista) sabem que essas são as representações de elementos alquímicos, uma informação que Arquimedes também pode oferecer."
+    },
+    {
+      type: "text",
+      content: "Buscar pistas requer três sucessos em testes de Investigação ou Percepção (CD 15), sem qualquer penalidade por falhas. Assim que conseguirem os três sucessos, encontram alguns fragmentos das notas do alquimista que vivia aqui."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5 – Código Alquímico"
+    },
+    {
+      type: "text",
+      content: "Quando examinam as notas com atenção, percebem que a escrita faz pouco sentido. Não se trata de uma língua misteriosa, mas a grafia das palavras, assim como as frases, não parece seguir uma lógica. Não para qualquer um."
+    },
+    {
+      type: "text",
+      content: "Aqueles treinados em Misticismo ou Ofício (alquimista), assim como o golem, compreendem se tratar de um código. Será necessário tempo e calma para interpretar o texto, então Arquimedes sugere retornar à taverna, deixando-o responsável pela conta."
+    },
+    {
+      type: "text",
+      content: "Decodificar as notas é um teste estendido de Conhecimento, Misticismo ou Ofício (alquimista) (CD 20), em que são necessários cinco sucessos. Uma falha total cancela os sucessos já obtidos, e novos testes só podem ser feitos no dia seguinte. A mesma perícia não pode ser usada duas vezes seguidas, e cada personagem só pode realizar um teste novamente assim que todos os outros tiverem realizado algum teste."
+    },
+    {
+      type: "text",
+      content: "Caso nenhum dos personagens seja treinado nestas perícias, Arquimedes é capaz de decifrá-las em cinco dias. Se isso acontecer, ou os testes levarem mais de três dias, as magatixas e glops retornam ao local, oferecendo perigo adicional."
+    },
+    {
+      type: "text",
+      content: "O quarto alugado pelo pesquisador é comunal, mas confortável (permitindo que recuperem o dobro do nível por dia). No momento que decifrarem o texto, saberão a senha do cofre."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6 – O Cofre"
+    },
+    {
+      type: "text",
+      content: "Descobrindo a senha, é necessário girar o disco até os símbolos corretos. Um clangor alto soa assim que a porta se abrir, revelando um ambiente estéril, impecável, e identificável como um outro laboratório, mais reservado. Nesta câmara não existem janelas, e a iluminação mágica vem das próprias paredes, fornecendo uma luz fria."
+    },
+    {
+      type: "text",
+      content: "Na sala existem diversas mesas, assim como armários com poções e itens alquímicos. O primeiro a entrar no aposento deve fazer um teste de Percepção contra a Furtividade da criatura que aguarda quase invisível neste ambiente: uma esfera alquímica."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Esfera alquímica (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Se falhar no teste de Percepção, estará envolto no monstro, sofrendo dano da habilidade “corpo corrosivo”. Nesse momento, todos os personagens devem fazer um teste de Percepção contra a Furtividade da criatura, ou serão surpreendidos no primeiro turno do combate."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo – Poção Misteriosa X"
+    },
+    {
+      type: "text",
+      content: "Com acesso ao laboratório verdadeiro, é possível encontrar as anotações sobre os experimentos do alquimista, também escritas em código, que levará mais tempo para ser quebrado. Além disso, nos armários é possível encontrar cinco poções aleatórias (roladas na tabela 8–13: Poções, no Tormenta20, Capítulo 8: Recompensas), uma arma (escolhida aleatoriamente ou pelos jogadores) com a melhoria injeção alquímica, duas essências de mana e três frascos de ácido."
+    },
+    {
+      type: "text",
+      content: "Impressionado com a descoberta, Arquimedes revela que esses textos serão muito úteis para sua pesquisa, e que podem conter pistas para um mistério ainda maior. O golem fala sobre um elixir mágico que seria capaz de coisas inacreditáveis, como trazer os mortos de volta à vida, ou transformar chumbo em ouro. Talvez se interessem por essas possibilidades, ou mesmo pela curiosidade acadêmica, então talvez queiram ficar de olho no pesquisador."
+    },
+    {
+      type: "text",
+      content: "E todos os personagens avançam para o 2º nível, tendo sido bem-sucedidos em sua primeira aventura!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs & Criaturas"
+    },
+    {
+      type: "text",
+      content: "ARQUIMEDES, ALQUIMISTA METÁLICO\nEste golem não sabe na verdade muito sobre suas origens, ou mesmo quem o teria criado, entretanto, sua mente possui uma facilidade para tudo relacionado à alquimia, assim como conhecimento acadêmico de magia arcana.\nComo parceiro, Arquimedes oferece +2 em testes de Misticismo e Ofício (alquimista). Também faz com que o custo de magias de 1º círculo conjuradas pelo personagem que está auxiliando diminua em –1 PM."
+    },
+    {
+      type: "text",
+      content: "MAGATIXA (ND 1/4)\nUma praga urbana que surge em locais com alta concentração de lixo mágico. É comum aventureiros iniciantes serem chamados para acabar com um ninho de magatixas. Elas também gostam de devorar pergaminhos encantados e beber poções; aventureiros distraídos podem perder esses tipos de itens para magatixas malandras e famintas.\nSão bem mais inteligentes do que podem parecer, e costumam ter o tamanho de um gato ou cão pequeno. Se assemelham a um réptil e levantam uma crista em suas costas assim que sentem algum perigo se aproximar. Costumam fugir de auras mágicas poderosas, pois sabem que não podem enfrentá-las. Por serem capazes de sentir magias, magatixas também são capazes de entender (mas não falar, ler ou escrever) os idiomas mais usados em suas cidades natais.\nMonstro Minúsculo\nIniciativa +9, Percepção +4, visão no escuro\nDefesa 13, Fort +0, Ref +3, Von -2\nPontos de Vida 6\nDeslocamento 12m (8q), escalada 12m (8q)\nCorpo a Corpo Crista +7 (1d4+3, 19, corte).\nDevoradora de Magia (Completa) Magatixas são conhecidas por entrar em bolsas de aventureiros e comer pergaminhos mágicos, devorar itens alquímicos ou beber poções. A magatixa pode consumir uma poção, pergaminho ou preparado alquímico de uma criatura adjacente.\nFlato Disruptivo (Livre) A magatixa solta um flato capaz de tirar a concentração de usuários de magia. Toda vez que alguém for lançar uma magia à alcance curto da magatixa, deve fazer um teste de Vontade contra CD 15 + custo em PM da magia. Se falhar, a magia é perdida, mas os PM são gastos mesmo assim.\nFor -3, Des 5, Con 1, Int 1, Sab 0, Car 1\nPerícias Furtividade +7, Misticismo +10, Sobrevivência +4.\nTesouro Dobro (sempre itens alquímicos)."
+    },
+    {
+      type: "text",
+      content: "ESFERA ALQUÍMICA (ND 2)\nNormalmente criadas acidentalmente, essas gosmas absorvem objetos ao seu redor, digerindo-os. Entretanto, numa reação inesperada, a criatura é incapaz de absorver as poções em seu interior, mas consegue utilizá-las para se defender. Não é uma criatura inteligente, e ataca qualquer ser vivo para se alimentar.\nMonstro Grande\nIniciativa +, Percepção +, percepção às cegas\nDefesa 19, Fort +13, Ref +7, Von +2, imunidade à críticos e ácido\nPontos de Vida 63\nDeslocamento 6m (4q)\nCorpo a Corpo Pancada +12 (2d6+5, mais 1d6 de ácido).\nComposição Perigosa (Padrão) No interior da esfera existem poções flutuando que a criatura, após anos de exposição, é capaz de utilizar em combate.\n- Granada de Área Escorregadia. Criaturas adjacentes à esfera ficam caídas (Reflexos CD 16 evita). Pelo resto da cena, criaturas que se movam na área adjacente à esfera devem fazer um teste de Acrobacia (CD 10) para não cair novamente.\n- Granada de Explosão de Chamas. Cria um cone de chamas de 6m. Criaturas na área sofrem 3d6 pontos de dano de fogo (Reflexos CD 16 reduz o dano à metade).\n- Poção de Curar Ferimentos. A esfera alquímica recupera 3d8+3 pontos de vida.\nCorpo Corrosivo Feito de um material instável e quase líquido, a esfera alquímica pode entrar no espaço ocupado por outras criaturas. No fim do turno dela, causa 1d6 pontos de dano de ácido a qualquer um que esteja em seu espaço, automaticamente. Além disso, quando ela está parada, se torna difícil de ser vista, recebendo um bônus de +10 em seus testes de Furtividade para ser percebida fora de combate.\nFor 3, Des 0, Con 4, Int –, Sab 1, Car –4\nPerícias Furtividade +4.\nTesouro Padrão, mais 1d3 poções."
+    }
+  ]
+  },
   
 ];

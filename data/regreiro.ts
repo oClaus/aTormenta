@@ -84,6 +84,62 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 179,
   },
   //#endregion
+  //#region DB - 185
+  {
+    id: "DB185-01",
+    question: "Quando você morre por *Drenar Sangue*, habilidade do vampiro apresentada no livro básico e passa no teste de Vontade, ou o aliado mata o vampiro, o que acontece?",
+    answer: "> Hematófogo conselheiro Almeida, o que acontece é que o personagem morto se torna um vampiro. O que isso significa exatamente não é explicitado para facilitar interação com outras regras; um NPC pode simplesmente usar outra ficha de vampiro, em vez de precisar modificar suas estatísticas enquanto vivo. Como a descrição deixa explícito, as únicas características em comum de todos os vampiros são a sede de sangue e a vulnerabilidade ao sol. Assim, caso um aventureiro seja vítima dessa maldição, mas consiga escapar do controle do criador, seria adequado que se tornasse do tipo morto-vivo e recebesse as habilidades *drenar sangue* e *sensibilidade ao sol*. A decisão final, porém, sempre será do mestre.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-02",
+    question: "> Oi, Thiago, boa noite!\n\nTenho uma dúvida que é específica, mas pode acabar valendo para outras interações do gênero: Temos uma sílfide na nossa mesa da JH. Sendo de tamanho Minúsculo, ela poderia ser carregada por qualquer personagem, e ocuparia dois espaços. No caso dela ficar \"no bolso\" de alguém, ou sentada no ombro da pessoa (ou na cabeça do nosso Golem), como funcionaria essa interação em regras? Num combate, ela se moveria junto? Ficaria com ações limitadas de alguma forma?",
+    answer: "> Duplicadíssimo conselheiro Set, como já conversamos a respeito na versão ao vivo do Supremo Tribunal Regreiro, esse caso depende da arbitração do mestre. Em uma leitura mais rígida da regra, isso simplesmente não seria possível. Caso o mestre tenha interesse em permitir, as regras de Acrobacia para equilíbrio e Cavalgar para conduzir podem ser um bom ponto de partida. Quem sabe isso não funciona como um poder para personagens Minúsculos no futuro?",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-03",
+    question: "> Boa noite.\n\nO poder de lutador *Arma Improvisada* diz que você usa a arma como ataque desarmado e aumenta um passo. Esse \"conta como ataque desarmado\" do poder \"*arma improvisada*\" usa os dados do poder *Briga*? Aumentando seu passo?",
+    answer: "> Improvisadíssimo conselheiro Lima, a resposta é sim! *Arma Improvisada* usa o dano desarmado de *Briga* e o aumenta em um passo.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-04",
+    question: "> Saudações excelentíssimos juízes do STR, venho por meio deste buscar o parecer dos ministros acerca dos seguintes temas:\n\n1) Magias que causem danos elementais apenas quando recebem um aprimoramento específico, como a magia *Tempestade Divina*, que graças ao seu aprimoramento passa a causar dano elétrico, cumprem os pré requisitos dos poderes de carga elemental (DB #182)?",
+    answer: "> Arcaníssimo conselheiro Alberton, esse tribunal se regozija diante de perguntas tão pertinentes relativas a material publicado nesta humilde revista! Isto posto, seguem suas respostas:\n\n1) Sim, desde que o conjurador em questão seja capaz de lançar a magia com esse aprimoramento.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-05",
+    question: "2) Em relação a essas mesmas magias, elas são elegíveis para receber os bônus das cargas elementais?",
+    answer: "2) Sim, desde que seja uma magia e cause dano do tipo mencionado no poder, cargas elementais são geradas.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-06",
+    question: "3) A magia *arma mágica* é considerada uma magia que causa dano com o aprimoramento para causar 1d6 de dano elemental?",
+    answer: "3) Não. Magias que causam dano geram um efeito que, por si só, causa dano. Uma *Bola de Fogo* é uma magia que causa dano; seu efeito é uma explosão capaz de causar dano por fogo dentro de uma área. *Arma Mágica*, porém, não faz a mesma coisa. Ela aumenta o dano de uma arma; essa arma, por sua vez, pode causar dano elemental, caso a magia tenha sido lançada com o aprimoramento adequado. Dessa forma, *Arma Mágica* não serve para cumprir os requisitos dos poderes de carga elemental nem gera cargas elementais para personagens que possuam esses poderes.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-07",
+    question: "4) Na arma *lâmina-bruxa* (DB #184), o termo “dano da arma” se refere ao dano da tabela (1d6 da espada curta por exemplo) ou seria o dano que seria causado pelo ataque dessa arma com outros bônus aplicados?",
+    answer: "4) A *lâmina-bruxa* especifica o dano da arma; na maior parte das vezes isso seria o dano da tabela, mas nem sempre. Existem efeitos, como modificações e encantamentos, que afetam o dano da arma. Por exemplo, uma espada curta de adamante causa 1d8 de dano em vez de 1d6. Quaisquer danos referentes ao ataque (como aqueles advindos de *Ataque Especial*, por exemplo) não se aplicam à *lâmina-bruxa*.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-08",
+    question: "5) Ainda sobre a *lâmina-bruxa*, ela diz que soma o dano da arma nos efeitos das magias, esses efeitos contemplam exclusivamente o dano ou se estendem para outras coisas, como a cura de *curar ferimentos* ou o dano da *Arma Mágica*?",
+    answer: "5) Além do efeito normal, o alvo sofre o dano da arma. Perceba, porém, que o efeito de *Arma Mágica* não é dano! Ou seja, no caso de uma magia como *Arma Mágica*, a criatura receberia os bônus mas sofreria dano.",
+    magazineNumber: 185,
+  },
+  {
+    id: "DB185-09",
+    question: "Uma alabarda é considerada um machado para fins de regras relacionadas à habilidade racial de anões “*Tradições de Heredrimm*”? É descrito que ela tem uma cabeça de machado, mas não sei se isso faz ela ser um machado.",
+    answer: "> Subterraníssimo conselheiro Gilmar Burato, a alabarda não é considerada um machado. Os túneis de Doherimm são estreitos demais para cabos tão longos! Brincadeiras à parte, os machados são aqueles listados como tal e a machadinha. Caso seu mestre considere a alabarda próxima o bastante de machados, ela pode ser considerada como um para os anões. Porém, esse já é um poder bastante poderoso, concedendo proficiência inclusive com armas exóticas.",
+    magazineNumber: 185,
+  },
+  //#endregion
   //#region DB - 186
   {
     id: "DB186-01",

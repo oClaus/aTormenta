@@ -26464,6 +26464,42 @@ export const threats: Threat[] = [
     equipamentos: [],
     tesouro: "O Folião Funesto não acumula riquezas materiais."
   },
+  { id: "Caititã",
+    name: "Caititã",
+    description: "O caititã é um mamífero de seis patas que habita florestas, do tamanho aproximado de um rinoceronte. Ele tem uma cabeçorra de porco e é facilmente identificável por uma grande crista óssea que começa na cabeça e desce por todo seu dorso, terminando na ponta de sua cauda curta. Seu corpo é esverdeado e alongado, com seis patas curtas e revestidas por placas ósseas que brotam das suas costas. O caititã tem uma pança enorme e dura, como um casco de tartaruga ao contrário, que permanece em contato com o chão enquanto ele anda, se arrastando e deixando uma trilha. Quando ameaçado, pode se fechar em uma bola, virando o corpo ao contrário e travando as patas na crista. Um caititã na forma de bola é difícil de ferir, mas também perigoso – pode passar por cima de seus inimigos, achatando-os no chão como panquecas.\nApesar de grande, resistente e ameaçador, o caititã é um animal pacífico, moroso e dócil. Esse grande mamífero passa os dias mastigando troncos enormes de árvores. Não é herbívoro; além das árvores, consome também qualquer animalzinho que viva dentro delas! Porém, dado à preguiça, dificilmente vai atrás de alvos móveis. Solitários, os caititãs costumam procurar outros de sua espécie apenas para procriar, uma vez na vida. Essa peregrinação costuma ser feita em sua forma de bola, deixando uma trilha de vegetação e animais esmagados no caminho.\nDevido à sua reprodução lenta e predileção dos humanos pela sua carne, estão próximos da extinção em Arton. O prato feito com sua carne, o famoso taturresmo, é conhecido como um dos mais deliciosos (e caros) do continente. Nobres que desejem impressionar seus pares podem contratar um grupo de aventureiros para caçar um caititã apenas para servi-lo em um jantar. Uma carcaça bem conservada costuma atingir preços entre T$ 2.500 e T$5.000. Em Lamnor, os caititãs são mais comuns, mas sua carne é apreciada igualmente. Os duyshidakk costumam criá-los como bichos de estimação até o momento fatídico em que a fome supera o afeto.",
+    image: "/ameacas/caitita.png",
+    nd: "11",
+    tipo: "Monstro",
+    tamanho: "Grande",
+    papel: "Solo",
+    origin: "Dragão Brasil",
+    tema: "Monster Chefe",
+    iniciativa: 5,
+    percepcao: 12,
+    defesa: 41,
+    fort: 26,
+    ref: 15,
+    von: 10,
+    resistenciaDano: "visão no escuro, percepção às cegas, imune a efeitos de fadiga",
+    pv: 555,
+    deslocamento: "6m (4q)",
+    ataqueCorpoACorpo: "Cabeçada +33 (4d10+20, impacto) e duas patadas +33 (3d8+10, corte)",
+    habilidades: [
+      "Esfera Inversa (padrão): O caititã se fecha em uma bola blindada. Nessa forma, adquire redução de dano 30 e pode usar as habilidades Rolo Compressor e Abertura Afiada, mas não pode atacar com a cabeça e as patas.",
+      "Rolo Compressor (padrão): Na forma de bola, o caititã pode se mover em uma linha com alcance curto. Todas as criaturas nessa área sofrem $10d6$ pontos de dano de impacto e ficam caídas (Reflexos CD 31 reduz à metade e evita a condição).",
+      "Abertura Afiada (livre): O caititã sai de sua forma de esfera, ferindo todas as criaturas adjacentes com suas rebarbas ósseas. Cada criatura sofre $10d6$ pontos de dano de corte (Reflexos CD 31 reduz à metade).",
+      "Ímpeto Caititânico (Reação): Quando usa Abertura Afiada e Rolo Compressor no mesmo turno, o caititã pode fazer um ataque de patada contra cada criatura adjacente que tenha falhado nos testes de resistência contra as duas habilidades."
+    ],
+    for: "12",
+    des: "0",
+    con: "10",
+    int: "–4",
+    sab: "11",
+    car: "–1",
+    pericias: [],
+    equipamentos: [],
+    tesouro: "Padrão e pode ser usado para fazer taturresmo. Cozinhar esse prato delicioso é desafiador (CD 20), mas seu consumo é extremamente revigorante, concedendo 10 PVs e 10 PMs temporários. Um caititã tem taturresmo o bastante para cinco pessoas: podem ser tanto um grupo de aventureiros quanto os convidados de um nobre."
+  },
   //#endregion
 
   //#region Dragão Brasil
@@ -45354,41 +45390,7 @@ export const threats: Threat[] = [
 },
 
 
-{ id: "Caititã",
-  name: "Caititã",
-  description: "O caititã é um mamífero de seis patas que habita florestas, do tamanho aproximado de um rinoceronte. Ele tem uma cabeçorra de porco e é facilmente identificável por uma grande crista óssea que começa na cabeça e desce por todo seu dorso, terminando na ponta de sua cauda curta. Seu corpo é esverdeado e alongado, com seis patas curtas e revestidas por placas ósseas que brotam das suas costas. O caititã tem uma pança enorme e dura, como um casco de tartaruga ao contrário, que permanece em contato com o chão enquanto ele anda, se arrastando e deixando uma trilha. Quando ameaçado, pode se fechar em uma bola, virando o corpo ao contrário e travando as patas na crista. Um caititã na forma de bola é difícil de ferir, mas também perigoso – pode passar por cima de seus inimigos, achatando-os no chão como panquecas.\nApesar de grande, resistente e ameaçador, o caititã é um animal pacífico, moroso e dócil. Esse grande mamífero passa os dias mastigando troncos enormes de árvores. Não é herbívoro; além das árvores, consome também qualquer animalzinho que viva dentro delas! Porém, dado à preguiça, dificilmente vai atrás de alvos móveis. Solitários, os caititãs costumam procurar outros de sua espécie apenas para procriar, uma vez na vida. Essa peregrinação costuma ser feita em sua forma de bola, deixando uma trilha de vegetação e animais esmagados no caminho.\nDevido à sua reprodução lenta e predileção dos humanos pela sua carne, estão próximos da extinção em Arton. O prato feito com sua carne, o famoso taturresmo, é conhecido como um dos mais deliciosos (e caros) do continente. Nobres que desejem impressionar seus pares podem contratar um grupo de aventureiros para caçar um caititã apenas para servi-lo em um jantar. Uma carcaça bem conservada costuma atingir preços entre T$ 2.500 e T$5.000. Em Lamnor, os caititãs são mais comuns, mas sua carne é apreciada igualmente. Os duyshidakk costumam criá-los como bichos de estimação até o momento fatídico em que a fome supera o afeto.",
-  image: "/ameacas/caitita.png",
-  nd: "11",
-  tipo: "Monstro",
-  tamanho: "Grande",
-  papel: "Solo",
-  origin: "Dragão Brasil",
-  iniciativa: 5,
-  percepcao: 12,
-  defesa: 41,
-  fort: 26,
-  ref: 15,
-  von: 10,
-  resistenciaDano: "visão no escuro, percepção às cegas, imune a efeitos de fadiga",
-  pv: 555,
-  deslocamento: "6m (4q)",
-  ataqueCorpoACorpo: "Cabeçada +33 (4d10+20, impacto) e duas patadas +33 (3d8+10, corte)",
-  habilidades: [
-    "Esfera Inversa (padrão): O caititã se fecha em uma bola blindada. Nessa forma, adquire redução de dano 30 e pode usar as habilidades Rolo Compressor e Abertura Afiada, mas não pode atacar com a cabeça e as patas.",
-    "Rolo Compressor (padrão): Na forma de bola, o caititã pode se mover em uma linha com alcance curto. Todas as criaturas nessa área sofrem $10d6$ pontos de dano de impacto e ficam caídas (Reflexos CD 31 reduz à metade e evita a condição).",
-    "Abertura Afiada (livre): O caititã sai de sua forma de esfera, ferindo todas as criaturas adjacentes com suas rebarbas ósseas. Cada criatura sofre $10d6$ pontos de dano de corte (Reflexos CD 31 reduz à metade).",
-    "Ímpeto Caititânico (Reação): Quando usa Abertura Afiada e Rolo Compressor no mesmo turno, o caititã pode fazer um ataque de patada contra cada criatura adjacente que tenha falhado nos testes de resistência contra as duas habilidades."
-  ],
-  for: "12",
-  des: "0",
-  con: "10",
-  int: "–4",
-  sab: "11",
-  car: "–1",
-  pericias: [],
-  equipamentos: [],
-  tesouro: "Padrão e pode ser usado para fazer taturresmo. Cozinhar esse prato delicioso é desafiador (CD 20), mas seu consumo é extremamente revigorante, concedendo 10 PVs e 10 PMs temporários. Um caititã tem taturresmo o bastante para cinco pessoas: podem ser tanto um grupo de aventureiros quanto os convidados de um nobre."
-},
+
 
 
 

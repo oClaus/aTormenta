@@ -137,6 +137,69 @@ export const powersLadino: Power[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 185
+  { id: "Ataque Furtivo Duplo",
+    name: "Ataque Furtivo Duplo",
+    description: "Você pode gastar 2 PM para aplicar o dano adicional da sua habilidade Ataque Furtivo em um segundo ataque na mesma rodada.",
+    prerequisite: "11º nível de ladino.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Criatividade Técnica",
+    name: "Criatividade Técnica",
+    description: "Quando usa ou veste um item capaz de conceder bônus em perícia, você pode ajustá-lo ao custo de 1 PM e uma ação de movimento. Até o final da cena, o item aplica o mesmo bônus em outra perícia do mesmo atributo enquanto você o usar ou vestir.",
+    prerequisite: "Int 1.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Dança da Capa",
+    name: "Dança da Capa",
+    description: "Se estiver usando uma capa esvoaçante, você pode gastar uma ação de movimento e 1 PM para agitar a capa e obter camuflagem por 1 rodada.",
+    prerequisite: "treinado em Enganação e Furtividade.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Disfarce Perfeito",
+    name: "Disfarce Perfeito",
+    description: "Quando usa um estojo de disfarces para se disfarçar, você pode gastar 1 PM para assumir uma persona pelo resto da cena. Você recebe +5 no teste de Enganação para se disfarçar ou manter a farsa e +5 em testes de resistência contra magias que tentem desvendar o disfarce.",
+    prerequisite: "treinado em Enganação.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Alvo Elusivo",
+    name: "Alvo Elusivo",
+    description: "Se acertar um ataque corpo a corpo em uma criatura que tenha sido atingida por um ataque corpo a corpo de um aliado a no máximo 1 rodada, você recebe +5 na Defesa contra está criatura por 1 rodada.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Finta Desconcertante",
+    name: "Finta Desconcertante",
+    description: "Se você tiver sucesso em fintar contra o mesmo oponente por dois turnos seguidos, ele deve passar em um teste de resistência de Vontade (CD Des). Caso falhe, sofre –2 em todos os testes de perícia contra você por 1 rodada.",
+    prerequisite: "treinado em Enganação.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Ferramenta Corrosiva",
+    name: "Ferramenta Corrosiva",
+    description: "Você pode gastar um frasco de ácido para obter um bônus de +5 em um teste de Ladinagem para abrir fechaduras ou sabotar.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Travar Armadura",
+    name: "Travar Armadura",
+    description: "Você pode fazer um teste de Ladinagem contra a Defesa de uma criatura usando armadura para travar suas placas. A vítima passa a aplicar a penalidade de armadura em todos os seus testes de perícia, até o fim da cena (ou até remover a armadura).",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Truque Mágico Aprimorado",
+    name: "Truque Mágico Aprimorado",
+    description: "Você aprende e pode lançar uma magia arcana de 2º círculo a sua escolha, pagando seu custo normal em PM. Seu atributo-chave para essa magia é Inteligência.",
+    prerequisite: "Int 3, Truque Mágico, 11º nível de ladino.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Truque Mágico Versátil",
+    name: "Truque Mágico Versátil",
+    description: "Você pode usar pergaminhos para trocar as magias que aprendeu com seus poderes Truque Mágico e Truque Mágico Aprimorado. Trocar uma magia existe 1 minuto e o gasto de um pergaminho arcano contendo uma magia do mesmo círculo da magia que você quer trocar. A magia contida no pergaminho passa a ser a nova magia fornecida por seu poder.",
+    prerequisite: "Int 2, Truque Mágico.",
+    origin: "Dragão Brasil - 185"
+  },
+  { id: "Veja Bem",
+    name: "Veja Bem",
+    description: "Quando falha em um teste de Diplomacia ou Enganação, você pode gastar 2 PM para rolar o dado de novo e ficar com o segundo resultado.",
+    origin: "Dragão Brasil - 185"
+  },
   // Dragão Brasil - 189
   { id: "Bomba Improvisada",
     name: "Bomba Improvisada",
