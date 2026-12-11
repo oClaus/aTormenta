@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .cbch{display:flex;align-items:center;gap:10px}.cbav{font-size:1.4rem}.cbch .cbnm b{font:700 1.05rem Cinzel,serif;letter-spacing:.05em;color:var(--red)}
 .cbst2{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:.88rem;color:var(--mut)}.cbst2 b{color:var(--ink)}
 .cbbars{display:grid;gap:8px;margin-top:10px}.cbbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut)}.cbbl .ko{color:var(--red);font-weight:700}
-.cbbar{height:9px;border-radius:6px;background:rgba(var(--ink-rgb),.12);overflow:hidden}.cbbar i{display:block;height:100%;border-radius:6px;transition:width .3s}.cbbar i.g{background:#3f9d63}.cbbar i.a{background:#d9a441}.cbbar i.r{background:var(--red)}.cbbar i.pm{background:#4b86d6}
+.cbbar{height:9px;border-radius:6px;background:rgba(var(--ink-rgb),.12);overflow:hidden}.cbbar i{display:block;height:100%;border-radius:6px;transition:width .3s}.cbbar i.g{background:#3f9d63}.cbbar i.a{background:#d9a441}.cbbar i.r{background:var(--red)}.cbbar i.mana{background:#4b86d6}
 .cbtags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cbtags small{color:var(--mut)}
 .cbc{font:700 .72rem Crimson Pro,serif;border:1px solid var(--bd);border-radius:6px;padding:3px 9px;background:var(--p);color:var(--ink);cursor:pointer}.cbc.pos.on{background:rgba(63,157,99,.22);border-color:rgba(63,157,99,.6)}.cbc.neg.on{background:rgba(208,74,67,.2);border-color:rgba(208,74,67,.55)}span.cbc{cursor:help}
 .cbctl{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin-top:10px}.cbctl input{width:5.2rem}.cbctl small{align-self:center;color:var(--mut)}.cbsrc{margin:0;min-width:11rem}
@@ -311,6 +311,37 @@ tr.hit td{background:rgba(var(--gilt-rgb),.35);color:var(--ink)}
 @keyframes nvp{to{opacity:.3}}
 .conta-box{border:1px solid var(--bd);border-radius:4px;padding:14px 16px;margin:0 0 18px}.conta-box code{letter-spacing:.12em;padding:2px 8px;border:1px dashed var(--g);border-radius:3px}
 .conta-box input{max-width:220px;text-transform:uppercase;letter-spacing:.12em}
+
+/* ===== Mapas ===== */
+body.mapa main{max-width:none}
+.mpguia{border:1px solid var(--bd);border-left:3px solid var(--g);background:var(--p2);border-radius:3px;padding:10px 14px;margin:0 0 14px}
+.mpguia>b{display:block;font:700 .8rem Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:4px}.mpguia p{margin:0;font-size:15px}
+.mpbanner{border:1px solid #b45309;background:rgba(180,83,9,.14);border-radius:3px;padding:8px 12px;margin:0 0 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mpgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.mpth{aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:var(--in);display:grid;place-items:center;font-size:2.4rem;border:1px solid var(--bd)}.mpth img{width:100%;height:100%;object-fit:cover;display:block}
+.mpst .ok{color:#3f9a5c}.mpst .no{color:#d97706}
+.mpbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.mpbar .bar{margin-left:auto}
+.mpnome{flex:1;min-width:160px;font:700 1.05rem Cinzel,serif;letter-spacing:.06em}
+#mapaFrame{display:block;width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--bd);border-radius:3px;background:var(--w)}
+@media(max-width:700px){#mapaFrame{height:calc(100svh - 120px);min-height:460px}.mpbar .bar{margin-left:0}}
+
+/* ===== Combate com mapa ===== */
+.mpguia p+p{margin-top:6px}
+.cmsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);gap:14px;align-items:start}
+.cmmap{position:sticky;top:64px;min-width:0}
+.cmmbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font:700 .85rem Cinzel,serif;letter-spacing:.06em}.cmmbar .bar{margin-left:auto}
+.cmbox iframe,.cmbox .cmvazio{display:block;width:100%;height:calc(100vh - 120px);min-height:460px;border:1px solid var(--bd);border-radius:3px;background:var(--w)}
+.cmvazio{display:grid!important;place-content:center;text-align:center;padding:24px;gap:8px;color:var(--mut)}.cmvazio b{font:700 .9rem Cinzel,serif;color:var(--ink)}
+.cmcol{height:calc(100vh - 88px);overflow:auto;padding:0 4px 40px 0;overscroll-behavior:contain}
+.cmcol .cbg,.cmcol .cbg2{grid-template-columns:1fr}.cmcol .cbg2>.cbcol:last-child{position:static}.cmcol .cbfl{position:sticky;bottom:0;left:auto;right:auto;margin-top:12px;gap:10px 16px;border-radius:6px 6px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.18)}
+.cmcol .cbh{position:sticky;top:0;z-index:3;background:var(--w);padding:6px 0;margin-bottom:8px}
+.cbav.foto{padding:0;overflow:hidden;width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid var(--bd)}.cbav img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.cbav[draggable=true]{cursor:grab;outline:2px dashed rgba(var(--acc),.55);outline-offset:2px}
+.cbmap{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.cbmap .b.on{background:#3f9a5c;border-color:#3f9a5c;color:#fff}
+.cbrow.flash .cbcard{animation:cbfl 1.4s ease}@keyframes cbfl{0%,40%{box-shadow:0 0 0 3px #f3c552}100%{box-shadow:none}}
+.cmmp .mppick{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0;max-height:60vh;overflow:auto}
+.mpk{display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--p);border:1px solid var(--bd);border-radius:4px;padding:8px}.mpk:hover{border-color:var(--g)}.mpk:disabled{opacity:.5;cursor:not-allowed}.mpk small{color:var(--mut)}
+@media(max-width:1000px){.cmsplit{grid-template-columns:1fr}.cmmap{position:static}.cmbox iframe,.cmbox .cmvazio{height:62vh}.cmcol{height:auto;overflow:visible}.cmcol .cbh{position:static}}
 </style></head><body>
 <div class="amb" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke-width="1"><circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="120" stroke-dasharray="2 6"/><rect x="120" y="120" width="160" height="160" transform="rotate(45 200 200)"/></svg><div class="ember e1"></div><div class="ember e2"></div><div class="ember e3"></div></div>
 <header class="site"><a href="/" class="brand">a-Tormenta</a><div class="hr"><nav class="crumb" id="crumb" aria-label="Você está em"></nav><button id="tg" class="tt" aria-label="Alternar tema"></button></div></header>
@@ -324,7 +355,7 @@ const SUN='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="c
 const setTh=t=>{th=t;document.documentElement.dataset.t=t;document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('a-tormenta-theme',t);localStorage.setItem('mt',t)}catch(e){}$('#tg').innerHTML=t=='dark'?SUN:MOON;$('#tg').title=t=='dark'?'Tema claro':'Tema escuro'};
 try{th=localStorage.getItem('a-tormenta-theme')||localStorage.getItem('mt')}catch(e){}setTh(th||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'));
 const ST=[['nao','Não iniciada'],['jog','Jogando'],['fim','Finalizada']],G={adv:'📜',npc:'🧙',ene:'👹',pc:'🛡',item:'💎',doc:'📄'};
-const NAV=[['adv','Aventuras'],['npc','NPCs'],['ene','Inimigos'],['pc','Jogadores'],['cmb','⚔ Combate'],['item','Itens'],['doc','Documentos'],['gld','Guilda'],['tre','Tesouro'],['bk','Backup']];
+const NAV=[['adv','Aventuras'],['npc','NPCs'],['ene','Inimigos'],['pc','Jogadores'],['cmb','⚔ Combate'],['map','🗺 Mapas'],['item','Itens'],['doc','Documentos'],['gld','Guilda'],['tre','Tesouro'],['bk','Backup']];
 let db,R={},view='adv',cur=null,tab='txt',q='',fa='',hide={},back=null,fh=null,tmS,lastW=0,dirty=false,sd=null;
 const N=['name','Nome'],I=['img','Imagem','img'],A=['advId','Aventura','sel','adv'],D=['desc','Descrição','area'];
 const F={adv:[N,I,['status','Situação','sel',ST],['desc','Resumo','area']],
@@ -355,7 +386,7 @@ function crumb(){const el=$('#crumb');if(!el)return;const S='<span class="sep">/
  else{h+='<button data-v="adv">Mesa do Mestre</button>'+S;h+=a?'<button data-v="adv">'+esc(sec)+'</button>'+S+'<span class="cur">'+esc(a.name||'Aventura')+'</span>':'<span class="cur">'+esc(sec)+'</span>'}
  el.innerHTML=h}
 function render(){crumb();$('#ft')?.remove();$('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${view==k?'on':''}" data-v="${k}">${l}</button>`).join('');
-const m=$('#main');if(view=='cmb')return cmbHome(m,'');if(view=='bk')return backup(m);if(view=='tre')return renderTre(m);if(view=='gld')return guildPage(m);if(view=='adv'&&cur&&R[cur])return advPage(m);cur=null;
+const m=$('#main');if(window.mapaFechar)mapaFechar();if(view=='map')return mapHome(m,'');if(view=='cmb')return cmbHome(m,'');if(view=='bk')return backup(m);if(view=='tre')return renderTre(m);if(view=='gld')return guildPage(m);if(view=='adv'&&cur&&R[cur])return advPage(m);cur=null;
 const t=view,L=all(t).filter(o=>(!q||o.name.toLowerCase().includes(q.toLowerCase()))&&(t!='adv'?(!fa||(fa=='-'?!o.advId:o.advId==fa)):!hide[o.status]));
 m.innerHTML=`<h2>${NAV.find(n=>n[0]==t)[1]}</h2><div class="tl"><input id="q" placeholder="Buscar pelo nome…" value="${esc(q)}"><button class="b" id="add">+ Novo</button>
 ${t=='adv'?ST.map(([k,l])=>`<button class="chip ${hide[k]?'off':''}" data-h="${k}">${l} (${all('adv').filter(a=>a.status==k).length})</button>`).join(''):t=='pc'?'':`<select id="fa"><option value="">Todas as aventuras</option><option value="-"${fa=='-'?' selected':''}>Sem aventura</option>${all('adv').map(a=>`<option value="${a.id}"${fa==a.id?' selected':''}>${esc(a.name)}</option>`).join('')}</select>`}</div>
@@ -363,9 +394,9 @@ ${L.length?`<div class="grid">${L.map(card).join('')}</div>`:'<p class="empty">N
 $('#add').onclick=()=>edit(null,t);$('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();$('#q').focus();$('#q').setSelectionRange(p,p)};if($('#fa'))$('#fa').onchange=e=>{fa=e.target.value;render()};if(t=='ene')eneBar(m,'');if(t=='pc')pcBar(m)}
 function advPage(m){const a=R[cur];
 m.innerHTML=`<div class="hd">${ph(a)}<div><h1>${esc(a.name)}</h1><p>${esc(a.desc)}</p><select id="st">${opts(ST,a.status)}</select> <button class="b alt" id="ea">Editar capa</button> <button class="b alt" id="back">← Aventuras</button></div></div>
-<div class="tabs">${[['txt','Texto'],['log','📝 Log'],['cmb','⚔ Combate'],['npc','NPCs'],['ene','Inimigos'],['item','Itens'],['doc','Documentos'],['tre','💰 Tesouro']].map(([k,l])=>`<button class="${tab==k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="tb"></div>`;
+<div class="tabs">${[['txt','Texto'],['log','📝 Log'],['cmb','⚔ Combate'],['map','🗺 Mapas'],['npc','NPCs'],['ene','Inimigos'],['item','Itens'],['doc','Documentos'],['tre','💰 Tesouro']].map(([k,l])=>`<button class="${tab==k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div><div id="tb"></div>`;
 $('#st').onchange=e=>{a.status=e.target.value;put(a)};$('#ea').onclick=()=>edit(a.id);$('#back').onclick=()=>{cur=null;render()};
-const tb=$('#tb');if(tab=='tre')return renderTre(tb);if(tab=='log')return logTab(tb,a);if(tab=='cmb')return cmbHome(tb,a.id);if(tab=='txt')return txtTab(tb,a);
+const tb=$('#tb');if(tab=='tre')return renderTre(tb);if(tab=='log')return logTab(tb,a);if(tab=='cmb')return cmbHome(tb,a.id);if(tab=='map')return mapHome(tb,a.id);if(tab=='txt')return txtTab(tb,a);
 const mine=all(tab).filter(o=>o.advId==cur&&!(tab=='npc'&&o.scope=='global')),gl=tab=='npc'?all('npc').filter(o=>o.scope=='global'):[],fr=all(tab).filter(o=>o.advId!=cur&&!gl.includes(o));
 tb.innerHTML=`<div class="tl"><button class="b" id="new">+ Novo</button><select id="lk"><option value="">Vincular um já existente…</option>${fr.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></div>${mine.length?`<div class="grid">${mine.map(card).join('')}</div>`:'<p class="empty">Nada vinculado a esta aventura ainda.</p>'}${gl.length?`<h3>Da guilda (globais)</h3><div class="grid">${gl.map(card).join('')}</div>`:''}`;
 if(tab=='ene')eneBar(tb,cur);$('#new').onclick=()=>edit(null,tab,{advId:cur,scope:'adv'});$('#lk').onchange=e=>{if(!e.target.value)return;const o=R[e.target.value];o.advId=cur;if(o.t=='npc')o.scope='adv';put(o);render()}}
@@ -713,10 +744,71 @@ const contaReg=()=>{if(!window.ContaSync)return;ContaSync.registrar('mesa',{
   aplicar:itens=>{const s=db.transaction('r','readwrite').objectStore('r');
     itens.forEach(({id,data})=>{if(!data){delete R[id];s.delete(id);if(cur==id)cur=null}else if(data.t!='cfg'){R[id]=data;s.put(data)}});
     dirty=true;if(fh){clearTimeout(tmS);tmS=setTimeout(save,1500)}
-    const ae=document.activeElement;if(!(ae&&(ae.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))){render();renderSide()}},
+    const ae=document.activeElement;if(!(ae&&(ae.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))&&!(window.mapaAberto&&mapaAberto())){render();renderSide()}},
   status:(txt,tipo,k)=>{NV=[txt,tipo];const e=$('#nuvem');if(e){e.hidden=!k;e.textContent=txt||'Conta conectada';e.className='nuvem '+tipo}document.querySelectorAll('[data-nv]').forEach(x=>{x.textContent=txt||'Conta conectada';x.className='nuvem '+tipo})},
 })};
 dbOpen().then(()=>{navigator.storage?.persist?.();fh=R.__cfg?.h||null;lastW=R.__cfg?.sync||0;render();conn(0);contaReg()});onfocus=()=>{if(fh)conn(0)};
+</script><script>
+// ===== Mapas: mesa isométrica dentro da Mesa do Mestre =====
+// O registro do mapa (nome, aventura, miniatura) é leve e vai para a conta online.
+// Num combate, o mapa escolhido é copiado para uma cena só do combate ('cmb:<id>'): o mapa original fica intacto.
+// A cena completa (imagem, miniaturas 3D, peças, névoa) fica só neste computador, no banco 'mesa-iso';
+// para guardar ou levar a outro computador, o mestre baixa o "mapa completo" (.mapa.json).
+(()=>{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let open=null,locais=null;const PEND={};
+const isoKeys=()=>new Promise(r=>{try{const o=indexedDB.open('mesa-iso',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onsuccess=()=>{try{const q=o.result.transaction('s').objectStore('s').getAllKeys();q.onsuccess=()=>{r(new Set(q.result.map(String)));o.result.close()};q.onerror=()=>r(new Set())}catch(e){r(new Set())}};o.onerror=()=>r(new Set())}catch(e){r(new Set())}});
+const isoTx=(mode,fn)=>new Promise(r=>{try{const o=indexedDB.open('mesa-iso',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onsuccess=()=>{try{const st=o.result.transaction('s',mode).objectStore('s'),q=fn(st);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(undefined)}};o.onerror=()=>r(undefined)}catch(e){r(undefined)}});
+const isoGet=k=>isoTx('readonly',st=>st.get(k)),isoPut=(k,v)=>isoTx('readwrite',st=>st.put(v,k));
+const isoDel=id=>{try{const o=indexedDB.open('mesa-iso',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onsuccess=()=>{try{o.result.transaction('s','readwrite').objectStore('s').delete(id)}catch(e){}}}catch(e){}};
+const maps=adv=>Object.values(R).filter(o=>o.t=='map'&&(!adv||o.advId==adv)).sort((a,b)=>(b.upd||0)-(a.upd||0));
+const novo=(adv,name)=>{const o={id:crypto.randomUUID(),t:'map',name:name||'Mapa novo',advId:adv||'',upd:Date.now()};put(o);return o};
+const fmt=ts=>ts?new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+function fechar(){const f=document.getElementById('mapaFrame');if(f){try{f.contentWindow.__mapaFinal&&f.contentWindow.__mapaFinal()}catch(e){}}document.body.classList.remove('mapa')}
+window.mapHome=function(root,adv){
+  fechar();
+  if(open&&R[open]&&(!adv||R[open].advId==adv))return frame(root,R[open]);
+  open=null;const L=maps(adv);
+  root.innerHTML=`${adv?'':'<h2>Mapas</h2>'}
+  <div class="mpguia"><b>Como os mapas são guardados</b><p>Cada mapa fica salvo <b>neste computador</b>. A imagem e as miniaturas 3D são pesadas, então a conta online guarda só o nome, a aventura, o combate ligado e uma miniatura. Para não perder nada, e para abrir em outro computador, use <b>Baixar mapa completo</b> dentro do mapa (aba Mapa) e depois <b>Abrir mapa baixado</b> aqui.</p><p>Para lutar num mapa, abra o combate e clique em <b>🗺 Usar mapa</b>: o combate ganha uma cópia própria, com as criaturas, e este mapa continua limpo.</p></div>
+  <div class="tl"><button class="b" id="mpNew">+ Novo mapa</button><button class="b alt" id="mpImp">Abrir mapa baixado (.mapa.json)</button></div>
+  ${L.length?`<div class="grid mpgrid">${L.map(o=>{const r=o.resumo||{},aq=locais?locais.has(o.id):null,falta=o.lastDl&&o.upd>o.lastDl+1500;
+    return `<div class="card mpc" tabindex="0" data-mp="${o.id}"><button class="x" data-mpdel="${o.id}" title="Excluir">🗑</button>
+    <div class="mpth">${o.thumb?`<img src="${o.thumb}" alt="">`:'<span>🗺</span>'}</div><b>${E(o.name||'Mapa')}</b>
+    <small>${!adv&&R[o.advId]?E(R[o.advId].name)+' · ':''}${r.pecas!=null?r.pecas+' peça'+(r.pecas==1?'':'s'):''}</small>
+    <small class="mpst">${aq===null?'':aq?'<span class="ok">● Arquivos neste computador</span>':'<span class="no">● Arquivos não estão aqui: abra o mapa baixado</span>'}</small>
+    <small>${o.lastDl?'Baixado em '+fmt(o.lastDl):'Nunca baixado'}</small></div>`}).join('')}</div>`:'<p class="empty">Nenhum mapa ainda. Clique em “+ Novo mapa” e arraste a imagem do mapa para dentro dele.</p>'}`;
+  const $1=s=>root.querySelector(s);
+  $1('#mpNew').onclick=()=>{const n=prompt('Nome do mapa:','Mapa novo');if(n===null)return;const o=novo(adv,n.trim()||'Mapa novo');open=o.id;mapHome(root,adv)};
+  $1('#mpImp').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;let pk;try{pk=JSON.parse(await f.text())}catch(e){}
+    if(!pk||pk.formato!=='a-tormenta-mapa'||!pk.cena){alert('Esse arquivo não é um mapa baixado da Mesa.');return}
+    const o=novo(adv,pk.nome||'Mapa');o.lastDl=Date.now();put(o);PEND[o.id]=pk;open=o.id;mapHome(root,adv)};i.click()};
+  root.querySelectorAll('[data-mp]').forEach(el=>{const go=e=>{if(e.target.closest('[data-mpdel]'))return;const o=R[el.dataset.mp];if(!o)return;open=o.id;mapHome(root,adv)};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter')go(e)}});
+  root.querySelectorAll('[data-mpdel]').forEach(b=>b.onclick=e=>{e.stopPropagation();const o=R[b.dataset.mpdel];if(!o||!confirm('Excluir o mapa “'+(o.name||'Mapa')+'” deste computador e da conta?\n\nSe você tem o arquivo baixado, ainda poderá abri-lo depois.'))return;del(o.id);isoDel(o.id);mapHome(root,adv)});
+  isoKeys().then(k=>{const prev=locais,same=prev&&prev.size===k.size&&[...k].every(x=>prev.has(x));locais=k;if(!same&&root.isConnected&&!document.getElementById('mapaFrame')&&L.length)mapHome(root,adv)});
+};
+function frame(root,o){
+  const adv=root.id==='tb';
+  root.innerHTML=`<div class="mpbar"><button class="b alt" id="mpBack">← Mapas</button><input class="mpnome" id="mpNome" value="${E(o.name||'Mapa')}" aria-label="Nome do mapa"><span class="bar"><a class="b alt" target="_blank" rel="noopener" href="/mesa-mapa.html?m=${encodeURIComponent(o.id)}#jogador" title="Abra no mesmo navegador e leve a janela para a TV ou o outro monitor">Tela dos jogadores ↗</a></span></div>
+  <iframe id="mapaFrame" data-m="${E(o.id)}" src="/mesa-mapa.html?m=${encodeURIComponent(o.id)}" title="Mapa ${E(o.name||'')}" allow="fullscreen"></iframe>
+  <p class="hint">Salvo neste computador. Para guardar uma cópia ou levar a outro computador: aba <b>Mapa</b> → <b>Baixar mapa completo</b>.</p>`;
+  document.body.classList.add('mapa');
+  requestAnimationFrame(()=>{const fr=root.querySelector('.mpbar');if(!fr)return;const hd=document.querySelector('header'),y=fr.getBoundingClientRect().top+scrollY-(hd?hd.offsetHeight:0)-10;if(y>scrollY)scrollTo({top:y,behavior:'smooth'})});
+  root.querySelector('#mpBack').onclick=()=>{fechar();open=null;mapHome(root,adv?o.advId:'')};
+  const nm=root.querySelector('#mpNome');nm.onchange=()=>{o.name=nm.value.trim()||'Mapa';o.upd=Date.now();put(o)};
+}
+window.mapaFechar=fechar;
+window.mapaAberto=()=>!!document.getElementById('mapaFrame');
+window.MESA_API={
+  get:id=>R[id]||null,
+  list:()=>maps(''),
+  setMeta:(id,m)=>{const o=R[id];if(!o)return;let mud=false;for(const k in m){if(JSON.stringify(o[k])!==JSON.stringify(m[k])){o[k]=m[k];mud=true}}if(mud){o.upd=Date.now();put(o)}},
+  takeImport:id=>{const p=PEND[id];delete PEND[id];return p||null},
+  theme:()=>document.documentElement.dataset.t,
+  get cmb(){return window.MESA_API_CMB||null},
+};
+window.mapaIso={keys:isoKeys,get:isoGet,put:isoPut,del:isoDel,maps:()=>maps(''),fechar};
+})();
 </script><script>
 // ===== Combate: porte da página /combate do a-Tormenta (mesma mecânica), com JSON no lugar do Excel =====
 (()=>{
@@ -799,7 +891,60 @@ const newCmb=adv=>({id:crypto.randomUUID(),t:'cmb',name:'Combate de '+new Date()
 // ---------- telas ----------
 let WIRED=false;
 window.cmbHome=function(root,adv){UI.root=root;UI.adv=adv||'';const c=C();if(c&&(c.advId||'')!==UI.adv)UI.open=null;if(!WIRED){WIRED=true;wire()}draw()};
-function draw(){const root=UI.root;if(!root)return;const y=scrollY,c=C();root.innerHTML=c?combatView(c):listView();scrollTo(0,y);if(c&&c.phase==='setup'&&!SITE&&UI.lib==='idle')setTimeout(ensureLib,0)}
+
+// ---------- combate com mapa: mapa e combate na mesma tela ----------
+// c.mapa = {base:<id do mapa de origem ou ''>, name}. A cena do combate fica em 'cmb:<id>' (só neste computador).
+const fotoP=p=>{if(p.type==='player'){const o=R[p.srcPc];return {key:'pc:'+(o?o.id:slug(p.name)),img:(o&&o.img)||'',nome:p.name}}
+  const t=p.threat||{},im=r=>r?(r.img||(r.file&&/^data:image/.test(r.file.data||'')?r.file.data:'')):'',nm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  let o=(t._camp&&R[t._camp])||(t.campId&&R[t.campId])||null;
+  if(!o||!im(o)){const L=Object.values(R).filter(r=>r.t==='ene'&&im(r));o=L.find(r=>r.th&&t.id&&(r.th.id===t.id||'camp:'+r.id===t.id))||L.find(r=>nm(r.name)===nm(t.name))||o}
+  return {key:o?'ene:'+o.id:'thr:'+(t.id||slug(p.name)),img:im(o),nome:(o&&o.name)||t.name||p.name}};
+const mframe=()=>{const f=UI.root&&UI.root.querySelector('.cmsplit iframe');try{return f&&f.contentWindow&&f.contentWindow.mapaCmb?f.contentWindow.mapaCmb:null}catch(e){return null}};
+function mapMarcar(){const root=UI.root;if(!root)return;const m=mframe();
+  root.querySelectorAll('[data-mapbtn]').forEach(b=>{const on=!!(m&&m.has(b.dataset.mapbtn));b.textContent=on?'◎ No mapa':'📍 Pôr no mapa';b.title=on?'Mostrar no mapa':'Coloca a criatura no centro do mapa (ou arraste a foto até o mapa)';b.classList.toggle('on',on)});
+  root.querySelectorAll('[data-maplook]').forEach(b=>{b.hidden=!(m&&m.has(b.dataset.maplook))})}
+setInterval(()=>{if(UI.root&&UI.root.isConnected&&UI.root.querySelector('.cmsplit'))mapMarcar()},1200);
+async function mapPrepare(c,box){const key='cmb:'+c.id,iso=window.mapaIso;if(!iso)return;
+  const has=await iso.get(key);
+  if(!has&&c.mapa.base){const base=await iso.get(c.mapa.base);
+    if(!base){box.innerHTML=`<div class="cmvazio"><b>O mapa deste combate não está neste computador</b><p>Abra o arquivo do mapa “${E(c.mapa.name||'')}” na seção 🗺 Mapas (Abrir mapa baixado) e depois clique em <b>Trocar mapa</b> aqui.</p><button class="b" data-cx="mapuse">🗺 Trocar mapa</button></div>`;return}
+    await iso.put(key,{...base,tokens:[],upd:Date.now(),lastDl:0})}
+  box.innerHTML=`<iframe id="mapaFrame" data-m="${E(key)}" src="/mesa-mapa.html?m=${encodeURIComponent(key)}&cmb=${encodeURIComponent(c.id)}" title="Mapa do combate" allow="fullscreen"></iframe>`;
+  const f=box.querySelector('iframe');f.addEventListener('load',()=>setTimeout(mapMarcar,600))}
+function splitCol(root,c){
+  let sp=root.querySelector(':scope > .cmsplit');
+  if(!sp||sp.dataset.c!==c.id+'|'+(c.mapa.base||'')+'|'+(c.mapa.v||0)){
+    root.innerHTML=`<div class="cmsplit" data-c="${E(c.id+'|'+(c.mapa.base||'')+'|'+(c.mapa.v||0))}"><div class="cmmap"><div class="cmmbar"><span>🗺 <b class="cmmn"></b></span><span class="bar"><button class="b alt xs" data-cx="mapuse">Trocar mapa</button><button class="b alt xs" data-cx="mapoff">Tirar mapa</button><a class="b alt xs" target="_blank" rel="noopener" href="/mesa-mapa.html?m=${encodeURIComponent('cmb:'+c.id)}&cmb=${encodeURIComponent(c.id)}#jogador" title="Abra no mesmo navegador e leve para a TV ou o outro monitor">Tela dos jogadores ↗</a></span></div><div class="cmbox"><div class="cmvazio">Abrindo o mapa…</div></div></div><div class="cmcol"></div></div>`;
+    sp=root.querySelector('.cmsplit');mapPrepare(c,sp.querySelector('.cmbox'));
+    requestAnimationFrame(()=>{const hd=document.querySelector('header'),y=sp.getBoundingClientRect().top+scrollY-(hd&&getComputedStyle(hd).position==='sticky'?hd.offsetHeight:0)-8;if(y>scrollY+4)scrollTo({top:y,behavior:'smooth'})})}
+  document.body.classList.add('mapa');
+  sp.querySelector('.cmmn').textContent=c.mapa.name||'Mapa';
+  return sp.querySelector('.cmcol')}
+function mapPick(c){
+  const iso=window.mapaIso;if(!iso)return;
+  iso.keys().then(k=>{const L=iso.maps();
+    const o=modal(`<h3>Usar um mapa neste combate</h3><p class="hint">O combate ganha uma <b>cópia</b> do mapa: as criaturas que você colocar ficam só nesta luta, e o mapa original continua limpo.${c.mapa?' <b>Trocar o mapa tira as peças já colocadas.</b>':''}</p>
+    <div class="mppick">${L.map(m=>{const ok=k.has(m.id);return `<button class="mpk" data-m="pk" data-id="${m.id}" ${ok?'':'disabled'}><div class="mpth">${m.thumb?`<img src="${m.thumb}" alt="">`:'<span>🗺</span>'}</div><b>${E(m.name||'Mapa')}</b>${ok?'':'<small class="mpst"><span class="no">Arquivos não estão neste computador</span></small>'}</button>`}).join('')}
+    <button class="mpk" data-m="pk" data-id=""><div class="mpth"><span>⬚</span></div><b>Mapa em branco</b><small>Você arrasta a imagem depois</small></button></div>
+    ${L.length?'':'<p class="hint">Você ainda não tem mapas. Crie na seção 🗺 Mapas, ou comece com um mapa em branco.</p>'}
+    <div class="bar"><button class="b alt" data-m="x">Cancelar</button></div>`,'cmmp');
+    o.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='x')return o.remove();if(b.disabled)return;
+      const id=b.dataset.id,m=id&&R[id],key='cmb:'+c.id;
+      if(c.mapa&&!confirm('Trocar o mapa deste combate? As peças já colocadas no mapa atual saem.'))return;
+      if(id){const base=await iso.get(id);if(!base){alert('Os arquivos desse mapa não estão neste computador.');return}await iso.put(key,{...base,tokens:[],upd:Date.now(),lastDl:0})}else iso.del(key);
+      c.mapa={base:id||'',name:m?m.name:'Mapa em branco',v:(c.mapa&&c.mapa.v||0)+1};sv(c);o.remove();draw()}})}
+function mapOff(c){if(!confirm('Tirar o mapa deste combate? As peças colocadas nele saem (o mapa original continua na seção Mapas).'))return;
+  window.mapaIso&&mapaIso.del('cmb:'+c.id);delete c.mapa;sv(c);if(window.mapaFechar)mapaFechar();draw()}
+function mapFoco(pid){const root=UI.root;if(!root)return;const r=root.querySelector(`.cbrow[data-pid="${CSS.escape(pid)}"]`);if(!r)return;
+  r.scrollIntoView({behavior:'smooth',block:'nearest'});r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}
+// arrastar a foto da criatura até o mapa
+document.addEventListener('dragstart',e=>{const h=e.target.closest&&e.target.closest('[data-mapdrag]');if(!h)return;e.stopImmediatePropagation();
+  e.dataTransfer.setData('text/x-mesa-pid',h.dataset.mapdrag);e.dataTransfer.effectAllowed='copy';
+  const im=h.querySelector('img');if(im)try{e.dataTransfer.setDragImage(im,20,20)}catch(_){}},true);
+function draw(){const root=UI.root;if(!root)return;const y=scrollY,c=C();
+  if(c&&c.mapa){const col=splitCol(root,c),st=col.scrollTop;col.innerHTML=combatView(c);col.scrollTop=st;scrollTo(0,y);mapMarcar()}
+  else{if(root.querySelector(':scope > .cmsplit')&&window.mapaFechar)mapaFechar();root.innerHTML=c?combatView(c):listView();scrollTo(0,y)}
+  if(c&&c.phase==='setup'&&!SITE&&UI.lib==='idle')setTimeout(ensureLib,0)}
 function ensureLib(){if(SITE||UI.lib==='loading')return;UI.lib='loading';draw();loadSite().then(()=>{UI.lib='ok';draw()}).catch(e=>{UI.lib='err';UI.libErr='Não consegui baixar o bestiário do site ('+(e.message||e)+'). Você ainda pode usar criaturas da campanha, importadas ou criadas à mão.';draw()})}
 function listView(){
   const L=Object.values(R).filter(o=>o.t=='cmb'&&(o.advId||'')==UI.adv).sort((a,b)=>(b.upd||0)-(a.upd||0));
@@ -808,7 +953,7 @@ function listView(){
   <div class="tl"><button class="b" data-cx="new">+ Novo combate</button><button class="b alt" data-cx="impc">Importar combate (.json)</button></div>
   ${L.length?`<div class="cml">${L.map(o=>`<div class="cmc"><div><b>${E(o.name)}</b><small>${fases[o.phase]||''}${o.phase==='combat'||o.phase==='ended'?' · rodada '+o.round:''} · ${o.participants.filter(p=>p.type==='player').length} jogador(es), ${o.phase==='setup'?entries(o).reduce((s,e)=>s+e.quantity,0):n(o)} criatura(s)</small></div><div class="bar"><button class="b xs" data-cx="open" data-id="${o.id}">Abrir</button><button class="b alt xs" data-cx="dupl" data-id="${o.id}">Duplicar</button><button class="b alt xs" data-cx="expl" data-id="${o.id}">Exportar</button><button class="b alt xs" data-cx="dell" data-id="${o.id}" title="Apagar">🗑</button></div></div>`).join('')}</div>`:'<p class="empty">Nenhum combate salvo ainda. Clique em “+ Novo combate”.</p>'}`}
 function combatView(c){
-  const head=`<div class="cbh"><button class="b alt" data-cx="back">← Combates</button><input class="cbn" data-ci="name" value="${E(c.name)}" aria-label="Nome do combate"><span class="chip">${fases[c.phase]||''}</span><span class="bar"><button class="b alt xs" data-cx="expc">Exportar combate (.json)</button></span></div>`;
+  const head=`<div class="cbh"><button class="b alt" data-cx="back">← Combates</button><input class="cbn" data-ci="name" value="${E(c.name)}" aria-label="Nome do combate"><span class="chip">${fases[c.phase]||''}</span><span class="bar">${c.mapa?'':'<button class="b xs" data-cx="mapuse" title="Mostra o mapa ao lado do combate, para pôr as criaturas nele">🗺 Usar mapa</button>'}<button class="b alt xs" data-cx="expc">Exportar combate (.json)</button></span></div>${c.mapa&&c.phase==='setup'?'<p class="hint">🗺 Depois de <b>rolar as iniciativas</b>, cada criatura aparece com a foto: arraste a foto até o mapa ou use <b>📍 Pôr no mapa</b>.</p>':''}`;
   return `<div class="cb">${head}${c.phase==='setup'?setupView(c):c.phase==='rolling'?rollingView(c):combatPhase(c)}</div>${c.phase==='combat'?`<div class="cbfl"><span><small>Rodada</small> <b>${c.round}</b></span><span><small>Turno de</small> <b>${E((c.participants[c.active]||{}).name||'—')}</b></span><button class="b" data-cx="next">Próximo turno →</button></div>`:''}`}
 function compList(){const q=UI.np.cq.trim().toLowerCase();return [...COMP].filter(x=>!q||x.name.toLowerCase().includes(q)||(x.efeito||'').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
 function compGeneral(){const L=compList();return L.map(x=>`<button class="cbo${x.id===UI.np.comp?' on':''}" data-cx="pgen" data-id="${E(x.id)}"><span>${x.id===UI.np.comp?'✓ ':''}${E(x.name)}</span>${x.efeito?`<small>${E(x.efeito)}</small>`:''}</button>`).join('')||'<p class="hint">Nenhuma encontrada.</p>'}
@@ -864,7 +1009,7 @@ function setupView(c){
     <div style="margin-top:12px"><button class="b" data-cx="roll" ${pl.length||total?'':'disabled'}>Rolar iniciativas →</button></div></div>`;
   return `<div class="cbg"><div class="cbcol">${left}</div><div class="cbcol">${right}</div></div>`}
 function rollingView(c){
-  return `<div class="cbp"><h2>Iniciativas</h2><p class="hint">Confirme e ajuste o resultado final de cada participante.</p>${c.participants.map(p=>{const b=p.type==='monster'?p.threat.iniciativa:null;return `<div class="cbr"><span>${p.type==='monster'?'☠':'⚔'}</span><div class="cbnm"><b>${E(p.name)}</b>${b!==null?`<small>Bônus original: ${b>=0?'+':''}${b}</small>`:''}</div><label class="cbtot">Total<input type="number" data-ci="roll:${p.id}" value="${c.rolls[p.id]??0}"></label></div>`}).join('')}
+  return `<div class="cbp"><h2>Iniciativas</h2><p class="hint">Confirme e ajuste o resultado final de cada participante.</p>${c.participants.map(p=>{const b=p.type==='monster'?p.threat.iniciativa:null,fo=fotoP(p),mp=!!c.mapa;return `<div class="cbr"><span class="cbav${fo.img?' foto':''}"${mp?` draggable="true" data-mapdrag="${p.id}" title="Arraste até o mapa"`:''}>${fo.img?`<img src="${fo.img}" alt="">`:(p.type==='monster'?'☠':'⚔')}</span><div class="cbnm"><b>${E(p.name)}</b>${b!==null?`<small>Bônus original: ${b>=0?'+':''}${b}</small>`:''}${mp?`<span class="cbmap"><button class="b xs" data-cx="mput" data-p="${p.id}" data-mapbtn="${p.id}">📍 Pôr no mapa</button></span>`:''}</div><label class="cbtot">Total<input type="number" data-ci="roll:${p.id}" value="${c.rolls[p.id]??0}"></label></div>`}).join('')}
   <div class="bar" style="margin-top:12px"><button class="b alt" data-cx="rback">← Voltar</button><button class="b" data-cx="start">⚔ Iniciar combate</button></div></div>`}
 function srcSelect(c,p){const cur=(UI.in[p.id]||{}).src||'auto',tn=(c.participants[c.active]||{}).name;
   return `<label class="cbsrc">Causado por<select data-cs="src:${p.id}"><option value="auto"${cur==='auto'?' selected':''}>${tn?`Turno atual (${E(tn)})`:'Turno atual'}</option><option value="none"${cur==='none'?' selected':''}>Ambiente / outro</option>${c.participants.map(o=>`<option value="${o.id}"${cur===o.id?' selected':''}>${E(o.name)}</option>`).join('')}</select></label>`}
@@ -877,7 +1022,7 @@ function cardHtml(c,p,i,ro){
   const inp=UI.in[p.id]||{};
   const t=m&&m.threat;
   const stat=m?`<div class="cbst2"><span>DEF <b>${E(t.defesa)}</b></span><span>Fort <b>${sg(+t.fort||0)}</b></span><span>Ref <b>${sg(+t.ref||0)}</b></span><span>Von <b>${sg(+t.von||0)}</b></span>${t.percepcao>0?`<span>Percepção <b>${sg(+t.percepcao)}</b></span>`:''}<span>Desl. <b>${E(t.deslocamento)}</b></span>${t.resistenciaDano?`<span>Vantagens <b>${E(t.resistenciaDano)}</b></span>`:''}</div>`:'';
-  const bars=(m||hasHp||hasMp)?`<div class="cbbars">${(m||hasHp)?`<div><div class="cbbl"><span>Pontos de Vida</span><span class="${pvC===0?'ko':''}">${pvC} / ${pvM}${pvC===0?' — INCAPACITADO':''}</span></div><div class="cbbar"><i class="${col}" style="width:${Math.max(0,Math.min(100,pvPct))}%"></i></div></div>`:''}${((m&&m.pmMax>0)||hasMp)?`<div><div class="cbbl"><span>Pontos de Mana</span><span>${pmC} / ${pmM}</span></div><div class="cbbar"><i class="pm" style="width:${Math.max(0,Math.min(100,pmPct))}%"></i></div></div>`:''}</div>`:'';
+  const bars=(m||hasHp||hasMp)?`<div class="cbbars">${(m||hasHp)?`<div><div class="cbbl"><span>Pontos de Vida</span><span class="${pvC===0?'ko':''}">${pvC} / ${pvM}${pvC===0?' — INCAPACITADO':''}</span></div><div class="cbbar"><i class="${col}" style="width:${Math.max(0,Math.min(100,pvPct))}%"></i></div></div>`:''}${((m&&m.pmMax>0)||hasMp)?`<div><div class="cbbl"><span>Pontos de Mana</span><span>${pmC} / ${pmM}</span></div><div class="cbbar"><i class="mana" style="width:${Math.max(0,Math.min(100,pmPct))}%"></i></div></div>`:''}</div>`:'';
   const conds=p.conditions.length?`<div class="cbtags">${p.conditions.map(id=>{const x=condById(id);if(!x)return '';return `<button class="cbc ${POS.has(id)?'pos':'neg'} on" ${ro?'disabled':`data-cx="cond" data-p="${p.id}" data-id="${id}"`} title="${E(x.name+(x.efeito?' ('+x.efeito+')':'')+': '+x.description)}">${E(x.name)}${ro?'':' ✕'}</button>`}).join('')}</div>`:'';
   const comps=pl&&(pl.complicacao||(pl.complicacoesIdade||[]).length)?`<div class="cbtags"><small>◆ Complicações</small>${pl.complicacao?(()=>{const x=COMP.find(k=>k.id===pl.complicacao);return x?`<span class="cbc neg" title="${E(x.description)}">${E(x.name)}</span>`:''})():''}${(pl.complicacoesIdade||[]).map(n=>{const a=AGE.find(k=>k.name===n);return a?`<span class="cbc neg" title="${E(a.effect)}">${E(a.name)}</span>`:''}).join('')}</div>`:'';
   const ctl=ro?'':`${(m||hasHp)?`<div class="cbctl"><input type="number" min="0" placeholder="0" data-ci="in:${p.id}:dmg" data-enter="dmg:${p.id}" value="${E(inp.dmg||'')}"><button class="b xs" data-cx="dmg" data-p="${p.id}">Dano</button><input type="number" min="0" placeholder="0" data-ci="in:${p.id}:heal" data-enter="heal:${p.id}" value="${E(inp.heal||'')}"><button class="b alt xs" data-cx="heal" data-p="${p.id}">Curar</button><button class="b alt xs" data-cx="condt" data-p="${p.id}">${UI.cond[p.id]?'▲ Ocultar':'+ Condição'}</button>${srcSelect(c,p)}</div>`:''}
@@ -887,7 +1032,9 @@ function cardHtml(c,p,i,ro){
   const atk=m&&(t.ataqueCorpoACorpo||t.ataqueDistancia)?`<div class="cbsec"><p class="cbsub">◆ Ataques</p>${t.ataqueCorpoACorpo?`<p><b>Corpo-a-corpo:</b> ${E(t.ataqueCorpoACorpo)}</p>`:''}${t.ataqueDistancia?`<p><b>Distância:</b> ${E(t.ataqueDistancia)}</p>`:''}</div>`:'';
   const habs=m&&(t.habilidades||[]).length?`<div class="cbsec"><p class="cbsub">◆ Habilidades</p>${t.habilidades.map((h,k)=>{const cost=pmCost(h),title=habTitle(h),can=cost===null||m.pmCurrent>=cost,rest=h.replace(title,'').replace(/^[\s:]+|^\.\s*/,'').trim();return `<div class="cbhab"><button class="b ${cost!==null?'pmb':'alt'} xs" ${ro||(cost!==null&&!can)?'disabled':`data-cx="hab" data-p="${p.id}" data-i="${k}"`}>${cost!==null?'−'+cost+' PM':'Usar'}</button><div><b>${E(title)}</b>${rest?`<p>${E(rest)}</p>`:''}</div></div>`}).join('')}</div>`:'';
   const per=m&&(t.pericias||[]).length?`<div class="cbsec"><p class="cbsub">◆ Perícias</p><p>${E(t.pericias.join(' · '))}</p></div>`:'';
-  return `<div class="cbcard${act?' act':''}"><div class="cbch"><span class="cbav">${m?'☠':'⚔'}</span><div class="cbnm"><b>${E(p.name)}</b>${m?`<small>${E(t.tipo)} • ND ${E(t.nd)}</small>`:''}</div><span class="chip">INI ${p.initiativeRoll}</span>${!ro&&m?`<button class="b alt xs" data-cx="edit" data-p="${p.id}" title="Editar criatura">✎</button>`:''}${ro?'':`<button class="b alt xs" data-cx="rmp" data-p="${p.id}" title="Remover">✕</button>`}</div>${stat}${bars}${conds}${comps}${ctl}${atk}${habs}${per}</div>`}
+  const fo=fotoP(p),mp=!!c.mapa&&!ro,av=fo.img?`<img src="${fo.img}" alt="">`:(m?'☠':'⚔');
+  const mbt=mp?`<div class="cbmap"><button class="b xs" data-cx="mput" data-p="${p.id}" data-mapbtn="${p.id}">📍 Pôr no mapa</button><button class="b alt xs" data-cx="mlook" data-p="${p.id}" data-maplook="${p.id}" hidden title="Trocar a foto por outra imagem ou por uma miniatura 3D">🎭 Aparência</button></div>`:'';
+  return `<div class="cbcard${act?' act':''}"><div class="cbch"><span class="cbav${fo.img?' foto':''}"${mp?` draggable="true" data-mapdrag="${p.id}" title="Arraste até o mapa"`:''}>${av}</span><div class="cbnm"><b>${E(p.name)}</b>${m?`<small>${E(t.tipo)} • ND ${E(t.nd)}</small>`:''}</div><span class="chip">INI ${p.initiativeRoll}</span>${!ro?`<button class="b alt xs" data-cx="edit" data-p="${p.id}" title="${m?'Editar criatura':'Editar PV e PM do jogador'}">✎</button>`:''}${ro?'':`<button class="b alt xs" data-cx="rmp" data-p="${p.id}" title="Remover">✕</button>`}</div>${mbt}${stat}${bars}${conds}${comps}${ctl}${atk}${habs}${per}</div>`}
 function combatPhase(c){
   const ended=c.phase==='ended',P=c.participants;
   const top=ended?`<div class="cbst"><div><small>Combate encerrado</small><b>${c.round} rodada${c.round>1?'s':''}</b></div><div class="bar"><button class="b" data-cx="sumv">Resumo</button><button class="b alt" data-cx="dupl" data-id="${c.id}">Duplicar como novo encontro</button></div></div>`:`<div class="cbst"><div><small>Rodada</small><b>${c.round}</b></div><div><small>Turno atual</small><b>${E((P[c.active]||{}).name||'—')}</b></div><div class="bar"><button class="b" data-cx="next">Encerrar turno →</button><button class="b alt" data-cx="end">Encerrar luta</button></div></div>`;
@@ -920,6 +1067,20 @@ function showEdit(c,p){
     if(g('camp').checked){let rec=d.campId&&R[d.campId];if(!rec){const id=crypto.randomUUID();d.campId=id;rec={id,t:'ene',name:d.name,img:d._img||'',advId:c.advId||'',desc:''}}rec.name=d.name;rec.th={...d,id:'camp:'+rec.id};rec.desc=typeof threatText==='function'?threatText(d):'';put(rec)}
     Object.assign(p,{name:baseChanged?d.name:p.name,threat:d,pvMax,pvCurrent:Math.min(p.pvCurrent,pvMax),pmMax,pmCurrent:Math.min(p.pmCurrent,pmMax)});
     addLog(c,`✎ ${p.name} editado`);sv(c);o.remove();draw()}}
+
+function showEditPl(c,p){
+  const f=(l,k,v)=>`<label>${l}<input type="number" min="0" data-f="${k}" value="${E(v??'')}"></label>`;
+  const o=modal(`<div class="cbpt"><h2>Editar: ${E(p.name)}</h2><button class="b alt xs" data-m="x">✕</button></div>
+  <p class="hint">Preencha para acompanhar a vida e a mana do jogador aqui e no mapa (só você vê a barra de vida).</p>
+  <label>Nome<input data-f="name" value="${E(p.name)}"></label>
+  <div class="cbf3">${f('PV máximo','pvMax',p.pvMax||'')}${f('PV atual','pvCurrent',p.pvMax?(p.pvCurrent??p.pvMax):'')}<span></span></div>
+  <div class="cbf3">${f('PM máximo','pmMax',p.pmMax||'')}${f('PM atual','pmCurrent',p.pmMax?(p.pmCurrent??p.pmMax):'')}<span></span></div>
+  <div class="bar" style="margin-top:10px"><button class="b alt" data-m="x">Cancelar</button><button class="b" data-m="ok">Salvar</button></div>`);
+  o.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='x')return o.remove();
+    const g=k=>o.querySelector(`[data-f="${k}"]`).value,n=k=>Math.max(0,parseInt(g(k))||0);
+    const pvMax=n('pvMax'),pmMax=n('pmMax'),pvTxt=g('pvCurrent'),pmTxt=g('pmCurrent');
+    Object.assign(p,{name:g('name').trim()||p.name,pvMax,pvCurrent:pvMax?Math.min(pvTxt===''?pvMax:n('pvCurrent'),pvMax):0,pmMax,pmCurrent:pmMax?Math.min(pmTxt===''?pmMax:n('pmCurrent'),pmMax):0});
+    addLog(c,`✎ ${p.name}: PV ${p.pvCurrent}/${p.pvMax}${p.pmMax?' · PM '+p.pmCurrent+'/'+p.pmMax:''}`);sv(c);o.remove();draw()}}
 
 // ---------- ações ----------
 const P_=(c,id)=>c.participants.find(x=>x.id===id);
@@ -1008,10 +1169,14 @@ function wire(){
 function onCx(b){
   const d=b.dataset,k=d.cx,c=C(),p=c&&d.p&&P_(c,d.p);
   switch(k){
+  case 'mapuse':if(c)mapPick(c);break;
+  case 'mapoff':if(c)mapOff(c);break;
+  case 'mput':{const m=mframe();if(m&&p){if(m.has(p.id))m.focus(p.id);else Promise.resolve(m.place(p.id)).then(mapMarcar)}break}
+  case 'mlook':{const m=mframe();if(m&&p)m.look(p.id);break}
   case 'new':{const n=newCmb(UI.adv);put(n);UI.open=n.id;UI.lib='idle';draw();break}
   case 'open':UI.open=d.id;UI.lib='idle';draw();break;
   case 'back':UI.open=null;draw();break;
-  case 'dell':{const o=R[d.id];if(o&&confirm('Apagar o combate “'+o.name+'”? O log dele também será apagado.')){del(d.id);draw()}break}
+  case 'dell':{const o=R[d.id];if(o&&confirm('Apagar o combate “'+o.name+'”? O log dele também será apagado.')){del(d.id);if(window.mapaIso)mapaIso.del('cmb:'+d.id);draw()}break}
   case 'dupl':{const o=R[d.id];if(o){const n=dupCmb(o);UI.open=n.id;UI.lib='idle';draw()}break}
   case 'expl':{const o=R[d.id];if(o)dl(JSON.stringify({formato:'a-tormenta-combate',versao:1,combate:o},null,1),'combate_'+slug(o.name)+'_'+hoje()+'.json');break}
   case 'expc':if(c)dl(JSON.stringify({formato:'a-tormenta-combate',versao:1,combate:c},null,1),'combate_'+slug(c.name)+'_'+hoje()+'.json');break;
@@ -1050,7 +1215,7 @@ function onCx(b){
   case 'up':if(c)reorder(c,+d.i,+d.i-1);break;
   case 'down':if(c)reorder(c,+d.i,+d.i+1);break;
   case 'rmp':if(c&&p)removeP(c,p);break;
-  case 'edit':if(c&&p)showEdit(c,p);break;
+  case 'edit':if(c&&p)(p.type==='monster'?showEdit:showEditPl)(c,p);break;
   case 'dmg':if(c&&p)dmg(c,p);break;
   case 'heal':if(c&&p)heal(c,p);break;
   case 'pmx':if(c&&p)pm(c,p,true);break;
@@ -1211,6 +1376,31 @@ function wizHtml(){
   const prog=WSTEPS.map((l,i)=>`<button class="wzp${i===st?' on':i<st?' ok':''}" data-w="step" data-val="${i}" title="${E(l)}">${i<st?'✓':i}</button>`).join('');
   return `<div class="cbpt"><h2>☠ ${W.mode==='create'?'Criar nova ameaça':'Ajustar ameaça existente'}</h2><button class="b alt xs" data-w="x">✕</button></div><div class="wzps">${prog}</div><p class="cbsub">Passo ${st}: ${WSTEPS[st]}</p><div class="wzb">${body||'<p class="hint">Escolha o ND e o papel de combate nos passos anteriores para ver esta etapa.</p>'}</div>
   <div class="bar" style="margin-top:12px"><button class="b alt" data-w="x">Cancelar</button>${st>0?'<button class="b alt" data-w="back">← Voltar</button>':''}${st<7?`<button class="b" data-w="next" ${st===0&&!S.nome.trim()?'disabled':''}>Próximo →</button>`:`<button class="b" data-w="done">✓ ${W.mode==='create'?'Criar ameaça':'Salvar ajustes'}</button>`}</div>`}
+
+
+// ---------- condições direto do site ----------
+// a lista acima é a cópia de reserva (sem internet); ao abrir, a Mesa busca a lista atual do site
+// (data/conditions.ts via /api/condicoes) e acrescenta o que for novo.
+const mergeConds=L=>{if(!Array.isArray(L))return;L.forEach(x=>{if(!x||!x.id||!x.name)return;const o=COND.find(c=>c.id===x.id);if(o)Object.assign(o,x);else COND.push(x)})};
+try{mergeConds(JSON.parse(localStorage.getItem('mesa-condicoes')||'null'))}catch(e){}
+fetch('/api/condicoes').then(r=>r.ok?r.json():null).then(L=>{if(!Array.isArray(L)||!L.length)return;mergeConds(L);try{localStorage.setItem('mesa-condicoes',JSON.stringify(L))}catch(e){}}).catch(()=>{});
+
+// ---------- ponte para o mapa (mesa-mapa.html dentro da Mesa) ----------
+// as ações usam as mesmas funções da tela de combate, com o log e o salvamento de sempre
+const semTela=f=>{const r0=UI.root;UI.root=(r0&&r0.isConnected&&!document.getElementById('mapaFrame'))?r0:document.createElement('div');try{f()}catch(e){console.warn(e)}};
+const acha=(cid,pid)=>{const c=R[cid];return c&&c.participants?[c,c.participants.find(x=>x.id===pid)]:[null,null]};
+window.MESA_API_CMB={
+  get:id=>{const c=R[id];return c&&c.t==='cmb'?c:null},
+  list:()=>Object.values(R).filter(o=>o.t==='cmb'),
+  next:cid=>{const c=R[cid];if(c&&c.phase==='combat')semTela(()=>nextTurn(c))},
+  dano:(cid,pid,v)=>{const [c,p]=acha(cid,pid);if(!p)return;(UI.in[p.id]=UI.in[p.id]||{}).dmg=String(v);semTela(()=>dmg(c,p))},
+  cura:(cid,pid,v)=>{const [c,p]=acha(cid,pid);if(!p)return;(UI.in[p.id]=UI.in[p.id]||{}).heal=String(v);semTela(()=>heal(c,p))},
+  cond:(cid,pid,id)=>{const [c,p]=acha(cid,pid);if(!p)return;p.conditions=p.conditions||[];semTela(()=>toggleCond(c,p,id))},
+  conds:COND,pos:POS,
+  foto:(cid,pid)=>{const [c,p]=acha(cid,pid);return p?fotoP(p):{key:'p:'+pid,img:'',nome:''}},
+  foco:(cid,pid)=>{if(C()&&C().id===cid)mapFoco(pid)},
+  mudouMapa:()=>mapMarcar(),
+};
 
 })();
 

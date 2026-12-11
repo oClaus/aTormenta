@@ -14,7 +14,7 @@
   'use strict';
   var CONTA = 'a-tormenta-conta';
   var LOTE = 3000000; // cada envio/resposta fica abaixo de ~3 MB (limite da Vercel é 4,5 MB)
-  var ESPERA = 3000; // envia 3 s depois da última mudança
+  var ESPERA = 30000; // envia 30 s depois da última mudança (o navegador salva na hora)
   var CICLO = 90000; // confere a nuvem a cada 90 s com a aba aberta
 
   function ler(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
@@ -55,7 +55,7 @@
     if (ids && ids.length) { a.marcados = a.marcados || {}; ids.forEach(function (id) { a.marcados[id] = 1; delete a.cache[id]; }); }
     else a.tudo = true;
     clearTimeout(a.timer);
-    a.timer = setTimeout(function () { sync(app); }, ESPERA);
+    a.timer = setTimeout(function () { a.timer = null; sync(app); }, ESPERA);
   }
 
   // hashes atuais dos registros locais (recalcula só o que mudou)
@@ -184,6 +184,14 @@
   function versoes(app, id) { return api('versoes', { app: app, id: id }).then(function (j) { return j.versoes; }); }
 
   // confere a nuvem ao voltar para a aba e de tempos em tempos
+  // ao trocar de aba, minimizar ou fechar: envia já o que estava esperando os 30 s
+  function enviarPendentes() {
+    if (!conta()) return;
+    Object.keys(APPS).forEach(function (k) { var a = APPS[k]; if (a.timer) { clearTimeout(a.timer); a.timer = null; sync(k); } });
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') enviarPendentes(); });
+  window.addEventListener('pagehide', enviarPendentes);
+
   function conferir() { if (document.visibilityState !== 'visible' || !conta()) return; Object.keys(APPS).forEach(function (k) { if (Date.now() - APPS[k].ultimo > 20000) sync(k); }); }
   document.addEventListener('visibilitychange', conferir);
   window.addEventListener('focus', conferir);
