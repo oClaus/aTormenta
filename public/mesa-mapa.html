@@ -110,6 +110,12 @@ body.player #pvbar{display:flex}
     <div id="vazio" hidden><div><b>Mapa sem imagem</b>Abra a aba <b style="display:inline;font-size:inherit">Mapa</b> e use “Trocar imagem do mapa”, ou arraste a imagem do mapa para cá.</div></div>
     <div id="ov" aria-hidden="true"></div>
     <div id="mv"></div>
+    <div id="rotLn" hidden></div><div id="rotH" hidden title="Arraste em volta para girar a peça (Shift: de 45 em 45°)">↻</div>
+    <div id="vwr" hidden>
+      <canvas id="vwc"></canvas>
+      <div class="vwbar"><b id="vwName"></b><span class="sp"></span><label class="chip vwtv"><input type="checkbox" id="vwTv" checked> Mostrar na tela dos jogadores</label><button class="chip" id="vwClose">Fechar ✕</button></div>
+      <p class="vwhint">Arraste para girar · roda ou pinça para zoom · botão direito ou dois dedos para arrastar · Esc fecha</p>
+    </div>
   </div>
 
 <style>
@@ -184,6 +190,19 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
 /* camada sobre o mapa: barra de vida, turno e condições */
 #ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #mv{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#rotH{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#b9a8e8;color:#120f20;display:grid;place-items:center;font:700 17px/1 system-ui,sans-serif;cursor:grab;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 0 2px rgba(18,15,32,.8);z-index:6;touch-action:none;user-select:none}
+#rotH.on{cursor:grabbing;background:#f3c552}
+#rotH[hidden],#rotLn[hidden]{display:none}
+#rotLn{position:absolute;height:2px;background:rgba(185,168,232,.85);transform-origin:0 50%;pointer-events:none;z-index:5;box-shadow:0 0 3px #000}
+#vwr{position:absolute;inset:0;z-index:30;background:radial-gradient(circle at 50% 42%,#2c2545,#08070d 78%)}
+#vwr[hidden]{display:none}
+#vwc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vwbar{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vwbar b{font:900 clamp(16px,2.4vw,26px) Cinzel,serif;letter-spacing:.08em;color:#f1e7c8;text-shadow:0 2px 8px #000}
+.vwbar .sp{flex:1}.vwtv input{accent-color:#b9a8e8}
+.vwhint{position:absolute;left:0;right:0;bottom:10px;text-align:center;margin:0;font-size:13px;color:rgba(236,233,245,.6)}
+body.player .vwbar .chip,body.player .vwhint{display:none}
+body.player .vwbar{justify-content:center;top:20px}
 #mv svg{position:absolute;left:0;top:0}
 .mvs{fill:none;stroke:rgba(0,0,0,.65);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .mvl{fill:none;stroke:#f3c552;stroke-width:3;stroke-dasharray:9 6;stroke-linecap:round;stroke-linejoin:round;animation:mvf 1s linear infinite}
@@ -232,10 +251,12 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
         <label class="file">Token redondo<br>com imagem<input type="file" id="imgFile" accept="image/*" multiple></label>
       </div>
       <label class="chk"><input type="checkbox" id="zUp" checked>STL com Z para cima (padrão de impressão)</label>
-      <h2>📚 Coleção de miniaturas</h2>
-      <p class="s">Vale para todos os mapas. Quando você põe uma criatura do combate no mapa e o nome bate com a coleção, ela já vem com esta miniatura (Goblin 2, Goblin 3… usam a do “Goblin”).</p>
-      <div class="list" id="colList"></div>
-      <div class="btns"><button class="b" id="colExp">Baixar coleção</button><label class="b" style="display:inline-flex;align-items:center">Abrir coleção<input type="file" id="colImp" accept=".json,application/json" hidden></label></div>
+      <h2>📚 Coleção de arquivos <small id="arqN" class="s"></small></h2>
+      <p class="s">Seus GLB, STL e imagens, guardados <b>neste computador</b> e fora dos mapas. Na ficha do jogador ou do inimigo, escreva o nome do arquivo no campo <b>Miniatura</b> (ex.: Shaltak.glb). Ao pôr a criatura no mapa, ela já vem com ele.</p>
+      <div class="btns"><label class="b" style="display:inline-flex;align-items:center">Adicionar arquivos<input type="file" id="arqFiles" accept=".glb,.stl,image/*" multiple hidden></label><label class="b" style="display:inline-flex;align-items:center">Adicionar pasta<input type="file" id="arqDir" webkitdirectory multiple hidden></label></div>
+      <input type="text" id="arqQ" placeholder="Procurar na coleção…" aria-label="Procurar na coleção" style="margin:6px 0">
+      <div class="list" id="arqList"></div>
+      <datalist id="arqDL"></datalist>
       <h2>Modelos deste mapa</h2>
       <div class="list" id="models"></div>
       <h2>Na mesa</h2>
@@ -306,6 +327,7 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
   <div class="ed" id="tEd">
     <input type="text" id="tName" aria-label="Nome da peça">
     <div class="row"><span>Aparência</span><select id="tLook" aria-label="Aparência da peça"></select></div>
+    <input type="text" id="tArq" list="arqDL" placeholder="📚 Arquivo da coleção…" aria-label="Usar arquivo da coleção">
     <input type="file" id="lookImg" accept="image/*" hidden><input type="file" id="look3d" accept=".stl,.glb" hidden>
     <div class="row"><span id="tColorLbl">Cor</span><input type="color" id="tColor">
       <select id="tSize" style="width:auto" aria-label="Tamanho"><option value="1">Médio 1×1</option><option value="2">Grande 2×2</option><option value="3">Enorme 3×3</option><option value="4">Colossal 4×4</option></select></div>
@@ -314,7 +336,7 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
     <label class="r">Escala<input type="range" id="tScale" min="0.3" max="2.5" step="0.05"><output></output></label>
     <label class="r">Elevação<input type="range" id="tElev" min="0" max="6" step="0.25"><output></output></label>
     <div class="btns"><button class="b" id="rotL">↺</button><button class="b" id="rotR">↻</button><button class="b" id="dup">Duplicar</button><button class="b" id="del">Remover</button><button class="b" id="tLightBtn">Dar luz</button></div>
-    <button class="b" id="colSaveTok" style="width:100%;margin-top:6px" title="Guarda a aparência desta peça para usar em todos os mapas">📚 Guardar na coleção</button>
+    <div class="btns"><button class="b" id="tView" title="Mostra a miniatura grande, para girar e dar zoom (também na tela dos jogadores). Atalho: duplo clique na peça.">👁 Ver de perto</button><button class="b" id="tNextV" hidden title="Troca para o próximo visual indicado na ficha">⟳ Próximo visual</button></div>
   </div>
   <div class="ed" id="lEd">
     <label class="chk"><input type="checkbox" id="lOn">Acesa</label>
@@ -353,6 +375,7 @@ import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 {
 const $ = id => document.getElementById(id);
 const PLAYER = location.hash === '#jogador';
@@ -691,8 +714,7 @@ function select(id, scroll){
     $('tColorLbl').hidden = glb; $('tColor').hidden = glb;
     $('tLightBtn').textContent = t.light ? 'Editar luz' : 'Dar luz';
     setR('tScale', t.scale); setR('tElev', t.elev);
-    $('tLook').innerHTML = [...models].map(([id,mm]) => `<option value="${esc(id)}"${id===t.modelId?' selected':''}>${mm.kind==='img' ? (id==='disco' ? '◯ ' : '🖼 ') : '🧊 '}${esc(mm.name)}</option>`).join('')
-      + '<option value="+img">＋ Outra imagem…</option><option value="+3d">＋ Miniatura 3D (STL/GLB)…</option>';
+    fillLook(t);
   }
   renderTokList(scroll);
   syncTokens();
@@ -976,6 +998,87 @@ function drawMove(){
   if (h !== mvHtml){ mvHtml = h; host.innerHTML = h; host.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => b.dataset.mv==='ok' ? mvConfirm() : mvCancel()); }
 }
 
+// ---------- girar a peça com a alça ↻ (arrasta em volta; Shift = de 45 em 45°) ----------
+const rotH = $('rotH'); let rotDrag = null;
+function drawRotH(){
+  if (!rotH) return;
+  const t = selTok(), m = t && models.get(t.modelId);
+  if (PLAYER || !t || mode !== 'move' || !m || (m.kind==='img' && t.stand) || (VW && !PLAYER)){ rotH.hidden = true; return; }
+  const p = tokenPos(t), r = t.size*.5 + .45, a = D2R(t.rot), [x,y] = scr(p.x + Math.sin(a)*r, 0, p.z + Math.cos(a)*r), [cx0,cy0] = scr(p.x, 0, p.z);
+  rotH.hidden = false; rotH.style.left = x+'px'; rotH.style.top = y+'px';
+  const ln = $('rotLn'), dx = x-cx0, dy = y-cy0;
+  ln.style.left = cx0+'px'; ln.style.top = cy0+'px'; ln.style.width = Math.hypot(dx,dy)+'px'; ln.style.transform = `rotate(${Math.atan2(dy,dx)}rad)`; ln.hidden = false;
+}
+rotH.addEventListener('pointerdown', e => { const t = selTok(); if (!t) return; e.preventDefault(); e.stopPropagation(); rotH.setPointerCapture(e.pointerId); snapshot(); rotDrag = { t }; rotH.classList.add('on'); });
+rotH.addEventListener('pointermove', e => {
+  if (!rotDrag) return;
+  const r = stage.getBoundingClientRect(), g = groundAt(e.clientX - r.left, e.clientY - r.top); if (!g) return;
+  const p = tokenPos(rotDrag.t); let d = Math.atan2(g.x - p.x, g.z - p.z) * 180 / Math.PI;
+  d = e.shiftKey ? Math.round(d/45)*45 : Math.round(d/5)*5;
+  rotDrag.t.rot = (d + 360) % 360; syncTokens(); render();
+});
+const rotEnd = () => { if (!rotDrag) return; rotDrag = null; rotH.classList.remove('on'); save(); };
+rotH.addEventListener('pointerup', rotEnd); rotH.addEventListener('pointercancel', rotEnd);
+
+// ---------- ver de perto: a miniatura grande, girando e com zoom (e na tela dos jogadores) ----------
+let VW = null, vwR = null;
+function vwObj(modelId, color, name){
+  const m = models.get(modelId); if (!m) return null;
+  let o;
+  if (m.kind==='glb') o = SkeletonUtils.clone(m.obj);
+  else if (m.geo) o = new THREE.Mesh(m.geo, new THREE.MeshStandardMaterial({ color, roughness:.55, metalness:.1 }));
+  else {
+    const tex = tokenTex({ color, name }, m), asp = 1;
+    o = new THREE.Mesh(new THREE.PlaneGeometry(2*asp, 2), new THREE.MeshBasicMaterial({ map:tex, transparent:true, side:THREE.DoubleSide }));
+    o.userData.flat = true;
+  }
+  const holder = new THREE.Group(); holder.add(o);
+  const box = new THREE.Box3().setFromObject(o), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const k = 2.2 / Math.max(size.x, size.y, size.z, 1e-3);
+  o.position.sub(c); holder.scale.setScalar(k);
+  return holder;
+}
+function vwOpen(o){
+  // o = { modelId, color, name, cam? }
+  if (!vwR){
+    vwR = new THREE.WebGLRenderer({ canvas:$('vwc'), antialias:true, alpha:true }); vwR.setPixelRatio(Math.min(devicePixelRatio, 2));
+    vwR.outputColorSpace = THREE.SRGBColorSpace;
+  }
+  if (!VW || VW.modelId !== o.modelId || VW.color !== o.color){
+    const sc = new THREE.Scene();
+    sc.add(new THREE.HemisphereLight(0xfff4e0, 0x2a2633, 2.2));
+    const d1 = new THREE.DirectionalLight(0xffffff, 2.2); d1.position.set(3,5,4); sc.add(d1);
+    const d2 = new THREE.DirectionalLight(0xb0c4ff, .9); d2.position.set(-4,2,-3); sc.add(d2);
+    const obj = vwObj(o.modelId, o.color, o.name); if (!obj) return;
+    sc.add(obj);
+    const cam = new THREE.PerspectiveCamera(35, 1, .05, 100); cam.position.set(0, .9, 5);
+    let ctl = null;
+    if (!PLAYER){
+      ctl = new OrbitControls(cam, $('vwc')); ctl.enableDamping = true; ctl.minDistance = 1.2; ctl.maxDistance = 14; ctl.target.set(0,0,0);
+      ctl.addEventListener('change', () => maybeBroadcast());
+    }
+    if (VW && VW.ctl) VW.ctl.dispose();
+    VW = { modelId:o.modelId, color:o.color, name:o.name, sc, cam, ctl, tv: VW ? VW.tv : true };
+  }
+  if (PLAYER && o.cam){ VW.cam.position.fromArray(o.cam.slice(0,3)); VW.cam.lookAt(new THREE.Vector3().fromArray(o.cam.slice(3,6))); }
+  $('vwName').textContent = o.name || '';
+  $('vwr').hidden = false; vwSize();
+  if (!VW.loop){ VW.loop = true; const tick = () => { if (!VW){ return; } if (VW.ctl) VW.ctl.update(); vwR.render(VW.sc, VW.cam); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  if (!PLAYER){ rotH.hidden = true; maybeBroadcast(); }
+}
+function vwSize(){ if (!VW || !vwR) return; const w = stage.clientWidth, h = stage.clientHeight; vwR.setSize(w, h, false); VW.cam.aspect = w/h; VW.cam.updateProjectionMatrix(); }
+function vwClose(){ if (!VW) return; if (VW.ctl) VW.ctl.dispose(); VW = null; $('vwr').hidden = true; if (!PLAYER){ maybeBroadcast(); render(); } }
+const vwState = () => VW && VW.tv ? { modelId:VW.modelId, color:VW.color, name:VW.name, cam:[...VW.cam.position.toArray().map(v=>+v.toFixed(3)), ...(VW.ctl ? VW.ctl.target.toArray().map(v=>+v.toFixed(3)) : [0,0,0])] } : null;
+function vwTok(t){ if (t) vwOpen({ modelId:t.modelId, color:t.color, name:t.name }); }
+if (!PLAYER){
+  $('vwClose').onclick = vwClose;
+  $('vwTv').onchange = e => { if (VW){ VW.tv = e.target.checked; maybeBroadcast(); } };
+  $('tView').onclick = () => vwTok(selTok());
+  stage.addEventListener('dblclick', e => { if (e.target !== renderer.domElement) return; const [x,y] = pt(e), id = pick(tokenRoot, x, y, 'tid'); if (id) vwTok(tokens.find(t=>t.id===id)); });
+  addEventListener('keydown', e => { if (e.key==='Escape' && VW) vwClose(); });
+}
+new ResizeObserver(vwSize).observe(stage);
+
 const unitsPerPx = () => V / view.zoom / stage.clientHeight;
 let drag = null;
 const pt = e => { const r = stage.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
@@ -1110,7 +1213,7 @@ addEventListener('keydown', e => {
     syncTokens(); save();
   }
 });
-function rotate(d){ const t = selTok(); if (!t) return; snapshot(); t.rot = (t.rot + d + 360) % 360; syncTokens(); save(); }
+function rotate(d){ const t = selTok(); if (!t) return; snapshot(); t.rot = (t.rot + d + 360) % 360; syncTokens(); render(); saveSoon(); }
 function removeSel(){ snapshot(); if (selLight && selLight.kind==='tok' && selLight.id===selId) selLight = null; tokens = tokens.filter(t=>t.id!==selId); select(null); renderLightList(); save(); }
 function dupSel(){ const t = selTok(); if (!t) return; snapshot(); const n = { ...t, id:newId(), i:t.i+t.size, pid:undefined, light:t.light ? { ...t.light } : null }; tokens.push(n); select(n.id, true); renderLightList(); save(); }
 function removeLight(){
@@ -1301,14 +1404,29 @@ async function loadFiles(files){
   if (added){ renderModels(); if (added===1) placeModel(last); else { save(); msg(added + ' itens na biblioteca.'); } }
 }
 // trocar a aparência da peça (foto ↔ outra imagem ↔ miniatura 3D); em peças do combate a escolha fica guardada neste mapa
+// menu Aparência: versões desta criatura, depois a coleção, depois os modelos deste mapa
+const ic = k => k==='img' ? '🖼 ' : '🧊 ';
+function fillLook(t){
+  const minis = t.minis || [], cur = t.modelId;
+  const opt = (v, txt) => `<option value="${esc(v)}"${v===cur?' selected':''}>${txt}</option>`;
+  let h = '';
+  if (minis.length) h += '<optgroup label="Da ficha">' + minis.map((n,k) => opt(arqKey(n), `${ic(arqKind(n))}${minis.length>1 ? 'Visual ' + (k+1) + ' · ' : ''}${esc(n)}`)).join('') + '</optgroup>';
+  const mine = new Set(minis.map(arqKey));
+  h += '<optgroup label="Neste mapa">' + [...models].filter(([id]) => !mine.has(id)).map(([id,mm]) => opt(id, (mm.kind==='img' ? (id==='disco' ? '◯ ' : '🖼 ') : '🧊 ') + esc(mm.name) + (mm.ref ? ' 📚' : ''))).join('') + '</optgroup>';
+  h += '<optgroup label="Adicionar"><option value="+img">＋ Outra imagem…</option><option value="+3d">＋ Miniatura 3D (STL/GLB)…</option></optgroup>';
+  $('tLook').innerHTML = h;
+  $('tNextV').hidden = minis.length < 2;
+}
 function setLook(t, modelId){
   snapshot(); t.modelId = modelId;
-  if (t.src) cal.look = { ...(cal.look||{}), [t.src]: modelId };
+  if (t.pid) cal.lookN = { ...(cal.lookN||{}), [normN(t.name)]: modelId };
+  if (t.src && !(t.minis||[]).length) cal.look = { ...(cal.look||{}), [t.src]: modelId };
   syncTokens(); select(t.id); save(); render();
 }
 $('tLook').addEventListener('change', e => {
   const t = selTok(), v = e.target.value; if (!t) return;
-  if (v==='+img' || v==='+3d'){ e.target.value = t.modelId; $(v==='+img' ? 'lookImg' : 'look3d').click(); return; }
+  if (v==='+img' || v==='+3d'){ fillLook(t); $(v==='+img' ? 'lookImg' : 'look3d').click(); return; }
+  if (v.startsWith('arq:') && !models.has(v)){ const n = (t.minis||[]).find(x => arqKey(x)===v) || v.slice(4); arqModel(n).then(id => setLook(t, id)).catch(() => { msg(`“${n}” não está na coleção deste computador.`, 6000); fillLook(t); }); return; }
   if (models.has(v)) setLook(t, v);
 });
 $('lookImg').addEventListener('change', async e => {
@@ -1363,13 +1481,13 @@ let saveT;
 function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 600); }
 function save(){
   clearTimeout(saveT); if (!db || PLAYER) return;
-  const mods = [...models].filter(([,m])=>!m.builtin).map(([id,m]) => ({ id, name:m.name, kind:m.kind, zUp:m.zUp, buf:m.buf, blob:m.blob }));
+  const mods = [...models].filter(([,m])=>!m.builtin).map(([id,m]) => m.ref ? { id, name:m.name, kind:m.kind, ref:true } : ({ id, name:m.name, kind:m.kind, zUp:m.zUp, buf:m.buf, blob:m.blob }));
   sceneUpd = Date.now();
   idb(1, MID, { v:2, cal, mask:[...mask], fog:[...fog], tokens, lights, areas, view, models:mods, map:mapBlob, upd:sceneUpd, lastDl });
   updDl(); metaSoon();
 }
 async function loadModelsAndMap(s){
-  for (const m of s.models||[]) if (!models.has(m.id)) { try { await addModel({ ...m, kind: m.kind || (m.glb ? 'glb' : 'stl') }); } catch(e){} }
+  for (const m of s.models||[]) if (!models.has(m.id)) { try { if (m.ref) await arqModel(m.name); else await addModel({ ...m, kind: m.kind || (m.glb ? 'glb' : 'stl') }); } catch(e){} }
   if (s.map && (s.cal||{}).mapV !== loadedMapV){ await setMap(s.map); loadedMapV = (s.cal||{}).mapV; }
 }
 let loadedMapV = -1;
@@ -1400,7 +1518,7 @@ function maybeBroadcast(){
   bPend = true;
   setTimeout(() => {
     bPend = false;
-    const s = JSON.stringify({ cal, mask:[...mask], fog:[...fog], tokens, lights, areas, view: cal.follow ? view : null, mids:[...models.keys()], ov: pubOv(), mv: mv && mv.path.length > 1 ? { tid:mv.tid, path:mv.path } : null });
+    const s = JSON.stringify({ cal, mask:[...mask], fog:[...fog], tokens, lights, areas, view: cal.follow ? view : null, mids:[...models.keys()], ov: pubOv(), mv: mv && mv.path.length > 1 ? { tid:mv.tid, path:mv.path } : null, vw: vwState() });
     if (s !== lastSent){ lastSent = s; chan.postMessage(s); }
   }, 60);
 }
@@ -1422,6 +1540,7 @@ function refreshPlayer(){
   tokens = s.tokens.filter(t => models.has(t.modelId));
   if (s.view) Object.assign(view, s.view);
   ov = s.ov || {}; mv = s.mv || null;
+  if (s.vw && models.has(s.vw.modelId)) vwOpen(s.vw); else if (!s.vw) vwClose();
   buildGrid(); buildFog(); syncTokens(); syncAreas(); updateCamera();
 }
 if (chan){
@@ -1466,85 +1585,87 @@ function freeCell(i, j, size){
   return { i, j };
 }
 // aparência da criatura: escolha guardada neste mapa > foto da ficha > token redondo
-// ---------- coleção de miniaturas (vale para todos os mapas deste computador) ----------
-// Cada item guarda o modelo 3D ou a imagem com um nome. Ao pôr uma criatura do combate no mapa,
-// se o nome bater com um item da coleção, a peça já vem com ele. "Goblin 2", "Goblin #3" e "Goblin (4)" batem com "Goblin".
-// Fica no banco local 'mesa-iso' (chave 'colecao'); para guardar ou levar a outro computador, baixe o arquivo da coleção.
-let COL = [];
-const semNum = s => String(s||'').replace(/\s*(?:#\s*\d+|\(\d+\)|\d+)\s*$/,'').trim();
-async function colLoad(){ const v = await idb(0, 'colecao'); COL = (v && Array.isArray(v.itens)) ? v.itens : []; renderCol(); }
-async function colSave(){ await idb(1, 'colecao', { v:1, itens:COL }); renderCol(); }
-function colFind(...names){
-  for (const n of names){ const k = normN(semNum(n)); if (!k) continue; const it = COL.find(x => normN(x.nome)===k); if (it) return it; }
-  for (const n of names){ const k = normN(n); if (!k) continue; const it = COL.find(x => normN(x.nome)===k); if (it) return it; }
-  return null;
-}
-async function colModel(it){
-  const id = 'col-' + it.id;
-  if (!models.has(id)) await addModel(it.kind==='img' ? { id, name:it.nome, kind:'img', blob:it.blob } : { id, name:it.nome, kind:it.kind, zUp:it.zUp, buf:it.buf });
-  renderModels(); return id;
-}
-function renderCol(){
-  const el = $('colList'); if (!el) return;
-  el.innerHTML = COL.length ? COL.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(it =>
-    `<div class="m"><small>${KIND[it.kind]}</small><span title="${esc(it.nome)}">${esc(it.nome)}</span><button class="b p" data-cadd="${it.id}" title="Pôr no mapa">Pôr</button><button class="b" data-cren="${it.id}" title="Renomear (o nome é o que liga à ficha)">✎</button><button class="b" data-crm="${it.id}" aria-label="Tirar da coleção">✕</button></div>`).join('')
-    : '<p class="s">Vazia. Escolha a aparência de uma peça (foto, imagem ou 3D) e clique em <b>📚 Guardar na coleção</b>.</p>';
-}
-async function colAddFromTok(t){
-  const m = models.get(t.modelId);
-  if (!m || m.builtin){ msg('Primeiro dê a esta peça uma imagem ou miniatura 3D (Aparência).', 6000); return; }
-  const nome = prompt('Nome na coleção (é por ele que a ficha encontra a miniatura):', semNum(t.name) || m.name);
-  if (nome === null || !nome.trim()) return;
-  await colLoad();
-  const old = COL.find(x => normN(x.nome)===normN(nome));
-  if (old && !confirm(`Já existe “${old.nome}” na coleção. Trocar pelo desta peça?`)) return;
-  const it = { id: old ? old.id : newId('c'), nome:nome.trim(), kind:m.kind, zUp:!!m.zUp, buf:m.buf||null, blob:m.blob||null, scale:t.scale, stand:t.stand, upd:Date.now() };
-  COL = COL.filter(x => x !== old); COL.push(it); await colSave();
-  if (old) models.delete('col-' + old.id);
-  msg(`“${it.nome}” guardado na coleção. Nos próximos mapas, a ficha com esse nome já vem com esta aparência.`, 7000);
-}
-$('colList').addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const it = COL.find(x => x.id === (b.dataset.cadd || b.dataset.cren || b.dataset.crm)); if (!it) return;
-  if (b.dataset.crm){ if (!confirm(`Tirar “${it.nome}” da coleção? (As peças que já estão nos mapas continuam.)`)) return; COL = COL.filter(x=>x!==it); await colSave(); }
-  else if (b.dataset.cren){ const n = prompt('Novo nome:', it.nome); if (n && n.trim()){ it.nome = n.trim(); it.upd = Date.now(); await colSave(); } }
-  else { try { const id = await colModel(it); placeModel(id); const t = selTok(); if (t){ t.name = it.nome; t.scale = it.scale||1; if (typeof it.stand==='boolean') t.stand = it.stand; syncTokens(); select(t.id); save(); } } catch(err){ msg('Não consegui abrir ' + it.nome); } }
-});
-$('colSaveTok').onclick = () => { const t = selTok(); if (t) colAddFromTok(t); };
-$('colExp').onclick = async () => {
-  await colLoad(); if (!COL.length){ msg('A coleção está vazia.'); return; }
-  const b = $('colExp'); b.disabled = true; b.textContent = 'Preparando…';
-  try {
-    const itens = [];
-    for (const it of COL) itens.push({ nome:it.nome, kind:it.kind, zUp:it.zUp, scale:it.scale, stand:it.stand, tipo: it.blob ? (it.blob.type||'image/png') : 'buf', dados: await toB64(it.blob || new Blob([it.buf])) });
-    const d = new Date(), p2 = n => String(n).padStart(2,'0');
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ formato:'a-tormenta-colecao', versao:1, salvoEm:d.toISOString(), itens })], { type:'application/json' }));
-    const a = document.createElement('a'); a.href = url; a.download = `colecao-miniaturas_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}_${p2(d.getHours())}h${p2(d.getMinutes())}.json`; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-  } catch(e){ msg('Não consegui montar o arquivo da coleção.'); }
-  b.disabled = false; b.textContent = 'Baixar coleção';
-};
-$('colImp').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  let pk; try { pk = JSON.parse(await f.text()); } catch(_){}
-  if (!pk || pk.formato !== 'a-tormenta-colecao' || !Array.isArray(pk.itens)){ msg('Esse arquivo não é uma coleção de miniaturas baixada daqui.', 6000); return; }
-  await colLoad(); let novos = 0, trocados = 0;
-  for (const x of pk.itens){
-    const it = { id:newId('c'), nome:x.nome, kind:x.kind, zUp:!!x.zUp, scale:x.scale||1, stand:x.stand!==false, upd:Date.now(), buf:null, blob:null };
-    if (x.tipo === 'buf') it.buf = await fromB64(x.dados).arrayBuffer(); else it.blob = fromB64(x.dados, x.tipo);
-    const old = COL.find(y => normN(y.nome)===normN(it.nome));
-    if (old){ it.id = old.id; models.delete('col-'+old.id); COL = COL.filter(y=>y!==old); trocados++; } else novos++;
-    COL.push(it);
+// ---------- coleção de arquivos (3D e imagens guardados neste computador, fora dos mapas) ----------
+// Cada arquivo fica numa chave própria do banco local ('arq:<nome>'), e só é aberto quando uma peça usa;
+// a lista leve de nomes fica em 'arq-index'. Os mapas só guardam o nome do arquivo (não copiam o conteúdo).
+// Nas fichas de Jogadores e Inimigos, o campo "Miniatura" diz qual arquivo usar (vários = vários visuais).
+let ARQ = [];
+const arqKey = n => 'arq:' + String(n||'').trim().toLowerCase();
+const arqKind = n => /\.glb$/i.test(n) ? 'glb' : /\.stl$/i.test(n) ? 'stl' : /\.(png|jpe?g|webp|gif)$/i.test(n) ? 'img' : '';
+const numDe = s => { const m = String(s||'').match(/(\d+)\D*$/); return m ? +m[1] : 0; };
+async function arqLoad(){ const v = await idb(0, 'arq-index'); ARQ = Array.isArray(v) ? v : []; renderArq(); }
+async function arqAdd(files){
+  const ok = [...files].filter(f => arqKind(f.name)); if (!ok.length){ msg('Nenhum arquivo GLB, STL ou imagem.'); return; }
+  await arqLoad(); let n = 0;
+  for (const f of ok){
+    const kind = arqKind(f.name), rec = { name:f.name, kind, zUp:$('zUp').checked, size:f.size, upd:Date.now() };
+    if (kind==='img') rec.blob = f; else rec.buf = await f.arrayBuffer();
+    await idb(1, arqKey(f.name), rec);
+    ARQ = ARQ.filter(x => x.name.toLowerCase() !== f.name.toLowerCase()); ARQ.push({ name:f.name, kind, size:f.size }); n++;
+    models.delete(arqKey(f.name));   // se já estava aberto, recarrega a versão nova quando for usado
   }
-  await colSave(); msg(`Coleção aberta: ${novos} novo(s)${trocados ? ', ' + trocados + ' atualizado(s)' : ''}.`, 6000);
-});
+  await idb(1, 'arq-index', ARQ); renderArq();
+  msg(`${n} arquivo(s) na coleção. Escreva o nome na ficha (campo Miniatura) para a peça já vir com ele.`, 7000);
+}
+// abre um arquivo da coleção como modelo (sem gravar no mapa)
+async function arqModel(name){
+  const id = arqKey(name);
+  if (models.has(id)) return id;
+  const rec = await idb(0, id); if (!rec) throw new Error('falta');
+  await addModel({ id, name:rec.name, kind:rec.kind, zUp:rec.zUp, buf:rec.buf, blob:rec.blob });
+  models.get(id).ref = true; renderModels();
+  return id;
+}
+const kb = b => b > 1048576 ? (b/1048576).toFixed(1).replace('.',',') + ' MB' : Math.max(1, Math.round(b/1024)) + ' KB';
+function renderArq(){
+  const el = $('arqList'); if (!el) return;
+  const q = normN($('arqQ').value), L = ARQ.filter(x => !q || normN(x.name).includes(q)).sort((a,b) => a.name.localeCompare(b.name,'pt'));
+  $('arqDL').innerHTML = ARQ.map(x => `<option value="${esc(x.name)}">`).join('');
+  $('arqN').textContent = ARQ.length ? `${ARQ.length} arquivo(s)` : '';
+  el.innerHTML = !ARQ.length ? '<p class="s">Vazia. Adicione os seus arquivos GLB, STL e imagens (pode ser a pasta inteira).</p>'
+    : !L.length ? '<p class="s">Nada com esse nome.</p>'
+    : L.slice(0, 60).map(x => `<div class="m"><small>${KIND[x.kind]}</small><span title="${esc(x.name)} · ${kb(x.size||0)}">${esc(x.name)}</span><button class="b p" data-aput="${esc(x.name)}" title="Pôr no mapa">Pôr</button><button class="b" data-arm="${esc(x.name)}" aria-label="Tirar da coleção">✕</button></div>`).join('')
+      + (L.length > 60 ? `<p class="s">E mais ${L.length-60}… digite para filtrar.</p>` : '');
+}
+if (!PLAYER){
+  $('arqFiles').addEventListener('change', e => { const f = e.target.files; arqAdd(f).finally(() => e.target.value = ''); });
+  $('arqDir').addEventListener('change', e => { const f = e.target.files; arqAdd(f).finally(() => e.target.value = ''); });
+  $('arqQ').addEventListener('input', renderArq);
+  $('arqList').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.arm){ const n = b.dataset.arm; if (!confirm(`Tirar “${n}” da coleção deste computador?\n(O arquivo original no seu computador não é apagado.)`)) return;
+      await arqLoad(); ARQ = ARQ.filter(x => x.name !== n); await idb(1, 'arq-index', ARQ);
+      try { db.transaction('s','readwrite').objectStore('s').delete(arqKey(n)); } catch(_){}
+      renderArq(); return; }
+    if (b.dataset.aput){ try { const id = await arqModel(b.dataset.aput); placeModel(id); } catch(_){ msg('Não consegui abrir ' + b.dataset.aput); } }
+  });
+  // na peça: escolher um arquivo da coleção pelo nome
+  $('tArq').addEventListener('change', async e => {
+    const t = selTok(), n = e.target.value.trim(); e.target.value = ''; if (!t || !n) return;
+    try { setLook(t, await arqModel(n)); } catch(_){ msg(`“${n}” não está na coleção deste computador.`, 6000); }
+  });
+  $('tNextV').onclick = async () => {
+    const t = selTok(); if (!t || !t.minis || t.minis.length < 2) return;
+    const k = t.minis.findIndex(n => arqKey(n) === t.modelId), n = t.minis[(k + 1) % t.minis.length];
+    try { setLook(t, await arqModel(n)); msg(`${t.name}: visual ${t.minis.indexOf(n)+1} de ${t.minis.length} (${n}).`); } catch(_){ msg(`“${n}” não está na coleção deste computador.`, 6000); }
+  };
+}
 
-// aparência da criatura: escolha feita neste mapa > coleção (pelo nome) > foto da ficha > token redondo
+// aparência da criatura: escolha feita neste mapa > arquivo da ficha (coleção) > foto da ficha > token redondo
 async function lookFor(info, p){
+  // 1) escolhida neste mapa para esta criatura exata ("Cicatrizes de Keen 3")
+  const exact = p && cal.lookN && cal.lookN[normN(p.name)];
+  if (exact && models.has(exact)) return { modelId:exact };
+  // 2) arquivo(s) indicado(s) na ficha (campo Miniatura); com vários, alterna pelo número da criatura
+  const minis = info.minis || [];
+  if (minis.length){
+    const n = numDe(p && p.name) || (tokens.filter(t => t.src === info.key).length + 1), nome = minis[(n - 1) % minis.length];
+    try { return { modelId: await arqModel(nome), minis }; }
+    catch(e){ msg(`“${nome}” (da ficha de ${info.nome}) não está na coleção deste computador. Adicione na aba Peças.`, 8000); }
+  }
+  // 3) escolhida neste mapa para o tipo de criatura
   const want = cal.look && cal.look[info.key];
   if (want && models.has(want)) return { modelId:want };
-  const it = colFind(info.nome, p && p.name);
-  if (it){ try { return { modelId: await colModel(it), scale: it.scale, stand: it.stand }; } catch(e){} }
   if (info.img){
     const id = 'foto-' + info.key.replace(/[^\w-]/g,'_');
     if (!models.has(id)){ try { const blob = await (await fetch(info.img)).blob(); await addModel({ id, name:info.nome, kind:'img', blob }); renderModels(); } catch(e){ return 'disco'; } }
@@ -1563,7 +1684,7 @@ async function placeP(pid, at){
   const look = await lookFor(info, p), modelId = look.modelId;
   snapshot();
   const cell = freeCell(c0.i - Math.floor((size-1)/2), c0.j - Math.floor((size-1)/2), size);
-  const t = { id:newId(), modelId, ...cell, size, rot:0, color: p.type==='player' ? '#4f8fd9' : '#d9534f', scale:look.scale||1, elev:0, stand:look.stand!==false, hidden:false, light:null, name:p.name, pid:p.id, src:info.key };
+  const t = { id:newId(), modelId, ...cell, size, rot:0, color: p.type==='player' ? '#4f8fd9' : '#d9534f', scale:1, elev:0, stand:true, hidden:false, light:null, name:p.name, pid:p.id, src:info.key, minis:(look.minis || info.minis || []).slice() };
   tokens.push(t); setTab('pecas'); select(t.id, true); save(); cmbKey = ''; pollCmb(); avisaMesa();
   return t;
 }
@@ -1764,13 +1885,13 @@ window.__mapaFinal = () => { if (!PLAYER && API){ save(); grabThumb(); } };
 
 let raf = 0;
 function render(){ if (raf || animating) return; raf = requestAnimationFrame(() => { raf = 0; renderer.render(scene, cam); afterRender(); maybeBroadcast(); }); }
-function afterRender(){ drawOverlay(); drawMove(); if (thumbWanted){ thumbWanted = false; grabThumb(); } }
+function afterRender(){ drawOverlay(); drawMove(); drawRotH(); if (thumbWanted){ thumbWanted = false; grabThumb(); } }
 new ResizeObserver(resize).observe(stage);
 
 (async () => {
   if (API && API.takeImport && !PLAYER){ const pk = API.takeImport(MID); if (pk){ try { await applyPack(pk); } catch(e){ msg('Não consegui abrir o arquivo do mapa.'); } } }
   const had = await restore();
-  if (!PLAYER) colLoad();
+  if (!PLAYER) arqLoad();
   if (!had && !PLAYER && MID !== 'cena'){
     // mapa novo da Mesa: começa vazio, esperando a imagem
   } else if (!had && !PLAYER){

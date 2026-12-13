@@ -360,8 +360,8 @@ let db,R={},view='adv',cur=null,tab='txt',q='',fa='',hide={},back=null,fh=null,t
 const N=['name','Nome'],I=['img','Imagem','img'],A=['advId','Aventura','sel','adv'],D=['desc','Descrição','area'];
 const F={adv:[N,I,['status','Situação','sel',ST],['desc','Resumo','area']],
 npc:[N,I,['scope','Tipo','sel',[['adv','Da aventura'],['global','Global (guilda)']]],A,D],
-ene:[N,I,A,D,['file','Ficha para o programa de combate (Excel)','file']],
-pc:[N,['player','Jogador'],I,['story','História do personagem','area'],['gm','Aba do mestre: ideias para o futuro','area']],
+ene:[N,I,['mini','Miniatura no mapa (arquivo da coleção; vários visuais: separe por vírgula)'],A,D,['file','Ficha para o programa de combate (Excel)','file']],
+pc:[N,['player','Jogador'],I,['mini','Miniatura no mapa (arquivo da coleção; vários visuais: separe por vírgula)'],['story','História do personagem','area'],['gm','Aba do mestre: ideias para o futuro','area']],
 item:[N,I,A,['owner','Com o jogador','sel','pc'],D],
 doc:[N,['file','Arquivo (PDF, imagem, Excel, etc.)','file'],A,D]};
 const dbOpen=()=>new Promise(r=>{const o=indexedDB.open('mesa-do-mestre',1);o.onupgradeneeded=()=>o.result.createObjectStore('r',{keyPath:'id'});o.onsuccess=()=>{db=o.result;db.transaction('r').objectStore('r').getAll().onsuccess=e=>{e.target.result.forEach(x=>R[x.id]=x);r()}}});
@@ -894,13 +894,15 @@ window.cmbHome=function(root,adv){UI.root=root;UI.adv=adv||'';const c=C();if(c&&
 
 // ---------- combate com mapa: mapa e combate na mesma tela ----------
 // c.mapa = {base:<id do mapa de origem ou ''>, name}. A cena do combate fica em 'cmb:<id>' (só neste computador).
-const fotoP=p=>{if(p.type==='player'){const o=R[p.srcPc];return {key:'pc:'+(o?o.id:slug(p.name)),img:(o&&o.img)||'',nome:p.name}}
+const miniL=o=>String((o&&o.mini)||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+const fotoP=p=>{if(p.type==='player'){const o=R[p.srcPc];return {key:'pc:'+(o?o.id:slug(p.name)),img:(o&&o.img)||'',nome:p.name,minis:miniL(o)}}
   const t=p.threat||{},im=r=>r?(r.img||(r.file&&/^data:image/.test(r.file.data||'')?r.file.data:'')):'',nm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   let o=(t._camp&&R[t._camp])||(t.campId&&R[t.campId])||null;
   if(!o||!im(o)){const L=Object.values(R).filter(r=>r.t==='ene'&&im(r));o=L.find(r=>r.th&&t.id&&(r.th.id===t.id||'camp:'+r.id===t.id))||L.find(r=>nm(r.name)===nm(t.name))||o}
   // sem foto na campanha: usa a imagem do bestiário do site (campo image, ex.: /ameacas/goblin.png)
   const site=t.image||(SITE&&(SITE.find(x=>x.id===t.id)||SITE.find(x=>nm(x.name)===nm(t.name))||{}).image)||'';
-  return {key:o&&im(o)?'ene:'+o.id:'thr:'+(t.id||slug(p.name)),img:im(o)||site,nome:(o&&o.name)||t.name||p.name}};
+  let om=(t._camp&&R[t._camp])||null;if(!miniL(om).length){const L=Object.values(R).filter(r=>r.t==='ene'&&miniL(r).length);om=L.find(r=>r.th&&t.id&&(r.th.id===t.id||'camp:'+r.id===t.id))||L.find(r=>nm(r.name)===nm(t.name))||om}
+  return {key:o&&im(o)?'ene:'+o.id:'thr:'+(t.id||slug(p.name)),img:im(o)||site,nome:(o&&o.name)||t.name||p.name,minis:miniL(om)}};
 const mframe=()=>{const f=UI.root&&UI.root.querySelector('.cmsplit iframe');try{return f&&f.contentWindow&&f.contentWindow.mapaCmb?f.contentWindow.mapaCmb:null}catch(e){return null}};
 function mapMarcar(){const root=UI.root;if(!root)return;const m=mframe();
   root.querySelectorAll('[data-mapbtn]').forEach(b=>{const on=!!(m&&m.has(b.dataset.mapbtn));b.textContent=on?'◎ No mapa':'📍 Pôr no mapa';b.title=on?'Mostrar no mapa':'Coloca a criatura no centro do mapa (ou arraste a foto até o mapa)';b.classList.toggle('on',on)});
