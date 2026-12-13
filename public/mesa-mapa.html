@@ -58,7 +58,7 @@ body.player aside,body.player #hud,body.player #help,body.player .edge{display:n
 body.player #pvbar{display:flex}
 #tip{position:absolute;pointer-events:none;background:rgba(0,0,0,.8);border:1px solid #b9a8e8;color:#d8ccff;padding:3px 9px;border-radius:6px;font-weight:700;display:none;white-space:nowrap}
 #drop{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:rgba(185,168,232,.15);border:3px dashed #b9a8e8;font:700 22px Cinzel,serif;color:#d8ccff;padding:20px}
-#vazio{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;color:#cfc8e6;padding:30px}
+#vazio{position:absolute;inset:0;display:grid;place-items:end center;pointer-events:none;text-align:center;color:#cfc8e6;padding:30px 30px 56px}
 #vazio div{max-width:440px;background:rgba(14,12,26,.78);border:1px solid rgba(185,168,232,.35);border-radius:8px;padding:18px 22px}
 #vazio b{display:block;font:700 1rem Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:#d8ccff;margin-bottom:6px}
 #help{position:absolute;left:12px;bottom:10px;width:max-content;max-width:calc(100% - 24px);color:#cfc8b8;font-size:13px;background:rgba(0,0,0,.65);padding:5px 10px;border-radius:6px;pointer-events:none}
@@ -88,10 +88,10 @@ body.player #pvbar{display:flex}
       <b>Escuridão do ambiente</b><div class="pg" data-g="dark"><button data-v="0">Dia</button><button data-v="0.5">Penumbra</button><button data-v="0.85">Noite</button><button data-v="1">Breu</button></div>
     </div>
     <div class="pop" id="pop-area" hidden>
-      <b>Forma</b><div class="pg" data-g="aShapeN"><button data-v="circle">◯ Círculo</button><button data-v="square">▢ Quadrado</button><button data-v="cone">◁ Cone</button><button data-v="line">━ Linha</button></div>
-      <b>Tamanho</b><div class="pg" data-g="aSizeN"><button data-v="1.5">1,5 m</button><button data-v="3">3 m</button><button data-v="4.5">4,5 m</button><button data-v="6">6 m</button><button data-v="9">9 m</button><button data-v="12">12 m</button></div>
+      <b>Forma</b><div class="pg" data-g="aShapeN"><button data-v="circle">◯ Raio</button><button data-v="square">▢ Cubo</button><button data-v="cone">◁ Cone</button><button data-v="line">━ Linha</button></div>
+      <b>Tamanho</b><div class="pg" data-g="aSizeN" id="aSizeN"></div>
       <b>Efeito</b><div class="pg" data-g="aPreN" id="aPreN"></div>
-      <p>Clique numa casa para criar a área. Para mudar uma área já feita, clique nela.</p>
+      <p id="aHint">Clique no mapa para criar a área. Para mudar uma área já feita, clique nela.</p>
     </div>
     <div class="pop" id="pop-fog" hidden>
       <b>Pincel</b><div class="pg" data-g="brush"><button data-v="1">1×1</button><button data-v="2">2×2</button><button data-v="3">3×3</button><button data-v="5">5×5</button><button data-v="9">9×9</button></div>
@@ -232,7 +232,11 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
         <label class="file">Token redondo<br>com imagem<input type="file" id="imgFile" accept="image/*" multiple></label>
       </div>
       <label class="chk"><input type="checkbox" id="zUp" checked>STL com Z para cima (padrão de impressão)</label>
-      <h2>Biblioteca</h2>
+      <h2>📚 Coleção de miniaturas</h2>
+      <p class="s">Vale para todos os mapas. Quando você põe uma criatura do combate no mapa e o nome bate com a coleção, ela já vem com esta miniatura (Goblin 2, Goblin 3… usam a do “Goblin”).</p>
+      <div class="list" id="colList"></div>
+      <div class="btns"><button class="b" id="colExp">Baixar coleção</button><label class="b" style="display:inline-flex;align-items:center">Abrir coleção<input type="file" id="colImp" accept=".json,application/json" hidden></label></div>
+      <h2>Modelos deste mapa</h2>
       <div class="list" id="models"></div>
       <h2>Na mesa</h2>
       <p class="s">Clique numa peça, aqui ou no mapa, para editar.</p>
@@ -310,6 +314,7 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
     <label class="r">Escala<input type="range" id="tScale" min="0.3" max="2.5" step="0.05"><output></output></label>
     <label class="r">Elevação<input type="range" id="tElev" min="0" max="6" step="0.25"><output></output></label>
     <div class="btns"><button class="b" id="rotL">↺</button><button class="b" id="rotR">↻</button><button class="b" id="dup">Duplicar</button><button class="b" id="del">Remover</button><button class="b" id="tLightBtn">Dar luz</button></div>
+    <button class="b" id="colSaveTok" style="width:100%;margin-top:6px" title="Guarda a aparência desta peça para usar em todos os mapas">📚 Guardar na coleção</button>
   </div>
   <div class="ed" id="lEd">
     <label class="chk"><input type="checkbox" id="lOn">Acesa</label>
@@ -328,7 +333,7 @@ input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-rad
   <div class="ed" id="aEd">
     <input type="text" id="aName" aria-label="Nome da área">
     <div class="btns" id="aPresets"></div>
-    <div class="row"><select id="aShape" style="width:auto" aria-label="Forma"><option value="circle">Círculo</option><option value="square">Quadrado</option><option value="cone">Cone</option><option value="line">Linha</option></select>
+    <div class="row"><select id="aShape" style="width:auto" aria-label="Forma"><option value="circle">Raio</option><option value="square">Cubo</option><option value="cone">Cone</option><option value="line">Linha</option></select>
       <span>Cor</span><input type="color" id="aColor"></div>
     <label class="r"><span id="aSizeLbl">Raio</span><input type="range" id="aSize" min="1.5" max="30" step="1.5"><output></output></label>
     <label class="r" id="aAngleRow">Abertura<input type="range" id="aAngle" min="30" max="180" step="15"><output></output></label>
@@ -784,41 +789,69 @@ const APRE = {
 };
 $('aPresets').innerHTML = Object.keys(APRE).map(k => `<button class="b" data-ap="${esc(k)}">${esc(k)}</button>`).join('');
 let lastArea = { shape:'circle', size:3, angle:90, dir:0, name:'Molhado', ...APRE['Molhado'], show:true };
+// Áreas no formato do livro (Tormenta 20): tudo em quadrados de 1,5 m.
+//  · Raio  (circle): centrado num cruzamento da grade (i,j = canto de cima/esquerda da casa i,j)
+//  · Cubo  (square): bloco n×n a partir da casa i,j
+//  · Cone  (cone):   sai da casa do personagem (i,j); reto abre 1, 3, 3, 5, 5, 7…; na diagonal forma um triângulo
+//  · Linha (line):   n casas em linha reta a partir do personagem
+const DIRS = [[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];   // 0°, 45°, 90°… (R gira)
+function areaCells(a){
+  const n = Math.max(1, Math.round(a.size / M)), out = [], add = (i,j) => out.push([i,j]);
+  if (a.shape === 'circle'){
+    for (let A=1; A<=n; A++) for (let B=1; B<=n; B++) if (A+B <= n+1){ add(a.i+A-1, a.j+B-1); add(a.i-A, a.j+B-1); add(a.i+A-1, a.j-B); add(a.i-A, a.j-B); }
+  } else if (a.shape === 'square'){
+    for (let dj=0; dj<n; dj++) for (let di=0; di<n; di++) add(a.i+di, a.j+dj);
+  } else {
+    const [ux,uy] = DIRS[((Math.round((a.dir||0)/45) % 8) + 8) % 8], diag = ux && uy;
+    if (a.shape === 'line'){ for (let k=1; k<=n; k++) add(a.i+ux*k, a.j+uy*k); }
+    else if (!diag){ const px = -uy, py = ux; for (let k=1; k<=n; k++){ const h = Math.floor(k/2); for (let w=-h; w<=h; w++) add(a.i+ux*k+px*w, a.j+uy*k+py*w); } }
+    else { for (let A=1; A<=n; A++) for (let B=1; B<=n; B++) if (A+B >= n+1) add(a.i+ux*(A-1), a.j+uy*B); }   // como no desenho do livro (cone de 4,5 m)
+  }
+  return out;
+}
 function areaGeo(a){
-  const r = a.size/M, sh = new THREE.Shape();
-  if (a.shape==='square'){ const n = Math.max(1, Math.round(r)); sh.moveTo(-n/2,-n/2); sh.lineTo(n/2,-n/2); sh.lineTo(n/2,n/2); sh.lineTo(-n/2,n/2); sh.lineTo(-n/2,-n/2); }
-  else if (a.shape==='cone'){ const h = D2R(a.angle/2); sh.moveTo(0,0); sh.absarc(0,0,r, Math.PI/2-h, Math.PI/2+h, false); sh.lineTo(0,0); }
-  else if (a.shape==='line'){ sh.moveTo(-.5,0); sh.lineTo(.5,0); sh.lineTo(.5,r); sh.lineTo(-.5,r); sh.lineTo(-.5,0); }
-  else sh.absarc(0,0,r,0,Math.PI*2,false);
-  const fill = new THREE.ShapeGeometry(sh, 48).rotateX(-Math.PI/2);
-  const pts = sh.getPoints(64).map(p => new THREE.Vector3(p.x, 0, -p.y));
-  return { fill, line:new THREE.BufferGeometry().setFromPoints(pts) };
+  const cells = areaCells(a), set = new Set(cells.map(c => c.join(','))), pos = [], edge = [];
+  for (const [i,j] of cells){
+    const x0 = cx(i), z0 = cz(j), x1 = x0+1, z1 = z0+1;
+    pos.push(x0,0,z0, x0,0,z1, x1,0,z1,  x0,0,z0, x1,0,z1, x1,0,z0);
+    if (!set.has(i+','+(j-1))) edge.push(x0,0,z0, x1,0,z0);
+    if (!set.has(i+','+(j+1))) edge.push(x0,0,z1, x1,0,z1);
+    if (!set.has((i-1)+','+j)) edge.push(x0,0,z0, x0,0,z1);
+    if (!set.has((i+1)+','+j)) edge.push(x1,0,z0, x1,0,z1);
+  }
+  const fill = new THREE.BufferGeometry(); fill.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  const line = new THREE.BufferGeometry(); line.setAttribute('position', new THREE.Float32BufferAttribute(edge, 3));
+  return { fill, line };
 }
 function areaCenter(a){
   if (a.shape==='square'){ const n = Math.max(1, Math.round(a.size/M)); return new THREE.Vector3(cx(a.i)+n/2, 0, cz(a.j)+n/2); }
+  if (a.shape==='circle') return new THREE.Vector3(cx(a.i), 0, cz(a.j));
   return new THREE.Vector3(cx(a.i)+.5, 0, cz(a.j)+.5);
 }
+const areaMark = new THREE.RingGeometry(.12, .2, 28).rotateX(-Math.PI/2);
 function areaVisible(a){ if (!PLAYER) return true; if (!a.show) return false; const p = areaCenter(a); return !fog.has(cellOf(p.x,p.z)); }
 function syncAreas(){
-  while (areaRoot.children.length){ const o = areaRoot.children[0]; o.traverse(x => x.geometry && x.geometry.dispose()); areaRoot.remove(o); }
+  while (areaRoot.children.length){ const o = areaRoot.children[0]; o.traverse(x => x.geometry && x.geometry !== areaMark && x.geometry.dispose()); areaRoot.remove(o); }
   areas.forEach((a,k) => {
     if (!areaVisible(a)) return;
     const { fill, line } = areaGeo(a), sel = !PLAYER && a.id===selArea;
     const g = new THREE.Group();
-    const f = new THREE.Mesh(fill, new THREE.MeshBasicMaterial({ color:a.color, transparent:true, opacity:a.op, depthWrite:false }));
+    const f = new THREE.Mesh(fill, new THREE.MeshBasicMaterial({ color:a.color, transparent:true, opacity:a.op, depthWrite:false, side:THREE.DoubleSide }));
     f.renderOrder = 4 + k*.001; f.userData.aid = a.id;
-    const l = new THREE.LineLoop(line, new THREE.LineBasicMaterial({ color: sel ? 0xffffff : a.color, transparent:true, opacity: sel ? 1 : Math.min(1, a.op+.4), depthWrite:false }));
+    const l = new THREE.LineSegments(line, new THREE.LineBasicMaterial({ color: sel ? 0xffffff : a.color, transparent:true, opacity: sel ? 1 : Math.min(1, a.op+.45), depthWrite:false }));
     l.renderOrder = 5;
     g.add(f, l);
-    g.position.copy(areaCenter(a)).setY(.008 + k*.0005);
-    if (a.shape==='cone' || a.shape==='line') g.rotation.y = D2R(a.dir) + Math.PI;
+    // marca de onde a área sai: o centro do raio ou a casa de quem lança o cone/linha
+    if (a.shape !== 'square'){ const c = areaCenter(a), m = new THREE.Mesh(areaMark, new THREE.MeshBasicMaterial({ color: sel ? 0xffffff : a.color, transparent:true, opacity:.95, depthWrite:false })); m.position.set(c.x, .002, c.z); m.renderOrder = 6; g.add(m); }
+    g.position.y = .008 + k*.0005;
     areaRoot.add(g);
   });
   render();
 }
 const selAreaObj = () => areas.find(a=>a.id===selArea);
-const SIZE_LBL = { circle:'Raio', square:'Lado', cone:'Alcance', line:'Comprimento' };
-const areaRow = a => `<i style="background:${esc(a.color)}"></i><span>${esc(a.name||'Área')}</span>${a.show?'':'<small class="hid">oculta</small>'}<small>${String(a.size).replace('.',',')} m</small>`;
+const SIZE_LBL = { circle:'Raio', square:'Lado do cubo', cone:'Cone', line:'Linha' };
+const SHAPE_N = { circle:'Raio', square:'Cubo', cone:'Cone', line:'Linha' };
+const areaRow = a => `<i style="background:${esc(a.color)}"></i><span>${esc(a.name||'Área')}</span>${a.show?'':'<small class="hid">oculta</small>'}<small>${SHAPE_N[a.shape]||''} ${String(a.size).replace('.',',')} m</small>`;
 function renderAreaList(scroll){
   const it = mountList($('areas'), areas.map(a => ({ key:a.id, html:areaRow(a) })), selArea, $('aEd'), 'Nenhuma área ainda.');
   if (scroll) reveal(it);
@@ -829,14 +862,15 @@ function selectArea(id, scroll){
     $('aName').value = a.name; $('aShape').value = a.shape; $('aColor').value = a.color; $('aShow').checked = a.show;
     setR('aSize', a.size); setR('aAngle', a.angle); setR('aDir', a.dir); setR('aOp', a.op);
     $('aSizeLbl').textContent = SIZE_LBL[a.shape];
-    $('aAngleRow').hidden = a.shape!=='cone'; $('aDirRow').hidden = !(a.shape==='cone' || a.shape==='line');
+    $('aAngleRow').hidden = true; $('aDirRow').hidden = !(a.shape==='cone' || a.shape==='line');
   }
   renderAreaList(scroll); syncAreas();
 }
 function areaChanged(){ const a = selAreaObj(); if (!a) return; rowHtml($('areas'), a.id, areaRow(a)); syncAreas(); saveSoon(); }
-function addArea(c){
+function addArea(c, p){
   snapshot();
   const a = { ...lastArea, id:newId('a'), i:c.i, j:c.j };
+  if (a.shape==='circle' && p){ a.i = Math.round(p.x - cal.ox); a.j = Math.round(p.z - cal.oz); }
   areas.push(a); setTab('efeitos'); selectArea(a.id, true); save();
 }
 
@@ -1008,8 +1042,8 @@ stage.addEventListener('pointermove', e => {
     const c = cellAtScreen(x,y); if (c) paintFog(c);
   } else if (drag.kind==='cell' || drag.kind==='area'){
     const p = groundAt(x,y); if (!p) return;
-    const o = drag.o, n = drag.kind==='area' && o.shape==='square' ? Math.max(1, Math.round(o.size/M)) : 1;
-    const ni = Math.round(p.x - cal.ox - n/2), nj = Math.round(p.z - cal.oz - n/2);
+    const o = drag.o, ar = drag.kind==='area', off = ar && o.shape==='square' ? Math.max(1, Math.round(o.size/M))/2 : ar && o.shape==='circle' ? 0 : .5;
+    const ni = Math.round(p.x - cal.ox - off), nj = Math.round(p.z - cal.oz - off);
     if (ni!==o.i || nj!==o.j){ o.i = ni; o.j = nj; drag.moved = true; drag.kind==='area' ? syncAreas() : updateLights(); }
   } else if (drag.kind==='tok'){
     const p = groundAt(x,y); if (!p) return;
@@ -1025,7 +1059,7 @@ function endDrag(e){
     if (/tok|cell|area/.test(drag.kind) && !drag.moved) undoStack.pop();
     if (drag.kind==='tok' && drag.mv && mv){ if (mv.path.length > 1) mv.pend = true; else mv = null; render(); }
     if (drag.kind==='pan'){
-      if (drag.click && e){ const [x,y] = pt(e), c = cellAtScreen(x,y); if (c) (mode==='light' ? addCellLight : addArea)(c); }
+      if (drag.click && e){ const [x,y] = pt(e), c = cellAtScreen(x,y); if (c) (mode==='light' ? addCellLight : addArea)(c, groundAt(x,y)); }
       saveSoon();
     } else save();
   }
@@ -1151,14 +1185,20 @@ function popVal(g){
   if (g==='brush') return String(fogBrush);
   if (g==='fogAdd') return fogAdd ? '1' : '0';
 }
+// tamanhos de cada forma (os do livro primeiro, depois alguns maiores)
+const AREA_SIZES = { circle:[1.5,3,6,9,12], square:[1.5,3,4.5,6,9], cone:[4.5,6,9,12,18], line:[9,15,18,30] };
+const AREA_DEF = { circle:1, square:1, cone:0, line:1 };
+const AREA_HINT = { circle:'Clique perto de um cruzamento da grade: o raio sai dele.', square:'Clique na casa do canto de cima do cubo.', cone:'Clique na casa de quem lança. R gira (8 direções, inclusive diagonal).', line:'Clique na casa de quem lança. R gira (8 direções).' };
+function sizeBtns(){ $('aSizeN').innerHTML = AREA_SIZES[lastArea.shape].map(v => `<button data-v="${v}">${String(v).replace('.',',')} m</button>`).join(''); $('aHint').textContent = AREA_HINT[lastArea.shape] + ' Para mudar uma área já feita, clique nela.'; }
 function syncPops(){ document.querySelectorAll('.pg[data-g]').forEach(g => { const v = popVal(g.dataset.g); g.querySelectorAll('button[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v===v)); }); }
+sizeBtns();
 $('aPreN').innerHTML = Object.entries(APRE).map(([k,v]) => `<button data-v="${esc(k)}"><i style="background:${v.color}"></i>${esc(k)}</button>`).join('');
 document.querySelectorAll('.pop').forEach(p => p.addEventListener('click', e => {
   const b = e.target.closest('button[data-v]'); if (!b) return;
   const g = b.closest('[data-g]').dataset.g, v = b.dataset.v;
   if (g==='lightPre') lightPre = v;
   if (g==='dark'){ cal.dark = +v; syncInputs(); updateLights(); save(); }
-  if (g==='aShapeN') lastArea = { ...lastArea, shape:v };
+  if (g==='aShapeN'){ lastArea = { ...lastArea, shape:v }; if (!AREA_SIZES[v].includes(lastArea.size)) lastArea.size = AREA_SIZES[v][AREA_DEF[v]]; sizeBtns(); }
   if (g==='aSizeN') lastArea = { ...lastArea, size:+v };
   if (g==='aPreN') lastArea = { ...lastArea, ...APRE[v], name:v };
   if (g==='brush') fogBrush = +v;
@@ -1426,15 +1466,91 @@ function freeCell(i, j, size){
   return { i, j };
 }
 // aparência da criatura: escolha guardada neste mapa > foto da ficha > token redondo
-async function lookFor(info){
+// ---------- coleção de miniaturas (vale para todos os mapas deste computador) ----------
+// Cada item guarda o modelo 3D ou a imagem com um nome. Ao pôr uma criatura do combate no mapa,
+// se o nome bater com um item da coleção, a peça já vem com ele. "Goblin 2", "Goblin #3" e "Goblin (4)" batem com "Goblin".
+// Fica no banco local 'mesa-iso' (chave 'colecao'); para guardar ou levar a outro computador, baixe o arquivo da coleção.
+let COL = [];
+const semNum = s => String(s||'').replace(/\s*(?:#\s*\d+|\(\d+\)|\d+)\s*$/,'').trim();
+async function colLoad(){ const v = await idb(0, 'colecao'); COL = (v && Array.isArray(v.itens)) ? v.itens : []; renderCol(); }
+async function colSave(){ await idb(1, 'colecao', { v:1, itens:COL }); renderCol(); }
+function colFind(...names){
+  for (const n of names){ const k = normN(semNum(n)); if (!k) continue; const it = COL.find(x => normN(x.nome)===k); if (it) return it; }
+  for (const n of names){ const k = normN(n); if (!k) continue; const it = COL.find(x => normN(x.nome)===k); if (it) return it; }
+  return null;
+}
+async function colModel(it){
+  const id = 'col-' + it.id;
+  if (!models.has(id)) await addModel(it.kind==='img' ? { id, name:it.nome, kind:'img', blob:it.blob } : { id, name:it.nome, kind:it.kind, zUp:it.zUp, buf:it.buf });
+  renderModels(); return id;
+}
+function renderCol(){
+  const el = $('colList'); if (!el) return;
+  el.innerHTML = COL.length ? COL.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(it =>
+    `<div class="m"><small>${KIND[it.kind]}</small><span title="${esc(it.nome)}">${esc(it.nome)}</span><button class="b p" data-cadd="${it.id}" title="Pôr no mapa">Pôr</button><button class="b" data-cren="${it.id}" title="Renomear (o nome é o que liga à ficha)">✎</button><button class="b" data-crm="${it.id}" aria-label="Tirar da coleção">✕</button></div>`).join('')
+    : '<p class="s">Vazia. Escolha a aparência de uma peça (foto, imagem ou 3D) e clique em <b>📚 Guardar na coleção</b>.</p>';
+}
+async function colAddFromTok(t){
+  const m = models.get(t.modelId);
+  if (!m || m.builtin){ msg('Primeiro dê a esta peça uma imagem ou miniatura 3D (Aparência).', 6000); return; }
+  const nome = prompt('Nome na coleção (é por ele que a ficha encontra a miniatura):', semNum(t.name) || m.name);
+  if (nome === null || !nome.trim()) return;
+  await colLoad();
+  const old = COL.find(x => normN(x.nome)===normN(nome));
+  if (old && !confirm(`Já existe “${old.nome}” na coleção. Trocar pelo desta peça?`)) return;
+  const it = { id: old ? old.id : newId('c'), nome:nome.trim(), kind:m.kind, zUp:!!m.zUp, buf:m.buf||null, blob:m.blob||null, scale:t.scale, stand:t.stand, upd:Date.now() };
+  COL = COL.filter(x => x !== old); COL.push(it); await colSave();
+  if (old) models.delete('col-' + old.id);
+  msg(`“${it.nome}” guardado na coleção. Nos próximos mapas, a ficha com esse nome já vem com esta aparência.`, 7000);
+}
+$('colList').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const it = COL.find(x => x.id === (b.dataset.cadd || b.dataset.cren || b.dataset.crm)); if (!it) return;
+  if (b.dataset.crm){ if (!confirm(`Tirar “${it.nome}” da coleção? (As peças que já estão nos mapas continuam.)`)) return; COL = COL.filter(x=>x!==it); await colSave(); }
+  else if (b.dataset.cren){ const n = prompt('Novo nome:', it.nome); if (n && n.trim()){ it.nome = n.trim(); it.upd = Date.now(); await colSave(); } }
+  else { try { const id = await colModel(it); placeModel(id); const t = selTok(); if (t){ t.name = it.nome; t.scale = it.scale||1; if (typeof it.stand==='boolean') t.stand = it.stand; syncTokens(); select(t.id); save(); } } catch(err){ msg('Não consegui abrir ' + it.nome); } }
+});
+$('colSaveTok').onclick = () => { const t = selTok(); if (t) colAddFromTok(t); };
+$('colExp').onclick = async () => {
+  await colLoad(); if (!COL.length){ msg('A coleção está vazia.'); return; }
+  const b = $('colExp'); b.disabled = true; b.textContent = 'Preparando…';
+  try {
+    const itens = [];
+    for (const it of COL) itens.push({ nome:it.nome, kind:it.kind, zUp:it.zUp, scale:it.scale, stand:it.stand, tipo: it.blob ? (it.blob.type||'image/png') : 'buf', dados: await toB64(it.blob || new Blob([it.buf])) });
+    const d = new Date(), p2 = n => String(n).padStart(2,'0');
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ formato:'a-tormenta-colecao', versao:1, salvoEm:d.toISOString(), itens })], { type:'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = `colecao-miniaturas_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}_${p2(d.getHours())}h${p2(d.getMinutes())}.json`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch(e){ msg('Não consegui montar o arquivo da coleção.'); }
+  b.disabled = false; b.textContent = 'Baixar coleção';
+};
+$('colImp').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let pk; try { pk = JSON.parse(await f.text()); } catch(_){}
+  if (!pk || pk.formato !== 'a-tormenta-colecao' || !Array.isArray(pk.itens)){ msg('Esse arquivo não é uma coleção de miniaturas baixada daqui.', 6000); return; }
+  await colLoad(); let novos = 0, trocados = 0;
+  for (const x of pk.itens){
+    const it = { id:newId('c'), nome:x.nome, kind:x.kind, zUp:!!x.zUp, scale:x.scale||1, stand:x.stand!==false, upd:Date.now(), buf:null, blob:null };
+    if (x.tipo === 'buf') it.buf = await fromB64(x.dados).arrayBuffer(); else it.blob = fromB64(x.dados, x.tipo);
+    const old = COL.find(y => normN(y.nome)===normN(it.nome));
+    if (old){ it.id = old.id; models.delete('col-'+old.id); COL = COL.filter(y=>y!==old); trocados++; } else novos++;
+    COL.push(it);
+  }
+  await colSave(); msg(`Coleção aberta: ${novos} novo(s)${trocados ? ', ' + trocados + ' atualizado(s)' : ''}.`, 6000);
+});
+
+// aparência da criatura: escolha feita neste mapa > coleção (pelo nome) > foto da ficha > token redondo
+async function lookFor(info, p){
   const want = cal.look && cal.look[info.key];
-  if (want && models.has(want)) return want;
+  if (want && models.has(want)) return { modelId:want };
+  const it = colFind(info.nome, p && p.name);
+  if (it){ try { return { modelId: await colModel(it), scale: it.scale, stand: it.stand }; } catch(e){} }
   if (info.img){
     const id = 'foto-' + info.key.replace(/[^\w-]/g,'_');
     if (!models.has(id)){ try { const blob = await (await fetch(info.img)).blob(); await addModel({ id, name:info.nome, kind:'img', blob }); renderModels(); } catch(e){ return 'disco'; } }
-    return id;
+    return { modelId:id };
   }
-  return 'disco';
+  return { modelId:'disco' };
 }
 async function placeP(pid, at){
   const c = curCmb(); if (!c) return null;
@@ -1444,10 +1560,10 @@ async function placeP(pid, at){
   const c0 = at || cellAtScreen(stage.clientWidth/2, stage.clientHeight/2) || { i:0, j:0 };
   if (old){ snapshot(); Object.assign(old, freeCell(c0.i - Math.floor((old.size-1)/2), c0.j - Math.floor((old.size-1)/2), old.size)); syncTokens(); save(); select(old.id); render(); return old; }
   const info = CMB.foto ? CMB.foto(CID, pid) : { key:'p:'+pid, nome:p.name };
-  const modelId = await lookFor(info);
+  const look = await lookFor(info, p), modelId = look.modelId;
   snapshot();
   const cell = freeCell(c0.i - Math.floor((size-1)/2), c0.j - Math.floor((size-1)/2), size);
-  const t = { id:newId(), modelId, ...cell, size, rot:0, color: p.type==='player' ? '#4f8fd9' : '#d9534f', scale:1, elev:0, stand:true, hidden:false, light:null, name:p.name, pid:p.id, src:info.key };
+  const t = { id:newId(), modelId, ...cell, size, rot:0, color: p.type==='player' ? '#4f8fd9' : '#d9534f', scale:look.scale||1, elev:0, stand:look.stand!==false, hidden:false, light:null, name:p.name, pid:p.id, src:info.key };
   tokens.push(t); setTab('pecas'); select(t.id, true); save(); cmbKey = ''; pollCmb(); avisaMesa();
   return t;
 }
@@ -1654,6 +1770,7 @@ new ResizeObserver(resize).observe(stage);
 (async () => {
   if (API && API.takeImport && !PLAYER){ const pk = API.takeImport(MID); if (pk){ try { await applyPack(pk); } catch(e){ msg('Não consegui abrir o arquivo do mapa.'); } } }
   const had = await restore();
+  if (!PLAYER) colLoad();
   if (!had && !PLAYER && MID !== 'cena'){
     // mapa novo da Mesa: começa vazio, esperando a imagem
   } else if (!had && !PLAYER){

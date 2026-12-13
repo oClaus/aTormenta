@@ -898,7 +898,9 @@ const fotoP=p=>{if(p.type==='player'){const o=R[p.srcPc];return {key:'pc:'+(o?o.
   const t=p.threat||{},im=r=>r?(r.img||(r.file&&/^data:image/.test(r.file.data||'')?r.file.data:'')):'',nm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   let o=(t._camp&&R[t._camp])||(t.campId&&R[t.campId])||null;
   if(!o||!im(o)){const L=Object.values(R).filter(r=>r.t==='ene'&&im(r));o=L.find(r=>r.th&&t.id&&(r.th.id===t.id||'camp:'+r.id===t.id))||L.find(r=>nm(r.name)===nm(t.name))||o}
-  return {key:o?'ene:'+o.id:'thr:'+(t.id||slug(p.name)),img:im(o),nome:(o&&o.name)||t.name||p.name}};
+  // sem foto na campanha: usa a imagem do bestiário do site (campo image, ex.: /ameacas/goblin.png)
+  const site=t.image||(SITE&&(SITE.find(x=>x.id===t.id)||SITE.find(x=>nm(x.name)===nm(t.name))||{}).image)||'';
+  return {key:o&&im(o)?'ene:'+o.id:'thr:'+(t.id||slug(p.name)),img:im(o)||site,nome:(o&&o.name)||t.name||p.name}};
 const mframe=()=>{const f=UI.root&&UI.root.querySelector('.cmsplit iframe');try{return f&&f.contentWindow&&f.contentWindow.mapaCmb?f.contentWindow.mapaCmb:null}catch(e){return null}};
 function mapMarcar(){const root=UI.root;if(!root)return;const m=mframe();
   root.querySelectorAll('[data-mapbtn]').forEach(b=>{const on=!!(m&&m.has(b.dataset.mapbtn));b.textContent=on?'◎ No mapa':'📍 Pôr no mapa';b.title=on?'Mostrar no mapa':'Coloca a criatura no centro do mapa (ou arraste a foto até o mapa)';b.classList.toggle('on',on)});
