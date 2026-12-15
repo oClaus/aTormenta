@@ -34,6 +34,8 @@ export type MaterialType =
   | "Cera de Abelha-Grifo"
   | "Carapaça de Ankthyr"
   | "Osso Entalhado"
+  | "Gorádio"
+  | "Fio-de-aço"
   | "Quitina Razza";
 
 export type MaterialItemCategory = 

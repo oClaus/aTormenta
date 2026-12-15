@@ -31,8 +31,7 @@ export const materialPrices: MaterialPriceRow[] = [
     description_escudo: "Exige uma peça e concede RD 1.",
     origin: "Bestiário de Arton"
   },
-  {
-    material: "Osso Entalhado",
+  { material: "Osso Entalhado",
     Arma: "+T$ 300",
     "Armadura Leve": "+T$ 300",
     "Armadura Pesada": "+T$ 300",
@@ -260,9 +259,29 @@ export const materialPrices: MaterialPriceRow[] = [
     description_arma: "Apenas espadas que causem dano de corte podem ser fabricadas com este material. Uma espada de hajalbar é considerada mágica para propósitos de redução de dano e imunidades, e causa +2 pontos de dano de essência.",
     origin: "Dragão Brasil - 183"
   },
+  // Dragão Brasil - 184
+  { material: "Gorádio",
+    Arma: "+T$ 250",
+    "Armadura Leve": "",
+    "Armadura Pesada": "",
+    Escudo: "—",
+    Esotéricos: "—",
+    description: "Os kliren são um povo curioso, com ideias às vezes pouco práticas. Uma delas, conhecida como uma curiosidade entre inventores mais sérios, é o gorádio. Esse material, criado a partir de reações químicas do gorad tradicional, é duro como aço mas tão delicioso quanto uma xícara de gorad quente. Assassinos podem apreciar a possibilidade de comer uma arma para se livrar de provas!",
+    description_arma: "Uma arma feita de gorádio pode ser comida como uma ação de movimento, concedendo os benefícios de uma porção de gorad quente. Uma arma de gorádio tem metade dos pontos de vida normais e é vulnerável a fogo. Somente armas leves podem receber essa modificação.",
+    origin: "Dragão Brasil - 184" // Ajuste a origem conforme a DB/suplemento
+  },
+  { material: "Fio-de-aço",
+    Arma: "+T$ 300",
+    "Armadura Leve": "",
+    "Armadura Pesada": "",
+    Escudo: "",
+    Esotéricos: "",
+    description: "A família Roth, de Svalas, tem uma longa tradição de aliança com as aranhas gigantes da Floresta dos Olhos. Alguns de seus membros com inclinação mais marcial criaram o fio-de-aço, um material resistente e afiado criado a partir do tecido de teia de aranha.",
+    description_arma: "Uma arma feita de fio-de-aço concede um bônus de +2 para realizar manobras e em testes de Atletismo para escalar. Fio-de-aço é feito e consertado com Ofícios (artesão) em vez de Ofícios (armeiro). Somente armas leves podem ser feitas com esse material.",
+    origin: "Dragão Brasil - 184" // Ajuste a origem conforme a DB/suplemento
+  },
   // Dragão Brasil - 198
-  {
-  material: "Necrotaurite",
+  { material: "Necrotaurite",
   Arma: "—",
   "Armadura Leve": "",
   "Armadura Pesada": "",
@@ -719,6 +738,21 @@ export const improvements: Improvement[] = [
     category: ["Arma"], 
     description: "Uma arma com esta modificação possui uma reserva de neon que pode ser ativada para gerar uma luz forte e intensa. Você pode gastar 1 PM para fazer a arma emitir luz azulada como uma tocha até o fim da cena. Se fizer isso em combate, criaturas adjacentes quando você ativa o neon ficam ofuscadas por uma rodada.",
     origin: "Dragão Brasil - 183"
+  },
+  // Dragão Brasil - 184
+  { id: "estampada",
+    name: "Estampada",
+    effect: "+2 em Enganação para fintar; +2 em Carisma com aventureiros em Moreania",
+    category: ["Arma", "Escudo"],
+    description: "Somente armas de duas mãos e escudos podem receber essa melhoria, devido à superfície necessária. Uma arma estampada concede um bônus de +2 em testes de Enganação para fintar. Em Moreania, uma arma estampada concede +2 em testes baseados em Carisma com outros aventureiros.",
+    origin: "Dragão Brasil - 184"
+  },
+  { id: "vela",
+    name: "Vela",
+    effect: "Funciona como uma tocha até o final da cena",
+    category: ["Arma"],
+    description: "Truque: troca o alvo para 1 espada empunhada. Em vez do normal, a arma funciona como uma tocha até o final da cena.",
+    origin: "Dragão Brasil - 184"
   },
   // Dragão Brasil - 189
   { id: "cano_duplo",

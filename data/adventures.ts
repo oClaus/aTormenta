@@ -17000,5 +17000,245 @@ export const adventures: Adventure[] = [
     }
   ]
   },
+  { id: "Chegando em Tamu-ra",
+  name: "Chegando em Tamu-ra",
+  theme: "Império de Jade, Yokai e Herança da Tormenta",
+  image: "/aventuras/chegando-em-tamu-ra.png",
+  summary: "Recém-chegados à capital de Tamu-ra, os heróis são contratados por um mercador anão e um shugenja para caçar um monstro alado em uma floresta próxima. Pelo caminho, enfrentam um bandido nezumi, negociam com um kappa, lidam com uma mulher-aranha e combatem um falcão fatídico ligado à Tormenta.",
+  sections: [
+    {
+      type: "text",
+      content: "Apesar da maioria das aventuras se passarem no continente, há muitos outros lugares repletos de desafios, em Arton e além! Em Moreania, onde animais tornaram-se humanos, existem perigos naturais, e aqueles deixados pelos darash. Os mares têm suas facções de piratas, assim como monstruosidades nunca vistas pelos que jamais abandonaram o mundo seco. E nos mundos dos deuses, desafios infinitos criados por inspiração divina testam a proeza de heróis lendários. Além disso tudo, próximo à costa de Ramnor, há Tamu-ra."
+    },
+    {
+      type: "text",
+      content: "O Império de Jade foi, durante muitos anos, ocupado completamente pela Tormenta. Ao menos até o exército divino liderado por Orion Drake derrotar a ameaça aberrante. Infelizmente, a Tormenta jamais parte totalmente dos territórios que conquista. Mais de uma década passou e Tamu-ra se ergueu, enfrentando ameaças antigas e novas, em busca de sua honra revivida."
+    },
+    {
+      type: "text",
+      content: "Hoje, muitos descendentes daqueles que se refugiaram em Valkaria, nascidos em Nitamu-ra, fazem a longa e perigosa viagem à terra de seus ancestrais, buscando uma volta às suas raízes."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "RESUMO DA AVENTURA"
+    },
+    {
+      type: "text",
+      content: "Chegando a Tamu-ra é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 2º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Os personagens chegam à ilha pela capital, Shin’Yumeng. Logo são abordados por seus contratantes, um anão comerciante e um nobre tamuraniano. Os dois explicam haver uma missão que devem cumprir para chamar a atenção da aristocracia local e garantir sua estadia. Eles devem ir a uma floresta próxima e enfrentar um perigoso monstro que vem aterrorizando aqueles que passam por lá."
+    },
+    {
+      type: "text",
+      content: "No caminho, são atacados por um grupo de bandidos, aproveitando-se do medo causado pela criatura. Então terão de procurar rastros pela floresta, lidando com um kappa interesseiro e uma mulher-aranha sedutora. Assim que encontrarem o caminho, chegam ao coração misterioso da mata onde terão que enfrentar uma herança maldita deixada pelos Akumushi (lefeu)."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1: A CHEGADA"
+    },
+    {
+      type: "text",
+      content: "A travessia pelo Mar dos Monstros se mostrou tão assustadora quanto as pessoas diziam. Tempestades, mares bravios, e em um momento, a figura colossal de um kaiju nadando de forma distraída nas profundezas. Mas os navegantes tamuranianos são tão destemidos quanto sua confiança em Lin-Wu os guiará até o porto. Um deles faz uma prece aos espíritos dos mares, assim como ao do próprio navio. Mesmo se um de vocês já tiver visto Tamu-ra, Shinkyo sempre é uma visão surpreendente e magnífica."
+    },
+    {
+      type: "text",
+      content: "Chamada oficialmente de Shin’Yumeng, a capital do Império de Jade é um lugar fascinante. A mistura do antigo com o novo se percebe em todos os lugares. Samurais sagrados andam lado a lado com combatentes exóticos de artes marciais, enquanto pessoas vindas do Reinado negociam com mercadores legítimos... e outros nem tanto. Mesmo as construções — no estilo clássico tamuraniano — por vezes possuem detalhes claramente inspirados em lugares como Valkaria."
+    },
+    {
+      type: "text",
+      content: "Os personagens podem ser totalmente novos em Tamu-ra, (inclusive é o esperado para esta aventura), já que vieram do continente. Podem ser descendentes dos sobreviventes da chegada da Tormenta, crescidos em Nitamu-ra, ou mesmo estrangeiros curiosos para enfrentar os desafios do império. Por outro lado, pode ser que parte do grupo seja formado por moradores da ilha, vindos nas primeiras levas de retomada."
+    },
+    {
+      type: "text",
+      content: "De uma forma ou de outra, vocês procuram na multidão o anão Hertorinn e Hin-Fei, seu associado. Logo vocês avistam o anão, vestido com quimonos elegantes. Ao seu lado há uma pessoa de traços andróginos, olhos pintados à perfeição, usando vestes características de um shugenja, os nobres sacerdotes de Lin-Wu. Quando a dupla se aproxima, o anão faz uma reverência profunda, enquanto Hin-Fei inclina-se de leve. Hertorinn é o primeiro a falar:"
+    },
+    {
+      type: "text",
+      content: "“Que bom que finalmente estão aqui! Mal acredito que a viagem levou tanto tempo, mas o momento é propício!”"
+    },
+    {
+      type: "text",
+      content: "Hertorinn é um negociante de artesanato, que sempre aproveita chances de encantar seus contatos em Tamu-ra. Hin-Fei fala com uma voz melodiosa, porém séria: “É uma honra conhecê-los. Espero que consigam provar seu valor, e ficarei contente de apoiá-los.”"
+    },
+    {
+      type: "text",
+      content: "Hin-Fei explica que o grupo deve realizar uma missão em boa fé, mas Hertorinn puxa o personagem menos “honrado” para um canto e diz: “Apesar do que ele diz, tenho T$ 100 aqui na bolsa para cada um como recompensa, além da estadia na viagem.”"
+    },
+    {
+      type: "text",
+      content: "A missão é simples e direta: ir até uma floresta próxima e livrar-se de um monstro alado que vem aterrorizando viajantes na região. Há também um grupo de bandidos assaltando as pessoas que passam pela área, mas isso é um problema menor. Ainda assim, caso se livrem de mais esse problema, conseguirão ainda mais reconhecimento."
+    },
+    {
+      type: "text",
+      content: "Assim que estiverem prontos, Hertorinn entrega a eles uma carta de crédito para descanso em estalagem. Em seguida eles já podem partir."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2: O RATO"
+    },
+    {
+      type: "text",
+      content: "Nada acontece na viagem, e no fim do segundo dia os aventureiros encontram um lugar para descansar na estrada. O resto do caminho é calmo, até que surge o grito de uma voz esganiçada. “Parados aí! Passem todo seu ouro ou ninguém vai encontrar nem seus ossos!”"
+    },
+    {
+      type: "text",
+      content: "O bando é formado por quatro homens desarrumados e mal-encarados, portando pedaços de pau. O que parece um homem-rato — uma raça aqui chamada nezumi — está armado com um machado imenso."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Bandido nezumi (NPCs e Criaturas) e bandido x4 (Tormenta20, p. 289)."
+    },
+    {
+      type: "text",
+      content: "Os bandidos são assustadiços, enquanto o nezumi é violento em seu ataque. Se o homem-rato for derrotado, os outros criminosos se entregam. Em troca de sua liberdade, ou de não serem executados, informam que o monstro que anda assustando viajantes está relacionado à Tormenta, mas não é um demônio propriamente dito. Ao vasculhar as coisas dos bandidos, os aventureiros encontram tesouro equivalente a ND 2 (Tormenta20, p. 328)."
+    },
+    {
+      type: "text",
+      content: "Para encontrar o monstro, eles devem fazer um teste estendido de Sobrevivência (CD 20, três sucessos). Uma falha total significa que se perderam completamente, então anoitece e eles precisam acampar, perdendo os sucessos já conquistados. Após o primeiro sucesso, a cena 3 acontece, e depois do segundo, a cena 4."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3: A TARTARUGA"
+    },
+    {
+      type: "text",
+      content: "O caminho através da floresta é muito denso, tornando a travessia muito laboriosa. Com o tempo vocês logo ouvem o som de água corrente. Um rio corta o meio da mata, facilitando o deslocamento. Depois de alguns minutos andando, uma sensação de estarem sendo observados incomoda todos no grupo."
+    },
+    {
+      type: "text",
+      content: "O que eles não estão vendo é um kappa curioso, que os vem acompanhando desde o momento que chegaram no rio. Ele não é especialmente sorrateiro (Furtividade +3), e se for percebido por algum dos aventureiros, sai da água andando lentamente, com as mãos à mostra. “Vocês e eu... vamos fazer troca, que tal?”"
+    },
+    {
+      type: "text",
+      content: "O kappa não é muito bom com as palavras, mas diz possuir alguns tesouros no fundo do rio. “Tenho espadas, tenho armadura, tenho poção lacrada.” A criatura aceita moedas por itens alquímicos, que traz em um baú fechado."
+    },
+    {
+      type: "text",
+      content: "Para outros itens, entretanto, ele só aceita trocas, pouco se importando com o valor. O personagem deve oferecer um objeto e fazer um teste de Atuação, Diplomacia ou Enganação oposto à Vontade do kappa (veja em NPCs e Criaturas). Se passar, o homem-tartaruga o presenteia com um novo item, do mesmo tipo, com uma melhoria decidida aleatoriamente (exceto materiais especiais). Se o objeto original já possuir uma melhoria, ele traz um novo com duas melhorias definidas aleatoriamente. Cada personagem só pode tentar trocar um item."
+    },
+    {
+      type: "text",
+      content: "Se falhar duas vezes em um teste para essa troca, ou quiser um dos itens ofertados de volta, o kappa se enfurece e dá início a um combate."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Kappa negociante (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Se for reduzido a 10 PV ou menos, ele entrega os itens que roubou e foge. Infelizmente, não é possível mergulhar e encontrar os objetos do kappa. Caso tenham negociado em paz, o homem-tartaruga se despede alegre, voltando ao rio. Ele também pode ser convencido a acompanhá-los se sua atitude for mudada para prestativo, servindo como um parceiro médico iniciante."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4: A ARANHA"
+    },
+    {
+      type: "text",
+      content: "Após o encontro curioso com kappa, os aventureiros continuam rastreando pela mata. Logo, o caminho de vocês cruza com uma belíssima mulher jovem, carregando um balde, e vestida em quimonos roxos extremamente elegantes. Ao ver os personagens, ela abre um lindo sorriso."
+    },
+    {
+      type: "text",
+      content: "“Olá! Faz muito tempo que não vejo gente por essas partes! Poderiam me ajudar a chegar na minha cabana?”"
+    },
+    {
+      type: "text",
+      content: "Criatura. Mulher-aranha (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "A mulher é na verdade um yokai que mora na floresta e devora seres humanos. Ela está sob efeito da magia Disfarce Ilusório, e todos os personagens devem fazer um teste de Vontade quando a virem. Se o kappa estiver com eles como um parceiro, avisa que se trata de um monstro. Caso seja descoberta, ela começa logo o combate jogando sua teia."
+    },
+    {
+      type: "text",
+      content: "Entretanto, se não for desmascarada, ela indica a direção de sua cabana, planejando levá-los para sua teia já armada. Porém, há tempo de conversar enquanto caminham, e se comentarem que estão em uma missão para destruir o monstro voador que ataca os viajantes, ela se interessa."
+    },
+    {
+      type: "text",
+      content: "Se desejarem a ajuda dela, permita um teste de Diplomacia oposto à vontade da mulher-aranha. Neste teste, outros personagens podem ajudar. Se os aventureiros vencerem no teste, ela resolve auxiliá-los verdadeiramente, afinal a criatura também a atrapalha (menos pessoas passando pela floresta, menos refeições). Nesse caso, eles não precisam fazer o último teste de Sobrevivência, e são guiados pela mulher-aranha."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5: O FALCÃO"
+    },
+    {
+      type: "text",
+      content: "Quanto mais parecem perto do rastro da criatura, menos as coisas parecem fazer sentido. O tempo corre de uma forma confusa. As direções são estranhas, e vocês constantemente sentem-se desorientados. “Quem estava andando na frente?” “Onde estamos?” “Que dia é hoje mesmo?” são algumas perguntas que passam pelas suas mentes. Logo, algo chama a atenção, preocupando-os."
+    },
+    {
+      type: "text",
+      content: "A grama, em uma clareira, é avermelhada. Com tudo que aconteceu no passado de Tamu-ra, e a era Akumushi, vocês sentem logo um calafrio na espinha, como se algo ruim já tivesse acontecido. Então um guincho dissonante soa, assustando e confundindo a todos. Uma imensa ave de rapina, cujas penas variam entre vermelho, laranja e amarelo, desce em um bote. Mas há algo de errado com a criatura, pois ela parece “vibrar”, sendo difícil percebê-la claramente."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Falcão Fatídico (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "O monstro atacando viajantes é uma das heranças malditas da Tormenta: um falcão fatídico, uma ave monstruosa deslocada no tempo, que tem a habilidade de invocar cópias de si mesma. Mais do que derrotar um monstro, abater a criatura é vencer um pouco da mácula corrupta da Anticriação. A criatura é ensandecida, e luta até a morte, invocando tantas cópias quanto possível. Se os personagens estiverem em uma situação impossível de derrotar o falcão fatídico — se houver cópias demais, por exemplo — podem fugir pela floresta para combatê-lo novamente em outro momento."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo: O DRAGÃO"
+    },
+    {
+      type: "text",
+      content: "Ao vencerem o falcão fatídico os aventureiros podem começar seu retorno a Shinkyo. Quando encontram Hertorinn e Hin-Fei novamente, o primeiro os abraça, agradecendo aos deuses por seu retorno seguro. O segundo faz novamente uma mesura representando sua superioridade. Entretanto, se souber que o monstro enfrentado era na verdade uma criatura relacionada à Tormenta, Hin-Fei fica em choque, antes de fazer uma reverência profunda."
+    },
+    {
+      type: "text",
+      content: "Sem dúvidas Hin-Fei e Hertorinn conseguirão abrir diversas portas para os aventureiros após esta vitória. Entretanto, serão capazes de aguentar o peso insuportável da honra? Terão nesta aventura feito coisas que seriam imperdoáveis no Império de Jade?"
+    },
+    {
+      type: "text",
+      content: "Estas respostas ficam para outro momento, enquanto os heróis avançam para o 3º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs e Criaturas"
+    },
+    {
+      type: "text",
+      content: "BANDIDO NEZUMI (ND 1)\nNo passado distante, o povo-rato era um dos maiores inimigos dos humanos em Tamu-ra, travando diversas guerras. Porém, após a Tormenta, os dois povos colocaram de lado suas diferenças para reconstruir o Império. Apesar de não se importarem culturalmente com honra, respeitam a força de um inimigo, reconhecendo-o como valoroso.\nHumanoide (nezumi) Pequeno\nINICIATIVA +3, PERCEPÇÃO +4, faro, visão na penumbra\nDEFESA 15, FORT +11, REF +5, VON +0, resistência a medo de criaturas maiores +5\nPONTOS DE VIDA 35\nDESLOCAMENTO 9m (6q)\nCORPO A CORPO Machado de guerra +9 (3d6+3, x3) e mordida +9 (1d6+1, 19/x3).\nFor 3, Des 1, Con 1, Int –1, Sab 0, Car –2\nPERÍCIAS Atletismo +5, Intimidação +2.\nEQUIPAMENTO Machado grande aumentado.\nTESOURO Metade."
+    },
+    {
+      type: "text",
+      content: "KAPPA NEGOCIANTE (ND 1)\nEste povo com aparência de tartaruga vive em rios e lagos. Mesmo não sendo malignos, são inquietos e importam-se pouco com conceitos como honra. Alguns são capazes de negociação, contato pacífico e são excelentes artistas marciais, mas se a água no topo de suas cabeças estiver em risco, são capazes de afogar seus inimigos sem pena.\nEspírito (kappa) Médio\nINICIATIVA +5, PERCEPÇÃO +0\nDEFESA 17, FORT +0, REF +5, VON +11, não pode ser flanqueado\nPONTOS DE VIDA 25\nDESLOCAMENTO 9m (6q), natação 9m (6q)\nCORPO A CORPO Ataque desarmado x2 +5 (1d6+4).\nCARAPAÇA KAPPA O kappa negociante recebe cobertura leve quando está caído ou submerso.\nCURA DAS ÁGUAS (PADRÃO) Uma vez por cena, o kappa pode lançar Curar Ferimentos para curar 2d8+2 PV de uma criatura. Ele não pode usar esta habilidade se a água de sua cabeça estiver derramada.\nDURO DE ENROLAR O kappa negociante recebe +5 em Vontade para testes de barganha.\nTIGELA D’ÁGUA Quando falha por 5 ou mais em um teste para evitar ser agarrado, derrubado ou empurrado, o kappa derrama a água de sua cabeça. Ele fica enjoado até encher a tigela novamente (o que exige uma fonte de água e uma ação padrão).\nFor 0, Des 3, Con 2, Int 1, Sab 0, Car 1\nPERÍCIAS Diplomacia +5.\nTESOURO Dobro."
+    },
+    {
+      type: "text",
+      content: "MULHER-ARANHA JOVEM\nEm Tamu-ra, existe uma lenda sobre mulheres sedutoras no interior de florestas. Elas encantam caçadores e lenhadores, que a servem, como parceiros ou refeição. O apetite dessa yokai por humanoides faz com que a maioria haja como predadora. Ainda assim, são inteligentes o suficiente para perceber um perigo maior, e auxiliar quando interessa a elas.\nEspírito Grande\nINICIATIVA +7, PERCEPÇÃO +7, visão no escuro\nDEFESA 17, FORT +2, REF +7, Von +13\nPONTOS DE VIDA 49\nDESLOCAMENTO 12m (8q), escalar 12m (8q)\nPONTOS DE MANA 28\nCORPO A CORPO Duas garras +10 (1d6+5).\nTEIA (PADRÃO) A mulher-aranha dispara teia em um quadrado de 3m de lado em alcance curto. Criaturas na área ficam enredadas (Ref CD 18 evita). Uma criatura enredada pode se soltar com uma ação completa e um teste de Força ou Acrobacia (CD 20) ou cortando a teia (cada espaço de 1,5m de teia tem 5 PV e RD 5). Fogo queima a teia em duas rodadas (e liberta as criaturas), mas causa 1d6 pontos de dano de fogo por rodada a todas as criaturas nela. A mulher aranha também pode usar a teia para cobrir uma área quadrada com 6m de lado. Por sua semitransparência, a teia é difícil de ver (Percepção CD 20). Uma criatura que entre na área fica enredada. A mulher-aranha pode andar na própria teia sem se enredar. Ela percebe automaticamente (como se tivesse percepção às cegas) qualquer criatura na teia.\nMAGIAS Como um feiticeiro de 2º nível (CD 18, 20 para encantamento*).\n- Disfarce Ilusório* (Padrão, 1 PM) Até o fim da cena, a mulher-aranha muda a própria aparência, incluindo seu equipamento, e ainda os odores e as sensações que transmite. Isso afeta altura, peso, tom de pele, cor de cabelo, timbre de voz etc. Ela recebe +10 em testes de Enganação para disfarce (Von desacredita).\n- Enfeitiçar* (Padrão, 1 PM) Um humanoide em alcance curto fica enfeitiçado (Von evita).\nFor 1, Des 4, Con 1, Int 1, Sab 2, Car 4\nPERÍCIAS Diplomacia +9, Enganação +9.\nTESOURO Padrão."
+    },
+    {
+      type: "text",
+      content: "FALCÃO FATÍDICO\nObservado com atenção, o falcão fatídico aparenta estar vibrando; ele parece sumir e ressurgir a uma velocidade incrível, cada vez em um ponto diferente (mas a não mais de meio metro de sua posição original). Na verdade, a criatura não se desloca no espaço, mas sim no tempo, existindo um pouco em cada momento.\nMonstro Médio\nINICIATIVA +8, PERCEPÇÃO +7, visão no escuro\nDEFESA 20, FORT +6, REF +13, VON +8\nPONTOS DE VIDA 72\nDESLOCAMENTO 3m (2q), voo 18m (12q)\nCORPO A CORPO Mordida +12 (1d8+6) e garras +12 (1d6+6).\nCÓPIA TEMPORAL (MOVIMENTO) Uma vez por dia, o falcão fatídico tenta invocar outro falcão fatídico (na verdade uma cópia de si mesmo, vinda de outro momento no tempo), com 50% de chance de sucesso. Cada cópia, por sua vez, pode tentar invocar outra cópia, e assim por diante. Todas as cópias desaparecem ao fim da cena. Se um falcão fatídico for morto, todas as cópias que surgiram a partir dele caem mortas também. Observe que as cópias não contam para propósitos de determinar os pontos de experiência e o tesouro do encontro.\nVIBRAÇÃO TEMPORAL Qualquer ataque ou ação hostil realizado contra o falcão fatídico tem 50% de chance de não afetá-lo.\nFor 1, Des 3, Con 1, Int –5, Sab 2, Car 0\nPERÍCIAS Furtividade +11.\nTESOURO Metade."
+    }
+  ]
+  },
   
 ];

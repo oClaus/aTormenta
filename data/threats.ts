@@ -26500,6 +26500,42 @@ export const threats: Threat[] = [
     equipamentos: [],
     tesouro: "Padrão e pode ser usado para fazer taturresmo. Cozinhar esse prato delicioso é desafiador (CD 20), mas seu consumo é extremamente revigorante, concedendo 10 PVs e 10 PMs temporários. Um caititã tem taturresmo o bastante para cinco pessoas: podem ser tanto um grupo de aventureiros quanto os convidados de um nobre."
   },
+  { id: "G.L.E.C.O.",
+  name: "G.L.E.C.O.",
+  description: "Coedarus Olonaem era uma mente incompreendida. Nascido e criado em Tapista, sempre almejou aquilo que seus pares desprezavam.\nSonhava em conquistar os ares, com uma vida longe dos medos cotidianos. Realizava experimentos científicos, tentando desvendar através da lógica os segredos da criação. Apesar de sofrer certo preconceito, seu nascimento em berço de ouro garantiu fartos recursos para suas pesquisas e estudos. Fosse o mundo diferente, Coedarus poderia ter sido uma grande mente de Arton, talvez integrando o Colégio Real de Salistick ou mesmo abraçando os estudos arcanos de vez. Mas o mundo não é diferente e o minotauro inquisitivo e sonhador se apaixonou por um elfo, para a surpresa de suas esposas. Obtendo mais liberdade de movimento como consorte, porém, o alvo da paixão de Coedarus fugiu.\nO inventor seguiu o rastro de seu amor até as Montanhas Uivantes, em uma excursão que esgotou parte considerável de sua fortuna. Para os registros do Império de Tauron, é aí que termina a história de Coedarus Olonaem. Os viajantes incautos das Uivantes, porém, correm o risco de encontrar aquilo que foi seu maior fracasso e sua maior criação.\nAtormentado pela dor e pela mágoa, Coedarus estabeleceu um laboratório em uma caverna nas cordilheiras árticas. Lá, seus sonhos deram lugar ao ódio e mesquinhez. Ansiava por impedir que o resto de Arton alcançasse os céus como lhe fora negado, almejava suprimir o amor que fugira de si. Criou um avatar para sua tristeza, uma máquina capaz de consumir felicidade e tornar toda Arton tão infeliz quanto o próprio Coedarus.\nOs planos malignos do inventor louco foram impedidos por um grupo de aventureiros. Seu colossal avatar da tristeza foi destruído. Quando lhe foi oferecida clemência, Coedarus teve uma última chance de ser novamente o jovem sonhador apaixonado que um dia fora, se arrepender e corrigir os próprios erros. Mas as décadas de doutrinação sob a cultura do mais forte e os anos de solidão no frio cortante pesaram mais. O minotauro inventor sacrificou a própria vida para ejetar os três núcleos mágicos que serviam como fonte de energia para seu avatar da tristeza. Os aventureiros tentaram encontrar os núcleos, sem sucesso. Acabaram por chamá-los de Grande Loucura Emotiva de Coedarus Olonaem: G.L.E.C.O.\nUm G.L.E.C.O. é um pequeno construto de imenso poder. Quando inertes, parecem sumir na neve, se enrolando em bolinhas brancas. Quando estão ativos, parecem tatus brancos com listras azuladas brilhantes cruzando sua carapaça. Seus rostos mecânicos transmitem a mais profunda tristeza. Apresentam uma cauda longa, maior que o próprio corpo; na verdade, é o cabo que os conectaria ao avatar da tristeza. Vagam em busca do caminho de volta para o laboratório de Coedarus, tentando cumprir sua função como fonte de energia para um avatar mecânico inexistente. Por onde passam, causam destruição e lamúria.",
+  nd: "17",
+  tipo: "Construto",
+  tamanho: "Minúsculo",
+  papel: "Solo",
+  origin: "Dragão Brasil",
+  tema: "Monster Chefe",
+  image: "/ameacas/gleco.png",
+  iniciativa: 24,
+  percepcao: 19,
+  defesa: 52,
+  fort: 17,
+  ref: 30,
+  von: 24,
+  resistenciaDano: "imune a efeitos mentais, frio, doenças, fadiga, sangramento, sono e venenos, visão no escuro",
+  pv: 714,
+  deslocamento: "12m (8q)",
+  ataqueCorpoACorpo: "Garra x2 +45 (6d12+10, 18) e cauda +45 (12d12+20, alcance curto)",
+  habilidades: [
+    "Camuflagem Ártica: Criaturas no alcance curto de um G.L.E.C.O. têm direito a um teste de Percepção (CD 46) para detectá-lo em terreno ártico. Além desse alcance, falham automaticamente. Essa habilidade só funciona se o G.L.E.C.O. ainda não tiver realizado nenhuma ação no encontro ou se estiver em condições de visibilidade ruins.",
+    "Choro Merencório (Reação): Quando sofre um acerto crítico, o G.L.E.C.O. emite um choro triste. O atacante é consumido pela tristeza e começa a chorar, ficando atordoado e vulnerável por 1 rodada e sofrendo 10d6 de dano mental. Vontade nega a condição e corta o dano pela metade, CD 46.",
+    "Tempestade de Lágrimas (Livre): Quando obtém um acerto crítico, o G.L.E.C.O. cobre toda a área dentro do seu alcance médio com uma tempestade de lágrimas (efeitos de tempestade comum). Uma criatura que comece seu turno dentro da área da tempestade fica propensa à tristeza, sofrendo –5 em seus testes de Vontade. No início de cada rodada, uma criatura aleatória (exceto o G.L.E.C.O.) é atingida por um relâmpago de tristeza, sofrendo 10d6 de dano mental (Vontade metade, CD 46).",
+    "Vingança Lacrimal (Livre): Quando seus pontos de vida chegam abaixo de 300, G.L.E.C.O. passa a verter lágrimas brilhantes. Seus ataques passam a causar 5d6 pontos de dano mental adicionais."
+  ],
+  for: "30",
+  des: "30",
+  con: "20",
+  int: "16",
+  sab: "16",
+  car: "18",
+  pericias: [],
+  equipamentos: [],
+  tesouro: "1d12 lágrimas congeladas. As lágrimas do G.L.E.C.O. podem ser usadas como componente material opcional em qualquer magia que exija um teste de Vontade. Caso usadas, fazem o conjurador derramar uma lágrima silenciosa e impõem um redutor de –5 no teste de resistência do alvo."
+  },
   //#endregion
 
   //#region Dragão Brasil
@@ -45277,41 +45313,7 @@ export const threats: Threat[] = [
   equipamentos: [],
   tesouro: "Dobro (sempre itens alquímicos)."
 },
-{ id: "G.L.E.C.O.",
-  name: "G.L.E.C.O.",
-  description: "Coedarus Olonaem era uma mente incompreendida. Nascido e criado em Tapista, sempre almejou aquilo que seus pares desprezavam.\nSonhava em conquistar os ares, com uma vida longe dos medos cotidianos. Realizava experimentos científicos, tentando desvendar através da lógica os segredos da criação. Apesar de sofrer certo preconceito, seu nascimento em berço de ouro garantiu fartos recursos para suas pesquisas e estudos. Fosse o mundo diferente, Coedarus poderia ter sido uma grande mente de Arton, talvez integrando o Colégio Real de Salistick ou mesmo abraçando os estudos arcanos de vez. Mas o mundo não é diferente e o minotauro inquisitivo e sonhador se apaixonou por um elfo, para a surpresa de suas esposas. Obtendo mais liberdade de movimento como consorte, porém, o alvo da paixão de Coedarus fugiu.\nO inventor seguiu o rastro de seu amor até as Montanhas Uivantes, em uma excursão que esgotou parte considerável de sua fortuna. Para os registros do Império de Tauron, é aí que termina a história de Coedarus Olonaem. Os viajantes incautos das Uivantes, porém, correm o risco de encontrar aquilo que foi seu maior fracasso e sua maior criação.\nAtormentado pela dor e pela mágoa, Coedarus estabeleceu um laboratório em uma caverna nas cordilheiras árticas. Lá, seus sonhos deram lugar ao ódio e mesquinhez. Ansiava por impedir que o resto de Arton alcançasse os céus como lhe fora negado, almejava suprimir o amor que fugira de si. Criou um avatar para sua tristeza, uma máquina capaz de consumir felicidade e tornar toda Arton tão infeliz quanto o próprio Coedarus.\nOs planos malignos do inventor louco foram impedidos por um grupo de aventureiros. Seu colossal avatar da tristeza foi destruído. Quando lhe foi oferecida clemência, Coedarus teve uma última chance de ser novamente o jovem sonhador apaixonado que um dia fora, se arrepender e corrigir os próprios erros. Mas as décadas de doutrinação sob a cultura do mais forte e os anos de solidão no frio cortante pesaram mais. O minotauro inventor sacrificou a própria vida para ejetar os três núcleos mágicos que serviam como fonte de energia para seu avatar da tristeza. Os aventureiros tentaram encontrar os núcleos, sem sucesso. Acabaram por chamá-los de Grande Loucura Emotiva de Coedarus Olonaem: G.L.E.C.O.\nUm G.L.E.C.O. é um pequeno construto de imenso poder. Quando inertes, parecem sumir na neve, se enrolando em bolinhas brancas. Quando estão ativos, parecem tatus brancos com listras azuladas brilhantes cruzando sua carapaça. Seus rostos mecânicos transmitem a mais profunda tristeza. Apresentam uma cauda longa, maior que o próprio corpo; na verdade, é o cabo que os conectaria ao avatar da tristeza. Vagam em busca do caminho de volta para o laboratório de Coedarus, tentando cumprir sua função como fonte de energia para um avatar mecânico inexistente. Por onde passam, causam destruição e lamúria.",
-  nd: "17",
-  tipo: "Construto",
-  tamanho: "Minúsculo",
-  papel: "Solo",
-  origin: "Dragão Brasil",
-  image: "/ameacas/gleco.png",
-  iniciativa: 24,
-  percepcao: 19,
-  defesa: 52,
-  fort: 17,
-  ref: 30,
-  von: 24,
-  resistenciaDano: "imune a efeitos mentais, frio, doenças, fadiga, sangramento, sono e venenos, visão no escuro",
-  pv: 714,
-  deslocamento: "12m (8q)",
-  ataqueCorpoACorpo: "Garra x2 +45 (6d12+10, 18) e cauda +45 (12d12+20, alcance curto)",
-  habilidades: [
-    "Camuflagem Ártica: Criaturas no alcance curto de um G.L.E.C.O. têm direito a um teste de Percepção (CD 46) para detectá-lo em terreno ártico. Além desse alcance, falham automaticamente. Essa habilidade só funciona se o G.L.E.C.O. ainda não tiver realizado nenhuma ação no encontro ou se estiver em condições de visibilidade ruins.",
-    "Choro Merencório (Reação): Quando sofre um acerto crítico, o G.L.E.C.O. emite um choro triste. O atacante é consumido pela tristeza e começa a chorar, ficando atordoado e vulnerável por 1 rodada e sofrendo 10d6 de dano mental. Vontade nega a condição e corta o dano pela metade, CD 46.",
-    "Tempestade de Lágrimas (Livre): Quando obtém um acerto crítico, o G.L.E.C.O. cobre toda a área dentro do seu alcance médio com uma tempestade de lágrimas (efeitos de tempestade comum). Uma criatura que comece seu turno dentro da área da tempestade fica propensa à tristeza, sofrendo –5 em seus testes de Vontade. No início de cada rodada, uma criatura aleatória (exceto o G.L.E.C.O.) é atingida por um relâmpago de tristeza, sofrendo 10d6 de dano mental (Vontade metade, CD 46).",
-    "Vingança Lacrimal (Livre): Quando seus pontos de vida chegam abaixo de 300, G.L.E.C.O. passa a verter lágrimas brilhantes. Seus ataques passam a causar 5d6 pontos de dano mental adicionais."
-  ],
-  for: "30",
-  des: "30",
-  con: "20",
-  int: "16",
-  sab: "16",
-  car: "18",
-  pericias: [],
-  equipamentos: [],
-  tesouro: "1d12 lágrimas congeladas. As lágrimas do G.L.E.C.O. podem ser usadas como componente material opcional em qualquer magia que exija um teste de Vontade. Caso usadas, fazem o conjurador derramar uma lágrima silenciosa e impõem um redutor de –5 no teste de resistência do alvo."
-},
+
 
 
 

@@ -1,6 +1,5 @@
 import { Enchantment, SpecificWeapon } from "@/types/magic";
-//#region Tormenta20 - Jogo do Ano
-//#endregion
+
 export const enchantments: Enchantment[] = [
 
   //#region Tormenta20 - Jogo do Ano
@@ -146,9 +145,17 @@ export const enchantments: Enchantment[] = [
   },
   //#endregion
 
+  //#region Dragão Brasil
+  // Dragão Brasil - 184
+  { id: "Lâmina-Bruxa",
+    name: "Lâmina-Bruxa",
+    description: "Esse encantamento pode ser aplicado apenas a espadas. Quando conjura qualquer magia com alcance de toque, o usuário pode gastar +2 PM para somar o dano da espada ao efeito causado.",
+    origin: "Dragão Brasil - 184"
+  },
 
-  {
-    id: "alvorada",
+  //#endregion
+
+  { id: "alvorada",
     name: "Alvorada",
     description: "A arma brilha como o sol matinal. Ela causa +1d8 de dano de luz contra mortos-vivos e criaturas com sensibilidade a luz. Uma vez por rodada, quando ataca, você pode gastar 2 PM para cegar uma criatura em alcance curto por 1 rodada (apenas uma vez por cena por criatura, Fort CD For ou Des evita).",
     origin: "Herois de Arton"
@@ -543,6 +550,31 @@ export const specificWeapons: SpecificWeapon[] = [
     description: "Esta arma, feita de material vegetal, é extremamente afiada, com vários espinhos curtos e resistentes que crescem ao longo de sua lâmina. Ela conta como uma espada longa que fornece +5 em suas rolagens de dano. Entretanto, ela requer cuidados diários, que incluem meio litro de água e pelo menos duas horas de luz do sol direta. Sem isso, ela começa a murchar, diminuindo seu bônus em rolagens de dano em –1 para cada dois dias sem cuidados. Se o bônus chegar a zero, a espada morre e apodrece. A lâmina de espinhos não pode receber modificações ou encantos.",
     price: "6.000",
     origin: "Dragão Brasil - 183",
+  },
+  // Dragão Brasil - 184
+  { id: "Pequena Cobra",
+    name: "Pequena Cobra",
+    description: "O portador desta espada curta formidável venenosa pode gastar uma ação de movimento e 2 PM para transformá-la em uma cobra venenosa até o fim da cena. Essa cobra conta como um parceiro assassino veterano.",
+    price: "75.000",
+    origin: "Dragão Brasil - 184",
+  },
+  { id: "florete-floral",
+    name: "Florete Floral",
+    description: "Esse florete certeiro formidável concede +4 em testes de Enganação e Ladinagem. Seu usuário pode lançar as magias Névoa, se manifestando na forma de uma nuvem de pétalas de rosas, e Salto Dimensional.",
+    price: "T$ 120.000",
+    origin: "Dragão Brasil - 184"
+  },
+  { id: "talho-de-azgher",
+    name: "Talho de Azgher",
+    description: "Essa cimitarra formidável emite luz como uma tocha. Seu usuário pode gastar uma ação de movimento e 2 PM para fortalecer a luz até o fim da cena. Isso aumenta seu raio para 30m e faz com que ela seja considerada luz solar.",
+    price: "T$ 25.000",
+    origin: "Dragão Brasil - 184"
+  },
+  { id: "yasidi",
+    name: "Yasidi",
+    description: "Essa espada longa corrosiva energética formidável é apenas um cabo sem ornamentos que emite um feixe de ácido. Caso seja capaz de lançar magias arcanas, o usuário pode substituir seus testes de ataque com Yasidi por testes de Reflexos (CD Des ou For) do oponente.",
+    price: "T$ 170.000",
+    origin: "Dragão Brasil - 184"
   },
   // Dragão Brasil - 196
   { id: "Lâmina do Sono Eterno",

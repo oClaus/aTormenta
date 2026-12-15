@@ -95,7 +95,13 @@ export const artifacts: Artifact[] = [
     description: "Neruite, a Deusa do Sono e dos Sonhos, é identificada como uma das centenas de divindades menores cultuadas em Arton — e também inimiga dos Lordes do Pesadelo (o que quer que essas criaturas sejam). Este é um colar de mitral adornado com luas e estrelas, supostamente forjado pela própria Neruite. Aquele que o usa terá seu sono totalmente protegido pela deusa. Enquanto está dormindo ou inconsciente (e APENAS nesses casos!) não poderá ser ferido por nenhum tipo de arma ou ataque, nem afetado por gases, veneno, ou magia mental. Sua condição de descanso também funciona como se dormisse em uma estalagem luxuosa.\nSempre que o portador do colar adormece, vai despertar apenas após oito horas — e nenhum poder do mundo poderá acordá-lo antes disso. Durante o sono é impossível mover o usuário, remover o colar, ou quaisquer outros itens que ele carregue consigo.\nNenhum desses efeitos se manifesta enquanto o usuário está acordado, e o colar não cancela magias, condições ou efeitos de habilidades que tenham sido recebidos antes de dormir. O portador também pode lançar a magia Sono.",
     origin: "Dragão Brasil - 183"
   },
-  // Dragão Brasil - 183
+  // Dragão Brasil - 184
+  { id: "gloria-de-mustaraf",
+    name: "Glória de Mustaraf",
+    description: "Essa montante de adamante maciça cruel atroz formidável magnífica veloz concede +2 em Força e Carisma. A espada tem vários requisitos para seu portador: deve ter nascido nos Ermos Púrpuras, deve ter Força e Carisma 5 ou mais, os poderes Comandar e Fúria (ou Fúria Divina) e deve ser honrado (código dos heróis, código de honra ou devoto de Azgher, Khalmyr ou Lin-Wu). Caso não cumpra os requisitos, não é possível sequer erguer a Glória de Mustaraf do chão.",
+    origin: "Dragão Brasil - 184",
+  },
+  // Dragão Brasil - 188
   { id: "alabarda-de-sirrannamena",
     name: "Alabarda de Sirrannamena",
     image: "/artefatos/alabarda-de-sirrannamena.png",

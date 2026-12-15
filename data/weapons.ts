@@ -183,6 +183,21 @@ export const weapons: Weapon[] = [
   //#endregion
 
   //#region Dragão Brasil
+  // Dragão Brasil - 184
+  { id: "Atigili",
+    name: "Atigili",
+    description: "O atigili é uma concha afiada que pode ser empunhada de forma ofensiva ou defensiva, apontando a borda ou a parte chata para o oponente. Em sua forma defensiva, não pode ser usada para realizar ataques mas concede um bônus de +1 na Defesa, cumulativo com armaduras e escudos. Trocar de empunhadura é uma ação de movimento, ou uma ação livre se o usuário tiver o poder Saque Rápido.",
+    origin: "Dragão Brasil - 184",
+    purpose: "Corpo a Corpo",
+    proficiency: "Exótica",
+    grip: "Uma Mão",
+    price: "T$ 150",
+    damage: "1d8",
+    critical: "19/x2",
+    range: "—",
+    type: "Corte",
+    spaces: 1,
+  },
   // Dragão Brasil - 189
   { id: "Bazuca",
     name: "Bazuca",

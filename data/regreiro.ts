@@ -84,6 +84,92 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 179,
   },
   //#endregion
+  //#region DB - 184
+  {
+    id: "DB184-01",
+    question: "Um bardo que tenha *Foco em Perícia* (Atuação) e *Esgrima Mágica*, pode rolar dois dados para atacar quando estiver sob *Inspiração*?",
+    answer: "> Atuadíssimo senhor Weiss, a resposta é sim! *Foco em Perícia* não impede interação com ataques, apenas com a perícia Luta. Como o bardo realiza seus ataques com a perícia Atuação, pode tirar proveito de *Foco em Perícia* para seus testes de ataque enquanto estiver sob efeito de *Inspiração*.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-02",
+    question: "1) A quem se aplica o poder *atraente*? Qualquer membro de uma raça similar ou depende da inclinação sexual do alvo? Como determinar se são raças similares o suficiente? Se for o segundo caso, como vocês aconselham a fazer essa definição?",
+    answer: "> Socialíssimo senhor Costa, suas perguntas são intrigantes!\n\n1) A questão de atratividade depende muito da identidade, da orientação sexual e da expressão de gênero de ambas as criaturas envolvidas. Esse é um assunto tão amplo que na vida real estamos somente arranhando a superfície de como acontece. Dessa forma, seria pouco fortuito determinar uma regra rígida para essa situação. Cada caso deve ser julgado individualmente, ficando principalmente a critério do mestre. Entretanto, tenha em mente que para efeitos deste poder, a criatura não precisa necessariamente se sentir atraída; basta que sua combinação de orientação sexual e expressão de gênero seja compatível com as do personagem.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-03",
+    question: "2) Os usos de Intimidação como efeito de medo foram planejados para serem usados em combate? Meus jogadores estão usando como uma espécie de stun para impedir os inimigos de atacar, forçando o inimigo a fugir e atacando ele no processo, em um quase eterno loop. Essa é a ideia?",
+    answer: "2) Sim, essa perícia pode ser usada em combate. Perceba, porém, que o uso de intimidação para assustar não é cumulativo. E mesmo que o NPC fique apavorado, a errata nesta condição não força mais a vítima a fugir.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-04",
+    question: "> Excelentíssimos juízes do STR, que Valkaria lhes dê força para continuar desbravando o infinito mundo de possibilidades do RPG (e do mundo real também)!\n\n1) Devotos ou Devotos Fiéis podem trocar seus Poderes de Classe por mais Poderes Concedidos de suas divindades, como fazem com os demais Poderes Gerais? E os exclusivos de Origem, podem ser pegos depois de terminada a ficha (tipo, ao alcançar o nível 2)?",
+    answer: "> Variadíssinho senhor Henrique, trazemos suas respostas em tópicos!\n\n1) Poderes Concedidos podem ser escolhidos ao longo dos níveis. Os poderes específicos de cada origem, porém, não podem.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-05",
+    question: "2) Um personagem treinado em Ofício (Cozinheiro) conhece todas as receitas do livro (e das DBs)? Na DB153 (p. 44), a matéria “Culinária Fantástica” tinha vários pratos e dizia “Um personagem treinado sabe um número de receitas igual ao seu bônus de Inteligência (mínimo 1)”. No entanto, boa parte daquilo (receitas e regras) não foi para o “Livro Básico” ou para o “*Jogo do Ano*”.",
+    answer: "2) A quantidade de receitas conhecidas não é regida por nenhuma regra, oficialmente. Porém, isso não quer dizer que qualquer cozinheiro pode saber qualquer prato. Cabe ao mestre a decisão final, podendo se valer da pergunta “como você sabe fazer X?” para construir esse elemento narrativo.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-06",
+    question: "3) Há previsão para o lançamento de mais pratos (tal como a Paella Negra e os da coluna Sal & Tormenta)? A dúvida é inspirada no almoço, tema recorrente na vida dos meus personagens hynnes (aliás, sonho ver mais materiais a respeito do fim de Hongari um dia).",
+    answer: "3) Novos pratos estão nos nossos planos, mas ainda não podemos afirmar com certeza quando serão lançados.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-07",
+    question: "4) De acordo com a nova descrição de “*Criatura Artificial*” (p. 27 do *Jogo do Ano*), o golem “não se beneficia de cura mundana”. Isso quer dizer que curas mágicas, como “*Curar Ferimentos*” pode curá-los?",
+    answer: "4) Sim.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-08",
+    question: "1) No uso de Corrida na perícia Atletismo (pág. 115) esbarrei com um “fenômeno” um tanto interessante acerca da magia *Primor Atlético* em interação com este uso da perícia. Quando um personagem utiliza a magia *Primor Atlético*, este ganha +9m de deslocamento e +10 de Atletismo, o que em termos de bônus para usos de correr, desconsiderando qualquer bônus que o personagem já tenha, este teria, somente pela magia,+22 na perícia para correr. A minha dúvida é se meu raciocínio está equivocado, ou não. Minha pergunta vem por conta do robusto +22 que a magia confere, mesmo que circunstancial.",
+    answer: "> Friganeídeo senhor Marques, vamos às respostas!\n\n1) Está correto. Ambos os bônus são recebidos para correr.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-09",
+    question: "2) Dúvida sobre Poder Concedido: o possível bônus de Constituição conferido pelo poder *Poder Oculto* (pág 134), aumenta os PVs do devoto? Ou funciona como a magia *Físico Divino*, isto é, sem incidir no efeito supracitado.",
+    answer: "2) Aumenta. Mas esses pontos são perdidos quando o efeito acaba. Que Nimb o proteja.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-10",
+    question: "3) Dados de dano adicional conferido por itens esotéricos em magias que têm efeito contínuo, como a magia *Enxame de Pestes*, são adicionados por toda a duração da magia? Ou apenas, na primeira rolagem de dano?",
+    answer: "3) Apenas na primeira rolagem.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-11",
+    question: "> Bom Azgher, Meritíssimos.\n\n1) Um clérigo poderia “abandonar” seu deus e virar um clérigo do Panteão? Teria alguma implicação maior, ou somente uma *Penitência* resolve?",
+    answer: "1) Essa questão depende muito do julgamento do mestre, da divindade em questão e da situação que levou à perda da fé. Na maior parte dos casos, porém, uma *Penitência* deve ser o bastante.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-12",
+    question: "2) As magias divinas, depois de “concedidas” ou “ensinadas” pelo deus, são parte intrínseca do clérigo ou podem ser retiradas?",
+    answer: "2) Elas são parte do devoto, mas a vida também é e qualquer bandido com uma besta pode tomá-la! Quem poderia impedir uma divindade de fazer o mesmo? Sob um ponto de vista mais técnico, o poder divino emana da divindade, mas a habilidade de manipulá-lo para obter efeitos mágicos vem do clérigo.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-13",
+    question: "3) Um deus menor pode ter clérigos normalmente?",
+    answer: "3) Sim.",
+    magazineNumber: 184,
+  },
+  {
+    id: "DB184-14",
+    question: "Venho através deste inquérito trazer à tona uma possibilidade sobre a classe de Dobrador pertencente ao *Almanaque Dragão Brasil*. Tendo em vista que é uma classe que se vangloria de ataques feitos da dobra, não é mais interessante ataques feitos com a técnica elemental serem usados com essa perícia (Dobra) em vez de Luta?",
+    answer: "> Avartístico senhor Bryan, a classe Dobrador representa não apenas domínio de técnica elemental como também prática de artes marciais. Por esse motivo, o uso ofensivo padrão da dobra é regido pela perícia Luta.",
+    magazineNumber: 184,
+  },
+  //#endregion
   //#region DB - 185
   {
     id: "DB185-01",
@@ -1706,6 +1792,80 @@ export const regreiroQAs: RegreiroQA[] = [
     question: "Como as obrigações e restrições de Valkaria funcionam quanto a voltar para o mesmo local? O tempo permanecido no local se soma?",
     answer: "Não. Se a permanência do devoto não foi superior ao tempo permitido, ele cumpriu suas obrigações. Se voltar mais tarde, fará nova jogada para determinar o tempo permitido, referente somente à estadia atual. Fica a critério do mestre quanto tempo deve se passar antes do retorno, porém, para não determinar moradia. Em termos gerais, o tempo real de jogo é mais valorizado do que o tempo fora de jogo — lembre-se que é de Valkaria que estamos falando! Uma aventura fora do território pode ser o suficiente para voltar sem quebrar as obrigações e restrições. Fora de jogo, porém, alguns meses podem ser adequados.",
     magazineNumber: 210,
+  },
+  //#endregion
+  //#region DB - 214
+  {
+    id: "DB214-01",
+    question: "> Saudações, excelentíssimos! Recentemente me peguei pensando como seria a regra exata para desmontar um cavaleiro treinado de sua montaria. Personagens sem o poder *Ginete* podem ser derrubados ao sofrer dano, mas e quanto àqueles com o poder? Desde já agradeço pela atenção.",
+    answer: "> Saudações galopeiras, conselheiro! Você está correto — não há uma regra definida para derrubar cavaleiros com o poder *Ginete*. Esta é justamente a utilidade do poder, manter-se no dorso da montaria! A critério do mestre, porém, condições como atordoado ou caído podem fazer o ginete desmontar… mas esse tribunal não recomenda tais práticas. Se um aventureiro pagou um poder para ficar montado, deixe-o ficar montado!",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-02",
+    question: "> Excelentíssimos juízes, a dúvida que apresento tem dividido opiniões no meu grupo. Se um personagem empunhar dois escudos, não recebe bônus de Defesa adicionais pelo segundo escudo. Mas e outros benefícios como melhorias, material especial e encantos?",
+    answer: "> Saudações defensoras, conselheiro! Se os benefícios forem diferentes entre os escudos, o personagem receberá seus benefícios. Se forem iguais, porém, vêm da mesma fonte e não acumulam.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-03",
+    question: "Afinal, um osteon devoto de Tenebra, precisa se proteger de Azgher?",
+    answer: "> Saudações solares, conselheiro! Essa é uma questão levantada com frequência por jogadores combeiros. De acordo com as obrigações e restrições de Tenebra (*Tormenta20*, p. 104), “o devoto deve se cobrir inteiramente durante o dia, sem expor ao sol nenhum pedaço de pele”. Então, se o osteon não tem pele, nunca sofreria esta restrição, certo? A mesma pergunta já foi feita sobre golens e certamente será feita mais vezes sobre outras raças futuras. Mas qualquer devoto de Tenebra deve se proteger do toque do sol, cobrindo-se completamente, tenha pele ou não. Tentar driblar as exigências dos deuses — especialmente uma deusa rancorosa como Tenebra — não costuma ter consequências positivas!",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-04",
+    question: "> Olá, mestres do saber desbalanceado. Algumas magias, como *Toque Chocante*, têm aprimoramentos que permitem trocar o teste de resistência por um teste de ataque. Neste caso, lançar a magia é parte de uma ação agredir?",
+    answer: "> Saudações eletrizantes, conselheiro! Não, a ação continua sendo lançar uma magia. Existem algumas formas de fazer ataques sem usar uma ação agredir. Esta é uma diferenciação importante e requer prestar atenção no texto das regras. Por exemplo, o *Ataque Extra* do guerreiro só pode ser usado quando ele faz uma ação agredir. Mas seu *Ataque Especial* pode ser usado em qualquer ataque. Então, se esse guerreiro lançar *Toque Chocante* (como parte de um *Golpe Pessoal* Conjurador, talvez) e usar o aprimoramento citado, ele não pode usar *Ataque Extra* — mas pode usar *Ataque Especial*.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-05",
+    question: "> Saudações, excelentíssimos mestres das regras! Tenho um amigo muito interessado em extrair o máximo das mecânicas de sangramento. O encanto *sanguinária* diz que a \"a perda de PV por essa arma é cumulativa\". Repare que o texto não faz referência ao encanto, mas sim à arma! Usando uma arma serrilheira (da prévia de *Deuses & Heróis*) com a melhoria tesoura (*Revista Tormenta20*), ativo sangramento caso vença a Defesa por 5+ ou fizer um crítico. Se esta arma também tivesse o encanto *sanguinária*, seria possível aplicar três instâncias de sangramento com o mesmo ataque? Qual seria a perda de vida por ataque caso o personagem tenha um parceiro asa-assassina mestre (*Ameaças de Arton*)? E se o personagem tiver duas armas iguais? Por fim, quando são feitos os testes para remoção de sangramento com um parceiro pantera? O que acontece se o sangramento piorar entre um teste e outro?",
+    answer: "> Saudações sanguinolentas, conselheiro! De fato, o encanto *sanguinária* faz referência aos usos da arma. Embora um mestre esteja em seu direito de limitar os efeitos ao encanto para coibir abusos, pela letra fria da regra há acúmulo. Dessa forma, ao usar a arma mencionada, fazer um crítico e vencer a Defesa por 5+, o alvo perde 3d6 pontos de vida por sangramento. Um parceiro asa-assassina, porém, não altera a perda de vida por esse ataque — ele concede uma fonte adicional de sangramento. Neste caso, além dos 3d6, haveria uma perda de 2d8 pelo asa-assassina. Duas armas diferentes não acumulam entre si — sangramento não acumula normalmente e o encanto só acumula em relação à própria arma.\n\nSobre a pantera, todos os testes são feitos no início do turno da criatura, como normal para a condição sangrando. A severidade do sangramento é irrelevante — passar no teste remove a condição sangrando e todas as instâncias de sangramento.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-06",
+    question: "A habilidade *Ataque Elemental*, da classe místico, concede +1d8 de dano definido pela afinidade do personagem. Caso o místico tenha mais de uma afinidade, ele recebe +1d8 para cada afinidade?",
+    answer: "> Saudações elementalísticas, conselheiro! Quando um místico com mais de uma afinidade usa a habilidade *Ataque Elemental* (a ser chamada de *Combate Elemental* na próxima versão da classe), precisa escolher qual dos elementos será usado.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-07",
+    question: "> Olá caros juízes! Estou confuso sobre a interação entre um cavaleiro e sua montaria. Quaisquer bônus de deslocamento recebidos pelo cavaleiro ainda se aplicam caso ele esteja montado?",
+    answer: "> Saudações equestres, conselheiro! Depende. Parceiros do tipo montaria mudam todo o deslocamento do personagem, não seu deslocamento base. Um personagem com o poder *Atlético* não é mais rápido que outro personagem sem esse poder, se ambos estiverem montados em montarias iguais. Porém, se for alvo de uma magia como *Primor Atlético* depois de estar montado, o bônus se aplica depois de ser mudado pela montaria — e, portanto, beneficia o personagem. No entanto, note que se um efeito mencionar que afeta apenas um tipo específico de deslocamento (como “terrestre”) ele não se aplicará se a montaria mudou seu tipo para outro (como “natação” ou “voo”).",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-08",
+    question: "O poder *Comunhão Vital* pode curar um osteon?",
+    answer: "> Saudações concisas, conselheiro! *Comunhão Vital* não é um efeito de luz, nem faz a habilidade original que está curando a criatura ser compartilhada. É outro efeito de cura, portanto, pode curar um osteon normalmente.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-09",
+    question: "É possível usar o poder *Arremesso Múltiplo* com uma arma com o encanto *arremesso*, arremessando a mesma arma duas vezes?",
+    answer: "Sim. O poder *Arremesso Múltiplo* fala sobre outra arma porque normalmente armas de arremesso não voltam para sua mão. Se possuir uma que o faça (por qualquer motivo que seja), você pode usá-la no próximo ataque.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-10",
+    question: "> Saudações, excelentíssimos juízes de regra! Um personagem médio com uma arma natural, como um trog, aumenta o dano desta arma natural se assume uma *Forma Selvagem* grande?",
+    answer: "> Saudações selvagens, conselheiro! Armas naturais são armas leves corpo a corpo. Uma criatura Grande usa armas aumentadas; portanto, o dano da arma natural aumenta em um passo.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-11",
+    question: "> Saudações, deuses menores da lei e das regras. Se um personagem chegar ao patamar veterano sem ter escolhido o poder *Aumento de Atributo*, poderá usá-lo duas vezes para o mesmo atributo?",
+    answer: "> Saudações basilares, conselheiro! Sim, a restrição é apenas um aumento por patamar. Esse aumento não precisa necessariamente ser comprado como poder no mesmo patamar.",
+    magazineNumber: 214,
+  },
+  {
+    id: "DB214-12",
+    question: "Um conjurador divino com a origem Turista da Academia, ao usar pergaminhos de magias arcanas, pode aplicar aprimoramentos que exigem círculos superiores, caso ele seja capaz de lançar magias desses círculos?",
+    answer: "> Saudações turísticas, conselheiro! Não, ele continua restrito ao 1º círculo. Talvez fosse melhor ter matado menos aula na época da Academia Arcana!",
+    magazineNumber: 214,
   },
   //#endregion
   //#region DB - 215
