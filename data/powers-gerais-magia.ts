@@ -32,31 +32,6 @@ export const powersGeraisMagia: Power[] = [
     prerequisite: "dois poderes de carga elemental, 9º nível de personagem.",
     origin: "Dragão Brasil - 182"
   },
-  { id: "Explosão Fulgente",
-    name: "Explosão Fulgente",
-    description: "Suas magias que causam dano de fogo recebem um novo aprimoramento. +1 PM: além do normal, as chamas mágicas emitem um brilho intenso. Um alvo que falha no teste de resistência fica cego por uma rodada.",
-    origin: "Dragão Brasil - 182"
-  },
-  { id: "Frio Penetrante",
-    name: "Frio Penetrante",
-    description: "Suas magias que causam dano de frio recebem um novo aprimoramento. +1 PM: além do normal, a magia cobre os alvos com cristais de gelo. Um alvo que falha no teste de resistência fica enredado por uma rodada.",
-    origin: "Dragão Brasil - 182"
-  },
-  { id: "Gênese Elemental",
-    name: "Gênese Elemental",
-    description: "Escolha um tipo de dano entre entre ácido, eletricidade, frio e fogo. Suas magias que causam dano do tipo escolhido recebem um novo aprimoramento. +3 PM: além do efeito normal, a magia também cria um grupo de 1d4 (+1 por círculo) elementais Pequenos em espaços desocupados adjacentes ao alvo ou dentro da área de efeito da magia, que permanecem até o fim da cena ou até serem reduzidos a 0 PV. Você pode usar uma ação de movimento para fazer os elementais se moverem (deslocamento voo 9m) ou uma ação padrão para fazê-los causar 1d6 pontos de dano do tipo da magia a criaturas adjacentes. Os elementais têm 1 PV, não têm valor de Defesa ou testes de resistência, falham automaticamente em qualquer teste oposto e são imunes a atordoamento, dano do seu elemento, dano não letal, doença, encantamento, fadiga, ilusão, paralisia, sono e veneno. Usos criativos para elementais criados fora de combate ficam a critério do mestre.",
-    origin: "Dragão Brasil - 182"
-  },
-  { id: "Raios e Trovões",
-    name: "Raios e Trovões",
-    description: "Suas magias que causam dano elétrico recebem um novo aprimoramento. +1 PM: além do normal, a magia irrompe em um trovão retumbante. Um alvo que falha no teste de resistência fica caído.",
-    origin: "Dragão Brasil - 182"
-  },
-  { id: "Vapores Tóxicos",
-    name: "Vapores Tóxicos",
-    description: "Suas magias que causam dano de ácido recebem um novo aprimoramento. +1 PM: além do normal, a magia exala gases nocivos. Um alvo que falha no teste de resistência fica enjoado por uma rodada.",
-    origin: "Dragão Brasil - 182"
-  },
   //#endregion
   //#region Atlas de Arton
   { id: "Presente de Wynlla",
