@@ -84,6 +84,38 @@ export const regreiroQAs: RegreiroQA[] = [
     magazineNumber: 179,
   },
   //#endregion
+  //#region DB - 182
+  {
+    id: "DB182-01",
+    question: "Bônus de itens mágicos se acumulam com bônus de itens mundanos? O livro diz que modificações e encantos se acumulam, mas não encontrei o parecer sobre acessórios mágicos. Por exemplo, uma *Caveira Maldita* se acumula com a modificação Pungente, dando +4 no ataque?",
+    answer: "> Acumuladoríssimo Sr. Cesar, de acordo com a regra de acúmulo de bônus que consta na página 394 de *Tormenta20*, bônus fornecidos por fontes diferentes sempre se acumulam, salvo exceções. As fontes de bônus são habilidades, itens, magias e aliados.\n\nNesse caso, acessórios mágicos se enquadram na categoria de itens e, portanto, seus bônus não se acumulam com outros bônus fornecidos por itens.\n\nO que o livro diz é que bônus fornecidos por modificações e encantos no mesmo item se acumulam, formando o bônus total fornecido por aquele mesmo item. Por exemplo: uma arma com a modificação pungente (+2 nos testes de ataque) e o encanto *formidável* (ataque e dano +2) se torna um item que fornece +4 de bônus em testes de ataque e +2 em rolagens de dano. Esses bônus continuam não se acumulando com bônus de encantos ou modificações fornecidos por outro item.",
+    magazineNumber: 182,
+  },
+  {
+    id: "DB182-02",
+    question: "> Digníssimos, de acordo com a errata 1.2, deve-se suprimir o “de ilusão” da habilidade *Prestidigitação* (p. 45). Então o texto passou a ser: “Quando faz uma ação padrão qualquer, você pode aproveitar seus gestos para lançar uma magia.”. Isso quer dizer que um Bardo poderia atacar (uma Ação Padrão) e ainda lançar uma magia QUALQUER como Ação Livre, se passar no teste e gastar os PM?",
+    answer: "> Desconfiadíssimo Sr. Henrique, a resposta para sua pergunta é simples: sim.\n\nEssa casa apenas gostaria de lembrar que, apesar de seres claramente superiores aos meros mortais, bardos ainda estão sujeitos à limitação de lançar apenas uma magia como ação livre por rodada, incluindo magias afetadas por habilidades, conforme consta nas regras gerais de execução de magias (*Tormenta20*, p.162).",
+    magazineNumber: 182,
+  },
+  {
+    id: "DB182-03",
+    question: "> Caros membros do STR, A Tabela de estatísticas de objetos sobre os PV e RD de armas e armaduras, e explica como um item mágico é mais resistente. As estatísticas de itens superiores são as mesmas de itens comuns?",
+    answer: "> Oficiosíssimo Sr. Santana, sua interpretação está correta. Apesar de serem denominados “superiores”, esses itens ainda são mundanos, e seguem as regras normais de Pontos de Vida e Redução de Dano que constam na tabela 5-4 (*Tormenta20*, p.225).\n\nPor motivos de simplificação, listamos apenas itens feitos de materiais mais comuns, como madeira e metal, mas você (ou seu mestre) pode ampliar essas regras para adicionar estatísticas diferentes para materiais especiais que são notoriamente mais resistentes do que os metais mais comuns, como o adamante.",
+    magazineNumber: 182,
+  },
+  {
+    id: "DB182-04",
+    question: "As magias *Campo de Força* e *Armadura Arcana* possuem aprimoramentos que alteram sua execução para reação e fornecem efeitos contra o “próximo ataque que sofrer ATÉ O FIM DO TURNO ATUAL”. Um jogador que receba múltiplos ataques em um turno pode ativar essa magia como reação contra cada um dos ataques ou, por seu efeito durar até o fim do turno atual, a magia só poderia ser usada uma vez naquele turno? A magia *Alterar Destino* segue o mesmo princípio?",
+    answer: "> Reativíssimo Sr. Burato, o motivo da redação escolhida se enquadra nas regras de que uma reação deve ser declarada assim que uma ação é declarada, não depois que ela é concluída.\n\nDessa maneira, magias como as citadas deveriam ser utilizadas pelos personagens em resposta à intenção de um ataque inimigo, lançadas antes da rolagem de ataque acontecer.\n\nDessa forma, caso o ataque erre o personagem, o efeito continua ativo até o final do turno atual.\n\nEssa casa reconhece que muitas mesas utilizam uma dinâmica diferente, declarando o uso das magias depois da jogada de ataque ser executada, o que torna a frase um pouco confusa nesse caso.\n\nDe qualquer forma, um personagem que sofra vários ataques na mesma rodada poderia lançar as referidas magias em reação a cada ataque, ou seja, mais de uma vez na mesma rodada.",
+    magazineNumber: 182,
+  },
+  {
+    id: "DB182-05",
+    question: "Algumas magias geram efeitos que podem ser ativados durante sua duração, como as Labaredas de *Controlar Fogo* ou o *Relâmpago Flamejante de Reynard*. Elas podem ser ativadas mais vezes se o conjurador tiver mais ações? Pergunto pois nem sempre fica explícito quantas vezes isso pode ser feito por turno.\n\nA exemplo alguns textos:\n*Bola de fogo* (Esfera Flamejante): Você pode gastar uma ação de movimento para...\n*Controlar Fogo* (Labaredas): A cada rodada, você pode gastar uma ação de movimento para ...\n*Relâmpago Flamejante de Reynard*: Pela duração da magia, você pode usar uma ação de movimento para...\n*Toque Vampírico* (Cena): A cada rodada você pode gastar uma ação padrão...\n\nEm outros textos, esse limite fica explícito:\n*Arma Espiritual* (Ataque): Uma vez por rodada, você pode gastar uma ação livre para fazer...\n*Lança Ígnea de Aleph* (Cena): Uma vez por rodada, como uma ação livre,...\n*Luz* (Globos): Uma vez por rodada, você pode mover as esferas com uma ação livre...\n*Talho Invisível de Edauros* (Sustentada): Uma vez por rodada, como uma ação padrão…",
+    answer: "> Conjuradoríssimo Sr. Paiva, a resposta para sua dúvida é menos complexa do que parece: caso não esteja especificado um limite por rodadas, o limite de usos por turno do efeito é o limite de ações daquele tipo que o personagem pode fazer em seu turno.\n\nVamos usar o aprimoramento da *Bola de Fogo* como exemplo. A magia diz que “Você pode gastar uma ação de movimento para fazer a esfera voar 9m em qualquer direção”. Isso significa que o personagem pode usar suas duas ações de movimento da rodada para ativar o efeito duas vezes. Se tiver algum efeito de alguma habilidade ou magia que concede mais ações de movimento, como a magia *Velocidade* ou a habilidade *Velocidade Ladina*, ele poderia usar essas ações de movimento extras para acionar o efeito ainda mais vezes!\n\nNo entanto, essa casa se vê obrigada a fazer um esclarecimento semântico: quando o texto diz “a cada rodada”, significa que aquele efeito pode acontecer uma vez por rodada. Seria como, por exemplo, dizer que “a cada rodada, os jogadores compram duas cartas”. Isso significa que uma vez a cada rodada os jogadores compram duas cartas, não que isso vai acontecer várias vezes durante a rodada.",
+    magazineNumber: 182,
+  },
+  //#endregion
   //#region DB - 184
   {
     id: "DB184-01",
@@ -1792,6 +1824,80 @@ export const regreiroQAs: RegreiroQA[] = [
     question: "Como as obrigações e restrições de Valkaria funcionam quanto a voltar para o mesmo local? O tempo permanecido no local se soma?",
     answer: "Não. Se a permanência do devoto não foi superior ao tempo permitido, ele cumpriu suas obrigações. Se voltar mais tarde, fará nova jogada para determinar o tempo permitido, referente somente à estadia atual. Fica a critério do mestre quanto tempo deve se passar antes do retorno, porém, para não determinar moradia. Em termos gerais, o tempo real de jogo é mais valorizado do que o tempo fora de jogo — lembre-se que é de Valkaria que estamos falando! Uma aventura fora do território pode ser o suficiente para voltar sem quebrar as obrigações e restrições. Fora de jogo, porém, alguns meses podem ser adequados.",
     magazineNumber: 210,
+  },
+  //#endregion
+  //#region DB - 213
+  {
+    id: "DB213-01",
+    question: "> Prezados membros do Supremo Tribunal Regreiro, venho, por meio desta, solicitar esclarecimento oficial acerca de duas dúvidas referentes às regras de *Tormenta20*, a fim de garantir a correta interpretação e aplicação das mesmas em jogo. As magias *Bênção* e *Arma Mágica* se acumulam entre si? Se um inventor com o poder *Síntese Rápida* fizer um teste para fazer um consumível com -5 para ter 2 doses, quantas doses ele produz? Agradeço desde já a atenção e aguardo o parecer do tribunal sobre essas questões. Atenciosamente,",
+    answer: "> Saudações profusas, conselheira! Sim, as magias citadas acumulam entre si. No caso do inventor, ele produz quatro doses (duas pelo teste com redutor, o dobro disso por *Síntese Rápida*).",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-02",
+    question: "> Saudações nobres juízes simulados ou verdadeiros. Uma magia simulada pode ser alvo de uma contra-mágica, *dissipar magia* ou ser suprimida em um *campo antimagia*? Seria possível refletir uma magia simulada com um item refletor? Um *dissipar magia* simulado poderia dissipar uma magia simulada?",
+    answer: "> Saudações verdadeiríssimas, conselheiro! Não, uma magia simulada não é efetivamente uma magia. Dessa forma, não pode ser alvo de contramágica ou *Dissipar Magia*, nem é suprimida por um *Campo Antimagia*. Também não pode ser refletida por um refletor. Mesmo um *Dissipar Magia* simulado não poderia dissipar uma magia simulada.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-03",
+    question: "> Kaltxì newomum... Arrh falar em valkar é difícil! Juízes de Khalmyr, esta simples druida de Allihanna pede ajuda. Um amigo caçador ficou intrigado ao estar alquebrado. Sua habilidade *Espreitar* funciona ao ativar *Marca da Presa*. A cada PM gasto, recebe um bônus de +1 em testes de perícia. Por estar sob a condição alquebrado, esse custo aumenta em +1 PM. Ou seja, se ele gastar 3 PM ao ativar a habilidade para um bônus de +3 em testes de perícia, estando alquebrado gastaria +4 e receberia +4 de bônus? Se não, por quê? Essa última pergunta veio da companheira clériga de Tanna-Toh.\n\nAllihanna ngahu! - Que Allihanna esteja com vocês!",
+    answer: "> Saudações predatórias, conselheira! Alquebrado aumenta o custo em PM depois dos efeitos das habilidades serem determinadas. Então, se optou por gastar 3 PM para receber um bônus de +3, continuará recebendo esse bônus de +3, mas gastará 4 PM.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-04",
+    question: "> Boa noite, meus fabulosos e diversos aventureiros. Na DB 212 tivemos o poder *Cavaleiro de Mim Mesmo*. Com ele, centauro recebe os benefícios de usar um cavalo de guerra como montaria. Mas de qual patamar seria esse cavalo de guerra?",
+    answer: "> Saudações hipísticas, conselheiro! *Cavaleiro de Mim Mesmo* permite ao cavaleiro centauro escolher Montaria como seu *Caminho do Cavaleiro*. Ao fazer esta escolha, o centauro concede a si mesmo os benefícios de um cavalo de guerra veterano. Quando chega ao 11° nível, passa a conceder a si mesmo os benefícios de um cavalo de guerra mestre.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-05",
+    question: "> Olá, excelentíssimos juízes! Tenho uma questão simples sobre imunidade a magia. Se uma ameaça for imune a magia, isso a torna imune a todas as magias ou apenas a magias que causem dano de essência? Um golem imune a magia seria imune a *Chuva de Meteoros* ou *Seta Infalível de Talude* ou ambos?",
+    answer: "> Saudações imunizadas, conselheiro! Imunidade a magia abrange todos os efeitos, independente do tipo de dano. Pelas regras como escritas, nem *Chuva de Meteoros* nem *Seta Infalível* causam dano a um personagem imune a magia. Porém, caso deseje maior flexibilidade em sua campanha, um mestre pode arbitrar de forma diferente. Imunidade protege apenas contra os efeitos diretos de uma magia; um personagem imune a magia continua sofrendo os efeitos de um terreno difícil criado por magia, por exemplo. Perceba que *Chuva de Meteoros* é um efeito de convocação — é justo arbitrar que o efeito direto da magia é trazer matéria de outro lugar, não causar dano. A mesma lógica pode se aplicar a efeitos como *Telecinesia* — você não poderia erguer uma criatura imune a magia, mas poderia arremessar objetos nela. Lembre-se, porém, de que isso depende exclusivamente do mestre e da forma como ele arbitrar. Dentro das regras, o golem é imune a ambas as magias igualmente.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-06",
+    question: "> Caros juízes, quando se faz uma investida, o ataque precisa ser feito contra um alvo na direção exata da investida? Chegando ao fim da linha reta, quais oponentes eu posso atacar?",
+    answer: "> Saudações agressivas, conselheiro! Qualquer oponente dentro do seu alcance ao final do deslocamento pode ser alvo do ataque de uma investida.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-07",
+    question: "> Nobres juízes deste tribunal, boa tarde. Se um osteon paladino possui o poder *Aura de Cura*, ele se cura ou sofre dano?",
+    answer: "> Saudações esqueléticas, conselheiro! Um osteon paladino realmente não deveria escolher o poder *Aura de Cura*. Como a aura do paladino é um efeito mágico de luz, o osteon não é curado (ele não pode optar por se excluir do efeito) e ainda sofre dano. Pode ser interessante para demonstrar uma disputa entre luz e trevas, com a possibilidade de uma alteração no funcionamento do poder especificamente para esse paladino em questão como recompensa por uma missão sagrada. Mas, pela fria letra da regra, o osteon paladino sofre dano enquanto seus aliados se curam.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-08",
+    question: "> Boa tarde, juízes. Como estão? Efeitos de magias não se acumulam entre si. Desta forma, um conjurador sob o efeito de *Primor Atlético* e *Contato Extraplanar* soma qual valor em seu teste de Atletismo?",
+    answer: "> Saudações, conselheiros. Estamos bem, obrigado por perguntar! Quanto ao nosso conjurador do exemplo, considerando as versões base das magias, ele soma +10 em seus testes de Atletismo e pode gastar seus dados de auxílio para somar 1d6+10. Como abordado no FAQ, apenas bônus iguais não se acumulam. Apesar do resultado ser um bônus nos testes de Atletismo, os dados de auxílio não são a mesma coisa que um bônus de Atletismo. Dessa forma, há acúmulo.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-09",
+    question: "> Queridos do Supremo Tribunal Regreiro, venho em busca de iluminação… sobre a falta dela! A luz emitida pela *Aura Sagrada* do paladino ilumina uma área sob efeito da magia *Escuridão*?",
+    answer: "> Saudações soturnas, conselheiro! As sombras emitidas por um objeto sob efeito da magia *Escuridão* não podem ser iluminadas por nenhuma fonte de luz natural. A aura do paladino é uma fonte de luz mágica e, portanto, pode iluminar essas sombras.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-10",
+    question: "> Olá, excelentíssimos senhores. Que Khalmyr esteja com vocês! Como funciona a duração de 1 dia para magias? Elas podem ser lançadas antes do descanso do conjurador, continuando ativas até passar 24 horas ou duram até o descanso?",
+    answer: "> Saudações justíssimas, conselheiro! Wynna é uma deusa imprevisível, portanto precisar como a magia funciona não é exatamente uma tarefa fácil. De acordo com a definição de duração definida, uma duração de 1 dia seria exatamente 24 horas a partir do momento que for lançada. Porém, isso é afirmado de forma vaga para poder servir à história da melhor forma possível. É interessante a ideia de um mago lançando uma magia logo antes de dormir? Seria possível acender uma vela de um dia para que outra pessoa pudesse acompanhar precisamente a duração dessa mesma magia? A resposta varia para cada campanha e cada mestre. Assim, os juízes desse tribunal não podem oferecer uma resposta definitiva. Só quem pode responder essa pergunta é o mestre da sua mesa.",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-11",
+    question: "> Saudações, senhores! Minhas dúvidas são sobre a classe Samurai, apresentada na *Dragão Brasil* 199. *Grito de Kiai* e *Arma Reverberante* concedem dados de dano extra, multiplicados em críticos. Qual seria o valor desse multiplicador? Posso usar *Serenidade dos Kami* novamente para recuperar meus PVs temporários perdidos?",
+    answer: "> Saudações críticas, conselheiro! Os dados adicionais concedidos pelos poderes citados são multiplicados de acordo com o multiplicador da arma, como os demais dados de dano em um acerto crítico. Quanto a *Serenidade dos Kami*, você pode usá-la novamente, mas não esqueça que seu efeito não é cumulativo. Um samurai de sétimo nível com Sabedoria 3, por exemplo, recebe 10 pontos de vida temporários com esse poder. Se perde 5 em uma rodada e usa o poder novamente na rodada seguinte, ele fica com 10 PV temporários — não 15!",
+    magazineNumber: 213,
+  },
+  {
+    id: "DB213-12",
+    question: "> Excelentíssimos senhores, saudações! Qual o tamanho das armas que uma criatura Grande com o poder *Empunhadura Poderosa* usa?",
+    answer: "> Saudações excelentíssimas, conselheiros! Uma criatura desse tamanho usa a arma que preferir. Afinal de contas, quem vai querer impedir? Sob a luz de Khalmyr e das regras, porém, a resposta é simples. *Empunhadura Poderosa* não amplia a capacidade de nenhuma criatura ao usar armas de tamanhos diferentes; apenas diminui a penalidade por fazê-lo. Criaturas Grandes e Enormes usam armas aumentadas. Como os usuários de armas gigantes estão a duas categorias de tamanho de uma criatura Grande, elas não podem ser empunhadas por essas criaturas — com ou sem *Empunhadura Poderosa* para diminuir a penalidade.",
+    magazineNumber: 213,
   },
   //#endregion
   //#region DB - 214

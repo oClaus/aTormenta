@@ -1,6 +1,63 @@
 import { Power } from "@/types/power";
 
 export const powersGeraisMagia: Power[] = [
+  //#region Dragão Brasil - 182
+  { id: "Carga Elemental: Combustão de Mana",
+    name: "Carga Elemental: Combustão de Mana",
+    description: "Uma vez por rodada, quando lança uma magia que causa dano de fogo, seu mana começa a aquecer e você recebe uma carga elemental de combustão, até um limite máximo de cargas elementais igual ao maior círculo de magia que pode lançar. Para cada carga de combustão acumulada, suas magias que causam dano de fogo causam um dado adicional do mesmo tipo, até um máximo de dados adicionais igual à quantidade de dados de dano original da magia (incluindo aprimoramentos). Você perde todas as cargas de combustão acumuladas se passar uma rodada inteira sem ganhar uma carga de combustão.",
+    prerequisite: "três magias que causam dano de fogo, 6º nível de personagem.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Carga Elemental: Corrosão Concentrada",
+    name: "Carga Elemental: Corrosão Concentrada",
+    description: "Uma vez por rodada, quando lança uma magia que causa dano de ácido, seu mana se torna mais concentrado e você recebe uma carga elemental de corrosão, até um limite máximo de cargas elementais igual ao maior círculo de magia que você pode lançar. A CD para resistir às suas magias que causam dano de ácido aumenta em +1 para cada carga de corrosão acumulada. Você perde todas as cargas de corrosão acumuladas se passar uma rodada inteira sem ganhar uma carga de corrosão.",
+    prerequisite: "três magias que causam dano de ácido, 6º nível de personagem.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Carga Elemental: Dínamo Mágico",
+    name: "Carga Elemental: Dínamo Mágico",
+    description: "Uma vez por rodada, quando lança uma magia que causa dano elétrico, você recebe uma carga elemental de energia, até um limite máximo de cargas elementais igual ao maior círculo de magia que você pode lançar. Para cada carga de energia acumulada, o custo total dos aprimoramentos de suas magias que causam dano elétrico é reduzido em -1 PM. Você perde todas as cargas de energia acumuladas se passar uma rodada inteira sem ganhar uma carga de energia.",
+    prerequisite: "três magias que causam dano elétrico, 6º nível de personagem.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Carga Elemental: Véu do Inverno",
+    name: "Carga Elemental: Véu do Inverno",
+    description: "Uma vez por rodada, quando lança uma magia que causa dano de frio, seu mana começa a esfriar e você recebe uma carga elemental de geada, até um limite máximo de cargas elementais igual ao maior círculo de magia que você pode lançar. Quando você lança uma magia que causa dano de frio, pequenos cristais de gelo se formam sobre seu corpo, fornecendo 5 PV temporários por carga de geada. Você perde todas as cargas de geada acumuladas se passar uma rodada inteira sem ganhar uma carga de geada.",
+    prerequisite: "três magias que causam dano de frio, 6º nível de personagem.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Confluência Elemental",
+    name: "Confluência Elemental",
+    description: "Suas cargas elementais interagem entre si, criando um vínculo de poder elemental. Cargas diferentes passam a contar como cargas de um mesmo elemento para efeitos de bônus. Por exemplo, se tiver uma carga de combustão, uma carga de energia e uma carga de geada, sua próxima magia que cause dano elétrico, de fogo ou de frio causará três dados adicionais de dano, terá o custo total de seus aprimoramentos reduzido em -3 PM e concederá 15 PV temporários. Você ainda só pode ter um número total de cargas elementais ativas igual ao círculo máximo de magia que pode lançar.",
+    prerequisite: "dois poderes de carga elemental, 9º nível de personagem.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Explosão Fulgente",
+    name: "Explosão Fulgente",
+    description: "Suas magias que causam dano de fogo recebem um novo aprimoramento. +1 PM: além do normal, as chamas mágicas emitem um brilho intenso. Um alvo que falha no teste de resistência fica cego por uma rodada.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Frio Penetrante",
+    name: "Frio Penetrante",
+    description: "Suas magias que causam dano de frio recebem um novo aprimoramento. +1 PM: além do normal, a magia cobre os alvos com cristais de gelo. Um alvo que falha no teste de resistência fica enredado por uma rodada.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Gênese Elemental",
+    name: "Gênese Elemental",
+    description: "Escolha um tipo de dano entre entre ácido, eletricidade, frio e fogo. Suas magias que causam dano do tipo escolhido recebem um novo aprimoramento. +3 PM: além do efeito normal, a magia também cria um grupo de 1d4 (+1 por círculo) elementais Pequenos em espaços desocupados adjacentes ao alvo ou dentro da área de efeito da magia, que permanecem até o fim da cena ou até serem reduzidos a 0 PV. Você pode usar uma ação de movimento para fazer os elementais se moverem (deslocamento voo 9m) ou uma ação padrão para fazê-los causar 1d6 pontos de dano do tipo da magia a criaturas adjacentes. Os elementais têm 1 PV, não têm valor de Defesa ou testes de resistência, falham automaticamente em qualquer teste oposto e são imunes a atordoamento, dano do seu elemento, dano não letal, doença, encantamento, fadiga, ilusão, paralisia, sono e veneno. Usos criativos para elementais criados fora de combate ficam a critério do mestre.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Raios e Trovões",
+    name: "Raios e Trovões",
+    description: "Suas magias que causam dano elétrico recebem um novo aprimoramento. +1 PM: além do normal, a magia irrompe em um trovão retumbante. Um alvo que falha no teste de resistência fica caído.",
+    origin: "Dragão Brasil - 182"
+  },
+  { id: "Vapores Tóxicos",
+    name: "Vapores Tóxicos",
+    description: "Suas magias que causam dano de ácido recebem um novo aprimoramento. +1 PM: além do normal, a magia exala gases nocivos. Um alvo que falha no teste de resistência fica enjoado por uma rodada.",
+    origin: "Dragão Brasil - 182"
+  },
+  //#endregion
   //#region Atlas de Arton
   { id: "Presente de Wynlla",
     name: "Presente de Wynlla",
@@ -9,10 +66,6 @@ export const powersGeraisMagia: Power[] = [
     origin: "Atlas de Arton"
   },
   //#endregion
-  
-
-
-
   
   //#region Tormenta20 - Jogo do Ano
   { id: "Celebrar Ritual",

@@ -17240,5 +17240,272 @@ export const adventures: Adventure[] = [
     }
   ]
   },
+  { id: "Torre, Doce Torre",
+  name: "Torre, Doce Torre",
+  theme: "Exploração de Torre, Trapaça e Base de Aventureiros",
+  image: "/aventuras/torre-doce-torre.png",
+  summary: "Contratados por um nobre arruinado em Valkaria para limpar uma torre antiga, os heróis enfrentam goblins salteadores, glops, uma mamãe glop no porão, asas-assassinas e uma ilusão fantasmagórica — apenas para descobrir que o local na verdade foi deixado como base para aventureiros.",
+  sections: [
+    {
+      type: "text",
+      content: "Muitos aventureiros procuram um local para usar de base. Às vezes esse lugar é uma taverna da região, cheia de amigos e diversão, um templo, oferecendo cura e estadia, ou então a sede de uma guilda, onde recebem apoio externo. Entretanto, o verdadeiro ideal é ter um lugar para chamar de seu, suas próprias instalações e mobílias, bem como os benefícios vindos disso! Mesmo antigas masmorras podem parecer agradáveis com a arrumação certa!"
+    },
+    {
+      type: "text",
+      content: "Existe um ditado associado a devotos de um certo deus do Panteão: “Todo dia um otário e um malandro saem de casa. Quando se encontram, sai negócio”. A qual deidade está ligado, ninguém sabe afirmar ou ousa dizer. Hyninn? Nunca ouvi falar. A verdade que a trapaça é para alguns quase uma arte, que se pratica diariamente. Mas até o mais ganancioso gatuno sabe que quando a bolsa de moedas roubada está cheia demais, há algo de errado."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "RESUMO DA AVENTURA"
+    },
+    {
+      type: "text",
+      content: "Torre, doce torre é uma breve jornada, uma aventura curta pensada para uma sessão única, mas que pode ser inserida em uma campanha maior. É ideal para um grupo de quatro personagens de 1º nível em Tormenta20."
+    },
+    {
+      type: "text",
+      content: "Procurados por um nobre arruinado, os personagens recebem uma proposta de trabalho relativamente simples: ir até uma torre antiga, pertencente à família dele, e lidar com os perigos que lá encontrarem. Ao chegarem na ruína, devem enfrentar goblins salteadores que planejam tomar o lugar para si."
+    },
+    {
+      type: "text",
+      content: "No primeiro dos pisos, eles enfrentarão diversos glops, e talvez descubram um perigo adicional no subterrâneo. Ao tentar escalar para o segundo andar, eles ficam expostos ao ataque de insetos letais. No último, são confrontados por um fantasma, mas que na verdade é uma ilusão contratada para espantá-los. E então devem reportar ou confrontar seu “nobre” empregador."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 1: UM DIA A CASA CAI"
+    },
+    {
+      type: "text",
+      content: "Na colossal cidade de Valkaria, sempre há algo acontecendo. Aventureiros passam, comprando suprimentos para sua próxima jornada, enquanto a população segue suas vidas não menos cheias de desafios! Centenas de aventuras estão se desenrolando a todo momento na capital de Deheon, e hoje é seu dia de sorte, pois seu grupo foi convidado a se encontrar com um nobre que promete uma proposta irrecusável."
+    },
+    {
+      type: "text",
+      content: "Uma das diversas tavernas na periferia de Valkaria é o local do encontro: o Javali Amarelo, chamado assim pois a placa de madeira que marca o lugar perdeu o brilho dourado de outrora. O espaço em si é bem limpo, aconchegante, com um salão amplo e quatro mesas. O grupo chega antes do contratante. A taverneira o informa que ele costuma se atrasar para causar um efeito dramático. Poucos minutos depois, quando a clientela do estabelecimento já aumentou um pouco, chega um homem de vestes elegantes e bigode encerado à perfeição."
+    },
+    {
+      type: "text",
+      content: "“Taverneira! Bebida para todos!”, o homem troveja, abrindo a porta de maneira espalhafatosa enquanto sorri. As pessoas gritam vivas e se alegram, enquanto a taverneira mantém uma expressão impassível. Ele se aproxima dela e sussurra algo inaudível, e ela meneia a cabeça, apontando para os aventureiros."
+    },
+    {
+      type: "text",
+      content: "“Ah, sim! Heróis! É isso que temos aqui hoje! Uma salva de palmas para eles!” Os clientes da taverna, como se treinados para isso, começam a aplaudir. Quando uma mesa fica disponível, o homem pede que sentem. “Meu nome é Georg Lothes Orleass...” A lista de nomes continua, até as bebidas chegarem ou até que ele seja interrompido. “Mas, claro, vocês podem me chamar de lorde Georg. Sim, minha família remonta ao tempo da caravana que descobriu essa cidade, e assim como meus ancestrais...”"
+    },
+    {
+      type: "text",
+      content: "Georg não se poupa de falar sobre a história da família e de seus antepassados famosos. Qualquer um treinado em Nobreza reconhece a legitimidade das informações gerais apresentadas. Entretanto, um teste de Investigação, Nobreza ou Ofício (Alfaiate) (CD 20) revela que as roupas de Georg são imitações em tecido barato de trajes aristocráticos. Quando a bebida chega, também é perceptível que a rodada paga é composta pelo que há de mais barato na taverna."
+    },
+    {
+      type: "text",
+      content: "Se questionado, a expressão de Georg muda, e ele logo vai ao ponto: “Sim, minha nobre linhagem já viu dias melhores. Hoje vivo de favores coletados e da gentileza”. Ele se vira e pisca para a taverneira, que solta um grunhido irritado “De quem se lembra de tempos melhores. De qualquer forma, com a ajuda de vocês, posso recuperar parte dessa antiga glória!”."
+    },
+    {
+      type: "text",
+      content: "Georg conta que há uma torre, a dois dias de viagem de Valkaria, que um dia pertenceu à sua família. Infelizmente, o lugar foi há muito tempo abandonado, e isso atraiu a atenção indesejada de monstros. Segundo o nobre, também há boatos de uma assombração na antiga construção, possivelmente um de seus ancestrais. Um teste de Religião (CD 22) revela que, se isso for verdade, um fantasma é um morto-vivo de relativo poder (ND 7, veja Ameaças de Arton, p. 232), e eles com certeza não seriam capazes de enfrentá-lo. Georg diz que não há problema, pois, depois de despacharem as outras ameaças, ele dará um jeito."
+    },
+    {
+      type: "text",
+      content: "Um detalhe importante é que Georg não está sendo totalmente honesto, porém, tecnicamente, não está mentindo. A torre pertenceu, em algum momento, a uma das famílias antepassadas do “nobre”, mas foi doada para que aventureiros a usassem como base. Georg está se aproveitando das brechas para não mentir em momento algum, assim como sua devoção à Hyninn. O único jeito de terem alguma suspeita é um teste para pressentimento de Intuição (CD 20), ainda assim, só notam que há algo de estranho."
+    },
+    {
+      type: "text",
+      content: "A oferta de Georg é bastante generosa: T$ 100 para cada um. Infelizmente, ele só terá acesso a esses fundos quando retornarem, então estimula o grupo a partir o quanto antes. Se questionado sobre possíveis tesouros no interior da torre, faz cara de sério e diz: “Compreendo que estarão me ajudando a retornar a antiga glória dos Orleass, então estou de acordo que tomem posse de tesouros encontrados no interior... mas abaterei os valores do pagamento! Justo? Justo!”."
+    },
+    {
+      type: "text",
+      content: "Se insistirem em receber o pagamento e ficarem com o tesouro, Georg logo se dá por vencido, aceitando os termos dos aventureiros (afinal, ele não tem intenção de pagar mesmo...)."
+    },
+    {
+      type: "text",
+      content: "Assim que estiverem prontos, podem partir pela estrada em direção à torre."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 2: QUEM DISSE QUE A TORRE É TUA?"
+    },
+    {
+      type: "text",
+      content: "A viagem é tranquila, através de estradas majoritariamente movimentadas. No caminho podem encontrar vendedores e pessoas vindo de longe, trazendo notícias. Porém, em determinado ponto, os heróis devem sair da estrada e se embrenhar numa trilha através de colinas. Logo avistam no topo de uma dessas elevações naturais o que um dia pode ter sido uma bela torre, com um invento impressionante em seu topo: um relógio mecânico."
+    },
+    {
+      type: "text",
+      content: "A subida para o patamar onde a torre se encontra é íngreme, mas não chega a ser exaustiva. Quando estão próximos do ápice, começam a ouvir vozes."
+    },
+    {
+      type: "text",
+      content: "“Olha, eu tenho um mau pressentimento sobre isso!”\n“Que nada! Os glops são um problema, e as coisas no segundo andar também... mas pensa: lá de cima a gente pode ver os viajantes de longe, e podemos preparar nossos ataques muito melhor!”\n“Eu tô com fome.”"
+    },
+    {
+      type: "text",
+      content: "Para se aproximarem furtivamente, cada um dos personagens deve passar em um teste de Furtividade oposto à Percepção dos goblins acampados aqui."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Goblin salteador x6 (Tormenta20, p. 300)."
+    },
+    {
+      type: "text",
+      content: "Achando que ninguém estaria por estar partes, esses goblins assaltantes não estavam de vigia, logo, estarão surpreendidos caso os personagens os ataquem repentinamente. Se perceberem os aventureiros, são eles que partem para a briga sem pensar muito. Assim que o primeiro goblin for reduzido a 0 PV ou menos, role 1d4 para definir quantos fogem de medo. Se apenas um goblin restar ou se for convencido através de testes de perícia ou magia, ele conta sobre os glops no primeiro andar, assim como a presença de uma mamãe glop no porão, e os asas-assassina no segundo andar. Caso perguntem sobre o fantasma no andar final, o goblin diz que não vai falar disso para não atrair mau-olhado, mas que realmente há algo lá."
+    },
+    {
+      type: "text",
+      content: "Após lidarem com os goblins, os aventureiros podem adentrar a torre, ou, se preferirem, montar acampamento seguro aqui."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 3: PRIMEIRO ANDAR"
+    },
+    {
+      type: "text",
+      content: "A porta que leva ao interior do térreo está emperrada. Parte dela está afundada no chão. Ao abrir passagem, vocês veem um piso amplo, quase equivalente à taverna onde estavam no começo da aventura. O chão é coberto de entulho e poeira, e poucos móveis ou enfeites, como tapeçarias, sobreviveram à passagem do tempo. Do lado oposto à entrada há uma escada circular de pedra, e, quase chegando no outro andar, um imenso buraco que dá para o lado de fora. Aqueles mais atentos sentem um cheiro acre no ar."
+    },
+    {
+      type: "text",
+      content: "Aqui, no que era a entrada da torre, estão quatro glops, devorando o que sobrou da mobília. As criaturinhas logo se interessam pelos visitantes, desejando devorá-los para variar sua alimentação."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Glops x4 (Tormenta20, p. 286)."
+    },
+    {
+      type: "text",
+      content: "Os pequenos monstros não são inteligentes e não sabem a hora de parar, além disso, secretamente, defendem algo. Depois de derrotarem os glops, é possível vasculhar o andar com um teste de Investigação (CD 15). Ali existem duas riquezas menores (Tormenta20, p. 330) que sobreviveram miraculosamente. Se rolarem 20 ou mais no teste também encontram um alçapão que leva à cena 4. Se não encontrarem o alçapão, ou apenas desejarem subir pela escada, vá direto para a cena 5."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 4: O PORÃO"
+    },
+    {
+      type: "text",
+      content: "Uma escada de alvenaria leva à parte inferior da torre. Aqui tudo é uma escuridão completa, e o odor ácido é ainda mais pungente. Quando chegam no solo, aqueles que enxergam veem o que um dia foi uma adega, vários dos barris corroídos. No lado oposto da sala, encontram uma criatura similar às do térreo... só que do tamanho de uma carroça!"
+    },
+    {
+      type: "text",
+      content: "Criaturas. Mamãe Glop (NPCs & Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Além de maior, a mamãe glop possui a capacidade de criar filhotes a cada turno. Esta em específico não está acompanhada pelos glops fornecidos pela habilidade glops filhinhos, pois os que a guardavam estavam no andar de cima. Os personagens podem simplesmente fugir, fechando o alçapão, mas terão de lidar com a criatura futuramente."
+    },
+    {
+      type: "text",
+      content: "Se a derrotarem, podem procurar ao redor. Alguns dos barris possuem cidra de boa qualidade, e 1d4 deles podem ser vendidos por T$ 50. Além disso existem quatro poções de Curar Ferimentos (2d8+2 PV) e três essências de mana."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 5: SEGUNDO ANDAR"
+    },
+    {
+      type: "text",
+      content: "Quando os heróis estão começando a subir para o andar seguinte, as pedras que formam a escada desmoronam!"
+    },
+    {
+      type: "text",
+      content: "Antes de subirem, peça a todos um teste de Investigação (CD 20). Aqueles que passarem percebem as pedras soltas, prestes a desmoronar. Se não passarem, os dois primeiros a subir caem e são esmagados pelas pedras, sofrendo 2d6 pontos de dano pela queda e 1d6 pontos de dano de impacto. Caso notem as rochas, é possível fazer as pedras caírem."
+    },
+    {
+      type: "text",
+      content: "O único jeito de ter acesso ao segundo andar, além de voo, é escalando. Personagens sem deslocamento de escalada podem fazer um teste de Atletismo (CD 15), e devem percorrer 6m no total. Infelizmente, quando o primeiro aventureiro escalar, nota a aproximação de duas criaturas similares a uma mariposa metálica do tamanho de um pardal."
+    },
+    {
+      type: "text",
+      content: "Criaturas. Asa-assassina x2 (NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "Enquanto estão escalando, aventureiros serão alvos fáceis (veja Tormenta20, p. 116). Se não houver nenhum personagem escalando, os insetos focam seus ataques em um herói já no segundo andar. Caso as duas asas-assassinas sejam derrotadas, é possível encontrar um ninho das criaturas (Investigação CD 20), com um ovo. É possível cuidar e treinar o inseto, para tê-lo eventualmente como um parceiro ou mesmo familiar (veja NPCs e Criaturas)."
+    },
+    {
+      type: "text",
+      content: "O segundo andar em si agora está seguro, e não tem nada que possa ser encontrado. Se desejarem, podem voltar e reportar ao contratante. Porém, a escada levando para o último andar pode despertar sua curiosidade."
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Cena 6: TERCEIRO ANDAR"
+    },
+    {
+      type: "text",
+      content: "As sombras das engrenagens criam uma miríade de desenhos no chão. Um silêncio sepulcral preenche todo o ambiente, assim como um frio sobrenatural. Os passos de vocês fazem o assoalho de madeira ranger, até que um estranho brilho se manifesta no centro do andar. Translúcida e flutuante, uma figura vestindo mantos aponta um dedo para vocês e vocifera como um trovão:"
+    },
+    {
+      type: "text",
+      content: "“Partam daqui, oh invasores! Ou então sentirão a minha ira!”"
+    },
+    {
+      type: "text",
+      content: "Para a sorte dos personagens, o que estão vendo não é um fantasma realmente, mas sim uma ilusão muito cara colocada aqui. Entretanto, a ilusão avança sobre os aventureiros, e todos devem fazer um teste de Vontade (CD 20) para desacreditar dela. Caso não consigam, ficam apavorados. Um personagem que tenha desacreditado pode fazer um teste de Investigação (CD 20) para encontrar a fonte da magia: runas inscritas sob algumas tábuas. É possível destruí-las causando 10 pontos de dano ou com um teste de Misticismo (CD 20)."
+    },
+    {
+      type: "text",
+      content: "Se conseguirem lidar com a ilusão, os heróis têm tempo para vasculhar o andar superior. Em uma escrivaninha velha, encontram um mangual, que serve como símbolo sagrado de Valkaria, e um pergaminho selado. Nele, Harold Lothes, provavelmente um ancestral de Georg, diz:"
+    },
+    {
+      type: "text",
+      content: "“Como devoto de Valkaria por toda minha vida, renunciei à posse de um lugar só. Esta torre servirá aos heróis deste mundo, para que tenham onde se preparar para suas jornadas, independente de quão longas sejam. Que façam bom proveito deste lugar com a benção de minha deusa.”"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "Epílogo: O BOM FILHO"
+    },
+    {
+      type: "text",
+      content: "Lendo a missiva de Harold, fica clara a intenção que o lugar seja usado por aventureiros, algo que, com toda certeza, Georg não é! Ainda assim, um contrato é um contrato... mesmo que nada tenha sido assinado. Cabe a vocês decidirem o que farão a seguir."
+    },
+    {
+      type: "text",
+      content: "Se forem honestos, procurando Georg no Javali Amarelo, ele ficará felicíssimo em vê-los. Abraçará a todos, perguntará sobre a aventura, e pagará uma rodada de bebida — da mais barata. Se for confrontado com a carta, desmente, afirmando que deve ser alguma falsificação (sua Enganação é +7). Se for pego na mentira, atrai a atenção dos heróis para alguma outra coisa, se transforma em um pequeno macaquinho e sai correndo. Mas, se o grupo só estiver interessado na recompensa prometida, o “nobre” paga o combinado, muito contente por ter feito negócios com heróis tão justos."
+    },
+    {
+      type: "text",
+      content: "Entretanto, se tentarem ser mais malandros que o malandro, tomando posse da torre sem visitar seu contratante. Georg logo aparecerá com a guarda local. Neste caso, mostrar uma carta velha que poderia ter sido supostamente escrita por qualquer um deles não será o suficiente. Eles terão que fazer muito mais para se safar dessa. Nesse caso, provavelmente o mais esperto vence."
+    },
+    {
+      type: "text",
+      content: "De uma forma ou de outra, pode ser que os personagens tenham agora uma base — e você poderá ver as regras detalhadas no suplemento Heróis de Arton! Antes de fazer com que volte à sua antiga glória, entretanto, vocês precisarão de muito trabalho para tornar essa torre habitável!"
+    },
+    {
+      type: "text",
+      content: "Enquanto isso, o grupo todo avança para o 2º nível!"
+    },
+    {
+      type: "break"
+    },
+    {
+      type: "subtitle",
+      content: "NPCs e Criaturas"
+    },
+    {
+      type: "text",
+      content: "ASA-ASSASSINA\nAnimal Minúsculo (lacaio)\nIniciativa +8, Percepção +4, visão na penumbra\nDefesa 15, Fort +3, Ref +10, Von +3\nPontos de Vida 10\nDeslocamento 3m (2q), voo 12m (8q)\nCorpo a Corpo Asa afiada +10 (2d4+6 corte, 17/x3).\nAsas Mortais Quando faz um acerto crítico em uma criatura, a asa-assassina tenta decepar a cabeça dela. A vítima fica inconsciente e sangrando (Fort CD 16 evita ambos). Este sangramento é cumulativo com aquele causado por ser reduzido a 0 PV ou menos; trate cada um separadamente. A critério do mestre, algumas criaturas, como certos construtos, mortos-vivos ou monstros com nenhuma ou várias cabeças, podem ser imunes a esta habilidade.\nMergulho Quando faz uma investida alada, a asa-assassina pode continuar se movendo depois do ataque. Ela deve se mover em linha reta e seu movimento máximo ainda é o dobro do seu deslocamento.\nFor –3, Des 4, Con 1, Int –4, Sab 2, Car –4\nTesouro Asas afiadas (CD 16 para extrair, vale T$ 100 para fabricar uma arma de corte superior).\nFamiliar Uma asa-assassina permite que você gaste 1 PM quando causa dano de corte ou perfuração a uma criatura para deixá-la sangrando.\nParceiro Uma asa-assassina é um parceiro especial (assassino) que fornece os benefícios a seguir. Iniciante: uma vez por rodada, quando causa dano com um ataque, você pode deixar a vítima sangrando. Veterano: a perda de PV pelo sangramento aumenta para 1d8. Mestre: a perda de PV aumenta para 2d8."
+    },
+    {
+      type: "text",
+      content: "MAMÃE GLOP\nMonstro Grande (solo)\nIniciativa +2, Percepção –1, percepção às cegas\nDefesa 17, Fort +13, Ref +7, Von +2, imunidade a ácido\nPontos de Vida 70\nDeslocamento 9m (6q)\nCorpo a Corpo Pancada +12 (2d6+2 mais 2d6 ácido).\nGlops Filhinhos A mamãe glop está sempre acompanhada por 1d4 glops, que a protegem instintivamente. Esses glops, assim como aqueles gerados pela Meiose Glópica, não rendem pontos de experiência.\nMeiose Glópica (Livre) Quando ameaçada, a mamãe pode gerar outros glops filhinhos para protegê-la. No início de cada turno da mamãe, role um dado. Em um resultado par, um glop surge num espaço adjacente a ela. Ele age normalmente, no turno da mamãe, a partir da próxima rodada.\nFor 2, Des –1, Con 2, Int —, Sab –3, Car –3\nTesouro Padrão."
+    }
+  ]
+  },
   
 ];
